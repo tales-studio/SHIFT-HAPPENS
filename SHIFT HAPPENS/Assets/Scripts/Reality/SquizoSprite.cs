@@ -6,9 +6,12 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private SpritePair[] pairs = new SpritePair[0];
 
+    private RealityLayer roomLayer;
+    private RealityLayer taskLayer;
+    private bool hasTaskLayer;
     private Sprite lastShown;
 
-    public RealityLayer Layer { get; private set; }
+    public RealityLayer Layer => hasTaskLayer ? taskLayer : roomLayer;
     public Vector2 Position => transform.position;
 
     private void Awake()
@@ -35,7 +38,20 @@ public class SquizoSprite : MonoBehaviour, IRealityView
 
     public void SetLayer(RealityLayer layer)
     {
-        Layer = layer;
+        roomLayer = layer;
+        Apply();
+    }
+
+    public void SetTaskLayer(RealityLayer layer)
+    {
+        taskLayer = layer;
+        hasTaskLayer = true;
+        Apply();
+    }
+
+    public void ClearTaskLayer()
+    {
+        hasTaskLayer = false;
         Apply();
     }
 

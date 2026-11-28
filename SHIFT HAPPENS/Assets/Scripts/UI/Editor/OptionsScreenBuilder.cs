@@ -8,9 +8,9 @@ public static class OptionsScreenBuilder
 {
     private const string ScreenName = "OptionsScreen";
     private const string ContainerName = "VolumeRows";
-    private const string GameplayUIPath = GameplayUISplitter.GameplayUIPath;
-    private const string OptionsScreenPath = GameplayUISplitter.OptionsScreenPath;
-    private const string PauseScreenPath = GameplayUISplitter.PauseScreenPath;
+    private const string GameplayUIPath = "Assets/Prefabs/UI/GameplayUI.prefab";
+    private const string OptionsScreenPath = "Assets/Prefabs/UI/Screens/OptionsScreen.prefab";
+    private const string PauseScreenPath = "Assets/Prefabs/UI/Screens/PauseScreen.prefab";
     private const string PauseScreenName = "PauseScreen";
     private const string OptionsButtonName = "OptionsButton";
     private const string PauseOptionsNormalPath = "Assets/Art/Interfaces/Pause/Pause_Options_Normal.png";
@@ -116,7 +116,7 @@ public static class OptionsScreenBuilder
     private static bool AssetExists(string path)
     {
         if (AssetDatabase.LoadAssetAtPath<GameObject>(path) != null) return true;
-        EditorUtility.DisplayDialog("Options Screen Builder", "No prefab at " + path + ". Run \"Shift Happens/UI/Split Gameplay UI Into Prefabs\" first.", "OK");
+        EditorUtility.DisplayDialog("Options Screen Builder", "No prefab at " + path + ".", "OK");
         return false;
     }
 

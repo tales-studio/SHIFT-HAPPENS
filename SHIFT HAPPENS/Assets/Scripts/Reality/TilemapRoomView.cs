@@ -35,7 +35,7 @@ public class TilemapRoomView : IRealityView
         foreach (KeyValuePair<Vector3Int, Tile> cell in squizoTiles)
         {
             overlay.SetTile(cell.Key, squizo ? cell.Value : null);
-            overlay.SetTransformMatrix(cell.Key, original.GetTransformMatrix(cell.Key));
+            overlay.SetTransformMatrix(cell.Key, original.GetTransformMatrix(cell.Key) * cell.Value.transform);
             original.SetColor(cell.Key, squizo ? Color.clear : Color.white);
         }
     }

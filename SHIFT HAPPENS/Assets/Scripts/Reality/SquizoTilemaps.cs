@@ -63,10 +63,19 @@ public class SquizoTilemaps : MonoBehaviour
 
         Sprite squizoSprite = SquizoSpriteFor(tile.sprite);
         Tile squizo = squizoSprite != null ? ScriptableObject.CreateInstance<Tile>() : null;
-        if (squizo != null) squizo.sprite = squizoSprite;
+        if (squizo != null)
+        {
+            squizo.sprite = squizoSprite;
+            squizo.transform = Matrix4x4.Translate(PivotOffset(tile.sprite, squizoSprite));
+        }
 
         squizoTiles[tile] = squizo;
         return squizo;
+    }
+
+    private static Vector2 PivotOffset(Sprite normal, Sprite squizo)
+    {
+        return squizo.pivot / squizo.pixelsPerUnit - normal.pivot / normal.pixelsPerUnit;
     }
 
     private Sprite SquizoSpriteFor(Sprite sprite)

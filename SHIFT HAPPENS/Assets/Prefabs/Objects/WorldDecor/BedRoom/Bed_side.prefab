@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 544921910654640765}
   - component: {fileID: 8111353514416711088}
   - component: {fileID: -5794023044833392170}
+  - component: {fileID: 4291634138669648384}
   m_Layer: 0
   m_Name: Bed_side
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &4291634138669648384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573528703899772437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 544921910654640765}
+  pairs:
+  - normal: {fileID: 21300000, guid: 69d00df435a9ee440ae4eda6df443760, type: 3}
+    squizo: {fileID: 21300000, guid: 8135dd7b1e6a445faa9785e92152cf9b, type: 3}

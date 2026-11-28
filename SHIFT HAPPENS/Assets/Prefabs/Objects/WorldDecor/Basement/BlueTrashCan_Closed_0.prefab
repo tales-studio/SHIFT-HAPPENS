@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6458970024862746987}
   - component: {fileID: 3051046064824470796}
   - component: {fileID: 5750075690541996375}
+  - component: {fileID: 7133081268907096064}
   m_Layer: 0
   m_Name: BlueTrashCan_Closed_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &7133081268907096064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7012294720190303120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 6458970024862746987}
+  pairs:
+  - normal: {fileID: 21300000, guid: eac39cbfb2b26f84cbe9e78f50300a0a, type: 3}
+    squizo: {fileID: 21300000, guid: 8dddd75634964719aac19f92f89901df, type: 3}

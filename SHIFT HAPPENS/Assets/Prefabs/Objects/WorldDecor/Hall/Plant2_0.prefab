@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6993594595744805838}
   - component: {fileID: -3405104887713855159}
   - component: {fileID: 1489900327522255009}
+  - component: {fileID: 6552545076819390464}
   m_Layer: 0
   m_Name: Plant2_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &6552545076819390464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217421962077922850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 6993594595744805838}
+  pairs:
+  - normal: {fileID: 21300000, guid: 57be3e75657b8d84799d08ff01318da7, type: 3}
+    squizo: {fileID: 21300000, guid: 5626cb85f9774b5bbb38a37bddef409e, type: 3}

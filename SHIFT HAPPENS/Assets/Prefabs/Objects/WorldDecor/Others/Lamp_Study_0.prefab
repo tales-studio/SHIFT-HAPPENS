@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4652274446882777288}
   - component: {fileID: 6142459846234192289}
   - component: {fileID: 3226141258886140303}
+  - component: {fileID: 4675592497631717888}
   m_Layer: 0
   m_Name: Lamp_Study_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &4675592497631717888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4138783469692239234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 4652274446882777288}
+  pairs:
+  - normal: {fileID: 21300000, guid: fd3e5d21917127747927b48939bc6f79, type: 3}
+    squizo: {fileID: 21300000, guid: c9124025989d4f179852ed57597f8fdc, type: 3}

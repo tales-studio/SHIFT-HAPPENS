@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2892674267509085396}
   - component: {fileID: -731909718972159400}
   - component: {fileID: 5883826264029710271}
+  - component: {fileID: 3897474559302197248}
   m_Layer: 0
   m_Name: ScreenDoor_Closed_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &3897474559302197248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8187180230859568638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 2892674267509085396}
+  pairs:
+  - normal: {fileID: 21300000, guid: cec68b09b4b996646beb5ddb129a31a7, type: 3}
+    squizo: {fileID: 21300000, guid: e5842e0fd53e4a34add478bd5b17d734, type: 3}

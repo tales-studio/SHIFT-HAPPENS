@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2676998104075607853}
   - component: {fileID: 6555666939622465516}
   - component: {fileID: -5998845898188117478}
+  - component: {fileID: 7512001534091309056}
   m_Layer: 0
   m_Name: YellowTrashCan_Open_0
   m_TagString: Untagged
@@ -108,3 +109,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &7512001534091309056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9029928902030683519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 6555666939622465516}
+  pairs:
+  - normal: {fileID: 21300000, guid: 7812a43db79421a499ca8e8b629a1cdf, type: 3}
+    squizo: {fileID: 21300000, guid: 13889a80a2e44948a2ae4ff0f9ee857a, type: 3}

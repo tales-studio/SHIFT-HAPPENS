@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1169082300723060284}
   - component: {fileID: -4964798563709031889}
   - component: {fileID: 5401231440247594318}
+  - component: {fileID: 5776716546377500672}
   m_Layer: 0
   m_Name: Shower_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &5776716546377500672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3753638277332540232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 1169082300723060284}
+  pairs:
+  - normal: {fileID: 21300000, guid: 0f8976cfb73e85748916819b79bf00e6, type: 3}
+    squizo: {fileID: 21300000, guid: 7f85ed87f042476aa7d082966f4c8106, type: 3}

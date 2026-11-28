@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2248455834425500594}
   - component: {fileID: 3851988044957696366}
   - component: {fileID: -8669319221496325818}
+  - component: {fileID: 1606328185324709888}
   m_Layer: 0
   m_Name: GreenTrashCan_Open_0
   m_TagString: Untagged
@@ -108,3 +109,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &1606328185324709888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8713535494474454633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 3851988044957696366}
+  pairs:
+  - normal: {fileID: 21300000, guid: 0893bc46d56d98349bc7971b69dd54e5, type: 3}
+    squizo: {fileID: 21300000, guid: d21e4cccda2d4f54abefc21ebd42317d, type: 3}

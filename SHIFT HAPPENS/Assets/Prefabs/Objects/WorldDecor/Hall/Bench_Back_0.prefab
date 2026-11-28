@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2065169828967253185}
   - component: {fileID: 5630805803029636387}
   - component: {fileID: 5724704049461460151}
+  - component: {fileID: 5922779913816033280}
   m_Layer: 0
   m_Name: Bench_Back_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &5922779913816033280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5047493236079025260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 2065169828967253185}
+  pairs:
+  - normal: {fileID: 21300000, guid: 6b857089a7a9c7c4c97d7db37e9a0a66, type: 3}
+    squizo: {fileID: 21300000, guid: b21e67fbe67e4738b86bb083fbd9c800, type: 3}

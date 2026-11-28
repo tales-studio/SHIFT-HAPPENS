@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5406024273109260965}
   - component: {fileID: 4362660876850489606}
   - component: {fileID: -6717814658523664352}
+  - component: {fileID: 602873756225627712}
   m_Layer: 0
   m_Name: Desk_Front
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &602873756225627712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6345383055181757606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 5406024273109260965}
+  pairs:
+  - normal: {fileID: 21300000, guid: 95b786b2ec8a26345add5cfa53c3af22, type: 3}
+    squizo: {fileID: 21300000, guid: d66fb9732a3d49a7a09dbaa2012fa0ee, type: 3}

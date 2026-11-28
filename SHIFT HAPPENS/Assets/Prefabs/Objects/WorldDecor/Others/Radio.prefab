@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1664330424984029121}
   - component: {fileID: 3426739966981491631}
   - component: {fileID: 6565751948182649706}
+  - component: {fileID: 3614649230760824832}
   m_Layer: 0
   m_Name: Radio
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &3614649230760824832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5960012991693911849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 1664330424984029121}
+  pairs:
+  - normal: {fileID: 21300000, guid: f111a5303e60aca48b689ca0a1bd3918, type: 3}
+    squizo: {fileID: 21300000, guid: e26df0f85b29479aa2514c002bece64a, type: 3}

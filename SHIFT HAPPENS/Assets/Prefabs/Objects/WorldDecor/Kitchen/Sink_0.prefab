@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4442466171689641501}
   - component: {fileID: -4227564283778776895}
   - component: {fileID: 3407577460337604940}
+  - component: {fileID: 575019941793298304}
   m_Layer: 0
   m_Name: Sink_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &575019941793298304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847190840864096196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 4442466171689641501}
+  pairs:
+  - normal: {fileID: 21300000, guid: 053c48319556df140969500e49e2f1de, type: 3}
+    squizo: {fileID: 21300000, guid: 1ceb42c41b524399ae0065716ad67b95, type: 3}

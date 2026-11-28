@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4292736849157366758}
   - component: {fileID: 753069202826180761}
   - component: {fileID: -3657590612802225791}
+  - component: {fileID: 2265537243320391168}
   m_Layer: 0
   m_Name: Computer
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &2265537243320391168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5048694596658446670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 4292736849157366758}
+  pairs:
+  - normal: {fileID: 21300000, guid: 79906323459e77c40ae95cd44e29f1e2, type: 3}
+    squizo: {fileID: 21300000, guid: da7554dc1d624e7b977efcfa6bf49919, type: 3}

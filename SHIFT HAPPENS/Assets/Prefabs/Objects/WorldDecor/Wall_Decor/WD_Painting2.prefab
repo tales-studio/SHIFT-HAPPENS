@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8058560364142568950}
   - component: {fileID: 7675804293454133397}
+  - component: {fileID: 1285944504191141888}
   m_Layer: 0
   m_Name: WD_Painting2
   m_TagString: Untagged
@@ -91,3 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1285944504191141888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3682544741298667906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 7675804293454133397}
+  pairs:
+  - normal: {fileID: 21300000, guid: 281a076b768b39f42971374ea8dd1e91, type: 3}
+    squizo: {fileID: 21300000, guid: a355d076ed6d40fe84ffe82b2da9f060, type: 3}

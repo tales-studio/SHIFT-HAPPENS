@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1002304277808929422}
   - component: {fileID: 8840374237662278817}
   - component: {fileID: -3880343972444320039}
+  - component: {fileID: 7823506566939645952}
   m_Layer: 0
   m_Name: Shelve2_side
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &7823506566939645952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2655082975514940417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 1002304277808929422}
+  pairs:
+  - normal: {fileID: 21300000, guid: 5d634ae1eee815543a7096588216d692, type: 3}
+    squizo: {fileID: 21300000, guid: 32c408f958df4393808d8164847a5637, type: 3}

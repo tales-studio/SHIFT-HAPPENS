@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1554990918184727083}
   - component: {fileID: -5292123890762399041}
   - component: {fileID: 1027750695706499152}
+  - component: {fileID: 6861482326202784768}
   m_Layer: 0
   m_Name: Nightstand_front
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &6861482326202784768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6893652866902114712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 1554990918184727083}
+  pairs:
+  - normal: {fileID: 21300000, guid: d78652726405352499c639d3dfff119c, type: 3}
+    squizo: {fileID: 21300000, guid: 181e4f7da8d24821bdb609e1a961a1fd, type: 3}

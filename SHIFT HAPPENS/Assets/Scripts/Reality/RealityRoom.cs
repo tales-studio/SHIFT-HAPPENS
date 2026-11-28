@@ -20,6 +20,16 @@ public class RealityRoom
 
     public IReadOnlyList<Rect> Shapes => areaShapes;
 
+    public bool Touches(Rect area)
+    {
+        foreach (Rect shape in areaShapes)
+        {
+            if (shape.Overlaps(area)) return true;
+        }
+
+        return false;
+    }
+
     public void Add(IRealityView view)
     {
         if (views.Contains(view)) return;

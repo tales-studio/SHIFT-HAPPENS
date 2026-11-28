@@ -4,12 +4,28 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class RealityDirector : MonoBehaviour
 {
+    [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
+
     private readonly Dictionary<IRealityView, RealityRoom> roomOfView = new Dictionary<IRealityView, RealityRoom>();
+    private readonly HashSet<RealityRoom> lockedRooms = new HashSet<RealityRoom>();
 
     private Dictionary<LocationArea, RealityRoom> rooms = new Dictionary<LocationArea, RealityRoom>();
     private HashSet<RealityRoom> uniqueRooms = new HashSet<RealityRoom>();
+    private IRealityObserver observer;
+    private IRealityPolicy policy;
+    private BuildingFloor playerFloor;
+    private float nextCheckTime;
 
     public IEnumerable<RealityRoom> Rooms => uniqueRooms;
+
+    private void Awake()
+    {
+        observer = GetComponent<IRealityObserver>();
+        policy = GetComponent<IRealityPolicy>();
+
+        if (observer == null) Debug.LogWarning("RealityDirector: no IRealityObserver on this object, rooms will not change on their own.", this);
+        if (policy == null) Debug.LogWarning("RealityDirector: no IRealityPolicy on this object, rooms will not change on their own.", this);
+    }
 
     private void Start()
     {
@@ -29,6 +45,44 @@ public class RealityDirector : MonoBehaviour
     {
         RealityViews.Added -= Assign;
         RealityViews.Removed -= Unassign;
+    }
+
+    private void Update()
+    {
+        if (observer == null || policy == null || Time.time < nextCheckTime) return;
+
+        nextCheckTime = Time.time + checkInterval;
+        CheckRooms();
+    }
+
+    private void CheckRooms()
+    {
+        Rect lockRect = observer.LockRect;
+        if (lockRect == Rect.zero) return;
+
+        UpdatePlayerFloor();
+
+        foreach (RealityRoom room in uniqueRooms)
+        {
+            if (room.Floor == playerFloor) CheckRoom(room, lockRect);
+        }
+    }
+
+    private void CheckRoom(RealityRoom room, Rect lockRect)
+    {
+        bool isLocked = room.Touches(lockRect);
+        bool wasLocked = lockedRooms.Contains(room);
+
+        if (isLocked) lockedRooms.Add(room);
+        else lockedRooms.Remove(room);
+
+        if (wasLocked && !isLocked) room.SetLayer(policy.Decide(room));
+    }
+
+    private void UpdatePlayerFloor()
+    {
+        LocationInfo location = Player.Instance != null ? Player.Instance.Location.Current : LocationInfo.None;
+        if (location.HasArea) playerFloor = location.Floor;
     }
 
     public RealityRoom RoomAt(Vector2 point)
@@ -79,12 +133,19 @@ public class RealityDirector : MonoBehaviour
     {
         foreach (RealityRoom room in uniqueRooms)
         {
-            Gizmos.color = room.Layer == RealityLayer.Squizo ? new Color(0.8f, 0.2f, 1f, 0.8f) : new Color(0.2f, 1f, 0.4f, 0.5f);
+            Gizmos.color = GizmoColor(room);
 
             foreach (Rect shape in room.Shapes)
             {
                 Gizmos.DrawWireCube(shape.center, shape.size);
             }
         }
+    }
+
+    private Color GizmoColor(RealityRoom room)
+    {
+        Color color = room.Layer == RealityLayer.Squizo ? new Color(0.8f, 0.2f, 1f) : new Color(0.2f, 1f, 0.4f);
+        color.a = lockedRooms.Contains(room) ? 1f : 0.35f;
+        return color;
     }
 }

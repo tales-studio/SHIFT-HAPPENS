@@ -8,6 +8,7 @@ public class RoomShadingDirector : MonoBehaviour
 
     private Dictionary<LocationArea, IRoomShade> shades = new Dictionary<LocationArea, IRoomShade>();
     private PlayerLocationTracker tracker;
+    private PlayerTeleporter teleporter;
 
     private void Start()
     {
@@ -20,7 +21,10 @@ public class RoomShadingDirector : MonoBehaviour
         shades = new RoomShadeBuilder(transform, settings).BuildAll();
 
         tracker = Player.Instance != null ? Player.Instance.Location : null;
+        teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
+
         if (tracker != null) tracker.LocationChanged += HandleLocationChanged;
+        if (tracker != null && teleporter != null) teleporter.OnTeleported += HandleTeleported;
 
         Apply(tracker != null ? tracker.Current : LocationInfo.None, true);
     }
@@ -28,11 +32,18 @@ public class RoomShadingDirector : MonoBehaviour
     private void OnDestroy()
     {
         if (tracker != null) tracker.LocationChanged -= HandleLocationChanged;
+        if (teleporter != null) teleporter.OnTeleported -= HandleTeleported;
     }
 
     private void HandleLocationChanged(LocationInfo location)
     {
         Apply(location, false);
+    }
+
+    private void HandleTeleported()
+    {
+        tracker.Refresh();
+        Apply(tracker.Current, true);
     }
 
     private void Apply(LocationInfo location, bool instant)

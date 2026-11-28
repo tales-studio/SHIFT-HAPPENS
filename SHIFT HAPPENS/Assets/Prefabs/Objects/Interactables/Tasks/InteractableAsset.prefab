@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5812987195117990484}
   - component: {fileID: 2267101500186196878}
   - component: {fileID: 3644913247872266454}
+  - component: {fileID: 6170328849512209734}
   m_Layer: 0
   m_Name: InteractableAsset
   m_TagString: Untagged
@@ -164,3 +165,67 @@ MonoBehaviour:
   defaultSprite: {fileID: 0}
   alternateSprite: {fileID: 0}
   alternateOnlyObjects: []
+--- !u!114 &6170328849512209734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2705334181771547136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 5190062734834561693}
+  pairs:
+  - normal: {fileID: 21300000, guid: 2bcbcb005ce8b194e8ec013dfc7410ad, type: 3}
+    squizo: {fileID: 21300000, guid: c8281f7bc1bc4877848751ce9d687dbf, type: 3}
+  - normal: {fileID: 21300000, guid: bf7da3f4685150d49a5dde0f15c20876, type: 3}
+    squizo: {fileID: 21300000, guid: 20ba7eaee3374505ba0a63efe4845056, type: 3}
+  - normal: {fileID: 21300000, guid: cbf52b5f86ca7f6429985dbe32aab1ff, type: 3}
+    squizo: {fileID: 21300000, guid: 875317dfcf9542d58acc69eb5a729aad, type: 3}
+  - normal: {fileID: 21300000, guid: 91f3452fe164620469f6e576ed6a422c, type: 3}
+    squizo: {fileID: 21300000, guid: 319cca44e3bb47229a499c40a09a2b69, type: 3}
+  - normal: {fileID: 21300000, guid: 157715ad5e874ed4bb7c48e8232a0f13, type: 3}
+    squizo: {fileID: 21300000, guid: 6ab94c9bc8024721b1ff098189da89ba, type: 3}
+  - normal: {fileID: 21300000, guid: 41ca57525a3261841a45ca6f3c370844, type: 3}
+    squizo: {fileID: 21300000, guid: 2d7ce650e9114cb1af4b0a49d658c83e, type: 3}
+  - normal: {fileID: 21300000, guid: cec68b09b4b996646beb5ddb129a31a7, type: 3}
+    squizo: {fileID: 21300000, guid: e5842e0fd53e4a34add478bd5b17d734, type: 3}
+  - normal: {fileID: 21300000, guid: 7d57fccf5d10d4a40b17a18250d1e251, type: 3}
+    squizo: {fileID: 21300000, guid: 2eae50832af34f628a44db64e382f3af, type: 3}
+  - normal: {fileID: 21300000, guid: 955884b0212f7d64faec2452a974de36, type: 3}
+    squizo: {fileID: 21300000, guid: 08a9a23cc237448bb74b99c66b7678c8, type: 3}
+  - normal: {fileID: 21300000, guid: bf18902ac6c9d0e428d3908e76d3b1d3, type: 3}
+    squizo: {fileID: 21300000, guid: 5a14e3dc2eaf4ea09bba6af7892f2a19, type: 3}
+  - normal: {fileID: 21300000, guid: ce92590338192134cac175680f100286, type: 3}
+    squizo: {fileID: 21300000, guid: bc695331466643d79374d655bca356e0, type: 3}
+  - normal: {fileID: 21300000, guid: a9bc5b204a6c535479b5e95a1be68257, type: 3}
+    squizo: {fileID: 21300000, guid: 49b990919b5b42639fd58c8acdba35da, type: 3}
+  - normal: {fileID: 21300000, guid: f461a253e28dc2c459d93456d13b8bcb, type: 3}
+    squizo: {fileID: 21300000, guid: 03f84c63a553470a8b24aa866b140dd1, type: 3}
+  - normal: {fileID: 21300000, guid: 79906323459e77c40ae95cd44e29f1e2, type: 3}
+    squizo: {fileID: 21300000, guid: da7554dc1d624e7b977efcfa6bf49919, type: 3}
+  - normal: {fileID: 21300000, guid: 276e1ccd816e94b438fa232204d7b763, type: 3}
+    squizo: {fileID: 21300000, guid: 0fc104a50ad84703ad8ddc8a6134a637, type: 3}
+  - normal: {fileID: 21300000, guid: 8f4e1f8b9d7c55d43b305ac0a5d40e03, type: 3}
+    squizo: {fileID: 21300000, guid: 06095311c7584abc8d464908cba770bc, type: 3}
+  - normal: {fileID: 21300000, guid: cadc1782220abc5438fe0f3121314a1a, type: 3}
+    squizo: {fileID: 21300000, guid: f31b02811936443588a413d25b55e96d, type: 3}
+  - normal: {fileID: 21300000, guid: 4907facb18b7d3c4b8a47c6878439378, type: 3}
+    squizo: {fileID: 21300000, guid: 3e8cc4bfbeca4100a666e31bf0789bee, type: 3}
+  - normal: {fileID: 21300000, guid: 15247e63d5cdf044792dc7b75560e276, type: 3}
+    squizo: {fileID: 21300000, guid: 7bca75b657874f019f2bac94e681d774, type: 3}
+  - normal: {fileID: 21300000, guid: 82dfe3d7357e84e46baf5c22cd7d6f48, type: 3}
+    squizo: {fileID: 21300000, guid: 580e9c9dd2e34c3f81ad2620dba2f424, type: 3}
+  - normal: {fileID: 21300000, guid: 631c8104c5cc9c841886a3d603a63bb3, type: 3}
+    squizo: {fileID: 21300000, guid: 398a2bbc62b24707a7a6d2fa38371880, type: 3}
+  - normal: {fileID: 21300000, guid: 469e9d271b21fa34090df4e59b4e8e30, type: 3}
+    squizo: {fileID: 21300000, guid: d214018c2fee4b6697e50d97921f89f3, type: 3}
+  - normal: {fileID: 21300000, guid: 4dc4eed7b844767488c901503a1fa7dc, type: 3}
+    squizo: {fileID: 21300000, guid: 868b49731e544f56ac4b59c876c452cb, type: 3}
+  - normal: {fileID: 21300000, guid: e0246a42a6431ac478d87b43d0801d9d, type: 3}
+    squizo: {fileID: 21300000, guid: 763a3346912b490dbab3593a2d4d9e48, type: 3}
+  - normal: {fileID: 6147558050822098061, guid: 9dd5462b134a77e44b3f3010d72318c2, type: 3}
+    squizo: {fileID: 21300000, guid: 0dbf88bae1a147f295ae92e9dfd68272, type: 3}

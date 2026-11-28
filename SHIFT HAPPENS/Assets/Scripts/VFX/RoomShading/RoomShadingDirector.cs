@@ -2,13 +2,42 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class RoomShadingDirector : MonoBehaviour
+public class RoomShadingDirector : MonoBehaviour, ILockable
 {
     [SerializeField] private RoomShadeSettings settings;
+
+    private readonly LockSet locks = new LockSet();
 
     private Dictionary<LocationArea, IRoomShade> shades = new Dictionary<LocationArea, IRoomShade>();
     private PlayerLocationTracker tracker;
     private PlayerTeleporter teleporter;
+
+    public LockTarget LockTarget => LockTarget.RoomShading;
+    public bool IsLocked => locks.IsLocked;
+
+    private LocationInfo CurrentLocation => tracker != null ? tracker.Current : LocationInfo.None;
+
+    public void AddLock(object source)
+    {
+        locks.Add(source);
+        Apply(CurrentLocation, false);
+    }
+
+    public void RemoveLock(object source)
+    {
+        locks.Remove(source);
+        Apply(CurrentLocation, false);
+    }
+
+    private void OnEnable()
+    {
+        Lockables.Register(this);
+    }
+
+    private void OnDisable()
+    {
+        Lockables.Unregister(this);
+    }
 
     private void Start()
     {
@@ -26,7 +55,7 @@ public class RoomShadingDirector : MonoBehaviour
         if (tracker != null) tracker.LocationChanged += HandleLocationChanged;
         if (tracker != null && teleporter != null) teleporter.OnTeleported += HandleTeleported;
 
-        Apply(tracker != null ? tracker.Current : LocationInfo.None, true);
+        Apply(CurrentLocation, true);
     }
 
     private void OnDestroy()
@@ -50,7 +79,7 @@ public class RoomShadingDirector : MonoBehaviour
     {
         foreach (KeyValuePair<LocationArea, IRoomShade> entry in shades)
         {
-            entry.Value.SetLit(entry.Key == location.Area, instant);
+            entry.Value.SetLit(IsLocked || entry.Key == location.Area, instant);
         }
     }
 }

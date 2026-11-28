@@ -2,5 +2,6 @@ public enum LockTarget
 {
     Movement,
     Phone,
-    Interaction
+    Interaction,
+    RoomShading
 }

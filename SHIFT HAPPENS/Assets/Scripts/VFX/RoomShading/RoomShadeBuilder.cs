@@ -36,10 +36,37 @@ public class RoomShadeBuilder
                 continue;
             }
 
-            shades[area] = BuildRect(area.Bounds, $"Room Shade - {area.DisplayName}");
+            shades[area] = BuildRoom(area);
         }
 
         return shades;
+    }
+
+    private IRoomShade BuildRoom(LocationArea room)
+    {
+        List<Rect> rects = ShapeOf(room);
+        if (rects.Count == 1) return BuildRect(rects[0], $"Room Shade - {room.DisplayName}");
+
+        List<IRoomShade> pieces = new List<IRoomShade>();
+        foreach (Rect rect in rects)
+        {
+            pieces.Add(BuildRect(rect, $"Room Shade - {room.DisplayName}"));
+        }
+
+        return new ShadeGroup(pieces);
+    }
+
+    private static List<Rect> ShapeOf(LocationArea room)
+    {
+        List<Rect> rects = new List<Rect>();
+
+        foreach (RoomShadeShape shape in room.GetComponentsInChildren<RoomShadeShape>())
+        {
+            if (shape.GetComponentInParent<LocationArea>() == room) rects.Add(shape.Bounds);
+        }
+
+        if (rects.Count == 0) rects.Add(room.Bounds);
+        return rects;
     }
 
     private IRoomShade BuildHallway(LocationArea floorArea)
@@ -60,7 +87,7 @@ public class RoomShadeBuilder
 
         foreach (LocationArea area in LocationArea.All)
         {
-            if (area.Floor == floor && !area.IsFloorArea && !area.ShadeWithHallway) rooms.Add(area.Bounds);
+            if (area.Floor == floor && !area.IsFloorArea && !area.ShadeWithHallway) rooms.AddRange(ShapeOf(area));
         }
 
         return rooms;

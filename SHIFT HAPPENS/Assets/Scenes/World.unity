@@ -159595,6 +159595,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1840275312}
   - component: {fileID: 1840275313}
+  - component: {fileID: 1840275314}
   m_Layer: 0
   m_Name: Reality Director
   m_TagString: Untagged
@@ -159629,6 +159630,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d4184f4a8cb5a64c8285267a650cd7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RealityDirector
+--- !u!114 &1840275314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840275311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2256875d7b2558c4ab05af42b010c9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraRealityObserver
+  targetCamera: {fileID: 0}
+  margin: 3
 --- !u!1 &1840275400
 GameObject:
   m_ObjectHideFlags: 0

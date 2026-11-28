@@ -29,24 +29,28 @@ public class SquizoTilemaps : MonoBehaviour
     private void AddViews(Tilemap tilemap)
     {
         Dictionary<LocationArea, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<LocationArea, Dictionary<Vector3Int, Tile>>();
+        HashSet<LocationArea> roomsWithSquizo = new HashSet<LocationArea>();
 
         foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
         {
-            Tile squizo = SquizoTileFor(tilemap.GetTile<Tile>(cell));
+            Tile tile = tilemap.GetTile<Tile>(cell);
             LocationArea area = LocationArea.At(tilemap.GetCellCenterWorld(cell));
-            if (squizo == null || area == null) continue;
+            if (tile == null || area == null) continue;
+
+            Tile squizo = SquizoTileFor(tile);
+            if (squizo != null) roomsWithSquizo.Add(area);
 
             if (!rooms.ContainsKey(area)) rooms[area] = new Dictionary<Vector3Int, Tile>();
-            rooms[area][cell] = squizo;
+            rooms[area][cell] = squizo != null ? squizo : tile;
         }
 
-        if (rooms.Count == 0) return;
+        if (roomsWithSquizo.Count == 0) return;
 
         Tilemap overlay = CreateOverlay(tilemap);
 
-        foreach (Dictionary<Vector3Int, Tile> roomTiles in rooms.Values)
+        foreach (LocationArea area in roomsWithSquizo)
         {
-            TilemapRoomView view = new TilemapRoomView(tilemap, overlay, roomTiles);
+            TilemapRoomView view = new TilemapRoomView(tilemap, overlay, rooms[area]);
             views.Add(view);
             RealityViews.Register(view);
         }

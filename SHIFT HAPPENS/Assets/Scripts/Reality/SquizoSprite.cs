@@ -9,6 +9,7 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     private Sprite lastShown;
 
     public RealityLayer Layer { get; private set; }
+    public Vector2 Position => transform.position;
 
     private void Awake()
     {
@@ -18,10 +19,12 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     private void OnEnable()
     {
         Apply();
+        RealityViews.Register(this);
     }
 
     private void OnDisable()
     {
+        RealityViews.Unregister(this);
         if (spriteRenderer != null) spriteRenderer.sprite = NormalOf(spriteRenderer.sprite);
     }
 

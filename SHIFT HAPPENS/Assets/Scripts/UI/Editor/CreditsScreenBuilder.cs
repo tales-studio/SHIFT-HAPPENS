@@ -23,7 +23,7 @@ public static class CreditsScreenBuilder
     private static readonly Color ScrollbarTrackColor = new Color(0.16f, 0.16f, 0.2f, 0.6f);
     private const string DataFolder = "Assets/ScriptableObjects/Credits";
     private const string DataPath = DataFolder + "/Credits.asset";
-    private const string InputActionsPath = "Assets/InputSystem_Actions.inputactions";
+    private const string InputActionsPath = "Assets/Settings/Input/InputSystem_Actions.inputactions";
 
     private static readonly Vector2 ViewportSize = new Vector2(1400f, 430f);
     private static readonly Vector2 ViewportPosition = new Vector2(0f, -5f);

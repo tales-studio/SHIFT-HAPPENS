@@ -19,24 +19,23 @@ public class RoomShadeBuilder
 
         foreach (LocationArea area in LocationArea.All)
         {
-            if (!area.IsFloorArea) continue;
-
-            IRoomShade hallway = BuildHallway(area);
-            hallways[area.Floor] = hallway;
-            shades[area] = hallway;
+            if (area.IsFloorArea)
+            {
+                IRoomShade hallway = BuildHallway(area);
+                hallways[area.Floor] = hallway;
+                shades[area] = hallway;
+            }
         }
 
         foreach (LocationArea area in LocationArea.All)
         {
-            if (area.IsFloorArea) continue;
-
-            if (area.ShadeWithHallway && hallways.TryGetValue(area.Floor, out IRoomShade hallway))
+            if (!area.IsFloorArea)
             {
-                shades[area] = hallway;
-                continue;
+                if (area.ShadeWithHallway && hallways.TryGetValue(area.Floor, out IRoomShade hallway))
+                    shades[area] = hallway;
+                else
+                    shades[area] = BuildRoom(area);
             }
-
-            shades[area] = BuildRoom(area);
         }
 
         return shades;

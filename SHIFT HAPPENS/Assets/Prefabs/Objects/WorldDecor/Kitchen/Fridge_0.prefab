@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2532340401230892244}
   - component: {fileID: 6440591265164453565}
   - component: {fileID: -7534606881930988988}
+  - component: {fileID: 4005396746893132800}
   m_Layer: 0
   m_Name: Fridge_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &4005396746893132800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7690544344713708753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 2532340401230892244}
+  pairs:
+  - normal: {fileID: 21300000, guid: 7e989a269b806d74cb6ebc3eec6efb3c, type: 3}
+    squizo: {fileID: 21300000, guid: d8e08ad578254daea33b7974773bfe2c, type: 3}

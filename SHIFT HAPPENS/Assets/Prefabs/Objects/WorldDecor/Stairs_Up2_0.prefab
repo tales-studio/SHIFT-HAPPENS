@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1973454989743010125}
   - component: {fileID: 824347862045868129}
+  - component: {fileID: 2833420780735752192}
   m_Layer: 0
   m_Name: Stairs_Up2_0
   m_TagString: Untagged
@@ -91,3 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &2833420780735752192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863682093708824274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 824347862045868129}
+  pairs:
+  - normal: {fileID: 21300000, guid: fd002c2b6500e3e4ea7c07ad15605b5e, type: 3}
+    squizo: {fileID: 21300000, guid: ee3b8c458362415db9431dd13f04062a, type: 3}

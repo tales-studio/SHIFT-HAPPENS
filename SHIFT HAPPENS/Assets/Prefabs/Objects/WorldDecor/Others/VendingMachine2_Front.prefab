@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1267633341714187209}
   - component: {fileID: 2043227436263394106}
   - component: {fileID: 5934977550513971518}
+  - component: {fileID: 2412057713657644544}
   m_Layer: 0
   m_Name: VendingMachine2_Front
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &2412057713657644544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7296252490239699061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 1267633341714187209}
+  pairs:
+  - normal: {fileID: 21300000, guid: 1872ac4272d661e4b8ee3e536e353835, type: 3}
+    squizo: {fileID: 21300000, guid: 2be15f66d50e41dd84f628e5c186ffcd, type: 3}

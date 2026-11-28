@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8737888278222711865}
   - component: {fileID: 5845659648406827862}
   - component: {fileID: 8831346290958761743}
+  - component: {fileID: 1410546503081241088}
   m_Layer: 0
   m_Name: Locker_Closed_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &1410546503081241088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247441979141090117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 8737888278222711865}
+  pairs:
+  - normal: {fileID: 21300000, guid: 955884b0212f7d64faec2452a974de36, type: 3}
+    squizo: {fileID: 21300000, guid: 08a9a23cc237448bb74b99c66b7678c8, type: 3}

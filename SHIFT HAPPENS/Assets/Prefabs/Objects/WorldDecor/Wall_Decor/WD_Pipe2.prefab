@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3484711186869808142}
   - component: {fileID: 7846688260406536646}
+  - component: {fileID: 8443608736686225408}
   m_Layer: 0
   m_Name: WD_Pipe2
   m_TagString: Untagged
@@ -91,3 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &8443608736686225408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4091604317801684658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 7846688260406536646}
+  pairs:
+  - normal: {fileID: 21300000, guid: 64463a3a860d64144a6649e22253058c, type: 3}
+    squizo: {fileID: 21300000, guid: 17adb51cc9b64053a4e4c28132fc10a4, type: 3}

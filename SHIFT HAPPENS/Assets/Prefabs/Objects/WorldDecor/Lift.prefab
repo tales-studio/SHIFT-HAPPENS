@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4792327488507753077}
   - component: {fileID: 4160338850004577280}
+  - component: {fileID: 7041735145608771584}
   m_Layer: 0
   m_Name: Lift
   m_TagString: Untagged
@@ -91,3 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &7041735145608771584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8317763218380684375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 4160338850004577280}
+  pairs:
+  - normal: {fileID: 21300000, guid: c287e6a2f0815a542be9189e963e707f, type: 3}
+    squizo: {fileID: 21300000, guid: f54971975e5647b1a1709b4b97aa02ba, type: 3}

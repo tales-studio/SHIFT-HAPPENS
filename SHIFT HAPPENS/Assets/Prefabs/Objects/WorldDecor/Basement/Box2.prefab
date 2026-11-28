@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5539313214982012928}
   - component: {fileID: -8221747153877006206}
   - component: {fileID: 1449710718953053068}
+  - component: {fileID: 6410777531150158848}
   m_Layer: 0
   m_Name: Box2
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &6410777531150158848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123943241350567379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 5539313214982012928}
+  pairs:
+  - normal: {fileID: 21300000, guid: 5dfc49fe7dc19c647b818567e5b17f73, type: 3}
+    squizo: {fileID: 21300000, guid: 6b4819ac931d46819f936ed8a7803b41, type: 3}

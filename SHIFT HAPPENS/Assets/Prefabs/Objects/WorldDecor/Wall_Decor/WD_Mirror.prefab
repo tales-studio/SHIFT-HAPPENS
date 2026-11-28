@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1942560835982303462}
   - component: {fileID: 6079017014348505731}
+  - component: {fileID: 6201455031010068480}
   m_Layer: 0
   m_Name: WD_Mirror
   m_TagString: Untagged
@@ -91,3 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &6201455031010068480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144713820307218379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 6079017014348505731}
+  pairs:
+  - normal: {fileID: 21300000, guid: c973f29a91264f344afa7e551f8672fe, type: 3}
+    squizo: {fileID: 21300000, guid: 246973cad7dd45f9a6c70a5a43f20fea, type: 3}

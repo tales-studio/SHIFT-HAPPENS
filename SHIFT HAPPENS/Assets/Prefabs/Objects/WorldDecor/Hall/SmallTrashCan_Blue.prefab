@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5344813522401756060}
   - component: {fileID: 7201919277793063908}
   - component: {fileID: -4768875818060100643}
+  - component: {fileID: 152999184491578104}
   m_Layer: 0
   m_Name: SmallTrashCan_Blue
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &152999184491578104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515847489169798385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 5344813522401756060}
+  pairs:
+  - normal: {fileID: 21300000, guid: 72e1c8eb49984ca48a9d2a7d80b45bcf, type: 3}
+    squizo: {fileID: 21300000, guid: 0ba77f6c1a724ac4b0d1c5f888bde34c, type: 3}

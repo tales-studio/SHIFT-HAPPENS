@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6281903063651939422}
   - component: {fileID: -2471235996471894193}
   - component: {fileID: 5956825958605101336}
+  - component: {fileID: 1744294353502008320}
   m_Layer: 0
   m_Name: SmallTrashCan_Yellow
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &1744294353502008320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6821902943370403496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 6281903063651939422}
+  pairs:
+  - normal: {fileID: 21300000, guid: 6aed8d9993a94e44f87ad26c79594be0, type: 3}
+    squizo: {fileID: 21300000, guid: 6236c2edf5314c6693ac8786d1a10da7, type: 3}

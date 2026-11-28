@@ -1,0 +1,184 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4817305926148302171
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4817305926148302172}
+  - component: {fileID: 4817305926148302173}
+  - component: {fileID: 4817305926148302174}
+  - component: {fileID: 4817305926148302175}
+  - component: {fileID: 4817305926148302176}
+  - component: {fileID: 4817305926148302177}
+  m_Layer: 0
+  m_Name: RealityDirector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4817305926148302172
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4817305926148302173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d4184f4a8cb5a64c8285267a650cd7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealityDirector
+  checkInterval: 0.2
+  rollCooldown: 10
+--- !u!114 &4817305926148302174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2256875d7b2558c4ab05af42b010c9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraRealityObserver
+  targetCamera: {fileID: 0}
+  margin: 3
+--- !u!114 &4817305926148302175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a880edb67188c4493747b80654a52a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomRealityPolicy
+  roomChance: 0.3
+  taskChance: 0.3
+  maxAnxietyMultiplier: 2
+--- !u!114 &4817305926148302176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb970c927b0145ada3cb70a0d764487f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskRealityListener
+--- !u!114 &4817305926148302177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 730bd8c401b5c304d80227c02a4d3bf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoTilemaps
+  pairs:
+  - normal: {fileID: 21300000, guid: 2f3de51e219de4b44b282a0cf11b158a, type: 3}
+    squizo: {fileID: 21300000, guid: c98e415655614018a8fa312fb8de2026, type: 3}
+  - normal: {fileID: 21300000, guid: fe8bf3b9a6d6db6448e603e83cc0dae7, type: 3}
+    squizo: {fileID: 21300000, guid: 42c7a52c8998400da9fe8fe627f3bda2, type: 3}
+  - normal: {fileID: 21300000, guid: 3a1d60e1f3914a345b48567add6f42c3, type: 3}
+    squizo: {fileID: 21300000, guid: c872c3eb10ff43558ed2688efaae5d4e, type: 3}
+  - normal: {fileID: 21300000, guid: 808df0e762bae884184cf48ecc7ab3db, type: 3}
+    squizo: {fileID: 21300000, guid: f698204697c644ebb999d735c839a65c, type: 3}
+  - normal: {fileID: 21300000, guid: 27a210d6c45d7c14981c06ba25b0d258, type: 3}
+    squizo: {fileID: 21300000, guid: 9ef83f6e05b44c5f9a3598f4cda70e71, type: 3}
+  - normal: {fileID: 21300000, guid: cc5bfa067d3e6544381d7e4dcae37912, type: 3}
+    squizo: {fileID: 21300000, guid: 4a46981f44624dd8a82a8f0b35940300, type: 3}
+  - normal: {fileID: 21300000, guid: e40ab8c7440a570489bf7d5bb807ecad, type: 3}
+    squizo: {fileID: 21300000, guid: dd7693eaca9f45b085e952e73252fc0b, type: 3}
+  - normal: {fileID: 21300000, guid: 10e809e503f181649b9453b7a496dc93, type: 3}
+    squizo: {fileID: 21300000, guid: c872c3eb10ff43558ed2688efaae5d4e, type: 3}
+  - normal: {fileID: 21300000, guid: 5baebb1e5b904cc43835fca7bab451ed, type: 3}
+    squizo: {fileID: 21300000, guid: 684f7738afc9480ba45557db4bdc5ee8, type: 3}
+  - normal: {fileID: 21300000, guid: 7b4ec52d78077864293c569b12f09cff, type: 3}
+    squizo: {fileID: 21300000, guid: 7de21ea0194d4855b20d9144e647d462, type: 3}
+  - normal: {fileID: 21300000, guid: 22547ccf20c6cc743ad5ed4917868e6d, type: 3}
+    squizo: {fileID: 21300000, guid: 665f3db2af834c25a29aecfc8ddf7aba, type: 3}
+  - normal: {fileID: 21300000, guid: ea994d434c4d3b6429f1c097bab4f00f, type: 3}
+    squizo: {fileID: 21300000, guid: 8ea2882fe2574b69b2e5aefbd1a623f5, type: 3}
+  - normal: {fileID: 21300000, guid: 818795f08f377a64b9b2968ef924d93e, type: 3}
+    squizo: {fileID: 21300000, guid: 44cbcfaedc804e77aca290541a04f4c4, type: 3}
+  - normal: {fileID: 21300000, guid: 68c8f6a9027316943b92e61cf1ffc169, type: 3}
+    squizo: {fileID: 21300000, guid: 67daffcd0e5b438d83a8866fb793db14, type: 3}
+  - normal: {fileID: 21300000, guid: d256138b71e3d5243a0f8287a19396a2, type: 3}
+    squizo: {fileID: 21300000, guid: 06d25e15fd2a455ab45760d7f0239d48, type: 3}
+  - normal: {fileID: 21300000, guid: 3c5a400e01d5d5247bef27f221c5b524, type: 3}
+    squizo: {fileID: 21300000, guid: 1c95b60ba46c4208868536c40e5bc82c, type: 3}
+  - normal: {fileID: 21300000, guid: d3e3eccf5bdeb7b48af137d826a226c1, type: 3}
+    squizo: {fileID: 21300000, guid: 1c95b60ba46c4208868536c40e5bc82c, type: 3}
+  - normal: {fileID: 21300000, guid: 212a29848d6f83a469511210b8aec7cc, type: 3}
+    squizo: {fileID: 21300000, guid: 5f831a842b854d49aa07b45ba69cf64d, type: 3}
+  - normal: {fileID: 21300000, guid: d5f93bbcb9a4cff4d9eab634ea832da6, type: 3}
+    squizo: {fileID: 21300000, guid: e451d7eab43640eea68ab67baea3283d, type: 3}
+  - normal: {fileID: 21300000, guid: abeae3cb163543a4f8c623aa7ed6f3c5, type: 3}
+    squizo: {fileID: 21300000, guid: e451d7eab43640eea68ab67baea3283d, type: 3}
+  - normal: {fileID: 21300000, guid: d71ec54ceb4062e44847316dc4c52e74, type: 3}
+    squizo: {fileID: 21300000, guid: 54f49f88f6184d5e9e8be00839803ea1, type: 3}
+  - normal: {fileID: 21300000, guid: f9e2a9f99b54f6e4a98546a732439e19, type: 3}
+    squizo: {fileID: 21300000, guid: 54f49f88f6184d5e9e8be00839803ea1, type: 3}
+  - normal: {fileID: 21300000, guid: 174f3c31a07e7b445a05b8b6252d7d96, type: 3}
+    squizo: {fileID: 21300000, guid: 5baed4b24376418382e8ff7db7f71146, type: 3}
+  - normal: {fileID: 21300000, guid: b71432718899e6546b8875541d776d8e, type: 3}
+    squizo: {fileID: 21300000, guid: 5baed4b24376418382e8ff7db7f71146, type: 3}
+  - normal: {fileID: 21300000, guid: a8c915b1b6027354b9c84ff36e913960, type: 3}
+    squizo: {fileID: 21300000, guid: b9bd4aae3fb44325ba85b8dd40f27946, type: 3}
+  - normal: {fileID: 21300000, guid: 2f8cb0ac17c3d1944b378e2448aa0e25, type: 3}
+    squizo: {fileID: 21300000, guid: b9bd4aae3fb44325ba85b8dd40f27946, type: 3}
+  - normal: {fileID: 21300000, guid: 42786f51b104fd94698935c43dabb3f6, type: 3}
+    squizo: {fileID: 21300000, guid: ebd8e16bacfa4daf99da7ab815893085, type: 3}
+  - normal: {fileID: 21300000, guid: 6e08999c1ba192c47afe7d104d8bf85a, type: 3}
+    squizo: {fileID: 21300000, guid: 8e4a4d01b4df4b64a1a1061d7f7bcfeb, type: 3}
+  - normal: {fileID: 21300000, guid: e830f6311fad8014fa273446cd813be6, type: 3}
+    squizo: {fileID: 21300000, guid: 3734b9e6e85846ce85d8a82176ad5a60, type: 3}
+  - normal: {fileID: 21300000, guid: 66093680aecad2f4691aeea3f36737d2, type: 3}
+    squizo: {fileID: 21300000, guid: e315b17a145942a9a986d1a88c19ab74, type: 3}
+  - normal: {fileID: 21300000, guid: d28fb9c3afd52514e92f413c545eee8d, type: 3}
+    squizo: {fileID: 21300000, guid: 03e08ff5b75f461f997ee23a99993138, type: 3}
+  - normal: {fileID: 21300000, guid: 7cb7581d646db7448997f82a33c4ec5a, type: 3}
+    squizo: {fileID: 21300000, guid: 01b182d01e884e8492d9ce2d40fa9e31, type: 3}
+  - normal: {fileID: 21300000, guid: b09c54d1055e4f74599c0fd5fe69b96b, type: 3}
+    squizo: {fileID: 21300000, guid: 817e2fc6d5a34d96b51621135d27ed7b, type: 3}
+  - normal: {fileID: 21300000, guid: ac4622bc0a0cd904483718b6442dec62, type: 3}
+    squizo: {fileID: 21300000, guid: 20e531d6f20b4720b2f14a70c5792e35, type: 3}
+  - normal: {fileID: 21300000, guid: 737b62f5b393464419678bad50cbe83d, type: 3}
+    squizo: {fileID: 21300000, guid: e4f3813afe224cc1b344199417098fa4, type: 3}
+  - normal: {fileID: 21300000, guid: 3a48162e5e4c6bb40bdd62eccd04bf79, type: 3}
+    squizo: {fileID: 21300000, guid: 67a9c1f2c3e644489ca88ed2a38a12ee, type: 3}
+  - normal: {fileID: 21300000, guid: f98df95229c44e2478dbd8ffa2a869c2, type: 3}
+    squizo: {fileID: 21300000, guid: c233d98e752b46e7916187b82be5d736, type: 3}
+  - normal: {fileID: 21300000, guid: 09924757d057e3b45943e388613ac4b4, type: 3}
+    squizo: {fileID: 21300000, guid: be19e9f9c43e4997bb92462b90c44654, type: 3}
+  - normal: {fileID: 21300000, guid: 835d5950371d0a84ead1a739f5363a3a, type: 3}
+    squizo: {fileID: 21300000, guid: be19e9f9c43e4997bb92462b90c44654, type: 3}

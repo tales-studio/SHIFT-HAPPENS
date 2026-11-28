@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2158014968498155707}
   - component: {fileID: 4531328258318886044}
   - component: {fileID: -6447854492668666525}
+  - component: {fileID: 2711530055111054848}
   m_Layer: 0
   m_Name: Locker_Side_Open
   m_TagString: Untagged
@@ -108,3 +109,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &2711530055111054848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626120920482060354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 4531328258318886044}
+  pairs:
+  - normal: {fileID: 21300000, guid: ea83651a362640e4e950d577a0764fad, type: 3}
+    squizo: {fileID: 21300000, guid: f1cc4cd62aed42c49d014d2e73cbb99f, type: 3}

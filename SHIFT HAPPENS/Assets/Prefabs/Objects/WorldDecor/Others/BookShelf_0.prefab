@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4676153347420259069}
   - component: {fileID: -5489931779232085111}
   - component: {fileID: -5244886276650420997}
+  - component: {fileID: 6666360647588204544}
   m_Layer: 0
   m_Name: BookShelf_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &6666360647588204544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228702261144702702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 4676153347420259069}
+  pairs:
+  - normal: {fileID: 21300000, guid: 7405add2876be9548b7328cd8b64262c, type: 3}
+    squizo: {fileID: 21300000, guid: 2f63205d12db416391b9b8a31d3113a7, type: 3}

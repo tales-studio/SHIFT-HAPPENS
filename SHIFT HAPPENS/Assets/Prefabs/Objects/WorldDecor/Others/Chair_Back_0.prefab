@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3278399463896104939}
   - component: {fileID: 5443464216135577317}
   - component: {fileID: 1844283172216529830}
+  - component: {fileID: 3488566036423931392}
   m_Layer: 0
   m_Name: Chair_Back_0
   m_TagString: Untagged
@@ -155,3 +156,19 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &3488566036423931392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3903856413681645669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9a0d17d3de44f5b345a4466df7bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
+  spriteRenderer: {fileID: 3278399463896104939}
+  pairs:
+  - normal: {fileID: 21300000, guid: 31c0cf8749a5c394c8cd4a9d50a9475e, type: 3}
+    squizo: {fileID: 21300000, guid: 327f87277b55411b9d064f8dffe6b889, type: 3}

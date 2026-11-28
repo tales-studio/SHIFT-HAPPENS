@@ -809,6 +809,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 314201101}
+  - component: {fileID: 314201103}
   - component: {fileID: 314201102}
   m_Layer: 0
   m_Name: 03 Tour Lobby
@@ -848,6 +849,20 @@ MonoBehaviour:
   dialogue: {fileID: 11400000, guid: 2a7b20613ef84e609ab8721e63376a3a, type: 2}
   returnToPlayer: 0
   fadeDuration: 0.4
+--- !u!114 &314201103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314201100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockStep
+  target: 3
+  locked: 1
 --- !u!1 &314201200
 GameObject:
   m_ObjectHideFlags: 0
@@ -1002,6 +1017,7 @@ GameObject:
   m_Component:
   - component: {fileID: 314201501}
   - component: {fileID: 314201502}
+  - component: {fileID: 314201503}
   m_Layer: 0
   m_Name: 07 Tour Basement
   m_TagString: Untagged
@@ -1040,6 +1056,20 @@ MonoBehaviour:
   dialogue: {fileID: 11400000, guid: a6bcf376e1b04a6b9d70a8b54c2c40ca, type: 2}
   returnToPlayer: 1
   fadeDuration: 0.4
+--- !u!114 &314201503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314201500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockStep
+  target: 3
+  locked: 0
 --- !u!1 &314201600
 GameObject:
   m_ObjectHideFlags: 0

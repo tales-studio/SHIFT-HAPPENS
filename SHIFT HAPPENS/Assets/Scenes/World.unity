@@ -53332,6 +53332,7 @@ MonoBehaviour:
   displayName: Lobby
   floor: 1
   size: {x: 86, y: 55}
+  shadeWithHallway: 1
 --- !u!1 &900100109
 GameObject:
   m_ObjectHideFlags: 0

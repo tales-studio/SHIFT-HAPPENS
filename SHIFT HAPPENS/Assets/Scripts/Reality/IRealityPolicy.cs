@@ -1,4 +1,5 @@
 public interface IRealityPolicy
 {
-    RealityLayer Decide(RealityRoom room);
+    RealityLayer DecideRoom(RealityRoom room);
+    RealityLayer DecideTask(TaskLogic task, RealityRoom room);
 }

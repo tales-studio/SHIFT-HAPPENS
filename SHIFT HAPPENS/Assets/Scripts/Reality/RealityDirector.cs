@@ -68,7 +68,7 @@ public class RealityDirector : MonoBehaviour
         {
             if (room.Floor == floor)
             {
-                room.SetLayer(policy.Decide(room));
+                room.SetLayer(policy.DecideRoom(room));
                 lockedRooms.Remove(room);
             }
         }
@@ -103,7 +103,7 @@ public class RealityDirector : MonoBehaviour
         if (isLocked) lockedRooms.Add(room);
         else lockedRooms.Remove(room);
 
-        if (wasLocked && !isLocked) room.SetLayer(policy.Decide(room));
+        if (wasLocked && !isLocked) room.SetLayer(policy.DecideRoom(room));
     }
 
     private void UpdatePlayerFloor()

@@ -3,7 +3,22 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class RandomRealityPolicy : MonoBehaviour, IRealityPolicy
 {
-    [SerializeField, Range(0f, 1f)] private float squizoChance = 0.3f;
+    [SerializeField, Range(0f, 1f)] private float roomChance = 0.3f;
+    [SerializeField, Range(0f, 1f)] private float taskChance = 0.3f;
+    [SerializeField, Min(1f)] private float maxAnxietyMultiplier = 2f;
 
-    public RealityLayer Decide(RealityRoom room) => Random.value < squizoChance ? RealityLayer.Squizo : RealityLayer.Normal;
+    public float CurrentRoomChance => WithAnxiety(roomChance);
+    public float CurrentTaskChance => WithAnxiety(taskChance);
+
+    private float AnxietyMultiplier => Mathf.Lerp(1f, maxAnxietyMultiplier, Anxiety);
+
+    private static float Anxiety => AnxietyManager.Instance != null ? AnxietyManager.Instance.NormalizedAnxiety : 0f;
+
+    public RealityLayer DecideRoom(RealityRoom room) => Roll(CurrentRoomChance);
+
+    public RealityLayer DecideTask(TaskLogic task, RealityRoom room) => Roll(CurrentTaskChance);
+
+    private float WithAnxiety(float chance) => Mathf.Clamp01(chance * AnxietyMultiplier);
+
+    private static RealityLayer Roll(float chance) => Random.value < chance ? RealityLayer.Squizo : RealityLayer.Normal;
 }

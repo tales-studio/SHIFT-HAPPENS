@@ -13,6 +13,7 @@ public class RealityDirector : MonoBehaviour
     private HashSet<RealityRoom> uniqueRooms = new HashSet<RealityRoom>();
     private IRealityObserver observer;
     private IRealityPolicy policy;
+    private PlayerTeleporter teleporter;
     private BuildingFloor playerFloor;
     private float nextCheckTime;
 
@@ -39,12 +40,38 @@ public class RealityDirector : MonoBehaviour
 
         RealityViews.Added += Assign;
         RealityViews.Removed += Unassign;
+
+        teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
+        if (teleporter != null) teleporter.OnTeleported += HandleTeleported;
     }
 
     private void OnDestroy()
     {
         RealityViews.Added -= Assign;
         RealityViews.Removed -= Unassign;
+
+        if (teleporter != null) teleporter.OnTeleported -= HandleTeleported;
+    }
+
+    private void HandleTeleported()
+    {
+        if (!teleporter.IsTeleporting || policy == null) return;
+
+        Player.Instance.Location.Refresh();
+        UpdatePlayerFloor();
+        RerollFloor(playerFloor);
+    }
+
+    private void RerollFloor(BuildingFloor floor)
+    {
+        foreach (RealityRoom room in uniqueRooms)
+        {
+            if (room.Floor == floor)
+            {
+                room.SetLayer(policy.Decide(room));
+                lockedRooms.Remove(room);
+            }
+        }
     }
 
     private void Update()

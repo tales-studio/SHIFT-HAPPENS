@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4817305926148302173}
   - component: {fileID: 4817305926148302174}
   - component: {fileID: 4817305926148302175}
+  - component: {fileID: 4817305926148302176}
   m_Layer: 0
   m_Name: RealityDirector
   m_TagString: Untagged
@@ -73,4 +74,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2a880edb67188c4493747b80654a52a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomRealityPolicy
-  squizoChance: 0.3
+  roomChance: 0.3
+  taskChance: 0.3
+  maxAnxietyMultiplier: 2
+--- !u!114 &4817305926148302176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4817305926148302171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb970c927b0145ada3cb70a0d764487f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskRealityListener

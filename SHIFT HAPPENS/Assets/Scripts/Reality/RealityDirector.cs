@@ -5,8 +5,10 @@ using UnityEngine;
 public class RealityDirector : MonoBehaviour, ILockable
 {
     [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
+    [SerializeField, Min(0f)] private float rollCooldown = 10f;
 
     private readonly Dictionary<IRealityView, RealityRoom> roomOfView = new Dictionary<IRealityView, RealityRoom>();
+    private readonly Dictionary<RealityRoom, float> nextRollTime = new Dictionary<RealityRoom, float>();
     private readonly HashSet<RealityRoom> lockedRooms = new HashSet<RealityRoom>();
     private readonly LockSet locks = new LockSet();
 
@@ -115,7 +117,7 @@ public class RealityDirector : MonoBehaviour, ILockable
         {
             if (room.Floor == floor)
             {
-                room.SetLayer(policy.DecideRoom(room));
+                TryRoll(room);
                 lockedRooms.Remove(room);
             }
         }
@@ -150,7 +152,15 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (isLocked) lockedRooms.Add(room);
         else lockedRooms.Remove(room);
 
-        if (wasLocked && !isLocked) room.SetLayer(policy.DecideRoom(room));
+        if (wasLocked && !isLocked) TryRoll(room);
+    }
+
+    private void TryRoll(RealityRoom room)
+    {
+        if (nextRollTime.TryGetValue(room, out float readyAt) && Time.time < readyAt) return;
+
+        room.SetLayer(policy.DecideRoom(room));
+        nextRollTime[room] = Time.time + rollCooldown;
     }
 
     private void UpdatePlayerFloor()

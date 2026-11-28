@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RealityDirector
   checkInterval: 0.2
+  rollCooldown: 10
 --- !u!114 &4817305926148302174
 MonoBehaviour:
   m_ObjectHideFlags: 0

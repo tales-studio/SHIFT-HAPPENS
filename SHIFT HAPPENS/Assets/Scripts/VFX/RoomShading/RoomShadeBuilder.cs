@@ -15,10 +15,28 @@ public class RoomShadeBuilder
     public Dictionary<LocationArea, IRoomShade> BuildAll()
     {
         Dictionary<LocationArea, IRoomShade> shades = new Dictionary<LocationArea, IRoomShade>();
+        Dictionary<BuildingFloor, IRoomShade> hallways = new Dictionary<BuildingFloor, IRoomShade>();
 
         foreach (LocationArea area in LocationArea.All)
         {
-            shades[area] = area.IsFloorArea ? BuildHallway(area) : BuildRect(area.Bounds, $"Room Shade - {area.DisplayName}");
+            if (!area.IsFloorArea) continue;
+
+            IRoomShade hallway = BuildHallway(area);
+            hallways[area.Floor] = hallway;
+            shades[area] = hallway;
+        }
+
+        foreach (LocationArea area in LocationArea.All)
+        {
+            if (area.IsFloorArea) continue;
+
+            if (area.ShadeWithHallway && hallways.TryGetValue(area.Floor, out IRoomShade hallway))
+            {
+                shades[area] = hallway;
+                continue;
+            }
+
+            shades[area] = BuildRect(area.Bounds, $"Room Shade - {area.DisplayName}");
         }
 
         return shades;
@@ -42,7 +60,7 @@ public class RoomShadeBuilder
 
         foreach (LocationArea area in LocationArea.All)
         {
-            if (area.Floor == floor && !area.IsFloorArea) rooms.Add(area.Bounds);
+            if (area.Floor == floor && !area.IsFloorArea && !area.ShadeWithHallway) rooms.Add(area.Bounds);
         }
 
         return rooms;

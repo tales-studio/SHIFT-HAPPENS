@@ -10,11 +10,13 @@ public class LocationArea : MonoBehaviour
     [SerializeField] private string displayName;
     [SerializeField] private BuildingFloor floor;
     [SerializeField] private Vector2 size = new Vector2(10f, 10f);
+    [SerializeField] private bool shadeWithHallway;
 
     private BuildingFloor registeredFloor;
 
     public string DisplayName => displayName;
     public BuildingFloor Floor => floor;
+    public bool ShadeWithHallway => shadeWithHallway;
     public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
     public bool IsFloorArea => isActiveAndEnabled && LargestOn(registeredFloor) == this;
 

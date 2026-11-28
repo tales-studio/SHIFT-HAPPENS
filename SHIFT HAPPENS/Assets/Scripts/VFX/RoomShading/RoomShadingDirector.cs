@@ -9,6 +9,7 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
     private readonly LockSet locks = new LockSet();
 
     private Dictionary<LocationArea, IRoomShade> shades = new Dictionary<LocationArea, IRoomShade>();
+    private HashSet<IRoomShade> uniqueShades = new HashSet<IRoomShade>();
     private PlayerLocationTracker tracker;
     private PlayerTeleporter teleporter;
 
@@ -48,6 +49,7 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
         }
 
         shades = new RoomShadeBuilder(transform, settings).BuildAll();
+        uniqueShades = new HashSet<IRoomShade>(shades.Values);
 
         tracker = Player.Instance != null ? Player.Instance.Location : null;
         teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
@@ -77,9 +79,12 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
 
     private void Apply(LocationInfo location, bool instant)
     {
-        foreach (KeyValuePair<LocationArea, IRoomShade> entry in shades)
+        IRoomShade litShade = null;
+        if (location.Area != null) shades.TryGetValue(location.Area, out litShade);
+
+        foreach (IRoomShade shade in uniqueShades)
         {
-            entry.Value.SetLit(IsLocked || entry.Key == location.Area, instant);
+            shade.SetLit(IsLocked || shade == litShade, instant);
         }
     }
 }

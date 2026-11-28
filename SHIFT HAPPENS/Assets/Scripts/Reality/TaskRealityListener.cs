@@ -5,6 +5,7 @@ using UnityEngine;
 public class TaskRealityListener : MonoBehaviour
 {
     private TaskManager tasks;
+    private GameManager game;
     private RealityDirector director;
     private IRealityPolicy policy;
 
@@ -16,6 +17,9 @@ public class TaskRealityListener : MonoBehaviour
 
     private void Start()
     {
+        game = GameManager.Instance;
+        if (game != null) game.OnPhaseChanged += HandlePhaseChanged;
+
         tasks = TaskManager.Instance;
         if (tasks == null) return;
 
@@ -26,6 +30,7 @@ public class TaskRealityListener : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (game != null) game.OnPhaseChanged -= HandlePhaseChanged;
         if (tasks == null) return;
 
         tasks.OnTaskActivated -= HandleStarted;
@@ -33,10 +38,23 @@ public class TaskRealityListener : MonoBehaviour
         tasks.OnTaskFailed -= HandleEnded;
     }
 
+    private void HandlePhaseChanged(GamePhase phase)
+    {
+        if (phase == GamePhase.Normal || phase == GamePhase.Tutorial) ClearAllTaskLayers();
+    }
+
+    private static void ClearAllTaskLayers()
+    {
+        foreach (IRealityView view in RealityViews.All)
+        {
+            if (view is SquizoSprite squizoView) squizoView.ClearTaskLayer();
+        }
+    }
+
     private void HandleStarted(TaskLogic task)
     {
         SquizoSprite view = ViewOf(task);
-        if (view == null || policy == null) return;
+        if (view == null || policy == null || director.IsLocked) return;
 
         RealityRoom room = director.RoomAt(view.Position);
         if (policy.DecideTask(task, room) == RealityLayer.Squizo) view.SetTaskLayer(RealityLayer.Squizo);

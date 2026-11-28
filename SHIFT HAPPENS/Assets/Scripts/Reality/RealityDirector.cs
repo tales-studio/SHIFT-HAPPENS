@@ -2,22 +2,40 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class RealityDirector : MonoBehaviour
+public class RealityDirector : MonoBehaviour, ILockable
 {
     [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
 
     private readonly Dictionary<IRealityView, RealityRoom> roomOfView = new Dictionary<IRealityView, RealityRoom>();
     private readonly HashSet<RealityRoom> lockedRooms = new HashSet<RealityRoom>();
+    private readonly LockSet locks = new LockSet();
 
     private Dictionary<LocationArea, RealityRoom> rooms = new Dictionary<LocationArea, RealityRoom>();
     private HashSet<RealityRoom> uniqueRooms = new HashSet<RealityRoom>();
     private IRealityObserver observer;
     private IRealityPolicy policy;
     private PlayerTeleporter teleporter;
+    private GameManager game;
     private BuildingFloor playerFloor;
     private float nextCheckTime;
 
     public IEnumerable<RealityRoom> Rooms => uniqueRooms;
+    public LockTarget LockTarget => LockTarget.Reality;
+    public bool IsLocked => locks.IsLocked;
+
+    public void AddLock(object source) => locks.Add(source);
+
+    public void RemoveLock(object source) => locks.Remove(source);
+
+    private void OnEnable()
+    {
+        Lockables.Register(this);
+    }
+
+    private void OnDisable()
+    {
+        Lockables.Unregister(this);
+    }
 
     private void Awake()
     {
@@ -43,6 +61,12 @@ public class RealityDirector : MonoBehaviour
 
         teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
         if (teleporter != null) teleporter.OnTeleported += HandleTeleported;
+
+        game = GameManager.Instance;
+        if (game == null) return;
+
+        game.OnPhaseChanged += HandlePhaseChanged;
+        LockDuringTutorial(game.CurrentPhase);
     }
 
     private void OnDestroy()
@@ -51,11 +75,34 @@ public class RealityDirector : MonoBehaviour
         RealityViews.Removed -= Unassign;
 
         if (teleporter != null) teleporter.OnTeleported -= HandleTeleported;
+        if (game != null) game.OnPhaseChanged -= HandlePhaseChanged;
+    }
+
+    private void HandlePhaseChanged(GamePhase phase)
+    {
+        LockDuringTutorial(phase);
+        if (phase == GamePhase.Normal || phase == GamePhase.Tutorial) ResetHiddenRooms();
+    }
+
+    private void LockDuringTutorial(GamePhase phase)
+    {
+        if (phase == GamePhase.Tutorial) AddLock(game);
+        else RemoveLock(game);
+    }
+
+    private void ResetHiddenRooms()
+    {
+        Rect lockRect = observer != null ? observer.LockRect : Rect.zero;
+
+        foreach (RealityRoom room in uniqueRooms)
+        {
+            if (lockRect == Rect.zero || !room.Touches(lockRect)) room.SetLayer(RealityLayer.Normal);
+        }
     }
 
     private void HandleTeleported()
     {
-        if (!teleporter.IsTeleporting || policy == null) return;
+        if (!teleporter.IsTeleporting || policy == null || IsLocked) return;
 
         Player.Instance.Location.Refresh();
         UpdatePlayerFloor();
@@ -76,7 +123,7 @@ public class RealityDirector : MonoBehaviour
 
     private void Update()
     {
-        if (observer == null || policy == null || Time.time < nextCheckTime) return;
+        if (observer == null || policy == null || IsLocked || Time.time < nextCheckTime) return;
 
         nextCheckTime = Time.time + checkInterval;
         CheckRooms();

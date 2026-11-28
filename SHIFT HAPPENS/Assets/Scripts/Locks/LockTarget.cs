@@ -3,5 +3,6 @@ public enum LockTarget
     Movement,
     Phone,
     Interaction,
-    RoomShading
+    RoomShading,
+    Reality
 }

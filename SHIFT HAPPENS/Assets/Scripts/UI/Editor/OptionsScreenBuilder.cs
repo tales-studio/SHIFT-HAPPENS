@@ -2,14 +2,15 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public static class OptionsScreenBuilder
 {
     private const string ScreenName = "OptionsScreen";
     private const string ContainerName = "VolumeRows";
-    private const string GameplayUIPath = "Assets/Prefabs/UI/GameplayUI.prefab";
+    private const string GameplayUIPath = GameplayUISplitter.GameplayUIPath;
+    private const string OptionsScreenPath = GameplayUISplitter.OptionsScreenPath;
+    private const string PauseScreenPath = GameplayUISplitter.PauseScreenPath;
     private const string PauseScreenName = "PauseScreen";
     private const string OptionsButtonName = "OptionsButton";
     private const string PauseOptionsNormalPath = "Assets/Art/Interfaces/Pause/Pause_Options_Normal.png";
@@ -33,63 +34,90 @@ public static class OptionsScreenBuilder
     [MenuItem("Shift Happens/UI/Build Options Volume Rows")]
     private static void Build()
     {
-        Transform screen = FindScreen();
-        if (screen == null)
+        if (!AssetExists(OptionsScreenPath)) return;
+
+        GameObject screen = PrefabUtility.LoadPrefabContents(OptionsScreenPath);
+        try
         {
-            EditorUtility.DisplayDialog("Options Screen Builder", "Open the MainMenu scene first. No GameObject named \"" + ScreenName + "\" was found.", "OK");
-            return;
+            Transform existing = screen.transform.Find(ContainerName);
+            if (existing != null) Object.DestroyImmediate(existing.gameObject);
+
+            BuildVolumeRows(screen.transform);
+            PrefabUtility.SaveAsPrefabAsset(screen, OptionsScreenPath);
+            Debug.Log("OptionsScreenBuilder: built 4 volume rows in " + OptionsScreenPath + ". Main menu and pause menu both use it.");
         }
-
-        Undo.SetCurrentGroupName("Build Options Volume Rows");
-        int undoGroup = Undo.GetCurrentGroup();
-
-        Transform existing = screen.Find(ContainerName);
-        if (existing != null) Undo.DestroyObjectImmediate(existing.gameObject);
-
-        RectTransform container = BuildVolumeRows(screen);
-
-        Undo.CollapseUndoOperations(undoGroup);
-        EditorSceneManager.MarkSceneDirty(screen.gameObject.scene);
-        Selection.activeGameObject = container.gameObject;
-        Debug.Log("OptionsScreenBuilder: built 4 volume rows under " + ScreenName + ". Save the scene to keep them.");
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(screen);
+        }
     }
 
-    [MenuItem("Shift Happens/UI/Build Pause Options Screen")]
+    [MenuItem("Shift Happens/UI/Build Pause Options Button")]
     private static void BuildPause()
+    {
+        if (!AssetExists(PauseScreenPath) || !AssetExists(OptionsScreenPath)) return;
+
+        BuildPauseButton();
+        LinkPauseButton();
+        Debug.Log("OptionsScreenBuilder: rebuilt the Options button in " + PauseScreenPath + " and linked it to " + ScreenName + " in " + GameplayUIPath + ".");
+    }
+
+    private static void BuildPauseButton()
+    {
+        GameObject pause = PrefabUtility.LoadPrefabContents(PauseScreenPath);
+        try
+        {
+            Transform oldButton = pause.transform.Find(OptionsButtonName);
+            bool buttonExisted = oldButton != null;
+            if (buttonExisted) Object.DestroyImmediate(oldButton.gameObject);
+
+            CreatePauseOptionsButton(pause.transform, null, !buttonExisted);
+            PrefabUtility.SaveAsPrefabAsset(pause, PauseScreenPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(pause);
+        }
+    }
+
+    private static void LinkPauseButton()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(GameplayUIPath);
         try
         {
-            UIScreen pause = null;
-            foreach (UIScreen candidate in root.GetComponentsInChildren<UIScreen>(true))
-                if (candidate.name == PauseScreenName) pause = candidate;
+            Transform pause = root.transform.Find(PauseScreenName);
+            Transform button = pause != null ? pause.Find(OptionsButtonName) : null;
+            OpenScreenButton open = button != null ? button.GetComponent<OpenScreenButton>() : null;
+            UIScreen options = FindOrAddOptionsScreen(root.transform, pause);
+            if (open == null || options == null) return;
 
-            if (pause == null)
-            {
-                EditorUtility.DisplayDialog("Options Screen Builder", "No \"" + PauseScreenName + "\" was found in " + GameplayUIPath + ".", "OK");
-                return;
-            }
-
-            Transform pauseRoot = pause.transform;
-            Transform parent = pauseRoot.parent;
-
-            Transform oldScreen = parent.Find(ScreenName);
-            if (oldScreen != null) Object.DestroyImmediate(oldScreen.gameObject);
-
-            Transform oldButton = pauseRoot.Find(OptionsButtonName);
-            bool buttonExisted = oldButton != null;
-            if (buttonExisted) Object.DestroyImmediate(oldButton.gameObject);
-
-            UIScreen optionsScreen = CreatePauseOptionsScreen(parent, pauseRoot);
-            CreatePauseOptionsButton(pauseRoot, optionsScreen, !buttonExisted);
-
+            SerializedObject so = new SerializedObject(open);
+            so.FindProperty("target").objectReferenceValue = options;
+            so.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, GameplayUIPath);
-            Debug.Log("OptionsScreenBuilder: added the Options button and " + ScreenName + " to " + GameplayUIPath + ".");
         }
         finally
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
+    }
+
+    private static UIScreen FindOrAddOptionsScreen(Transform root, Transform pause)
+    {
+        Transform existing = root.Find(ScreenName);
+        if (existing != null) return existing.GetComponent<UIScreen>();
+
+        GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(OptionsScreenPath);
+        GameObject created = (GameObject)PrefabUtility.InstantiatePrefab(asset, root);
+        if (pause != null) created.transform.SetSiblingIndex(pause.GetSiblingIndex() + 1);
+        return created.GetComponent<UIScreen>();
+    }
+
+    private static bool AssetExists(string path)
+    {
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) != null) return true;
+        EditorUtility.DisplayDialog("Options Screen Builder", "No prefab at " + path + ". Run \"Shift Happens/UI/Split Gameplay UI Into Prefabs\" first.", "OK");
+        return false;
     }
 
     private static RectTransform BuildVolumeRows(Transform screen)
@@ -120,63 +148,6 @@ public static class OptionsScreenBuilder
         return container;
     }
 
-    private static UIScreen CreatePauseOptionsScreen(Transform parent, Transform pauseRoot)
-    {
-        GameObject go = new GameObject(ScreenName, typeof(RectTransform), typeof(UIScreen));
-        go.layer = pauseRoot.gameObject.layer;
-        RectTransform rect = (RectTransform)go.transform;
-        rect.SetParent(parent, false);
-        rect.SetSiblingIndex(pauseRoot.GetSiblingIndex() + 1);
-        Stretch(rect, Vector2.zero);
-
-        Transform pauseDim = pauseRoot.Find("Dim");
-        if (pauseDim != null)
-        {
-            GameObject dim = Object.Instantiate(pauseDim.gameObject, rect, false);
-            dim.name = "Dim";
-        }
-
-        TMP_Text title = CreateText(rect, "Title", "OPTIONS", TextRole.Title, 96f, HorizontalAlignmentOptions.Center, 1200f);
-        Object.DestroyImmediate(title.GetComponent<LayoutElement>());
-        RectTransform titleRect = title.rectTransform;
-        titleRect.anchorMin = titleRect.anchorMax = new Vector2(0.5f, 0.5f);
-        titleRect.anchoredPosition = new Vector2(0f, 300f);
-        titleRect.sizeDelta = new Vector2(1200f, 160f);
-
-        CreateBackButton(rect);
-        BuildVolumeRows(rect);
-
-        go.SetActive(false);
-        return go.GetComponent<UIScreen>();
-    }
-
-    private static void CreateBackButton(Transform screen)
-    {
-        GameObject go = new GameObject("BackButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-        go.layer = screen.gameObject.layer;
-        RectTransform rect = (RectTransform)go.transform;
-        rect.SetParent(screen, false);
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = new Vector2(0f, -280f);
-        rect.sizeDelta = new Vector2(420f, 90f);
-
-        Image image = go.GetComponent<Image>();
-        image.color = PanelColor;
-
-        Button button = go.GetComponent<Button>();
-        button.targetGraphic = image;
-        button.colors = MenuColors();
-
-        TMP_Text label = CreateText(rect, "Text", "Back", TextRole.Title, 40f, HorizontalAlignmentOptions.Center, 420f);
-        Object.DestroyImmediate(label.GetComponent<LayoutElement>());
-        Stretch(label.rectTransform, Vector2.zero);
-
-        go.AddComponent<UISoundButton>();
-        go.AddComponent<SelectOnHover>();
-        go.AddComponent<ButtonFeedback>();
-        go.AddComponent<BackButton>();
-    }
-
     private static void CreatePauseOptionsButton(Transform pauseRoot, UIScreen optionsScreen, bool shiftButtonsBelow)
     {
         Transform resume = pauseRoot.Find("ResumeButton");
@@ -192,9 +163,12 @@ public static class OptionsScreenBuilder
         if (reload != null) Object.DestroyImmediate(reload);
 
         OpenScreenButton open = go.AddComponent<OpenScreenButton>();
-        SerializedObject so = new SerializedObject(open);
-        so.FindProperty("target").objectReferenceValue = optionsScreen;
-        so.ApplyModifiedPropertiesWithoutUndo();
+        if (optionsScreen != null)
+        {
+            SerializedObject so = new SerializedObject(open);
+            so.FindProperty("target").objectReferenceValue = optionsScreen;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         Sprite normal = AssetDatabase.LoadAssetAtPath<Sprite>(PauseOptionsNormalPath);
         Sprite highlighted = AssetDatabase.LoadAssetAtPath<Sprite>(PauseOptionsHighlightedPath);
@@ -225,22 +199,6 @@ public static class OptionsScreenBuilder
         float step = resume != null ? ((RectTransform)resume).anchoredPosition.y - restartRect.anchoredPosition.y : 117.6f;
         restartRect.anchoredPosition -= new Vector2(0f, step);
         if (mainMenu != null) ((RectTransform)mainMenu).anchoredPosition -= new Vector2(0f, step);
-    }
-
-    private static Transform FindScreen()
-    {
-        for (int i = 0; i < SceneManager.sceneCount; i++)
-        {
-            Scene scene = SceneManager.GetSceneAt(i);
-            if (!scene.isLoaded) continue;
-
-            foreach (GameObject root in scene.GetRootGameObjects())
-            {
-                foreach (UIScreen candidate in root.GetComponentsInChildren<UIScreen>(true))
-                    if (candidate.name == ScreenName) return candidate.transform;
-            }
-        }
-        return null;
     }
 
     private static Button FindBackButton(Transform screen)

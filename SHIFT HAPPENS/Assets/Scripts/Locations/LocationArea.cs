@@ -16,6 +16,30 @@ public class LocationArea : MonoBehaviour
     public string DisplayName => displayName;
     public BuildingFloor Floor => floor;
     public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
+    public bool IsFloorArea => isActiveAndEnabled && LargestOn(registeredFloor) == this;
+
+    public static IReadOnlyList<LocationArea> All => areas;
+
+    public static LocationArea LargestOn(BuildingFloor floor)
+    {
+        if (!areasByFloor.TryGetValue(floor, out List<LocationArea> floorAreas)) return null;
+
+        LocationArea largest = null;
+        float largestSize = 0f;
+
+        foreach (LocationArea area in floorAreas)
+        {
+            Rect bounds = area.Bounds;
+            float areaSize = bounds.width * bounds.height;
+            if (largest == null || areaSize > largestSize)
+            {
+                largest = area;
+                largestSize = areaSize;
+            }
+        }
+
+        return largest;
+    }
 
     private void OnEnable()
     {

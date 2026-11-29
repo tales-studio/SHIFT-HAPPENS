@@ -53022,10 +53022,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Basement
+  areaName: Basement
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2101
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 0
   size: {x: 146.2, y: 122.6}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100020
 GameObject:
   m_ObjectHideFlags: 0
@@ -53077,10 +53089,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Ground Floor
+  areaName: Ground Floor
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2106
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 258, y: 122}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100030
 GameObject:
   m_ObjectHideFlags: 0
@@ -53128,10 +53152,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: First Floor
+  areaName: First Floor
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2105
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 2
   size: {x: 258, y: 122}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100040
 GameObject:
   m_ObjectHideFlags: 0
@@ -53179,10 +53215,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Second Floor
+  areaName: Second Floor
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2113
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 3
   size: {x: 258, y: 122}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100064
 GameObject:
   m_ObjectHideFlags: 0
@@ -53290,10 +53338,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Study Room
+  areaName: Study Room
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2116
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 75, y: 73}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100106
 GameObject:
   m_ObjectHideFlags: 0
@@ -53338,10 +53398,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Lobby
+  areaName: Lobby
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2110
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 86, y: 55}
   shadeWithHallway: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100109
 GameObject:
   m_ObjectHideFlags: 0
@@ -53387,10 +53459,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Common Room
+  areaName: Common Room
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2104
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 87, y: 67}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100112
 GameObject:
   m_ObjectHideFlags: 0
@@ -53436,10 +53520,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Kitchen
+  areaName: Kitchen
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2108
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 82, y: 67}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100115
 GameObject:
   m_ObjectHideFlags: 0
@@ -53485,10 +53581,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Janitor's Office
+  areaName: Janitor's Office
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2107
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 30.8, y: 37}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100118
 GameObject:
   m_ObjectHideFlags: 0
@@ -53534,10 +53642,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Storage Room
+  areaName: Storage Room
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2115
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 25.2, y: 37}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100121
 GameObject:
   m_ObjectHideFlags: 0
@@ -53583,10 +53703,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Staff Bathroom
+  areaName: Staff Bathroom
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2114
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 1
   size: {x: 41, y: 37}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100124
 GameObject:
   m_ObjectHideFlags: 0
@@ -53632,10 +53764,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Laundry Room
+  areaName: Laundry Room
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2109
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 0
   size: {x: 57, y: 74}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100127
 GameObject:
   m_ObjectHideFlags: 0
@@ -53681,10 +53825,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Bedrooms 1F
+  areaName: Bedrooms 1F
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2102
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 2
   size: {x: 260, y: 57}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100130
 GameObject:
   m_ObjectHideFlags: 0
@@ -53730,10 +53886,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Men's Bathroom 1F
+  areaName: Men's Bathroom 1F
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2111
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 2
   size: {x: 72, y: 47}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100133
 GameObject:
   m_ObjectHideFlags: 0
@@ -53779,10 +53947,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Women's Bathroom 1F
+  areaName: Women's Bathroom 1F
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2117
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 2
   size: {x: 73, y: 47}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100136
 GameObject:
   m_ObjectHideFlags: 0
@@ -53828,10 +54008,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Bedrooms 2F
+  areaName: Bedrooms 2F
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2103
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 3
   size: {x: 260, y: 57}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100139
 GameObject:
   m_ObjectHideFlags: 0
@@ -53877,10 +54069,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Men's Bathroom 2F
+  areaName: Men's Bathroom 2F
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2112
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 3
   size: {x: 72, y: 47}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &900100142
 GameObject:
   m_ObjectHideFlags: 0
@@ -53926,10 +54130,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Women's Bathroom 2F
+  areaName: Women's Bathroom 2F
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2118
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   floor: 3
   size: {x: 73, y: 47}
   shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &903782732
 PrefabInstance:
   m_ObjectHideFlags: 0

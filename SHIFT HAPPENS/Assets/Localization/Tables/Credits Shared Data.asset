@@ -14,7 +14,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Credits
   m_TableCollectionNameGuidString: c8fdb1a213cfa284bb54a7f010b63f41
-  m_Entries: []
+  m_Entries:
+  - m_Id: 4001
+    m_Key: credits.heading.development_team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4002
+    m_Key: credits.heading.third_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4003
+    m_Key: credits.heading.special_thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4004
+    m_Key: credits.role.programming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4005
+    m_Key: credits.role.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4006
+    m_Key: credits.role.design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4007
+    m_Key: credits.role.audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4009
+    m_Key: credits.task.placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4011
+    m_Key: credits.closing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4012
+    m_Key: credits.third_party.by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4013
+    m_Key: credits.third_party.license
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

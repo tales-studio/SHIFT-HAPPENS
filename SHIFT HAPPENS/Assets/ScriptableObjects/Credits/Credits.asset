@@ -13,40 +13,164 @@ MonoBehaviour:
   m_Name: Credits
   m_EditorClassIdentifier: Assembly-CSharp::CreditsData
   sections:
-  - heading: Development Team
+  - heading:
+      m_TableReference:
+        m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+      m_TableEntryReference:
+        m_KeyId: 4001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     entries:
-    - role: Programming
+    - role:
+        m_TableReference:
+          m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+        m_TableEntryReference:
+          m_KeyId: 4004
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       members:
       - name: Name
         tasks:
-        - Task
-        - Task
-    - role: Art
+        - m_TableReference:
+            m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+          m_TableEntryReference:
+            m_KeyId: 4009
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        - m_TableReference:
+            m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+          m_TableEntryReference:
+            m_KeyId: 4009
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - role:
+        m_TableReference:
+          m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+        m_TableEntryReference:
+          m_KeyId: 4005
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       members:
       - name: Name
         tasks:
-        - Task
-    - role: Design
+        - m_TableReference:
+            m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+          m_TableEntryReference:
+            m_KeyId: 4009
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - role:
+        m_TableReference:
+          m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+        m_TableEntryReference:
+          m_KeyId: 4006
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       members:
       - name: Name
         tasks:
-        - Task
-    - role: Audio
+        - m_TableReference:
+            m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+          m_TableEntryReference:
+            m_KeyId: 4009
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - role:
+        m_TableReference:
+          m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+        m_TableEntryReference:
+          m_KeyId: 4007
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       members:
       - name: Name
         tasks:
-        - Task
-  - heading: Third-Party Assets
+        - m_TableReference:
+            m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+          m_TableEntryReference:
+            m_KeyId: 4009
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+  - heading:
+      m_TableReference:
+        m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+      m_TableEntryReference:
+        m_KeyId: 4002
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    entries: []
+    assets:
+    - assetName: Asset Name
+      author: Author
+      license: License
+  - heading:
+      m_TableReference:
+        m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+      m_TableEntryReference:
+        m_KeyId: 4003
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     entries:
-    - role: Asset Name
-      members:
-      - name: Author
-        tasks:
-        - License
-  - heading: Special Thanks
-    entries:
-    - role: 
+    - role:
+        m_TableReference:
+          m_TableCollectionName: 
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       members:
       - name: Name
         tasks: []
-  closingMessage: Thanks for playing!
+  authorFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+    m_TableEntryReference:
+      m_KeyId: 4012
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  licenseFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+    m_TableEntryReference:
+      m_KeyId: 4013
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  closingMessage:
+    m_TableReference:
+      m_TableCollectionName: GUID:c8fdb1a213cfa284bb54a7f010b63f41
+    m_TableEntryReference:
+      m_KeyId: 4011
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []

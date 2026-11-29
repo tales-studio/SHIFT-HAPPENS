@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(fileName = "Credits", menuName = "Shift Happens/Credits Data")]
 public class CreditsData : ScriptableObject
@@ -9,24 +10,35 @@ public class CreditsData : ScriptableObject
     public class Member
     {
         public string name;
-        public List<string> tasks = new List<string>();
+        public List<LocalizedString> tasks = new List<LocalizedString>();
     }
 
     [Serializable]
     public class Entry
     {
-        public string role;
+        public LocalizedString role;
         public List<Member> members = new List<Member>();
+    }
+
+    [Serializable]
+    public class ThirdPartyAsset
+    {
+        public string assetName;
+        public string author;
+        public string license;
     }
 
     [Serializable]
     public class Section
     {
-        public string heading;
+        public LocalizedString heading;
         public List<Entry> entries = new List<Entry>();
+        public List<ThirdPartyAsset> assets = new List<ThirdPartyAsset>();
     }
 
     public List<Section> sections = new List<Section>();
-    [TextArea(1, 4)] public string closingMessage = "Thanks for playing!";
+    public LocalizedString authorFormat;
+    public LocalizedString licenseFormat;
+    public LocalizedString closingMessage;
     public Sprite studioLogo;
 }

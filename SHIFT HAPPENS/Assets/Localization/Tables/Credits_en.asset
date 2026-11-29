@@ -17,7 +17,51 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: c8fdb1a213cfa284bb54a7f010b63f41, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 4001
+    m_Localized: "Development Team"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4002
+    m_Localized: "Third-Party Assets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4003
+    m_Localized: "Special Thanks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4004
+    m_Localized: "Programming"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4005
+    m_Localized: "Art"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4006
+    m_Localized: "Design"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4007
+    m_Localized: "Audio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4009
+    m_Localized: "Task"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4011
+    m_Localized: "Thanks for playing!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4012
+    m_Localized: "by {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4013
+    m_Localized: "License: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

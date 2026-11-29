@@ -5,12 +5,14 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public static class CreditsScreenBuilder
 {
     private const string ScreenName = "CreditsScreen";
+    private const string CreditsTable = "Credits";
     private const string ViewportName = "Viewport";
     private const string ContentName = "Content";
     private const float ScrollSensitivity = 20f;
@@ -169,35 +171,53 @@ public static class CreditsScreenBuilder
         CreditsData data = ScriptableObject.CreateInstance<CreditsData>();
         data.sections = new List<CreditsData.Section>
         {
-            Section("Development Team",
-                Entry("Programming", Member("Name", "Task", "Task")),
-                Entry("Art", Member("Name", "Task")),
-                Entry("Design", Member("Name", "Task")),
-                Entry("Audio", Member("Name", "Task"))),
-            Section("Third-Party Assets",
-                Entry("Asset Name", Member("Author", "License"))),
-            Section("Special Thanks",
+            Section("credits.heading.development_team",
+                Entry("credits.role.programming", Member("Name", "credits.task.placeholder", "credits.task.placeholder")),
+                Entry("credits.role.art", Member("Name", "credits.task.placeholder")),
+                Entry("credits.role.design", Member("Name", "credits.task.placeholder")),
+                Entry("credits.role.audio", Member("Name", "credits.task.placeholder"))),
+            Section("credits.heading.third_party",
+                Asset("Asset Name", "Author", "License")),
+            Section("credits.heading.special_thanks",
                 Entry("", Member("Name")))
         };
+        data.authorFormat = Text("credits.third_party.by");
+        data.licenseFormat = Text("credits.third_party.license");
+        data.closingMessage = Text("credits.closing");
 
         AssetDatabase.CreateAsset(data, DataPath);
         AssetDatabase.SaveAssets();
         return data;
     }
 
-    private static CreditsData.Section Section(string heading, params CreditsData.Entry[] entries)
+    private static CreditsData.Section Section(string headingKey, params CreditsData.Entry[] entries)
     {
-        return new CreditsData.Section { heading = heading, entries = new List<CreditsData.Entry>(entries) };
+        return new CreditsData.Section { heading = Text(headingKey), entries = new List<CreditsData.Entry>(entries) };
     }
 
-    private static CreditsData.Entry Entry(string role, params CreditsData.Member[] members)
+    private static CreditsData.Section Section(string headingKey, params CreditsData.ThirdPartyAsset[] assets)
     {
-        return new CreditsData.Entry { role = role, members = new List<CreditsData.Member>(members) };
+        return new CreditsData.Section { heading = Text(headingKey), assets = new List<CreditsData.ThirdPartyAsset>(assets) };
     }
 
-    private static CreditsData.Member Member(string name, params string[] tasks)
+    private static CreditsData.ThirdPartyAsset Asset(string assetName, string author, string license)
     {
-        return new CreditsData.Member { name = name, tasks = new List<string>(tasks) };
+        return new CreditsData.ThirdPartyAsset { assetName = assetName, author = author, license = license };
+    }
+
+    private static CreditsData.Entry Entry(string roleKey, params CreditsData.Member[] members)
+    {
+        return new CreditsData.Entry { role = Text(roleKey), members = new List<CreditsData.Member>(members) };
+    }
+
+    private static CreditsData.Member Member(string name, params string[] taskKeys)
+    {
+        return new CreditsData.Member { name = name, tasks = new List<string>(taskKeys).ConvertAll(Text) };
+    }
+
+    private static LocalizedString Text(string key)
+    {
+        return string.IsNullOrEmpty(key) ? new LocalizedString() : new LocalizedString(CreditsTable, key);
     }
 
     private static Scrollbar CreateScrollbar(Transform screen, RectTransform viewport)

@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -77,6 +78,18 @@ public class CreditsRoll : MonoBehaviour
     }
 
     private void OnEnable()
+    {
+        Translations.Changed += HandleTranslationsChanged;
+        Build();
+        Restart();
+    }
+
+    private void OnDisable()
+    {
+        Translations.Changed -= HandleTranslationsChanged;
+    }
+
+    private void HandleTranslationsChanged()
     {
         Build();
         Restart();
@@ -159,7 +172,8 @@ public class CreditsRoll : MonoBehaviour
             BuildSection(data.sections[i]);
         }
 
-        bool hasMessage = !string.IsNullOrWhiteSpace(data.closingMessage);
+        string closingMessage = Translations.Get(data.closingMessage);
+        bool hasMessage = !string.IsNullOrWhiteSpace(closingMessage);
         if (!hasMessage && logoTemplate == null) return;
 
         GameObject gap = Spacer(content, Mathf.Max(1f, sectionSpacing));
@@ -169,7 +183,7 @@ public class CreditsRoll : MonoBehaviour
         closingInstance = CreateClosingBlock();
         Track(closingInstance.gameObject);
 
-        if (hasMessage) Spawn(closingTemplate != null ? closingTemplate : headingTemplate, data.closingMessage, closingInstance);
+        if (hasMessage) Spawn(closingTemplate != null ? closingTemplate : headingTemplate, closingMessage, closingInstance);
         if (logoTemplate != null) SpawnLogo(closingInstance);
     }
 
@@ -224,11 +238,12 @@ public class CreditsRoll : MonoBehaviour
         entriesLayout.childForceExpandWidth = true;
         entriesLayout.childForceExpandHeight = false;
 
-        TMP_Text heading = string.IsNullOrWhiteSpace(section.heading) ? null : Spawn(headingTemplate, section.heading, headingColumn);
+        string headingText = Translations.Get(section.heading);
+        TMP_Text heading = string.IsNullOrWhiteSpace(headingText) ? null : Spawn(headingTemplate, headingText, headingColumn);
         if (heading != null)
         {
             heading.horizontalAlignment = HorizontalAlignmentOptions.Right;
-            float height = heading.GetPreferredValues(section.heading, columnWidth, 0f).y;
+            float height = heading.GetPreferredValues(headingText, columnWidth, 0f).y;
             headingElement.minHeight = height;
 
             RectTransform headingRect = heading.rectTransform;
@@ -246,7 +261,8 @@ public class CreditsRoll : MonoBehaviour
             CreditsData.Entry entry = section.entries[j];
             if (j > 0) Spacer(entriesColumn, entrySpacing);
 
-            if (!string.IsNullOrWhiteSpace(entry.role)) AlignLeft(Spawn(roleTemplate, entry.role, entriesColumn));
+            string role = Translations.Get(entry.role);
+            if (!string.IsNullOrWhiteSpace(role)) AlignLeft(Spawn(roleTemplate, role, entriesColumn));
 
             for (int k = 0; k < entry.members.Count; k++)
             {
@@ -259,13 +275,35 @@ public class CreditsRoll : MonoBehaviour
                 if (tasks.Length > 0) AlignLeft(Spawn(tasksTemplate != null ? tasksTemplate : roleTemplate, tasks, entriesColumn));
             }
         }
+
+        for (int a = 0; a < section.assets.Count; a++)
+        {
+            if (a > 0 || section.entries.Count > 0) Spacer(entriesColumn, entrySpacing);
+            BuildAsset(section.assets[a], entriesColumn);
+        }
     }
 
-    private string JoinTasks(List<string> tasks)
+    private void BuildAsset(CreditsData.ThirdPartyAsset asset, Transform column)
+    {
+        if (!string.IsNullOrWhiteSpace(asset.assetName)) AlignLeft(Spawn(roleTemplate, asset.assetName, column));
+        if (!string.IsNullOrWhiteSpace(asset.author)) AlignLeft(Spawn(namesTemplate, Formatted(data.authorFormat, asset.author), column));
+        if (!string.IsNullOrWhiteSpace(asset.license)) AlignLeft(Spawn(tasksTemplate != null ? tasksTemplate : roleTemplate, Formatted(data.licenseFormat, asset.license), column));
+    }
+
+    private static string Formatted(LocalizedString format, string value)
+    {
+        string pattern = Translations.Get(format);
+        return string.IsNullOrEmpty(pattern) ? value.Trim() : string.Format(pattern, value.Trim());
+    }
+
+    private string JoinTasks(List<LocalizedString> tasks)
     {
         List<string> filled = new List<string>();
-        foreach (string task in tasks)
-            if (!string.IsNullOrWhiteSpace(task)) filled.Add(task.Trim());
+        foreach (LocalizedString task in tasks)
+        {
+            string text = Translations.Get(task);
+            if (!string.IsNullOrWhiteSpace(text)) filled.Add(text.Trim());
+        }
 
         return string.Join(taskSeparator, filled);
     }

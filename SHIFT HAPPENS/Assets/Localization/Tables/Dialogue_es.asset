@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3013
-    m_Localized: "*Cada trabajo que terminas* acerca la *mañana*. Si te quedas de brazos cruzados, estarás aquí para siempre."
+    m_Localized: "*Cada trabajo que terminas* avanza la *mañana*. Si te quedas de brazos cruzados, estarás aquí para siempre."
     m_Metadata:
       m_Items: []
   - m_Id: 3014

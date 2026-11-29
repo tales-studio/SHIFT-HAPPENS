@@ -27,23 +27,52 @@ public static class OptionsScreenBuilder
     private const float RowHeight = 70f;
     private const float RowSpacing = 20f;
     private const float LabelWidth = 240f;
+    private const float RowLabelSize = 32f;
     private const float ToggleSize = 32f;
     private const float SliderWidth = 500f;
     private const float ValueWidth = 120f;
 
     private const string LanguageRowName = "LanguageRow";
+    private const string SubtitlesRowName = "SubtitlesRow";
     private const string MasterRowName = "MasterRow";
     private const string TitleName = "Title";
+    private const string ReplayButtonName = "ReplayTutorialButton";
     private const string LanguageLabel = "LANGUAGE";
-    private const string LanguagePlaceholder = "-";
+    private const string SubtitlesLabel = "SUBTITLES";
+    private const string CyclePlaceholder = "-";
     private const string UITable = "UI";
     private const string LanguageNameKey = "ui.options.language_name";
-    private const float TitleLift = 60f;
-    private const float LanguageBoxWidth = 300f;
+    private const string SubtitlesSmallKey = "ui.options.subtitles_small";
+    private const string SubtitlesMediumKey = "ui.options.subtitles_medium";
+    private const string SubtitlesLargeKey = "ui.options.subtitles_large";
+    private const float CycleBoxWidth = 300f;
     private const float ArrowSize = 50f;
+    private const string DividerName = "Divider";
+    private const string GeneralSectionName = "GeneralSection";
+    private const string SoundSectionName = "SoundSection";
+    private const string GeneralSectionLabel = "LANGUAGE & SUBTITLES";
+    private const string SoundSectionLabel = "SOUND";
+    private const float SectionTitleSize = 40f;
+    private const float SectionTitleHeight = 64f;
+    private const float SoundTitleDrop = 12f;
+    private const float GeneralTitleLift = 0f;
+    private static readonly Color SectionTitleColor = new Color(0.95f, 0.22f, 0.2f, 1f);
+    private const float SectionRowSpacing = 12f;
+    private const float FitMargin = 20f;
 
     [MenuItem("Shift Happens/UI/Build Options Language Row")]
     private static void BuildLanguage()
+    {
+        EditTopRows(LanguageRowName, BuildLanguageRow);
+    }
+
+    [MenuItem("Shift Happens/UI/Build Options Subtitles Row")]
+    private static void BuildSubtitles()
+    {
+        EditTopRows(SubtitlesRowName, BuildSubtitlesRow);
+    }
+
+    private static void EditTopRows(string rowName, System.Action<RectTransform> buildRow)
     {
         if (!AssetExists(OptionsScreenPath)) return;
 
@@ -58,24 +87,26 @@ public static class OptionsScreenBuilder
                 return;
             }
 
-            Transform oldRow = container.Find(LanguageRowName);
-            bool firstBuild = oldRow == null;
-            if (!firstBuild) Object.DestroyImmediate(oldRow.gameObject);
+            Transform oldRow = container.Find(rowName);
+            if (oldRow != null) Object.DestroyImmediate(oldRow.gameObject);
 
-            Button language = BuildLanguageRow(container);
-            if (firstBuild) MakeRoomForLanguageRow(screen.transform, container);
-            LinkLanguageNavigation(screen.transform, language, master);
+            buildRow(container);
+            EnsureSections(container);
+            FitContainer(screen.transform, container);
+
+            Selectable[] topItems = TopRowItems(container);
+            LinkTopRows(screen.transform, topItems, master);
 
             UIScreen uiScreen = screen.GetComponent<UIScreen>();
             if (uiScreen != null)
             {
                 SerializedObject so = new SerializedObject(uiScreen);
-                so.FindProperty("firstSelected").objectReferenceValue = language;
+                so.FindProperty("firstSelected").objectReferenceValue = topItems[0];
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
             PrefabUtility.SaveAsPrefabAsset(screen, OptionsScreenPath);
-            Debug.Log("OptionsScreenBuilder: built the language row in " + OptionsScreenPath + ". Run Shift Happens/Localization/Link UI Labels next.");
+            Debug.Log("OptionsScreenBuilder: built " + rowName + " in " + OptionsScreenPath + ". Run Shift Happens/Localization/Link UI Labels next.");
         }
         finally
         {
@@ -259,12 +290,41 @@ public static class OptionsScreenBuilder
         return masterRow != null ? masterRow.GetComponentInChildren<Toggle>(true) : null;
     }
 
-    private static Button BuildLanguageRow(RectTransform container)
+    private static void BuildLanguageRow(RectTransform container)
     {
-        GameObject row = new GameObject(LanguageRowName, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        LanguageSetting setting = BuildCycleRow<LanguageSetting>(container, LanguageRowName, "LanguageButton", LanguageLabel, 0);
+        CreateToggleSpacer(setting.transform.parent).SetSiblingIndex(1);
+
+        SerializedObject so = new SerializedObject(setting);
+        SetLocalizedString(so.FindProperty("languageName"), LanguageNameKey);
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static void BuildSubtitlesRow(RectTransform container)
+    {
+        Transform language = container.Find(LanguageRowName);
+        Transform section = container.Find(GeneralSectionName);
+        int index = language != null ? language.GetSiblingIndex() + 1 : (section != null ? section.GetSiblingIndex() + 1 : 0);
+        SubtitleSetting setting = BuildCycleRow<SubtitleSetting>(container, SubtitlesRowName, "SubtitlesButton", SubtitlesLabel, index);
+
+        Transform row = setting.transform.parent;
+        Toggle toggle = CreateToggle(row, LoadResources());
+        toggle.transform.SetSiblingIndex(1);
+
+        SerializedObject so = new SerializedObject(setting);
+        so.FindProperty("enabledToggle").objectReferenceValue = toggle;
+        SetLocalizedString(so.FindProperty("smallText"), SubtitlesSmallKey);
+        SetLocalizedString(so.FindProperty("mediumText"), SubtitlesMediumKey);
+        SetLocalizedString(so.FindProperty("largeText"), SubtitlesLargeKey);
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static T BuildCycleRow<T>(RectTransform container, string rowName, string buttonName, string label, int siblingIndex) where T : CycleSetting
+    {
+        GameObject row = new GameObject(rowName, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
         row.layer = container.gameObject.layer;
         row.transform.SetParent(container, false);
-        row.transform.SetSiblingIndex(0);
+        row.transform.SetSiblingIndex(siblingIndex);
         row.GetComponent<LayoutElement>().preferredHeight = RowHeight;
 
         HorizontalLayoutGroup layout = row.GetComponent<HorizontalLayoutGroup>();
@@ -275,12 +335,12 @@ public static class OptionsScreenBuilder
         layout.childForceExpandWidth = false;
         layout.childForceExpandHeight = false;
 
-        CreateText(row.transform, "Label", LanguageLabel, TextRole.Body, 40f, HorizontalAlignmentOptions.Right, LabelWidth);
+        CreateText(row.transform, "Label", label, TextRole.Body, RowLabelSize, HorizontalAlignmentOptions.Right, LabelWidth);
 
         Button previous = CreateArrowButton(row.transform, "PreviousButton", "<");
 
         GameObject go = DefaultControls.CreateButton(LoadResources());
-        go.name = "LanguageButton";
+        go.name = buttonName;
         SetLayerRecursive(go, row.layer);
         go.transform.SetParent(row.transform, false);
 
@@ -288,14 +348,14 @@ public static class OptionsScreenBuilder
             Object.DestroyImmediate(legacyText.gameObject);
 
         LayoutElement element = go.AddComponent<LayoutElement>();
-        element.preferredWidth = LanguageBoxWidth;
+        element.preferredWidth = CycleBoxWidth;
         element.preferredHeight = RowHeight - 10f;
 
         Button button = go.GetComponent<Button>();
         button.colors = MenuColors();
         ((Image)button.targetGraphic).color = PanelColor;
 
-        TMP_Text value = CreateText(go.transform, "Value", LanguagePlaceholder, TextRole.Body, 36f, HorizontalAlignmentOptions.Center, 0f);
+        TMP_Text value = CreateText(go.transform, "Value", CyclePlaceholder, TextRole.Body, 36f, HorizontalAlignmentOptions.Center, 0f);
         Object.DestroyImmediate(value.GetComponent<LayoutElement>());
         Stretch(value.rectTransform, Vector2.zero);
 
@@ -303,15 +363,14 @@ public static class OptionsScreenBuilder
 
         Button next = CreateArrowButton(row.transform, "NextButton", ">");
 
-        LanguageSetting setting = go.AddComponent<LanguageSetting>();
+        T setting = go.AddComponent<T>();
         SerializedObject so = new SerializedObject(setting);
         so.FindProperty("valueLabel").objectReferenceValue = value;
         so.FindProperty("previousButton").objectReferenceValue = previous;
         so.FindProperty("nextButton").objectReferenceValue = next;
-        SetLocalizedString(so.FindProperty("languageName"), LanguageNameKey);
         so.ApplyModifiedPropertiesWithoutUndo();
 
-        return button;
+        return setting;
     }
 
     private static Button CreateArrowButton(Transform parent, string name, string arrow)
@@ -349,41 +408,167 @@ public static class OptionsScreenBuilder
         property.FindPropertyRelative("m_TableEntryReference.m_Key").stringValue = key;
     }
 
-    private static void MakeRoomForLanguageRow(Transform screen, RectTransform container)
+    private static Transform CreateToggleSpacer(Transform row)
     {
-        float extra = RowHeight + RowSpacing;
-        container.sizeDelta += new Vector2(0f, extra);
-        container.anchoredPosition += new Vector2(0f, extra * 0.5f);
+        GameObject spacer = new GameObject("ToggleSpacer", typeof(RectTransform), typeof(LayoutElement));
+        spacer.layer = row.gameObject.layer;
+        spacer.transform.SetParent(row, false);
 
-        RectTransform title = screen.Find(TitleName) as RectTransform;
-        if (title != null) title.anchoredPosition += new Vector2(0f, TitleLift);
+        LayoutElement element = spacer.GetComponent<LayoutElement>();
+        element.preferredWidth = ToggleSize;
+        element.preferredHeight = ToggleSize;
+        return spacer.transform;
     }
 
-    private static void LinkLanguageNavigation(Transform screen, Button language, Toggle master)
+    private static void EnsureSections(RectTransform container)
     {
-        Selectable above = FindAbove(screen, master, language);
+        Transform oldDivider = container.Find(DividerName);
+        if (oldDivider != null) Object.DestroyImmediate(oldDivider.gameObject);
 
-        language.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = above, selectOnDown = master };
+        int topRows = 0;
+        if (container.Find(LanguageRowName) != null) topRows++;
+        if (container.Find(SubtitlesRowName) != null) topRows++;
+
+        EnsureSectionTitle(container, GeneralSectionName, GeneralSectionLabel, -GeneralTitleLift).SetSiblingIndex(0);
+        EnsureSectionTitle(container, SoundSectionName, SoundSectionLabel, SoundTitleDrop).SetSiblingIndex(topRows + 1);
+
+        VerticalLayoutGroup layout = container.GetComponent<VerticalLayoutGroup>();
+        if (layout != null) layout.spacing = SectionRowSpacing;
+    }
+
+    private static Transform EnsureSectionTitle(RectTransform container, string name, string label, float drop)
+    {
+        Transform existing = container.Find(name);
+        TMP_Text title = existing != null
+            ? existing.GetComponent<TMP_Text>()
+            : CreateText(container, name, label, TextRole.Title, SectionTitleSize, HorizontalAlignmentOptions.Center, 0f);
+
+        title.fontSize = SectionTitleSize;
+        title.color = SectionTitleColor;
+        title.characterSpacing = 8f;
+        title.verticalAlignment = VerticalAlignmentOptions.Bottom;
+        title.margin = new Vector4(0f, 0f, 0f, -drop);
+        title.GetComponent<LayoutElement>().preferredHeight = SectionTitleHeight;
+        return title.transform;
+    }
+
+    private static void FitContainer(Transform screen, RectTransform container)
+    {
+        VerticalLayoutGroup layout = container.GetComponent<VerticalLayoutGroup>();
+        float spacing = layout != null ? layout.spacing : RowSpacing;
+
+        float height = 0f;
+        int count = 0;
+        foreach (Transform child in container)
+        {
+            LayoutElement element = child.GetComponent<LayoutElement>();
+            if (!child.gameObject.activeSelf || element == null) continue;
+            height += element.preferredHeight;
+            count++;
+        }
+        if (count > 1) height += spacing * (count - 1);
+
+        container.sizeDelta = new Vector2(container.sizeDelta.x, height);
+
+        RectTransform title = screen.Find(TitleName) as RectTransform;
+        RectTransform replay = screen.Find(ReplayButtonName) as RectTransform;
+        if (title == null || replay == null) return;
+
+        float replayTop = replay.anchoredPosition.y + replay.sizeDelta.y * (1f - replay.pivot.y);
+        float titleBottom = title.anchoredPosition.y - title.sizeDelta.y * title.pivot.y;
+        float needed = height + FitMargin * 2f;
+        float missing = needed - (titleBottom - replayTop);
+        if (missing > 0f)
+        {
+            title.anchoredPosition += new Vector2(0f, missing);
+            titleBottom += missing;
+        }
+
+        float center = (titleBottom + replayTop) * 0.5f;
+        float offset = VisualCenterOffset(container);
+        container.anchoredPosition = new Vector2(-offset, center + height * (container.pivot.y - 0.5f));
+        KeepSectionTitleCentered(container.Find(GeneralSectionName), offset);
+        KeepSectionTitleCentered(container.Find(SoundSectionName), offset);
+    }
+    private static float VisualCenterOffset(Transform container)
+    {
+        float longestLabel = 0f;
+        float widestValue = 0f;
+
+        foreach (Transform row in container)
+        {
+            longestLabel = Mathf.Max(longestLabel, PreferredWidth(row.Find("Label")));
+            widestValue = Mathf.Max(widestValue, PreferredWidth(row.Find("Value")));
+        }
+
+        float emptyLeft = longestLabel > 0f ? LabelWidth - longestLabel : 0f;
+        float emptyRight = widestValue > 0f ? ValueWidth - widestValue : 0f;
+        return (emptyLeft - emptyRight) * 0.5f;
+    }
+
+    private static void KeepSectionTitleCentered(Transform section, float offset)
+    {
+        TMP_Text title = section != null ? section.GetComponent<TMP_Text>() : null;
+        if (title == null) return;
+
+        Vector4 margin = title.margin;
+        title.margin = new Vector4(Mathf.Max(0f, offset * 2f), margin.y, Mathf.Max(0f, -offset * 2f), margin.w);
+    }
+
+    private static float PreferredWidth(Transform target)
+    {
+        TMP_Text text = target != null ? target.GetComponent<TMP_Text>() : null;
+        return text != null ? text.GetPreferredValues(text.text).x : 0f;
+    }
+    private static Selectable[] TopRowItems(Transform container)
+    {
+        System.Collections.Generic.List<Selectable> items = new System.Collections.Generic.List<Selectable>();
+        foreach (string rowName in new[] { LanguageRowName, SubtitlesRowName })
+        {
+            Transform row = container.Find(rowName);
+            if (row == null) continue;
+
+            Toggle toggle = row.GetComponentInChildren<Toggle>(true);
+            if (toggle != null) items.Add(toggle);
+
+            CycleSetting setting = row.GetComponentInChildren<CycleSetting>(true);
+            if (setting != null) items.Add(setting.GetComponent<Button>());
+        }
+        return items.ToArray();
+    }
+
+    private static void LinkTopRows(Transform screen, Selectable[] topItems, Toggle master)
+    {
+        Selectable above = FindAbove(screen, master, topItems);
+
+        for (int i = 0; i < topItems.Length; i++)
+        {
+            Selectable up = i == 0 ? above : topItems[i - 1];
+            Selectable down = i == topItems.Length - 1 ? master : topItems[i + 1];
+            topItems[i].navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = up, selectOnDown = down };
+        }
 
         Navigation masterNavigation = master.navigation;
-        masterNavigation.selectOnUp = language;
+        masterNavigation.selectOnUp = topItems[topItems.Length - 1];
         master.navigation = masterNavigation;
 
         if (above == null) return;
 
         Navigation aboveNavigation = above.navigation;
-        aboveNavigation.selectOnDown = language;
+        aboveNavigation.selectOnDown = topItems[0];
         above.navigation = aboveNavigation;
     }
 
-    private static Selectable FindAbove(Transform screen, Toggle master, Button language)
+    private static Selectable FindAbove(Transform screen, Toggle master, Selectable[] topItems)
     {
         Selectable dangling = null;
         foreach (Selectable selectable in screen.GetComponentsInChildren<Selectable>(true))
         {
-            if (selectable == language || selectable.navigation.mode != Navigation.Mode.Explicit) continue;
-            if (selectable.navigation.selectOnDown == master) return selectable;
-            if (selectable.navigation.selectOnDown == null && selectable.navigation.selectOnUp != null) dangling = selectable;
+            if (System.Array.IndexOf(topItems, selectable) >= 0 || selectable.navigation.mode != Navigation.Mode.Explicit) continue;
+
+            Selectable down = selectable.navigation.selectOnDown;
+            if (down == master || (down != null && System.Array.IndexOf(topItems, down) >= 0)) return selectable;
+            if (down == null && selectable.navigation.selectOnUp != null) dangling = selectable;
         }
         return dangling;
     }
@@ -447,7 +632,7 @@ public static class OptionsScreenBuilder
         layout.childForceExpandWidth = false;
         layout.childForceExpandHeight = false;
 
-        CreateText(row.transform, "Label", label, TextRole.Body, 40f, HorizontalAlignmentOptions.Right, LabelWidth);
+        CreateText(row.transform, "Label", label, TextRole.Body, RowLabelSize, HorizontalAlignmentOptions.Right, LabelWidth);
 
         toggle = CreateToggle(row.transform, resources);
 

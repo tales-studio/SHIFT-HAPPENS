@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(fileName = "NewTask", menuName = "Shift Happens/Task Data")]
 public class TaskData : ScriptableObject
 {
-        public string displayName;
+        public LocalizedString displayName;
         public bool expires;
         public float expirationSeconds;
         public float anxietyOnFail;

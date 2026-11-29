@@ -17,7 +17,71 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: b7dc1808d87a5e641bd9742af420cc50, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 1001
+    m_Localized: Cafetera rota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: Ordenador roto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: Bombilla fundida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Microondas roto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: Impresora rota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: Váter roto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: Lavadora rota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: Estudiante llorando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: Cocina sucia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: Espejo sucio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: Váter sucio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: Grafiti en la pared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: Sala común desordenada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: Música alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: Petición de apuntes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: Limpiar vómito
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

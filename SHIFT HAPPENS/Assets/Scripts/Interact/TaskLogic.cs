@@ -73,7 +73,7 @@ public class TaskLogic : MonoBehaviour
         remainingTime = task.expirationSeconds;
         interactable.SetCanInteract(true);
         SetActiveState(true);
-        Debug.Log(task.displayName);
+        Debug.Log(task.name);
     }
 
     public void Complete()

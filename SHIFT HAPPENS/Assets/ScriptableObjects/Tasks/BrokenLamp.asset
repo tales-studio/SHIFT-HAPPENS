@@ -12,7 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb4eccaddd99c394b8070241bec88480, type: 3}
   m_Name: BrokenLamp
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  displayName: Burnt-out light bulb
+  displayName:
+    m_TableReference:
+      m_TableCollectionName: GUID:b7dc1808d87a5e641bd9742af420cc50
+    m_TableEntryReference:
+      m_KeyId: 1003
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   expires: 0
   expirationSeconds: 0
   anxietyOnFail: 20

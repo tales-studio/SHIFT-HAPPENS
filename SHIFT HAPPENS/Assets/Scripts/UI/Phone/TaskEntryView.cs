@@ -35,10 +35,11 @@ public class TaskEntryView : MonoBehaviour
         task = taskLogic;
         onFinished = finished;
 
-        label.text = task.Data.displayName;
+        ShowName();
         if (timeLabel != null) timeLabel.text = createdAt;
         timeBar.parent.gameObject.SetActive(task.Data.expirationSeconds > 0f);
         task.ActiveChanged += HandleActiveChanged;
+        Translations.Changed += HandleTranslationsChanged;
 
         SetNew(true);
 
@@ -53,6 +54,20 @@ public class TaskEntryView : MonoBehaviour
     private void OnDestroy()
     {
         if (task != null) task.ActiveChanged -= HandleActiveChanged;
+        Translations.Changed -= HandleTranslationsChanged;
+    }
+
+    private void ShowName()
+    {
+        label.text = Translations.Get(task.Data.displayName);
+    }
+
+    private void HandleTranslationsChanged()
+    {
+        if (task == null) return;
+
+        ShowName();
+        PlaceDot();
     }
 
     private void PlaceDot()

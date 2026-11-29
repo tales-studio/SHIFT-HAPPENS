@@ -14,7 +14,71 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Tasks
   m_TableCollectionNameGuidString: b7dc1808d87a5e641bd9742af420cc50
-  m_Entries: []
+  m_Entries:
+  - m_Id: 1001
+    m_Key: task.broken_coffee.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Key: task.broken_computer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Key: task.broken_lamp.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Key: task.broken_microwave.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Key: task.broken_printer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Key: task.broken_toilet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Key: task.broken_washing_machine.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Key: task.crying.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Key: task.dirty_kitchen.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Key: task.dirty_mirror.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Key: task.dirty_toilet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Key: task.graffiti_wall.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Key: task.messy_common_room.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Key: task.music_player.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Key: task.request_notes.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Key: task.vomit.name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

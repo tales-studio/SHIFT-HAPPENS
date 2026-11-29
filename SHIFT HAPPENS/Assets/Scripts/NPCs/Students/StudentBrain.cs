@@ -314,7 +314,7 @@ public class StudentBrain : MonoBehaviour
         if (TaskManager.Instance != null && TaskManager.Instance.TryActivate(task, profile.alwaysGeneratesTasks))
         {
             waitingTask = task;
-            Log("Pide ayuda a Ramón: " + task.Data.displayName);
+            Log("Pide ayuda a Ramón: " + task.Data.name);
         }
     }
 
@@ -332,7 +332,7 @@ public class StudentBrain : MonoBehaviour
         if (task != null && TaskManager.Instance != null &&
             TaskManager.Instance.TryActivate(task, profile.alwaysGeneratesTasks))
         {
-            Log("Genera tarea " + task.Data.displayName + " en " + destination.DisplayName);
+            Log("Genera tarea " + task.Data.name + " en " + destination.DisplayName);
         }
         else
         {

@@ -17,7 +17,71 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: b7dc1808d87a5e641bd9742af420cc50, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 1001
+    m_Localized: Broken coffee machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: Broken computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: Burnt-out light bulb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Broken microwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: Broken printer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: Broken toilet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: Broken washing machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: Crying student
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: Dirty kitchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: Dirty mirror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: Dirty toilet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: Graffiti on the wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: Messy common room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: Loud music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: Notes request
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: Clean up vomit
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -315,6 +315,7 @@ GameObject:
   - component: {fileID: 5527390148261937504}
   - component: {fileID: 5527390148261937505}
   - component: {fileID: 5527390148261937506}
+  - component: {fileID: 5527390148261937507}
   m_Layer: 0
   m_Name: CutscenePlayer
   m_TagString: Untagged
@@ -355,6 +356,26 @@ MonoBehaviour:
   screen: {fileID: 5527390148261937600}
   display: {fileID: 5527390148261937703}
   fitter: {fileID: 5527390148261937704}
+--- !u!114 &5527390148261937507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5527390148261937500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9004d80edc8c741a12f5c5bca5bd5671, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SubtitleView
+  playerBehaviour: {fileID: 5527390148261937502}
+  container: {fileID: 5527390148261937701}
+  role: 1
+  fontSize: 30
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  backgroundColor: {r: 0.07, g: 0.07, b: 0.09, a: 0.85}
+  padding: {x: 28, y: 12}
+  bottomMargin: 90
 --- !u!328 &5527390148261937503
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -739,8 +760,12 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 5527390148261937601}
+    m_TransformParent: {fileID: 5527390148261937701}
     m_Modifications:
+    - target: {fileID: 6105000000000000101, guid: 1705a47c797b4db281bb10540d099f98, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 6105000000000000100, guid: 1705a47c797b4db281bb10540d099f98, type: 3}
       propertyPath: m_Name
       value: SkipPrompt

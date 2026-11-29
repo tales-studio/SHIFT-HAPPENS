@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.Video;
 
 [DisallowMultipleComponent]
-public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer
+public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackClock
 {
     [SerializeField] private VideoPlayer video;
     [SerializeField] private AudioSource audioSource;
@@ -18,6 +18,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer
     private bool finished;
 
     public bool IsPlaying { get; private set; }
+    public double PlaybackTime => video.time;
 
     public event Action<Cutscene> Started;
     public event Action<Cutscene> Finished;

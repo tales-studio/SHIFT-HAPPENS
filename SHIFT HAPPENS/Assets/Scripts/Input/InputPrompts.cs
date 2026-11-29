@@ -26,11 +26,13 @@ public class InputPrompts : MonoBehaviour
     private void OnEnable()
     {
         tracker.Changed += HandleDeviceChanged;
+        Translations.Changed += HandleTranslationsChanged;
     }
 
     private void OnDisable()
     {
         tracker.Changed -= HandleDeviceChanged;
+        Translations.Changed -= HandleTranslationsChanged;
     }
 
     private void OnDestroy()
@@ -62,6 +64,11 @@ public class InputPrompts : MonoBehaviour
     }
 
     private void HandleDeviceChanged(InputDeviceKind device)
+    {
+        Changed?.Invoke();
+    }
+
+    private void HandleTranslationsChanged()
     {
         Changed?.Invoke();
     }

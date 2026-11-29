@@ -242,7 +242,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionPromptLabel
   action: {fileID: -4420630918004054110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  format: 'Hold {0} to skip'
+  format:
+    m_TableReference:
+      m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+    m_TableEntryReference:
+      m_KeyId: 5020
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!114 &6105000000000000123
 MonoBehaviour:
   m_ObjectHideFlags: 0

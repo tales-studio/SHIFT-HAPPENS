@@ -17,7 +17,87 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: fc7d109b098b1864f9ab059285101036, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 5001
+    m_Localized: "WASD or the arrows"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5002
+    m_Localized: "the left stick"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5003
+    m_Localized: "SHIFT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5004
+    m_Localized: "LT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5005
+    m_Localized: "E"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5006
+    m_Localized: "Y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5007
+    m_Localized: "MOUSE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5008
+    m_Localized: "RIGHT STICK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5009
+    m_Localized: "TAB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5010
+    m_Localized: "SELECT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5011
+    m_Localized: "MOUSE WHEEL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5012
+    m_Localized: "D-PAD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5013
+    m_Localized: "ESC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5014
+    m_Localized: "START"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5015
+    m_Localized: "B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5016
+    m_Localized: "P"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017
+    m_Localized: "ENTER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5018
+    m_Localized: "A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5019
+    m_Localized: "X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5020
+    m_Localized: "Hold {0} to skip"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

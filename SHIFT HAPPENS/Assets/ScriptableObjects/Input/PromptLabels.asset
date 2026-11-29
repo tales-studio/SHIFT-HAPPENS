@@ -14,46 +14,310 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputPromptLabels
   entries:
   - action: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: WASD or the arrows
-    gamepadLabel: the left stick
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5002
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: -675335286695609979, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: SHIFT
-    gamepadLabel: LT
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5003
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5004
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: E
-    gamepadLabel: Y
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5005
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5006
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: 6622782550101256587, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: MOUSE
-    gamepadLabel: RIGHT STICK
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5007
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5008
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: 6930486049756334322, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: MOUSE
-    gamepadLabel: RIGHT STICK
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5007
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5008
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: -957765200136340706, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: TAB
-    gamepadLabel: SELECT
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5009
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5010
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: -6631448921105046318, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: MOUSE WHEEL
-    gamepadLabel: D-PAD
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5011
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5012
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: 2837265099270423165, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: ESC
-    gamepadLabel: START
-    webKeyboardLabel: P
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5013
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5014
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5016
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: 8273400945198953526, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: ESC
-    gamepadLabel: B
-    webKeyboardLabel: P
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5013
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5015
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5016
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: 1466683984403757890, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: ENTER
-    gamepadLabel: A
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5017
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5018
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - action: {fileID: -4420630918004054110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-    keyboardLabel: X
-    gamepadLabel: X
+    keyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5019
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    gamepadLabel:
+      m_TableReference:
+        m_TableCollectionName: GUID:fc7d109b098b1864f9ab059285101036
+      m_TableEntryReference:
+        m_KeyId: 5019
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     webKeyboardLabel:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []

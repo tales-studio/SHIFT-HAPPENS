@@ -14,7 +14,87 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Prompts
   m_TableCollectionNameGuidString: fc7d109b098b1864f9ab059285101036
-  m_Entries: []
+  m_Entries:
+  - m_Id: 5001
+    m_Key: prompt.key.wasd_or_arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5002
+    m_Key: prompt.key.left_stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5003
+    m_Key: prompt.key.shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5004
+    m_Key: prompt.key.lt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5005
+    m_Key: prompt.key.e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5006
+    m_Key: prompt.key.y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5007
+    m_Key: prompt.key.mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5008
+    m_Key: prompt.key.right_stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5009
+    m_Key: prompt.key.tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5010
+    m_Key: prompt.key.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5011
+    m_Key: prompt.key.mouse_wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5012
+    m_Key: prompt.key.dpad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5013
+    m_Key: prompt.key.esc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5014
+    m_Key: prompt.key.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5015
+    m_Key: prompt.key.b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5016
+    m_Key: prompt.key.p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017
+    m_Key: prompt.key.enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5018
+    m_Key: prompt.key.a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5019
+    m_Key: prompt.key.x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5020
+    m_Key: prompt.hold_to_skip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

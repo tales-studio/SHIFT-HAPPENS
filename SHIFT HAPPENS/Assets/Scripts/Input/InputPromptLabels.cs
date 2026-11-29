@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(fileName = "PromptLabels", menuName = "Shift Happens/Input Prompt Labels")]
 public class InputPromptLabels : ScriptableObject
@@ -12,9 +13,9 @@ public class InputPromptLabels : ScriptableObject
     public class Entry
     {
         public InputActionReference action;
-        public string keyboardLabel;
-        public string gamepadLabel;
-        public string webKeyboardLabel;
+        public LocalizedString keyboardLabel;
+        public LocalizedString gamepadLabel;
+        public LocalizedString webKeyboardLabel;
     }
 
     [SerializeField] private Entry[] entries = new Entry[0];
@@ -22,7 +23,7 @@ public class InputPromptLabels : ScriptableObject
     public string GetLabel(InputAction action, InputDeviceKind device)
     {
         Entry entry = Find(action);
-        string label = entry != null ? Pick(entry, device) : null;
+        string label = entry != null ? Translations.Get(Pick(entry, device)) : null;
 
         return string.IsNullOrEmpty(label) ? FromBindings(action, device) : label;
     }
@@ -38,12 +39,12 @@ public class InputPromptLabels : ScriptableObject
         return null;
     }
 
-    private static string Pick(Entry entry, InputDeviceKind device)
+    private static LocalizedString Pick(Entry entry, InputDeviceKind device)
     {
         if (device == InputDeviceKind.Gamepad) return entry.gamepadLabel;
 
 #if UNITY_WEBGL
-        if (!string.IsNullOrEmpty(entry.webKeyboardLabel)) return entry.webKeyboardLabel;
+        if (entry.webKeyboardLabel != null && !entry.webKeyboardLabel.IsEmpty) return entry.webKeyboardLabel;
 #endif
         return entry.keyboardLabel;
     }

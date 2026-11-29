@@ -1,13 +1,14 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(TMP_Text))]
 public class ActionPromptLabel : MonoBehaviour
 {
     [SerializeField] private InputActionReference action;
-    [SerializeField] private string format = "{0}";
+    [SerializeField] private LocalizedString format;
 
     private TMP_Text label;
     private InputPrompts prompts;
@@ -33,6 +34,12 @@ public class ActionPromptLabel : MonoBehaviour
     {
         if (prompts == null) return;
 
-        label.text = string.Format(format, prompts.GetLabel(action));
+        label.text = Formatted(prompts.GetLabel(action));
+    }
+
+    private string Formatted(string key)
+    {
+        string pattern = Translations.Get(format);
+        return string.IsNullOrEmpty(pattern) ? key : string.Format(pattern, key);
     }
 }

@@ -91,7 +91,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3018
-    m_Localized: "Lo último: acércate a las cosas y pulsa {Interact} para usarlas. Ficha en el *ordenador* y empiezas."
+    m_Localized: "Lo último: acércate a las cosas y pulsa {Interact} para usarlas. Ficha en el *ordenador* para empezar el turno."
     m_Metadata:
       m_Items: []
   - m_Id: 3019

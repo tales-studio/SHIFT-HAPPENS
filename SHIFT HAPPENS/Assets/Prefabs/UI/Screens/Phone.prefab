@@ -1909,7 +1909,15 @@ MonoBehaviour:
   entryTemplate: {fileID: 6820020822681657312}
   emptyMessage: {fileID: 6820020822681657291}
   floorCatalog: {fileID: 11400000, guid: 8e7845cf250a4b619ec9b49908af13df, type: 2}
-  unknownLocation: Elsewhere
+  unknownLocation:
+    m_TableReference:
+      m_TableCollectionName: GUID:0a7f68879e7ba6449960906f041745c6
+    m_TableEntryReference:
+      m_KeyId: 6002
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   countBadgeSprite: {fileID: 21300000, guid: 70f8745c6000439b999065cdf1e53b17, type: 3}
   countBadgeColor: {r: 1, g: 1, b: 1, a: 1}
   countTextColor: {r: 0.18, g: 0.173, b: 0.212, a: 1}

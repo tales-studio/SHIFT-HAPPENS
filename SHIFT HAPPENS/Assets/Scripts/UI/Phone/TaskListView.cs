@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -39,7 +40,7 @@ public class TaskListView : MonoBehaviour
     [SerializeField] private TaskEntryView entryTemplate;
     [SerializeField] private GameObject emptyMessage;
     [SerializeField] private FloorCatalog floorCatalog;
-    [SerializeField] private string unknownLocation = "Elsewhere";
+    [SerializeField] private LocalizedString unknownLocation;
     [SerializeField] private Sprite countBadgeSprite;
     [SerializeField] private Color countBadgeColor = new Color(1f, 1f, 1f);
     [SerializeField] private Color countTextColor = new Color(0.18f, 0.173f, 0.212f);
@@ -191,7 +192,7 @@ public class TaskListView : MonoBehaviour
 
     private string FloorTitle(FloorGroup floor)
     {
-        return floor.HasFloor ? FloorName(floor.Floor) : unknownLocation;
+        return floor.HasFloor ? FloorName(floor.Floor) : Translations.Get(unknownLocation);
     }
 
     private static LocationArea RoomAreaFor(LocationArea area)

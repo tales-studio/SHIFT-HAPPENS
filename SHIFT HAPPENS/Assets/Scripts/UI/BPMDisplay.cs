@@ -1,10 +1,14 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 public class BPMDisplay : MonoBehaviour
 {
+    private const string DefaultFormat = "{0} BPM";
+
     [SerializeField] private TMP_Text bpmText;
+    [SerializeField] private LocalizedString bpmFormat;
     [SerializeField] private Transform heartIcon;
 
     [SerializeField] private float minBpm = 60f;
@@ -16,8 +20,26 @@ public class BPMDisplay : MonoBehaviour
 
     private float displayedBpm;
     private float beatPhase;
+    private string format = DefaultFormat;
 
     public event Action Beat;
+
+    private void OnEnable()
+    {
+        Translations.Changed += CacheFormat;
+        CacheFormat();
+    }
+
+    private void OnDisable()
+    {
+        Translations.Changed -= CacheFormat;
+    }
+
+    private void CacheFormat()
+    {
+        string text = Translations.Get(bpmFormat);
+        format = string.IsNullOrEmpty(text) ? DefaultFormat : text;
+    }
 
     private void Start()
     {
@@ -32,7 +54,7 @@ public class BPMDisplay : MonoBehaviour
 
         displayedBpm = Mathf.Lerp(displayedBpm, targetBpm, smoothSpeed * Time.deltaTime);
 
-        bpmText.text = Mathf.RoundToInt(displayedBpm) + " BPM";
+        bpmText.text = string.Format(format, Mathf.RoundToInt(displayedBpm));
         HeartbeatAnim();
     }
 

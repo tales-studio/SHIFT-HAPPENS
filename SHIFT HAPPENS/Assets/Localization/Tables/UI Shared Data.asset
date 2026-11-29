@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: UI
   m_TableCollectionNameGuidString: 0a7f68879e7ba6449960906f041745c6
-  m_Entries: []
+  m_Entries:
+  - m_Id: 6001
+    m_Key: ui.bpm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6002
+    m_Key: ui.phone.elsewhere
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

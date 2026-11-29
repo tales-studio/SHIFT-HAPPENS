@@ -130,6 +130,14 @@ MonoBehaviour:
     m_Localized: "No hay tareas ahora mismo"
     m_Metadata:
       m_Items: []
+  - m_Id: 6127
+    m_Localized: "IDIOMA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6128
+    m_Localized: "Español"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -31,6 +31,58 @@ public static class OptionsScreenBuilder
     private const float SliderWidth = 500f;
     private const float ValueWidth = 120f;
 
+    private const string LanguageRowName = "LanguageRow";
+    private const string MasterRowName = "MasterRow";
+    private const string TitleName = "Title";
+    private const string LanguageLabel = "LANGUAGE";
+    private const string LanguagePlaceholder = "-";
+    private const string UITable = "UI";
+    private const string LanguageNameKey = "ui.options.language_name";
+    private const float TitleLift = 60f;
+    private const float LanguageBoxWidth = 300f;
+    private const float ArrowSize = 50f;
+
+    [MenuItem("Shift Happens/UI/Build Options Language Row")]
+    private static void BuildLanguage()
+    {
+        if (!AssetExists(OptionsScreenPath)) return;
+
+        GameObject screen = PrefabUtility.LoadPrefabContents(OptionsScreenPath);
+        try
+        {
+            RectTransform container = screen.transform.Find(ContainerName) as RectTransform;
+            Toggle master = FindMasterToggle(container);
+            if (master == null)
+            {
+                Debug.LogWarning("OptionsScreenBuilder: build the volume rows first.");
+                return;
+            }
+
+            Transform oldRow = container.Find(LanguageRowName);
+            bool firstBuild = oldRow == null;
+            if (!firstBuild) Object.DestroyImmediate(oldRow.gameObject);
+
+            Button language = BuildLanguageRow(container);
+            if (firstBuild) MakeRoomForLanguageRow(screen.transform, container);
+            LinkLanguageNavigation(screen.transform, language, master);
+
+            UIScreen uiScreen = screen.GetComponent<UIScreen>();
+            if (uiScreen != null)
+            {
+                SerializedObject so = new SerializedObject(uiScreen);
+                so.FindProperty("firstSelected").objectReferenceValue = language;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            PrefabUtility.SaveAsPrefabAsset(screen, OptionsScreenPath);
+            Debug.Log("OptionsScreenBuilder: built the language row in " + OptionsScreenPath + ". Run Shift Happens/Localization/Link UI Labels next.");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(screen);
+        }
+    }
+
     [MenuItem("Shift Happens/UI/Build Options Volume Rows")]
     private static void Build()
     {
@@ -199,6 +251,141 @@ public static class OptionsScreenBuilder
         float step = resume != null ? ((RectTransform)resume).anchoredPosition.y - restartRect.anchoredPosition.y : 117.6f;
         restartRect.anchoredPosition -= new Vector2(0f, step);
         if (mainMenu != null) ((RectTransform)mainMenu).anchoredPosition -= new Vector2(0f, step);
+    }
+
+    private static Toggle FindMasterToggle(Transform container)
+    {
+        Transform masterRow = container != null ? container.Find(MasterRowName) : null;
+        return masterRow != null ? masterRow.GetComponentInChildren<Toggle>(true) : null;
+    }
+
+    private static Button BuildLanguageRow(RectTransform container)
+    {
+        GameObject row = new GameObject(LanguageRowName, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        row.layer = container.gameObject.layer;
+        row.transform.SetParent(container, false);
+        row.transform.SetSiblingIndex(0);
+        row.GetComponent<LayoutElement>().preferredHeight = RowHeight;
+
+        HorizontalLayoutGroup layout = row.GetComponent<HorizontalLayoutGroup>();
+        layout.spacing = 25f;
+        layout.childAlignment = TextAnchor.MiddleLeft;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = false;
+
+        CreateText(row.transform, "Label", LanguageLabel, TextRole.Body, 40f, HorizontalAlignmentOptions.Right, LabelWidth);
+
+        Button previous = CreateArrowButton(row.transform, "PreviousButton", "<");
+
+        GameObject go = DefaultControls.CreateButton(LoadResources());
+        go.name = "LanguageButton";
+        SetLayerRecursive(go, row.layer);
+        go.transform.SetParent(row.transform, false);
+
+        foreach (Text legacyText in go.GetComponentsInChildren<Text>(true))
+            Object.DestroyImmediate(legacyText.gameObject);
+
+        LayoutElement element = go.AddComponent<LayoutElement>();
+        element.preferredWidth = LanguageBoxWidth;
+        element.preferredHeight = RowHeight - 10f;
+
+        Button button = go.GetComponent<Button>();
+        button.colors = MenuColors();
+        ((Image)button.targetGraphic).color = PanelColor;
+
+        TMP_Text value = CreateText(go.transform, "Value", LanguagePlaceholder, TextRole.Body, 36f, HorizontalAlignmentOptions.Center, 0f);
+        Object.DestroyImmediate(value.GetComponent<LayoutElement>());
+        Stretch(value.rectTransform, Vector2.zero);
+
+        AddFeedback(go, true);
+
+        Button next = CreateArrowButton(row.transform, "NextButton", ">");
+
+        LanguageSetting setting = go.AddComponent<LanguageSetting>();
+        SerializedObject so = new SerializedObject(setting);
+        so.FindProperty("valueLabel").objectReferenceValue = value;
+        so.FindProperty("previousButton").objectReferenceValue = previous;
+        so.FindProperty("nextButton").objectReferenceValue = next;
+        SetLocalizedString(so.FindProperty("languageName"), LanguageNameKey);
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        return button;
+    }
+
+    private static Button CreateArrowButton(Transform parent, string name, string arrow)
+    {
+        GameObject go = DefaultControls.CreateButton(LoadResources());
+        go.name = name;
+        SetLayerRecursive(go, parent.gameObject.layer);
+        go.transform.SetParent(parent, false);
+
+        foreach (Text legacyText in go.GetComponentsInChildren<Text>(true))
+            Object.DestroyImmediate(legacyText.gameObject);
+
+        LayoutElement element = go.AddComponent<LayoutElement>();
+        element.preferredWidth = ArrowSize;
+        element.preferredHeight = ArrowSize;
+
+        Button button = go.GetComponent<Button>();
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.colors = MenuColors();
+        ((Image)button.targetGraphic).color = Color.clear;
+
+        TMP_Text label = CreateText(go.transform, "Arrow", arrow, TextRole.Body, 44f, HorizontalAlignmentOptions.Center, 0f);
+        Object.DestroyImmediate(label.GetComponent<LayoutElement>());
+        Stretch(label.rectTransform, Vector2.zero);
+        button.targetGraphic = label;
+
+        go.AddComponent<UISoundButton>();
+        return button;
+    }
+
+    private static void SetLocalizedString(SerializedProperty property, string key)
+    {
+        property.FindPropertyRelative("m_TableReference.m_TableCollectionName").stringValue = UITable;
+        property.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue = 0;
+        property.FindPropertyRelative("m_TableEntryReference.m_Key").stringValue = key;
+    }
+
+    private static void MakeRoomForLanguageRow(Transform screen, RectTransform container)
+    {
+        float extra = RowHeight + RowSpacing;
+        container.sizeDelta += new Vector2(0f, extra);
+        container.anchoredPosition += new Vector2(0f, extra * 0.5f);
+
+        RectTransform title = screen.Find(TitleName) as RectTransform;
+        if (title != null) title.anchoredPosition += new Vector2(0f, TitleLift);
+    }
+
+    private static void LinkLanguageNavigation(Transform screen, Button language, Toggle master)
+    {
+        Selectable above = FindAbove(screen, master, language);
+
+        language.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = above, selectOnDown = master };
+
+        Navigation masterNavigation = master.navigation;
+        masterNavigation.selectOnUp = language;
+        master.navigation = masterNavigation;
+
+        if (above == null) return;
+
+        Navigation aboveNavigation = above.navigation;
+        aboveNavigation.selectOnDown = language;
+        above.navigation = aboveNavigation;
+    }
+
+    private static Selectable FindAbove(Transform screen, Toggle master, Button language)
+    {
+        Selectable dangling = null;
+        foreach (Selectable selectable in screen.GetComponentsInChildren<Selectable>(true))
+        {
+            if (selectable == language || selectable.navigation.mode != Navigation.Mode.Explicit) continue;
+            if (selectable.navigation.selectOnDown == master) return selectable;
+            if (selectable.navigation.selectOnDown == null && selectable.navigation.selectOnUp != null) dangling = selectable;
+        }
+        return dangling;
     }
 
     private static Button FindBackButton(Transform screen)

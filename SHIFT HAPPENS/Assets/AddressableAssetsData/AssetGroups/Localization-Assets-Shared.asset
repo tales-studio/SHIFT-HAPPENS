@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-Assets-Shared
+  m_GUID: ca7a63c191d4106469f66f3873b5ba46
+  m_SerializeEntries:
+  - m_GUID: 0a7f68879e7ba6449960906f041745c6
+    m_Address: Assets/Location/Tables/UI Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 320201a4b49ea2f41af3ae73da8ef1a5
+    m_Address: Assets/Location/Tables/Dialogue Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dedddd32059f234787fdcd6c77bd74c
+    m_Address: Assets/Location/Tables/Locations Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7dc1808d87a5e641bd9742af420cc50
+    m_Address: Assets/Location/Tables/Tasks Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8fdb1a213cfa284bb54a7f010b63f41
+    m_Address: Assets/Location/Tables/Credits Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc7d109b098b1864f9ab059285101036
+    m_Address: Assets/Location/Tables/Prompts Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 850bdbe8badf74e4aa07d9a1a7ae86ec, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 003971cb850ac994eb470432c56095ab, type: 2}
+    - {fileID: 11400000, guid: 83dc352dbb887a44fa883648fd7e403f, type: 2}
+    - {fileID: 11400000, guid: 3c84de04d0922ee41976fa519046cba6, type: 2}

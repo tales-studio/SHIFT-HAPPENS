@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Serialization;
 
 [DisallowMultipleComponent]
 public class LocationArea : MonoBehaviour
@@ -7,14 +9,17 @@ public class LocationArea : MonoBehaviour
     private static readonly List<LocationArea> areas = new List<LocationArea>();
     private static readonly Dictionary<BuildingFloor, List<LocationArea>> areasByFloor = new Dictionary<BuildingFloor, List<LocationArea>>();
 
-    [SerializeField] private string displayName;
+    [SerializeField, FormerlySerializedAs("displayName")] private string areaName;
+    [SerializeField] private LocalizedString localizedName;
     [SerializeField] private BuildingFloor floor;
     [SerializeField] private Vector2 size = new Vector2(10f, 10f);
     [SerializeField] private bool shadeWithHallway;
 
     private BuildingFloor registeredFloor;
 
-    public string DisplayName => displayName;
+    public string AreaName => areaName;
+    public string DisplayName => HasLocalizedName ? Translations.Get(localizedName) : areaName;
+    private bool HasLocalizedName => localizedName != null && !localizedName.IsEmpty;
     public BuildingFloor Floor => floor;
     public bool ShadeWithHallway => shadeWithHallway;
     public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
@@ -69,7 +74,8 @@ public class LocationArea : MonoBehaviour
     public static string NameAt(Vector2 point, string fallback)
     {
         LocationArea area = At(point);
-        return area != null && !string.IsNullOrEmpty(area.displayName) ? area.displayName : fallback;
+        string title = area != null ? area.DisplayName : null;
+        return !string.IsNullOrEmpty(title) ? title : fallback;
     }
 
     public static LocationArea At(Vector2 point) => SmallestAt(areas, point);

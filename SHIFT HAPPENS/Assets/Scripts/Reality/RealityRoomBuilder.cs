@@ -11,7 +11,7 @@ public class RealityRoomBuilder
         {
             if (area.IsFloorArea)
             {
-                RealityRoom hallway = new RealityRoom(area.DisplayName, area.Floor, AreaShapes.HallwayOf(area));
+                RealityRoom hallway = new RealityRoom(area.AreaName, area.Floor, AreaShapes.HallwayOf(area));
                 hallways[area.Floor] = hallway;
                 rooms[area] = hallway;
             }
@@ -24,7 +24,7 @@ public class RealityRoomBuilder
                 if (area.ShadeWithHallway && hallways.TryGetValue(area.Floor, out RealityRoom hallway))
                     rooms[area] = hallway;
                 else
-                    rooms[area] = new RealityRoom(area.DisplayName, area.Floor, AreaShapes.Of(area));
+                    rooms[area] = new RealityRoom(area.AreaName, area.Floor, AreaShapes.Of(area));
             }
         }
 

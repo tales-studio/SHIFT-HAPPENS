@@ -44,12 +44,12 @@ public class RoomShadeBuilder
     private IRoomShade BuildRoom(LocationArea room)
     {
         List<Rect> rects = AreaShapes.Of(room);
-        if (rects.Count == 1) return BuildRect(rects[0], $"Room Shade - {room.DisplayName}");
+        if (rects.Count == 1) return BuildRect(rects[0], $"Room Shade - {room.AreaName}");
 
         List<IRoomShade> pieces = new List<IRoomShade>();
         foreach (Rect rect in rects)
         {
-            pieces.Add(BuildRect(rect, $"Room Shade - {room.DisplayName}"));
+            pieces.Add(BuildRect(rect, $"Room Shade - {room.AreaName}"));
         }
 
         return new ShadeGroup(pieces);
@@ -61,7 +61,7 @@ public class RoomShadeBuilder
 
         foreach (Rect piece in AreaShapes.HallwayOf(floorArea))
         {
-            pieces.Add(BuildRect(piece, $"Hallway Shade - {floorArea.DisplayName}"));
+            pieces.Add(BuildRect(piece, $"Hallway Shade - {floorArea.AreaName}"));
         }
 
         return new ShadeGroup(pieces);

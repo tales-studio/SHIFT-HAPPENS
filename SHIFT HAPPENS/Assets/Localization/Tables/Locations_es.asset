@@ -34,6 +34,78 @@ MonoBehaviour:
     m_Localized: Segunda planta
     m_Metadata:
       m_Items: []
+  - m_Id: 2101
+    m_Localized: Sótano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2102
+    m_Localized: Habitaciones P1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2103
+    m_Localized: Habitaciones P2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2104
+    m_Localized: Sala común
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2105
+    m_Localized: Primera planta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2106
+    m_Localized: Planta baja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2107
+    m_Localized: Garita del conserje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2108
+    m_Localized: Cocina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2109
+    m_Localized: Lavandería
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2110
+    m_Localized: Vestíbulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2111
+    m_Localized: Baño de hombres P1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2112
+    m_Localized: Baño de hombres P2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113
+    m_Localized: Segunda planta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2114
+    m_Localized: Baño del personal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2115
+    m_Localized: Almacén
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2116
+    m_Localized: Sala de estudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2117
+    m_Localized: Baño de mujeres P1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2118
+    m_Localized: Baño de mujeres P2
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

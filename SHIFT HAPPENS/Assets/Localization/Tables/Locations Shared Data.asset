@@ -31,6 +31,78 @@ MonoBehaviour:
     m_Key: floor.second
     m_Metadata:
       m_Items: []
+  - m_Id: 2101
+    m_Key: room.basement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2102
+    m_Key: room.bedrooms_1f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2103
+    m_Key: room.bedrooms_2f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2104
+    m_Key: room.common_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2105
+    m_Key: room.first_floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2106
+    m_Key: room.ground_floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2107
+    m_Key: room.janitors_office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2108
+    m_Key: room.kitchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2109
+    m_Key: room.laundry_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2110
+    m_Key: room.lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2111
+    m_Key: room.mens_bathroom_1f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2112
+    m_Key: room.mens_bathroom_2f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113
+    m_Key: room.second_floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2114
+    m_Key: room.staff_bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2115
+    m_Key: room.storage_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2116
+    m_Key: room.study_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2117
+    m_Key: room.womens_bathroom_1f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2118
+    m_Key: room.womens_bathroom_2f
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

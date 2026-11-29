@@ -34,6 +34,78 @@ MonoBehaviour:
     m_Localized: Second Floor
     m_Metadata:
       m_Items: []
+  - m_Id: 2101
+    m_Localized: Basement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2102
+    m_Localized: Bedrooms 1F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2103
+    m_Localized: Bedrooms 2F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2104
+    m_Localized: Common Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2105
+    m_Localized: First Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2106
+    m_Localized: Ground Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2107
+    m_Localized: Janitor's Office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2108
+    m_Localized: Kitchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2109
+    m_Localized: Laundry Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2110
+    m_Localized: Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2111
+    m_Localized: Men's Bathroom 1F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2112
+    m_Localized: Men's Bathroom 2F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113
+    m_Localized: Second Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2114
+    m_Localized: Staff Bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2115
+    m_Localized: Storage Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2116
+    m_Localized: Study Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2117
+    m_Localized: Women's Bathroom 1F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2118
+    m_Localized: Women's Bathroom 2F
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

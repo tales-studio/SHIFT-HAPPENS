@@ -19,7 +19,7 @@ public class TaskListView : MonoBehaviour
 
     private class RoomGroup
     {
-        public string Name;
+        public LocationArea Area;
         public TMP_Text Header;
         public RectTransform Badge;
         public TMP_Text BadgeCount;
@@ -140,7 +140,7 @@ public class TaskListView : MonoBehaviour
     {
         LocationArea area = LocationArea.At(task.transform.position);
         FloorGroup floor = GetOrCreateFloor(area);
-        RoomGroup room = GetOrCreateRoom(floor, RoomNameFor(area));
+        RoomGroup room = GetOrCreateRoom(floor, RoomAreaFor(area));
 
         TaskEntryView entry = Instantiate(entryTemplate, entryTemplate.transform.parent);
         entry.gameObject.SetActive(true);
@@ -194,11 +194,11 @@ public class TaskListView : MonoBehaviour
         return floor.HasFloor ? FloorName(floor.Floor) : unknownLocation;
     }
 
-    private static string RoomNameFor(LocationArea area)
+    private static LocationArea RoomAreaFor(LocationArea area)
     {
-        if (area == null || string.IsNullOrEmpty(area.DisplayName) || area.IsFloorArea) return null;
+        if (area == null || area.IsFloorArea || string.IsNullOrEmpty(area.DisplayName)) return null;
 
-        return area.DisplayName;
+        return area;
     }
 
     private FloorGroup GetOrCreateFloor(LocationArea area)
@@ -225,14 +225,14 @@ public class TaskListView : MonoBehaviour
         return floor;
     }
 
-    private static RoomGroup GetOrCreateRoom(FloorGroup floor, string roomName)
+    private static RoomGroup GetOrCreateRoom(FloorGroup floor, LocationArea roomArea)
     {
-        RoomGroup room = floor.Rooms.Find(r => r.Name == roomName);
+        RoomGroup room = floor.Rooms.Find(r => r.Area == roomArea);
         if (room != null) return room;
 
-        room = new RoomGroup { Name = roomName };
+        room = new RoomGroup { Area = roomArea };
 
-        if (roomName == null) floor.Rooms.Insert(0, room);
+        if (roomArea == null) floor.Rooms.Insert(0, room);
         else floor.Rooms.Add(room);
 
         return room;
@@ -345,10 +345,10 @@ public class TaskListView : MonoBehaviour
 
             foreach (RoomGroup room in floor.Rooms)
             {
-                if (room.Name != null)
+                if (room.Area != null)
                 {
                     if (room.Header == null) CreateRoomHeader(room);
-                    room.Header.text = room.Name;
+                    room.Header.text = room.Area.DisplayName;
                     PlaceCountBadge(room);
                     rows.Add(new Row { Rect = room.Header.rectTransform, Height = headerHeight, X = headerX });
                 }

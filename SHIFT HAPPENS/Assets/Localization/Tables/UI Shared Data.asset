@@ -135,6 +135,30 @@ MonoBehaviour:
     m_Key: ui.options.language_name
     m_Metadata:
       m_Items: []
+  - m_Id: 6129
+    m_Key: ui.options.subtitles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6131
+    m_Key: ui.options.subtitles_small
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6132
+    m_Key: ui.options.subtitles_medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6133
+    m_Key: ui.options.subtitles_large
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6134
+    m_Key: ui.options.section_general
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6135
+    m_Key: ui.options.section_sound
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

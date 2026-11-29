@@ -138,6 +138,30 @@ MonoBehaviour:
     m_Localized: "Español"
     m_Metadata:
       m_Items: []
+  - m_Id: 6129
+    m_Localized: "SUBTÍTULOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6131
+    m_Localized: "Pequeños"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6132
+    m_Localized: "Medianos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6133
+    m_Localized: "Grandes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6134
+    m_Localized: "IDIOMA Y SUBTÍTULOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6135
+    m_Localized: "SONIDO"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -12,7 +13,9 @@ public class SubtitleView : MonoBehaviour
     [SerializeField] private MonoBehaviour playerBehaviour;
     [SerializeField] private RectTransform container;
     [SerializeField] private TextRole role = TextRole.Body;
-    [SerializeField, Min(1f)] private float fontSize = 30f;
+    [SerializeField, Min(1f)] private float smallFontSize = 24f;
+    [SerializeField, Min(1f), FormerlySerializedAs("fontSize")] private float mediumFontSize = 30f;
+    [SerializeField, Min(1f)] private float largeFontSize = 40f;
     [SerializeField] private Color textColor = Color.white;
     [SerializeField] private Color backgroundColor = new Color(0.07f, 0.07f, 0.09f, 0.85f);
     [SerializeField] private Vector2 padding = new Vector2(28f, 12f);
@@ -43,6 +46,8 @@ public class SubtitleView : MonoBehaviour
             player.Finished += HandleFinished;
         }
         Translations.Changed += HandleTranslationsChanged;
+        SubtitleSettings.Changed += ApplySettings;
+        ApplySettings();
     }
 
     private void OnDisable()
@@ -53,6 +58,23 @@ public class SubtitleView : MonoBehaviour
             player.Finished -= HandleFinished;
         }
         Translations.Changed -= HandleTranslationsChanged;
+        SubtitleSettings.Changed -= ApplySettings;
+    }
+
+    private void ApplySettings()
+    {
+        text.fontSize = FontSizeFor(SubtitleSettings.Size);
+        Show(shownIndex);
+    }
+
+    private float FontSizeFor(SubtitleSize size)
+    {
+        switch (size)
+        {
+            case SubtitleSize.Small: return smallFontSize;
+            case SubtitleSize.Large: return largeFontSize;
+            default: return mediumFontSize;
+        }
     }
 
     private void Update()
@@ -106,7 +128,7 @@ public class SubtitleView : MonoBehaviour
     private void Show(int index)
     {
         shownIndex = index;
-        bool visible = index >= 0 && index < cues.Count;
+        bool visible = SubtitleSettings.Enabled && index >= 0 && index < cues.Count;
         if (visible) text.text = cues[index].Text;
         box.SetActive(visible);
     }
@@ -146,7 +168,6 @@ public class SubtitleView : MonoBehaviour
         label.AddComponent<TextStyle>().SetRole(role);
 
         text = label.GetComponent<TextMeshProUGUI>();
-        text.fontSize = fontSize;
         text.color = textColor;
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.NoWrap;

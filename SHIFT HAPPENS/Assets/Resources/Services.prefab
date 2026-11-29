@@ -371,7 +371,7 @@ MonoBehaviour:
   playerBehaviour: {fileID: 5527390148261937502}
   container: {fileID: 5527390148261937701}
   role: 1
-  fontSize: 30
+  mediumFontSize: 30
   textColor: {r: 1, g: 1, b: 1, a: 1}
   backgroundColor: {r: 0.07, g: 0.07, b: 0.09, a: 0.85}
   padding: {x: 28, y: 12}

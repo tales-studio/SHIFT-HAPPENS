@@ -26,6 +26,110 @@ MonoBehaviour:
     m_Localized: "Elsewhere"
     m_Metadata:
       m_Items: []
+  - m_Id: 6101
+    m_Localized: "Play"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6102
+    m_Localized: "Options"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6103
+    m_Localized: "Credits"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6104
+    m_Localized: "Quit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6105
+    m_Localized: "Back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6106
+    m_Localized: "Main Menu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6107
+    m_Localized: "OPTIONS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6108
+    m_Localized: "Replay tutorial"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6109
+    m_Localized: "MASTER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6110
+    m_Localized: "MUSIC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6111
+    m_Localized: "SFX"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6112
+    m_Localized: "UI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6113
+    m_Localized: "CREDITS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6114
+    m_Localized: "PAUSED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6115
+    m_Localized: "Resume"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6116
+    m_Localized: "Restart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6117
+    m_Localized: "GAME OVER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6118
+    m_Localized: "Retry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6119
+    m_Localized: "SHIFT FINISHED!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6120
+    m_Localized: "PLAY AGAIN!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6121
+    m_Localized: "BUY THE GAME!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6122
+    m_Localized: "Base Game"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6123
+    m_Localized: "Deluxe Edition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6124
+    m_Localized: "BUY \nNOW!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6125
+    m_Localized: "Tasks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6126
+    m_Localized: "No tasks right now"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -26,6 +26,110 @@ MonoBehaviour:
     m_Localized: "Otro sitio"
     m_Metadata:
       m_Items: []
+  - m_Id: 6101
+    m_Localized: "Jugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6102
+    m_Localized: "Opciones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6103
+    m_Localized: "Créditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6104
+    m_Localized: "Salir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6105
+    m_Localized: "Volver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6106
+    m_Localized: "Menú principal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6107
+    m_Localized: "OPCIONES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6108
+    m_Localized: "Repetir tutorial"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6109
+    m_Localized: "GENERAL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6110
+    m_Localized: "MÚSICA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6111
+    m_Localized: "EFECTOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6112
+    m_Localized: "INTERFAZ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6113
+    m_Localized: "CRÉDITOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6114
+    m_Localized: "PAUSA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6115
+    m_Localized: "Continuar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6116
+    m_Localized: "Reiniciar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6117
+    m_Localized: "FIN DE LA PARTIDA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6118
+    m_Localized: "Reintentar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6119
+    m_Localized: "¡TURNO TERMINADO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6120
+    m_Localized: "¡JUGAR OTRA VEZ!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6121
+    m_Localized: "¡COMPRA EL JUEGO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6122
+    m_Localized: "Juego base"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6123
+    m_Localized: "Edición Deluxe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6124
+    m_Localized: "¡COMPRA \nYA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6125
+    m_Localized: "Tareas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6126
+    m_Localized: "No hay tareas ahora mismo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

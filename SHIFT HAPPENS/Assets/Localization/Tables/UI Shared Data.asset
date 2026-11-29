@@ -23,6 +23,110 @@ MonoBehaviour:
     m_Key: ui.phone.elsewhere
     m_Metadata:
       m_Items: []
+  - m_Id: 6101
+    m_Key: ui.menu.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6102
+    m_Key: ui.menu.options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6103
+    m_Key: ui.menu.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6104
+    m_Key: ui.menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6105
+    m_Key: ui.menu.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6106
+    m_Key: ui.menu.main_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6107
+    m_Key: ui.options.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6108
+    m_Key: ui.options.replay_tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6109
+    m_Key: ui.options.master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6110
+    m_Key: ui.options.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6111
+    m_Key: ui.options.sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6112
+    m_Key: ui.options.ui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6113
+    m_Key: ui.credits.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6114
+    m_Key: ui.pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6115
+    m_Key: ui.pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6116
+    m_Key: ui.pause.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6117
+    m_Key: ui.game_over.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6118
+    m_Key: ui.game_over.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6119
+    m_Key: ui.shift_complete.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6120
+    m_Key: ui.shift_complete.play_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6121
+    m_Key: ui.store.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6122
+    m_Key: ui.store.base_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6123
+    m_Key: ui.store.deluxe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6124
+    m_Key: ui.store.buy_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6125
+    m_Key: ui.phone.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6126
+    m_Key: ui.phone.empty
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

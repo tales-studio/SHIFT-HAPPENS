@@ -11,7 +11,6 @@ public class TaskListView : MonoBehaviour
     {
         public bool HasFloor;
         public BuildingFloor Floor;
-        public string Name;
         public TMP_Text Header;
         public RectTransform LeftDivider;
         public RectTransform RightDivider;
@@ -95,6 +94,7 @@ public class TaskListView : MonoBehaviour
         taskManager = TaskManager.Instance;
         if (taskManager != null) taskManager.OnTaskActivated += AddEntry;
         if (phone != null) phone.OnOpenChanged += HandlePhoneOpenChanged;
+        Translations.Changed += Refresh;
 
         Refresh();
     }
@@ -103,6 +103,7 @@ public class TaskListView : MonoBehaviour
     {
         if (taskManager != null) taskManager.OnTaskActivated -= AddEntry;
         if (phone != null) phone.OnOpenChanged -= HandlePhoneOpenChanged;
+        Translations.Changed -= Refresh;
     }
 
     private void HandleScroll(InputAction.CallbackContext context)
@@ -139,7 +140,7 @@ public class TaskListView : MonoBehaviour
     {
         LocationArea area = LocationArea.At(task.transform.position);
         FloorGroup floor = GetOrCreateFloor(area);
-        RoomGroup room = GetOrCreateRoom(floor, RoomNameFor(area, floor));
+        RoomGroup room = GetOrCreateRoom(floor, RoomNameFor(area));
 
         TaskEntryView entry = Instantiate(entryTemplate, entryTemplate.transform.parent);
         entry.gameObject.SetActive(true);
@@ -188,9 +189,14 @@ public class TaskListView : MonoBehaviour
         return floorCatalog != null ? floorCatalog.GetName(floor) : floor.ToString();
     }
 
-    private static string RoomNameFor(LocationArea area, FloorGroup floor)
+    private string FloorTitle(FloorGroup floor)
     {
-        if (area == null || string.IsNullOrEmpty(area.DisplayName) || area.DisplayName == floor.Name) return null;
+        return floor.HasFloor ? FloorName(floor.Floor) : unknownLocation;
+    }
+
+    private static string RoomNameFor(LocationArea area)
+    {
+        if (area == null || string.IsNullOrEmpty(area.DisplayName) || area.IsFloorArea) return null;
 
         return area.DisplayName;
     }
@@ -207,7 +213,6 @@ public class TaskListView : MonoBehaviour
         {
             HasFloor = hasFloor,
             Floor = floorValue,
-            Name = hasFloor ? FloorName(floorValue) : unknownLocation,
             Header = CreateFloorHeader()
         };
         floor.LeftDivider = CreateDivider(floor.Header.rectTransform, 0f, 0.5f);
@@ -334,7 +339,7 @@ public class TaskListView : MonoBehaviour
         rows.Clear();
         foreach (FloorGroup floor in floors)
         {
-            floor.Header.text = floor.Name;
+            floor.Header.text = FloorTitle(floor);
             PlaceDividers(floor);
             rows.Add(new Row { Rect = floor.Header.rectTransform, Height = floorHeaderHeight, X = headerX, Gap = floorGap });
 

@@ -14,10 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloorCatalog
   entries:
   - floor: 0
-    displayName: Basement
+    displayName:
+      m_TableReference:
+        m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+      m_TableEntryReference:
+        m_KeyId: 2001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - floor: 1
-    displayName: Ground Floor
+    displayName:
+      m_TableReference:
+        m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+      m_TableEntryReference:
+        m_KeyId: 2002
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - floor: 2
-    displayName: First Floor
+    displayName:
+      m_TableReference:
+        m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+      m_TableEntryReference:
+        m_KeyId: 2003
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - floor: 3
-    displayName: Second Floor
+    displayName:
+      m_TableReference:
+        m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+      m_TableEntryReference:
+        m_KeyId: 2004
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []

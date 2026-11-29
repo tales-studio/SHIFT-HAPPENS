@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Locations
   m_TableCollectionNameGuidString: 5dedddd32059f234787fdcd6c77bd74c
-  m_Entries: []
+  m_Entries:
+  - m_Id: 2001
+    m_Key: floor.basement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2002
+    m_Key: floor.ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2003
+    m_Key: floor.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2004
+    m_Key: floor.second
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

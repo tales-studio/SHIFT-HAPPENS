@@ -17,7 +17,23 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 5dedddd32059f234787fdcd6c77bd74c, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 2001
+    m_Localized: Sótano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2002
+    m_Localized: Planta baja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2003
+    m_Localized: Primera planta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2004
+    m_Localized: Segunda planta
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

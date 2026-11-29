@@ -18,6 +18,7 @@ public class LocationHudView : MonoBehaviour
     private void Start()
     {
         if (locationText != null) baseAlpha = locationText.alpha;
+        Translations.Changed += HandleTranslationsChanged;
 
         if (Player.Instance != null) tracker = Player.Instance.Location;
         if (tracker == null)
@@ -33,6 +34,12 @@ public class LocationHudView : MonoBehaviour
     private void OnDestroy()
     {
         if (tracker != null) tracker.LocationChanged -= HandleLocationChanged;
+        Translations.Changed -= HandleTranslationsChanged;
+    }
+
+    private void HandleTranslationsChanged()
+    {
+        Show(tracker != null ? tracker.Current : LocationInfo.None, false);
     }
 
     private void HandleLocationChanged(LocationInfo location)
@@ -75,7 +82,7 @@ public class LocationHudView : MonoBehaviour
         string roomName = location.RoomName;
         string floorLine = Sized($"{floorName}", floorSizePercent);
 
-        if (string.IsNullOrEmpty(roomName) || roomName == floorName) return floorLine;
+        if (string.IsNullOrEmpty(roomName) || location.Area.IsFloorArea) return floorLine;
 
         return floorLine + "\n" + Sized($"- {roomName} -", roomSizePercent);
     }

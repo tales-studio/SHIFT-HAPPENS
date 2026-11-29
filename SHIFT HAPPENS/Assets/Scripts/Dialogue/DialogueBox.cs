@@ -40,6 +40,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private bool IsLastLine => lineIndex >= current.Lines.Length - 1;
 
+    private string CurrentLine => Translations.Get(current.Lines[lineIndex]);
+
     private void Awake()
     {
         box.SetActive(false);
@@ -57,12 +59,14 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
         prompts = InputPrompts.Instance;
         if (prompts != null) prompts.Changed += HandlePromptsChanged;
+        Translations.Changed += HandleTranslationsChanged;
     }
 
     private void OnDisable()
     {
         advanceAction.action.performed -= HandleAdvance;
         if (prompts != null) prompts.Changed -= HandlePromptsChanged;
+        Translations.Changed -= HandleTranslationsChanged;
 
         typeRoutine = null;
         isTyping = false;
@@ -85,7 +89,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         isHolding = false;
         lineIndex = 0;
 
-        speakerText.text = data.speakerName;
+        speakerText.text = Translations.Get(data.speakerName);
         portrait.sprite = data.portrait;
         portrait.enabled = data.portrait != null;
 
@@ -143,7 +147,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private void ShowLine()
     {
-        lineText.text = FormatLine(current.Lines[lineIndex]);
+        lineText.text = FormatLine(CurrentLine);
         promptsChanged = false;
         lineText.maxVisibleCharacters = 0;
         continueIndicator.SetActive(false);
@@ -164,6 +168,14 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
             prompts.TryGetLabel(match.Groups[1].Value, out string label) ? "*" + label + "*" : match.Value);
     }
 
+    private void HandleTranslationsChanged()
+    {
+        if (current == null) return;
+
+        speakerText.text = Translations.Get(current.speakerName);
+        HandlePromptsChanged();
+    }
+
     private void HandlePromptsChanged()
     {
         if (current == null) return;
@@ -174,7 +186,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
             return;
         }
 
-        lineText.text = FormatLine(current.Lines[lineIndex]);
+        lineText.text = FormatLine(CurrentLine);
     }
 
     private string ApplyHighlights(string line)
@@ -218,7 +230,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (promptsChanged)
         {
             promptsChanged = false;
-            lineText.text = FormatLine(current.Lines[lineIndex]);
+            lineText.text = FormatLine(CurrentLine);
         }
 
         if (holdLastLine && IsLastLine)

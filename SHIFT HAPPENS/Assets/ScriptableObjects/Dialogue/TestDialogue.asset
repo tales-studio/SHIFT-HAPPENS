@@ -12,9 +12,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0eac98aa76174f2084bbfe90c37fc256, type: 3}
   m_Name: TestDialogue
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  speakerName: Encarni
+  speakerName:
+    m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3000
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   portrait: {fileID: 0}
   lines:
-  - "So you're the new night caretaker. Ramón, right? I'm Encarni, the manager."
-  - Your job is simple. Keep the building running and help the residents with whatever they need.
-  - Let me show you around before I go.
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3001
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3021
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3003
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  webLines: []

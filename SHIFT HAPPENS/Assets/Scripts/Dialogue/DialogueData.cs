@@ -1,21 +1,24 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(fileName = "NewDialogue", menuName = "Shift Happens/Dialogue Data")]
 public class DialogueData : ScriptableObject
 {
-    public string speakerName;
+    public LocalizedString speakerName;
     public Sprite portrait;
-    [TextArea(2, 5)] public string[] lines = new string[0];
-    [TextArea(2, 5)] public string[] webLines = new string[0];
+    public LocalizedString[] lines = new LocalizedString[0];
+    public LocalizedString[] webLines = new LocalizedString[0];
 
-    public string[] Lines
+    public LocalizedString[] Lines => UsesWebLines ? webLines : lines;
+
+    private bool UsesWebLines => IsWebBuild() && webLines != null && webLines.Length > 0;
+
+    private static bool IsWebBuild()
     {
-        get
-        {
 #if UNITY_WEBGL
-            if (webLines != null && webLines.Length > 0) return webLines;
+        return true;
+#else
+        return false;
 #endif
-            return lines;
-        }
     }
 }

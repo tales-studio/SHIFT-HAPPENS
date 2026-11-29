@@ -17,7 +17,95 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 320201a4b49ea2f41af3ae73da8ef1a5, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 3000
+    m_Localized: "Encarni"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3001
+    m_Localized: "So you're the new night caretaker. Ramón, right? I'm Encarni, the manager."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3002
+    m_Localized: "Your job is simple: *keep the building running* and *help the residents* with whatever they need."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3003
+    m_Localized: "Let me show you around before I go."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3004
+    m_Localized: "This is the *lobby*. Everyone comes and goes through here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005
+    m_Localized: "*Common room* and *kitchen*. Expect spills."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006
+    m_Localized: "*Study room*. During exams they basically live in there."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007
+    m_Localized: "*Basement*: the *laundry room*. The machines are old, so treat them gently."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008
+    m_Localized: "*Bedrooms* upstairs, *bathrooms* on each floor. Both floors are identical."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009
+    m_Localized: "Take this. Residents send their requests straight to your *phone*. Press {Phone}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010
+    m_Localized: "Every request shows up here, with *how long they'll wait*."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011
+    m_Localized: "Close it with {Phone}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012
+    m_Localized: "See the *time* on your *phone*? Around here the night doesn't pass by itself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013
+    m_Localized: "*Every job you finish* brings the *morning* closer. Sit on your hands and you'll be here forever."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014
+    m_Localized: "And don't leave the kids waiting. *Missed jobs* pile up, and so will your nerves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015
+    m_Localized: "Right. Stretch your legs: {Move}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016
+    m_Localized: "Hold {Sneak} to crawl. You're slower, but much quieter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3017
+    m_Localized: "If you need a breather, {Pause} pauses everything."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3018
+    m_Localized: "Last thing: walk up to things and press {Interact} to use them. Sign in on the *computer* and you're on."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3019
+    m_Localized: "Forget something? You can replay all of this from *Options*, any time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020
+    m_Localized: "Good luck, Ramón."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3021
+    m_Localized: "Your job is simple. Keep the building running and help the residents with whatever they need."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

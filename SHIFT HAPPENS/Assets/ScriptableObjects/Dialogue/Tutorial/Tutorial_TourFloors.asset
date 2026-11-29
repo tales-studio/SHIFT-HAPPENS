@@ -12,7 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0eac98aa76174f2084bbfe90c37fc256, type: 3}
   m_Name: Tutorial_TourFloors
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  speakerName: Encarni
+  speakerName:
+    m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3000
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   portrait: {fileID: 8001473604841077134, guid: 85365c847ce778f4da0641f923f0c863, type: 3}
   lines:
-  - "*Bedrooms* upstairs, *bathrooms* on each floor. Both floors are identical."
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3008
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  webLines: []

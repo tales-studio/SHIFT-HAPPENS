@@ -14,7 +14,95 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Dialogue
   m_TableCollectionNameGuidString: 320201a4b49ea2f41af3ae73da8ef1a5
-  m_Entries: []
+  m_Entries:
+  - m_Id: 3000
+    m_Key: dlg.speaker.encarni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3001
+    m_Key: dlg.tutorial.intro.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3002
+    m_Key: dlg.tutorial.intro.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3003
+    m_Key: dlg.tutorial.tour_intro.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3004
+    m_Key: dlg.tutorial.tour_lobby.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005
+    m_Key: dlg.tutorial.tour_common.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006
+    m_Key: dlg.tutorial.tour_study.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007
+    m_Key: dlg.tutorial.tour_basement.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008
+    m_Key: dlg.tutorial.tour_floors.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009
+    m_Key: dlg.tutorial.phone.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010
+    m_Key: dlg.tutorial.task_list.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011
+    m_Key: dlg.tutorial.close_phone.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012
+    m_Key: dlg.tutorial.progress.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013
+    m_Key: dlg.tutorial.progress.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014
+    m_Key: dlg.tutorial.progress.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015
+    m_Key: dlg.tutorial.move.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016
+    m_Key: dlg.tutorial.sneak.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3017
+    m_Key: dlg.tutorial.pause.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3018
+    m_Key: dlg.tutorial.sign_in.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3019
+    m_Key: dlg.tutorial.good_luck.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020
+    m_Key: dlg.tutorial.good_luck.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3021
+    m_Key: dlg.test.02
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

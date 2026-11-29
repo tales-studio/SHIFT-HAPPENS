@@ -17,7 +17,95 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 320201a4b49ea2f41af3ae73da8ef1a5, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 3000
+    m_Localized: "Encarni"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3001
+    m_Localized: "Así que tú eres el nuevo conserje de noche. Ramón, ¿verdad? Soy Encarni, la encargada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3002
+    m_Localized: "Tu trabajo es sencillo: *mantener el edificio en marcha* y *ayudar a los residentes* en lo que necesiten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3003
+    m_Localized: "Deja que te enseñe esto antes de irme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3004
+    m_Localized: "Esto es el *vestíbulo*. Todo el mundo entra y sale por aquí."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005
+    m_Localized: "*Sala común* y *cocina*. Prepárate para los derrames."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006
+    m_Localized: "*Sala de estudio*. En época de exámenes prácticamente viven ahí."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007
+    m_Localized: "*Sótano*: la *lavandería*. Las máquinas son viejas, así que trátalas con cariño."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008
+    m_Localized: "*Habitaciones* arriba y *baños* en cada planta. Las dos plantas son idénticas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009
+    m_Localized: "Toma. Los residentes mandan sus peticiones directamente a tu *móvil*. Pulsa {Phone}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010
+    m_Localized: "Aquí aparece cada petición, con *cuánto tiempo esperarán*."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011
+    m_Localized: "Ciérralo con {Phone}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012
+    m_Localized: "¿Ves la *hora* en tu *móvil*? Aquí la noche no pasa sola."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013
+    m_Localized: "*Cada trabajo que terminas* acerca la *mañana*. Si te quedas de brazos cruzados, estarás aquí para siempre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014
+    m_Localized: "Y no hagas esperar a los chavales. Los *trabajos perdidos* se acumulan, y tus nervios también."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015
+    m_Localized: "Bien. Estira las piernas: {Move}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016
+    m_Localized: "Mantén {Sneak} para moverte con sigilo. Irás más lento, pero mucho más silencioso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3017
+    m_Localized: "Si necesitas un respiro, {Pause} lo pausa todo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3018
+    m_Localized: "Lo último: acércate a las cosas y pulsa {Interact} para usarlas. Ficha en el *ordenador* y empiezas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3019
+    m_Localized: "¿Se te olvida algo? Puedes repetir todo esto desde *Opciones* cuando quieras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020
+    m_Localized: "Buena suerte, Ramón."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3021
+    m_Localized: "Tu trabajo es sencillo. Mantén el edificio en marcha y ayuda a los residentes en lo que necesiten."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

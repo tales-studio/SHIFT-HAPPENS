@@ -12,9 +12,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0eac98aa76174f2084bbfe90c37fc256, type: 3}
   m_Name: Tutorial_Progress
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  speakerName: Encarni
+  speakerName:
+    m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3000
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   portrait: {fileID: 8001473604841077134, guid: 85365c847ce778f4da0641f923f0c863, type: 3}
   lines:
-  - "See the *time* on your *phone*? Around here the night doesn't pass by itself."
-  - "*Every job you finish* brings the *morning* closer. Sit on your hands and you'll be here forever."
-  - "And don't leave the kids waiting. *Missed jobs* pile up, and so will your nerves."
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3012
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3013
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+    m_TableEntryReference:
+      m_KeyId: 3014
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  webLines: []

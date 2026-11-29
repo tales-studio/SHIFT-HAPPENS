@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5630ea8734edc346b131254d5889fd7, type: 3}
   m_Name: TypographyTheme
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   fonts:
   - role: 0
     font: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
   - role: 1
-    font: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+    font: {fileID: 11400000, guid: f09a9f5d221e60e47a37ee2ec692da58, type: 2}

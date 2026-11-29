@@ -6,6 +6,8 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 public static class Translations
 {
+    public const string LanguagePrefsKey = "ShiftHappens.Language";
+
     public static event Action Changed;
 
     public static bool IsReady => LocalizationSettings.InitializationOperation.IsDone;

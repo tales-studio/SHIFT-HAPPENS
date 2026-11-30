@@ -4,6 +4,7 @@ using UnityEngine;
 public class HighlightVFX : MonoBehaviour, IHighlightable
 {
     [SerializeField] private Color _outlineColor = Color.white;
+    [SerializeField] private Color _taskOutlineColor = new Color(0f, 0.6f, 1f, 1f);
     [SerializeField, Range(0f, 64f)] private float _outlineThickness = 8f;
     [SerializeField] private int _outlineSortingOrderOffset = 50;
     [SerializeField] private bool _previewInEditor;
@@ -19,12 +20,15 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private bool _isHighlighted;
     private bool _isInRange;
     private IInteractable _interactable;
+    private bool _isTask;
 
     private bool CanShow => _interactable == null || _interactable.CanInteract;
+    private Color OutlineColor => _isTask ? _taskOutlineColor : _outlineColor;
 
     private void Awake()
     {
         _interactable = GetComponentInParent<IInteractable>(true);
+        _isTask = GetComponentInParent<TaskLogic>(true) != null;
     }
 
     private void OnEnable()
@@ -92,7 +96,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private void SetOutlineProperties(SpriteRenderer target, bool enabled, bool outlineOnly)
     {
         target.GetPropertyBlock(_propertyBlock);
-        _propertyBlock.SetColor(_ColorID, _outlineColor);
+        _propertyBlock.SetColor(_ColorID, OutlineColor);
         _propertyBlock.SetFloat(_ThicknessID, _outlineThickness);
         _propertyBlock.SetFloat(_EnabledID, enabled ? 1f : 0f);
         _propertyBlock.SetFloat(_OnlyID, outlineOnly ? 1f : 0f);

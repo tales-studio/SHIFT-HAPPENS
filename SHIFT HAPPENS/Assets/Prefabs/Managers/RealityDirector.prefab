@@ -76,8 +76,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2a880edb67188c4493747b80654a52a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomRealityPolicy
-  roomChance: 0.3
-  taskChance: 0.3
+  roomChance: 0.05
+  taskChance: 0.05
   maxAnxietyMultiplier: 2
 --- !u!114 &4817305926148302176
 MonoBehaviour:

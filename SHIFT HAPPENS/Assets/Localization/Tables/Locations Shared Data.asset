@@ -103,6 +103,14 @@ MonoBehaviour:
     m_Key: room.womens_bathroom_2f
     m_Metadata:
       m_Items: []
+  - m_Id: 468371337134080
+    m_Key: room.trash_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 469973917777920
+    m_Key: room.boiler_room
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

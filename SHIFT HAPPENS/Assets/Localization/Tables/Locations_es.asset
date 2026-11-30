@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2001
-    m_Localized: Sótano
+    m_Localized: "S\xF3tano"
     m_Metadata:
       m_Items: []
   - m_Id: 2002
@@ -35,7 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2101
-    m_Localized: Sótano
+    m_Localized: "S\xF3tano"
     m_Metadata:
       m_Items: []
   - m_Id: 2102
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2104
-    m_Localized: Sala común
+    m_Localized: "Sala com\xFAn"
     m_Metadata:
       m_Items: []
   - m_Id: 2105
@@ -67,19 +67,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2109
-    m_Localized: Lavandería
+    m_Localized: "Lavander\xEDa"
     m_Metadata:
       m_Items: []
   - m_Id: 2110
-    m_Localized: Vestíbulo
+    m_Localized: "Vest\xEDbulo"
     m_Metadata:
       m_Items: []
   - m_Id: 2111
-    m_Localized: Baño de hombres P1
+    m_Localized: "Ba\xF1o de hombres P1"
     m_Metadata:
       m_Items: []
   - m_Id: 2112
-    m_Localized: Baño de hombres P2
+    m_Localized: "Ba\xF1o de hombres P2"
     m_Metadata:
       m_Items: []
   - m_Id: 2113
@@ -87,11 +87,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2114
-    m_Localized: Baño del personal
+    m_Localized: "Ba\xF1o del personal"
     m_Metadata:
       m_Items: []
   - m_Id: 2115
-    m_Localized: Almacén
+    m_Localized: "Almac\xE9n"
     m_Metadata:
       m_Items: []
   - m_Id: 2116
@@ -99,11 +99,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2117
-    m_Localized: Baño de mujeres P1
+    m_Localized: "Ba\xF1o de mujeres P1"
     m_Metadata:
       m_Items: []
   - m_Id: 2118
-    m_Localized: Baño de mujeres P2
+    m_Localized: "Ba\xF1o de mujeres P2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 468371337134080
+    m_Localized: Cuarto de basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 469973917777920
+    m_Localized: Sala de calderas
     m_Metadata:
       m_Items: []
   references:

@@ -9356,6 +9356,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87c740bacad3cab40bbbaf9c37416141, type: 3}
+--- !u!1 &202872701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 202872702}
+  - component: {fileID: 202872703}
+  m_Layer: 0
+  m_Name: Location_TrashRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &202872702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202872701}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 44.300003, y: -31.900002, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 504229402}
+  m_Father: {fileID: 900100011}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &202872703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202872701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationArea
+  areaName: Trash Room
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 468371337134080
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  floor: 0
+  size: {x: 57, y: 24}
+  shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &204214855
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35545,6 +35606,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8476960326666366371, guid: 29cab08a1ccbd1343a4189219b8983d4, type: 3}
   m_PrefabInstance: {fileID: 699149605}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &504229401
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 504229402}
+  - component: {fileID: 504229403}
+  m_Layer: 0
+  m_Name: Shade Shape
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &504229402
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504229401}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.47499847, y: 0.05000305, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 202872702}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &504229403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504229401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79ad8c179e5264d4a8424e0031a770df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomShadeShape
+  size: {x: 54.65, y: 22.200005}
 --- !u!1001 &506096880
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55511,7 +55617,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1737408824}
   - {fileID: 900100125}
+  - {fileID: 202872702}
   m_Father: {fileID: 900100002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &900100012
@@ -63173,6 +63281,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8700292535844025740, guid: 4bd970460a456a7408815e9ad5fa5276, type: 3}
   m_PrefabInstance: {fileID: 187542916}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1031060298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1031060299}
+  - component: {fileID: 1031060300}
+  m_Layer: 0
+  m_Name: Shade Shape
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1031060299
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031060298}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.024993896, y: 3.5750008, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1737408824}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1031060300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031060298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79ad8c179e5264d4a8424e0031a770df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomShadeShape
+  size: {x: 22.65001, y: 15.150002}
 --- !u!1001 &1031078101
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -159821,6 +159974,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0df8c215817c9a84eae03323b77967bf, type: 3}
+--- !u!1 &1737408823
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1737408824}
+  - component: {fileID: 1737408825}
+  m_Layer: 0
+  m_Name: Location_BoilerRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1737408824
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737408823}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -60.199997, y: 48.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1031060299}
+  m_Father: {fileID: 900100011}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1737408825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737408823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationArea
+  areaName: Boiler Room
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 469973917777920
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  floor: 0
+  size: {x: 26, y: 26}
+  shadeWithHallway: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &1738654800 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6550857399260555657, guid: 380a3775d8b913a4d8bab38ae2e83cd0, type: 3}
@@ -164327,7 +164541,7 @@ Transform:
   m_GameObject: {fileID: 1840275406}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.55, y: 10.51, z: 0}
+  m_LocalPosition: {x: 1, y: 10.525, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -164345,7 +164559,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79ad8c179e5264d4a8424e0031a770df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomShadeShape
-  size: {x: 33.4, y: 24}
+  size: {x: 31.399998, y: 22.150002}
 --- !u!1 &1840275409
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,7 +5,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
 {
     [SerializeField] private Color _outlineColor = Color.white;
     [SerializeField] private Color _taskOutlineColor = new Color(0f, 0.6f, 1f, 1f);
-    [SerializeField, Range(0f, 64f)] private float _outlineThickness = 8f;
+    [SerializeField, Range(0f, 64f)] private float _outlineThickness = 4f;
     [SerializeField] private int _outlineSortingOrderOffset = 50;
     [SerializeField] private bool _previewInEditor;
 
@@ -13,9 +13,13 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private static readonly int _ThicknessID = Shader.PropertyToID("_OutlineThickness");
     private static readonly int _EnabledID = Shader.PropertyToID("_OutlineEnabled");
     private static readonly int _OnlyID = Shader.PropertyToID("_OutlineOnly");
+    private static readonly int _UVRectID = Shader.PropertyToID("_SpriteUVRect");
+    private static readonly int _BoundsID = Shader.PropertyToID("_SpriteBounds");
 
     private SpriteRenderer _spriteRenderer;
     private SpriteRenderer _outlineRenderer;
+    private Material _outlineMaterial;
+    private Sprite _outlineSprite;
     private MaterialPropertyBlock _propertyBlock;
     private bool _isHighlighted;
     private bool _isInRange;
@@ -46,6 +50,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private void OnDestroy()
     {
         if (_outlineRenderer != null) Destroy(_outlineRenderer.gameObject);
+        if (_outlineMaterial != null) Destroy(_outlineMaterial);
     }
 
     public void SetHighlighted(bool highlighted)
@@ -72,43 +77,78 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private void Apply()
     {
         if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
-        if (_propertyBlock == null) _propertyBlock = new MaterialPropertyBlock();
 
-        if (Application.isPlaying)
-        {
-            SetOutlineProperties(_spriteRenderer, false, false);
-
-            if (_isHighlighted && _outlineRenderer == null) CreateOutlineRenderer();
-            if (_outlineRenderer == null) return;
-
-            _outlineRenderer.enabled = _isHighlighted;
-            if (!_isHighlighted) return;
-
-            SyncOutlineRenderer();
-            SetOutlineProperties(_outlineRenderer, true, true);
-        }
-        else
-        {
-            SetOutlineProperties(_spriteRenderer, _previewInEditor, false);
-        }
+        if (Application.isPlaying) ApplyInPlayMode();
+        else ApplyEditorPreview();
     }
 
-    private void SetOutlineProperties(SpriteRenderer target, bool enabled, bool outlineOnly)
+    private void ApplyInPlayMode()
     {
-        target.GetPropertyBlock(_propertyBlock);
+        _spriteRenderer.SetPropertyBlock(null);
+
+        if (_isHighlighted && _outlineRenderer == null) CreateOutlineRenderer();
+        if (_outlineRenderer == null) return;
+
+        _outlineRenderer.enabled = _isHighlighted;
+        if (!_isHighlighted) return;
+
+        SyncOutlineRenderer();
+        UpdateOutlineMaterial();
+    }
+
+    private void ApplyEditorPreview()
+    {
+        if (_propertyBlock == null) _propertyBlock = new MaterialPropertyBlock();
+
+        _spriteRenderer.GetPropertyBlock(_propertyBlock);
         _propertyBlock.SetColor(_ColorID, OutlineColor);
         _propertyBlock.SetFloat(_ThicknessID, _outlineThickness);
-        _propertyBlock.SetFloat(_EnabledID, enabled ? 1f : 0f);
-        _propertyBlock.SetFloat(_OnlyID, outlineOnly ? 1f : 0f);
-        target.SetPropertyBlock(_propertyBlock);
+        _propertyBlock.SetFloat(_EnabledID, _previewInEditor ? 1f : 0f);
+        _propertyBlock.SetFloat(_OnlyID, 0f);
+        _propertyBlock.SetVector(_UVRectID, UVRectOf(_spriteRenderer.sprite));
+        _propertyBlock.SetVector(_BoundsID, BoundsOf(_spriteRenderer.sprite));
+        _spriteRenderer.SetPropertyBlock(_propertyBlock);
+    }
+
+    private void UpdateOutlineMaterial()
+    {
+        _outlineMaterial.SetColor(_ColorID, OutlineColor);
+        _outlineMaterial.SetFloat(_ThicknessID, _outlineThickness);
+        _outlineMaterial.SetFloat(_EnabledID, 1f);
+        _outlineMaterial.SetFloat(_OnlyID, 1f);
+        _outlineMaterial.SetVector(_UVRectID, UVRectOf(_outlineRenderer.sprite));
+        _outlineMaterial.SetVector(_BoundsID, BoundsOf(_outlineRenderer.sprite));
+    }
+
+    private static Vector4 UVRectOf(Sprite sprite)
+    {
+        if (sprite == null) return new Vector4(0f, 0f, 1f, 1f);
+
+        Vector2 min = Vector2.positiveInfinity;
+        Vector2 max = Vector2.negativeInfinity;
+        foreach (Vector2 uv in sprite.uv)
+        {
+            min = Vector2.Min(min, uv);
+            max = Vector2.Max(max, uv);
+        }
+        return new Vector4(min.x, min.y, max.x, max.y);
+    }
+
+    private static Vector4 BoundsOf(Sprite sprite)
+    {
+        if (sprite == null) return Vector4.zero;
+
+        Bounds bounds = sprite.bounds;
+        return new Vector4(bounds.center.x, bounds.center.y, bounds.extents.x, bounds.extents.y);
     }
 
     private void CreateOutlineRenderer()
     {
         GameObject outline = new GameObject($"{name}_Outline");
         outline.transform.SetParent(transform, false);
+        _outlineMaterial = new Material(_spriteRenderer.sharedMaterial) { name = $"{name}_OutlineMaterial" };
         _outlineRenderer = outline.AddComponent<SpriteRenderer>();
-        _outlineRenderer.sharedMaterial = _spriteRenderer.sharedMaterial;
+        _outlineRenderer.sharedMaterial = _outlineMaterial;
         _outlineRenderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
     }
 
@@ -121,6 +161,11 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
         _outlineRenderer.size = _spriteRenderer.size;
         _outlineRenderer.sortingLayerID = _spriteRenderer.sortingLayerID;
         _outlineRenderer.sortingOrder = _spriteRenderer.sortingOrder + _outlineSortingOrderOffset;
+
+        if (_outlineSprite == _outlineRenderer.sprite) return;
+
+        _outlineSprite = _outlineRenderer.sprite;
+        UpdateOutlineMaterial();
     }
 
     private void OnValidate()

@@ -7,6 +7,8 @@ Shader "Custom/SpriteOutline"
         _OutlineThickness ("Outline Thickness (Screen Pixels)", Range(0, 64)) = 8
         [Toggle] _OutlineEnabled ("Outline Enabled", Float) = 0
         [Toggle] _OutlineOnly ("Outline Only", Float) = 0
+        [HideInInspector] _SpriteUVRect ("Sprite UV Rect", Vector) = (0, 0, 1, 1)
+        [HideInInspector] _SpriteBounds ("Sprite Bounds", Vector) = (0, 0, 0, 0)
     }
 
     SubShader
@@ -55,6 +57,8 @@ Shader "Custom/SpriteOutline"
                 float _OutlineThickness;
                 float _OutlineEnabled;
                 float _OutlineOnly;
+                float4 _SpriteUVRect;
+                float4 _SpriteBounds;
             CBUFFER_END
 
             #define DIRECTION_COUNT 16
@@ -68,18 +72,55 @@ Shader "Custom/SpriteOutline"
                 float2( 0.0000, -1.0000), float2( 0.3827, -0.9239), float2( 0.7071, -0.7071), float2( 0.9239, -0.3827)
             };
 
+            float WorldUnitsPerPixel(float3 positionWS)
+            {
+                float w = TransformWorldToHClip(positionWS).w;
+                return 2.0 * w / (_ScreenParams.y * abs(UNITY_MATRIX_P._m11));
+            }
+
+            float2 ObjectScale()
+            {
+                return float2(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21));
+            }
+
+            bool HasSpriteBounds()
+            {
+                return _SpriteBounds.z > 0 && _SpriteBounds.w > 0;
+            }
+
+            half SampleAlpha(float2 uv)
+            {
+                float2 inside = step(_SpriteUVRect.xy, uv) * step(uv, _SpriteUVRect.zw);
+                return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0).a * inside.x * inside.y;
+            }
+
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
-                output.uv = TRANSFORM_TEX(input.uv, _MainTex);
+                float3 positionOS = input.positionOS.xyz;
+                float2 uv = TRANSFORM_TEX(input.uv, _MainTex);
+
+                if (_OutlineEnabled > 0.5 && HasSpriteBounds())
+                {
+                    float3 positionWS = TransformObjectToWorld(positionOS);
+                    float2 paddingOS = (_OutlineThickness + 2.0) * WorldUnitsPerPixel(positionWS) / max(ObjectScale(), 0.0001);
+                    float2 direction = sign(positionOS.xy - _SpriteBounds.xy);
+                    float2 uvPerUnit = (_SpriteUVRect.zw - _SpriteUVRect.xy) / (2.0 * _SpriteBounds.zw);
+
+                    positionOS.xy += direction * paddingOS;
+                    uv += direction * paddingOS * uvPerUnit;
+                }
+
+                output.positionCS = TransformObjectToHClip(positionOS);
+                output.uv = uv;
                 output.color = input.color;
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
-                half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
+                float2 inside = step(_SpriteUVRect.xy, input.uv) * step(input.uv, _SpriteUVRect.zw);
+                half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color * inside.x * inside.y;
 
                 half neighbourAlpha = 0;
 
@@ -97,8 +138,7 @@ Shader "Custom/SpriteOutline"
                         [unroll]
                         for (int i = 0; i < DIRECTION_COUNT; i++)
                         {
-                            neighbourAlpha = max(neighbourAlpha,
-                                SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, input.uv + Directions[i] * ringOffset, 0).a);
+                            neighbourAlpha = max(neighbourAlpha, SampleAlpha(input.uv + Directions[i] * ringOffset));
                         }
                     }
                 }

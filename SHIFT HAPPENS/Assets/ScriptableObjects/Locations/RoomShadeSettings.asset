@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RoomShadeSettings
   m_EditorClassIdentifier: Assembly-CSharp::RoomShadeSettings
   color: {r: 0, g: 0, b: 0, a: 1}
-  strength: 0.6
+  strength: 0.8
   fadeDuration: 0.3
   sortingLayerName: Default
   sortingOrder: 1000

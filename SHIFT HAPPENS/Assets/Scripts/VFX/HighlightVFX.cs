@@ -17,10 +17,21 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private SpriteRenderer _outlineRenderer;
     private MaterialPropertyBlock _propertyBlock;
     private bool _isHighlighted;
+    private bool _isInRange;
+    private IInteractable _interactable;
+
+    private bool CanShow => _interactable == null || _interactable.CanInteract;
+
+    private void Awake()
+    {
+        _interactable = GetComponentInParent<IInteractable>(true);
+    }
 
     private void OnEnable()
     {
-        SetHighlighted(false);
+        _isInRange = false;
+        _isHighlighted = false;
+        Apply();
     }
 
     private void OnDisable()
@@ -35,13 +46,23 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
 
     public void SetHighlighted(bool highlighted)
     {
-        _isHighlighted = highlighted;
-        Apply();
+        _isInRange = highlighted;
+        Refresh();
     }
 
     private void LateUpdate()
     {
+        Refresh();
         if (_isHighlighted && _outlineRenderer != null) SyncOutlineRenderer();
+    }
+
+    private void Refresh()
+    {
+        bool show = _isInRange && CanShow;
+        if (show == _isHighlighted) return;
+
+        _isHighlighted = show;
+        Apply();
     }
 
     private void Apply()

@@ -97,7 +97,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!195 &3606074796668266889
 NavMeshAgent:
   m_ObjectHideFlags: 0

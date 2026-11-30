@@ -51762,8 +51762,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3689357774329225774, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
       propertyPath: m_Name
-      value: Computer_Task
+      value: SignIn_Task
       objectReference: {fileID: 0}
+    - target: {fileID: 2899961375616802000, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
+      propertyPath: task
+      value:
+      objectReference: {fileID: 11400000, guid: d1090c768c364b468f84d56225bf8b26, type: 2}
+    - target: {fileID: 8136420735846354773, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
+      propertyPath: alternateSprite
+      value:
+      objectReference: {fileID: 21300000, guid: 79906323459e77c40ae95cd44e29f1e2, type: 3}
     - target: {fileID: 6028520351716231180, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
       propertyPath: m_SortingOrder
       value: 1
@@ -175387,6 +175395,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 609121452}
     m_Modifications:
+    - target: {fileID: 5915198678364557637, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: task
+      value: 
+      objectReference: {fileID: 2899961375274216908}
     - target: {fileID: 296625135250687493, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
       propertyPath: m_overflowMode
       value: 3
@@ -176411,3 +176423,14 @@ SceneRoots:
   - {fileID: 900100067}
   - {fileID: 1844986896}
   - {fileID: 1589989771}
+--- !u!114 &2899961375274216908 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2899961375616802000, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
+  m_PrefabInstance: {fileID: 879538460}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3eb400a2fb81f74fabb9d17d47e23cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskLogic

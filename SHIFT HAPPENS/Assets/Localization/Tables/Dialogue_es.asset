@@ -55,15 +55,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3009
-    m_Localized: "Toma. Los residentes mandan sus peticiones directamente a tu *móvil*. Pulsa {Phone}."
+    m_Localized: "Los residentes mandan sus peticiones directamente a tu *móvil*. ¿Lo oyes? Ya tienes una. Pulsa {Phone}."
     m_Metadata:
       m_Items: []
   - m_Id: 3010
-    m_Localized: "Aquí aparece cada petición, con *cuánto tiempo esperarán*."
+    m_Localized: "Aquí aparece cada petición, con *cuánto tiempo esperarán*. La primera es mía: *ficha* en el *ordenador de la oficina*."
     m_Metadata:
       m_Items: []
   - m_Id: 3011
-    m_Localized: "Ciérralo con {Phone}."
+    m_Localized: "Ya has fichado. Puedes cerrar el *móvil* cuando quieras con {Phone}."
     m_Metadata:
       m_Items: []
   - m_Id: 3012
@@ -91,11 +91,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3018
-    m_Localized: "Lo último: acércate a las cosas y pulsa {Interact} para usarlas. Ficha en el *ordenador* para empezar el turno."
+    m_Localized: "Acércate a las cosas y pulsa {Interact} para usarlas. Venga, ficha en el *ordenador*."
     m_Metadata:
       m_Items: []
   - m_Id: 3019
-    m_Localized: "¿Se te olvida algo? Puedes repetir todo esto desde *Opciones* cuando quieras."
+    m_Localized: "¿Se te olvida algo? Puedes repetir todo esto desde *Opciones*."
     m_Metadata:
       m_Items: []
   - m_Id: 3020

@@ -95,17 +95,20 @@ public class GameManager : MonoBehaviour
         if (TaskManager.Instance != null) TaskManager.Instance.ClearTasks();
         clock.ResetClock();
         SetPhase(GamePhase.Tutorial);
+        clock.StartClock();
     }
 
     public void StartShift()
     {
         if (!CanChangeTo(GamePhase.Normal)) return;
 
+        bool clockAlreadyStarted = CurrentPhase == GamePhase.Tutorial;
+
         Time.timeScale = 1f;
         if (TaskManager.Instance != null) TaskManager.Instance.ClearTasks();
-        clock.ResetClock();
+        if (!clockAlreadyStarted) clock.ResetClock();
         SetPhase(GamePhase.Normal);
-        clock.StartClock();
+        if (!clockAlreadyStarted) clock.StartClock();
     }
 
     private void HandleHourChanged(int hour)

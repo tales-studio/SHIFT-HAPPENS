@@ -22,7 +22,16 @@ public class TaskTimeReward : MonoBehaviour
     private void HandleTaskCompleted(TaskLogic task)
     {
         if (!enabled || clock == null || task == null || task.Data == null) return;
+        if (!CountsTaskTime()) return;
 
         clock.AdvanceTime(task.Data.minutesGainedOnComplete);
+    }
+
+    private static bool CountsTaskTime()
+    {
+        GameManager gameManager = GameManager.Instance;
+        if (gameManager == null) return true;
+
+        return gameManager.IsShiftRunning || gameManager.CurrentPhase == GamePhase.Tutorial;
     }
 }

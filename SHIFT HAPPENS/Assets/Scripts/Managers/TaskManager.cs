@@ -107,6 +107,14 @@ public class TaskManager : MonoBehaviour
         return true;
     }
 
+    public bool ForceActivate(TaskLogic task)
+    {
+        if (task == null || task.Data == null || task.isActive) return false;
+
+        ActivateTask(task);
+        return true;
+    }
+
     private void TrySpawnRandomTask()
     {
         int activeCount = 0;

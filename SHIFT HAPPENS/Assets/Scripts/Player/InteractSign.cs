@@ -16,6 +16,8 @@ public class InteractSign : MonoBehaviour
 
     private TextMeshPro sign;
     private Transform background;
+    private Texture2D backgroundTexture;
+    private Sprite backgroundSprite;
     private PlayerInputReader input;
     private InputPrompts prompts;
 
@@ -41,6 +43,8 @@ public class InteractSign : MonoBehaviour
     private void OnDestroy()
     {
         if (sign != null) Destroy(sign.gameObject);
+        if (backgroundSprite != null) Destroy(backgroundSprite);
+        if (backgroundTexture != null) Destroy(backgroundTexture);
     }
 
     public void Show(Vector3 anchor)
@@ -77,16 +81,16 @@ public class InteractSign : MonoBehaviour
 
     private void CreateBackground()
     {
-        Texture2D texture = new Texture2D(1, 1);
-        texture.SetPixel(0, 0, Color.white);
-        texture.Apply();
-        Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+        backgroundTexture = new Texture2D(1, 1);
+        backgroundTexture.SetPixel(0, 0, Color.white);
+        backgroundTexture.Apply();
+        backgroundSprite = Sprite.Create(backgroundTexture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
 
         GameObject backgroundObject = new GameObject("Background");
         backgroundObject.transform.SetParent(sign.transform, false);
 
         SpriteRenderer backgroundRenderer = backgroundObject.AddComponent<SpriteRenderer>();
-        backgroundRenderer.sprite = sprite;
+        backgroundRenderer.sprite = backgroundSprite;
         backgroundRenderer.color = new Color(backgroundColor.r, backgroundColor.g, backgroundColor.b, Mathf.Min(backgroundColor.a, 0.9f));
         backgroundRenderer.sortingOrder = sortingOrder - 1;
 

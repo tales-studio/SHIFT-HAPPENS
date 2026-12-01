@@ -25,6 +25,13 @@ public class InputContextService : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            enabled = false;
+            Destroy(this);
+            return;
+        }
+
         Instance = this;
     }
 
@@ -52,6 +59,8 @@ public class InputContextService : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Instance != this) return;
+
         if (cutscenePlayer != null)
         {
             cutscenePlayer.Started -= HandleCutsceneStarted;
@@ -60,7 +69,7 @@ public class InputContextService : MonoBehaviour
 
         BindGameManager(null);
         UnblockMenus();
-        if (Instance == this) Instance = null;
+        Instance = null;
     }
 
     public void Refresh()

@@ -106,7 +106,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         if (!teleporter.IsTeleporting || policy == null || IsLocked) return;
 
-        Player.Instance.Location.Refresh();
+        Player.Instance.LocationTracker.Refresh();
         UpdatePlayerFloor();
         RerollFloor(playerFloor);
     }
@@ -165,7 +165,7 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private void UpdatePlayerFloor()
     {
-        LocationInfo location = Player.Instance != null ? Player.Instance.Location.Current : LocationInfo.None;
+        LocationInfo location = Player.Instance != null ? Player.Instance.LocationTracker.Current : LocationInfo.None;
         if (location.HasArea) playerFloor = location.Floor;
     }
 
@@ -194,7 +194,7 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private RealityRoom PlayerRoom()
     {
-        LocationArea area = Player.Instance != null ? Player.Instance.Location.Current.Area : null;
+        LocationArea area = Player.Instance != null ? Player.Instance.LocationTracker.Current.Area : null;
         return area != null && rooms.TryGetValue(area, out RealityRoom room) ? room : null;
     }
 

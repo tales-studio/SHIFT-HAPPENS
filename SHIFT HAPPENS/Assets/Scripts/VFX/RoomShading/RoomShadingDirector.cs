@@ -51,7 +51,7 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
         shades = new RoomShadeBuilder(transform, settings).BuildAll();
         uniqueShades = new HashSet<IRoomShade>(shades.Values);
 
-        tracker = Player.Instance != null ? Player.Instance.Location : null;
+        tracker = Player.Instance != null ? Player.Instance.LocationTracker : null;
         teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
 
         if (tracker != null) tracker.LocationChanged += HandleLocationChanged;

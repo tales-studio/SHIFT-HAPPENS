@@ -20,7 +20,7 @@ public class LocationHudView : MonoBehaviour
         if (locationText != null) baseAlpha = locationText.alpha;
         Translations.Changed += HandleTranslationsChanged;
 
-        if (Player.Instance != null) tracker = Player.Instance.Location;
+        if (Player.Instance != null) tracker = Player.Instance.LocationTracker;
         if (tracker == null)
         {
             Show(LocationInfo.None, false);

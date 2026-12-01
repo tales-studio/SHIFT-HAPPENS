@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RoomShadeShape : MonoBehaviour
+public class RoomShape : MonoBehaviour
 {
     [SerializeField] private Vector2 size = new Vector2(10f, 10f);
 

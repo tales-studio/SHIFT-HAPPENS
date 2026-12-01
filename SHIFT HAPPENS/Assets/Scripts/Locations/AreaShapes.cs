@@ -7,7 +7,7 @@ public static class AreaShapes
     {
         List<Rect> rects = new List<Rect>();
 
-        foreach (RoomShadeShape shape in area.GetComponentsInChildren<RoomShadeShape>())
+        foreach (RoomShape shape in area.GetComponentsInChildren<RoomShape>())
         {
             if (shape.GetComponentInParent<LocationArea>() == area) rects.Add(shape.Bounds);
         }

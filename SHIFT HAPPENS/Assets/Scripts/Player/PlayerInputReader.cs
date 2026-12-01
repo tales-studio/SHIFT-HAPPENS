@@ -21,30 +21,33 @@ public class PlayerInputReader : MonoBehaviour
 
     public event Action Interacted;
 
-    public Vector2 Move { get { ResolveActions(); return move.ReadValue<Vector2>(); } }
-    public bool IsSneakHeld { get { ResolveActions(); return sneak.IsPressed(); } }
-    public Vector2 AimScreenPosition { get { ResolveActions(); return aim.ReadValue<Vector2>(); } }
-    public Vector2 AimStick { get { ResolveActions(); return aimStick.ReadValue<Vector2>(); } }
-    public bool IsAimActive { get { ResolveActions(); return aim.enabled; } }
-    public InputAction InteractAction { get { ResolveActions(); return interact; } }
-
-    public bool UsingGamepad
-    {
-        get
-        {
-            ResolveActions();
-            if (playerInput == null) return false;
-
-            foreach (InputDevice device in playerInput.devices)
-                if (device is Gamepad) return true;
-
-            return false;
-        }
-    }
+    public Vector2 Move => Resolved().move.ReadValue<Vector2>();
+    public bool IsSneakHeld => Resolved().sneak.IsPressed();
+    public Vector2 AimScreenPosition => Resolved().aim.ReadValue<Vector2>();
+    public Vector2 AimStick => Resolved().aimStick.ReadValue<Vector2>();
+    public bool IsAimActive => Resolved().aim.enabled;
+    public InputAction InteractAction => Resolved().interact;
+    public bool UsingGamepad => Resolved().HasGamepad();
 
     private void Awake()
     {
         ResolveActions();
+    }
+
+    private PlayerInputReader Resolved()
+    {
+        ResolveActions();
+        return this;
+    }
+
+    private bool HasGamepad()
+    {
+        if (playerInput == null) return false;
+
+        foreach (InputDevice device in playerInput.devices)
+            if (device is Gamepad) return true;
+
+        return false;
     }
 
     private void ResolveActions()

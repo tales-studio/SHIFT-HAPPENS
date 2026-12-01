@@ -12,7 +12,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     private readonly HashSet<RealityRoom> lockedRooms = new HashSet<RealityRoom>();
     private readonly LockSet locks = new LockSet();
 
-    private Dictionary<LocationArea, RealityRoom> rooms = new Dictionary<LocationArea, RealityRoom>();
+    private ZoneLayout<RealityRoom> rooms;
     private HashSet<RealityRoom> uniqueRooms = new HashSet<RealityRoom>();
     private IRealityObserver observer;
     private IRealityPolicy policy;
@@ -51,7 +51,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     private void Start()
     {
         rooms = new RealityRoomBuilder().BuildAll();
-        uniqueRooms = new HashSet<RealityRoom>(rooms.Values);
+        uniqueRooms = new HashSet<RealityRoom>(rooms.Units);
 
         foreach (IRealityView view in RealityViews.All)
         {
@@ -106,7 +106,6 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         if (!teleporter.IsTeleporting || policy == null || IsLocked) return;
 
-        Player.Instance.LocationTracker.Refresh();
         UpdatePlayerFloor();
         RerollFloor(playerFloor);
     }
@@ -165,15 +164,11 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private void UpdatePlayerFloor()
     {
-        LocationInfo location = Player.Instance != null ? Player.Instance.LocationTracker.Current : LocationInfo.None;
-        if (location.HasArea) playerFloor = location.Floor;
+        Floor floor = Player.Instance != null ? Player.Instance.Location.Floor : null;
+        if (floor != null) playerFloor = floor.Value;
     }
 
-    public RealityRoom RoomAt(Vector2 point)
-    {
-        LocationArea area = LocationArea.At(point);
-        return area != null && rooms.TryGetValue(area, out RealityRoom room) ? room : null;
-    }
+    public RealityRoom RoomAt(Vector2 point) => rooms?.At(point);
 
     private void Assign(IRealityView view)
     {
@@ -194,8 +189,8 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private RealityRoom PlayerRoom()
     {
-        LocationArea area = Player.Instance != null ? Player.Instance.LocationTracker.Current.Area : null;
-        return area != null && rooms.TryGetValue(area, out RealityRoom room) ? room : null;
+        PlayerLocation location = Player.Instance != null ? Player.Instance.Location : null;
+        return location != null ? rooms?.For(location.Floor, location.Room) : null;
     }
 
     [ContextMenu("Make Player Room Squizo")]

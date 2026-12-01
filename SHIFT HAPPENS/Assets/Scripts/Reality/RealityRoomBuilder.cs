@@ -1,33 +1,12 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class RealityRoomBuilder
 {
-    public Dictionary<LocationArea, RealityRoom> BuildAll()
+    public ZoneLayout<RealityRoom> BuildAll() => new ZoneLayout<RealityRoom>(Build);
+
+    private static RealityRoom Build(string name, Floor floor, List<Rect> shapes)
     {
-        Dictionary<LocationArea, RealityRoom> rooms = new Dictionary<LocationArea, RealityRoom>();
-        Dictionary<BuildingFloor, RealityRoom> hallways = new Dictionary<BuildingFloor, RealityRoom>();
-
-        foreach (LocationArea area in LocationArea.All)
-        {
-            if (area.IsFloorArea)
-            {
-                RealityRoom hallway = new RealityRoom(area.AreaName, area.Floor, AreaShapes.HallwayOf(area));
-                hallways[area.Floor] = hallway;
-                rooms[area] = hallway;
-            }
-        }
-
-        foreach (LocationArea area in LocationArea.All)
-        {
-            if (!area.IsFloorArea)
-            {
-                if (area.ShadeWithHallway && hallways.TryGetValue(area.Floor, out RealityRoom hallway))
-                    rooms[area] = hallway;
-                else
-                    rooms[area] = new RealityRoom(area.AreaName, area.Floor, AreaShapes.Of(area));
-            }
-        }
-
-        return rooms;
+        return new RealityRoom(name, floor != null ? floor.Value : default, shapes);
     }
 }

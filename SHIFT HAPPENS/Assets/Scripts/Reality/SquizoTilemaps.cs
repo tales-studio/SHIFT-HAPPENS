@@ -28,13 +28,13 @@ public class SquizoTilemaps : MonoBehaviour
 
     private void AddViews(Tilemap tilemap)
     {
-        Dictionary<LocationArea, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<LocationArea, Dictionary<Vector3Int, Tile>>();
-        HashSet<LocationArea> roomsWithSquizo = new HashSet<LocationArea>();
+        Dictionary<Component, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<Component, Dictionary<Vector3Int, Tile>>();
+        HashSet<Component> roomsWithSquizo = new HashSet<Component>();
 
         foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
         {
             Tile tile = tilemap.GetTile<Tile>(cell);
-            LocationArea area = LocationArea.At(tilemap.GetCellCenterWorld(cell));
+            Component area = PlaceAt(tilemap.GetCellCenterWorld(cell));
             if (tile == null || area == null) continue;
 
             Tile squizo = SquizoTileFor(tile);
@@ -48,12 +48,18 @@ public class SquizoTilemaps : MonoBehaviour
 
         Tilemap overlay = CreateOverlay(tilemap);
 
-        foreach (LocationArea area in roomsWithSquizo)
+        foreach (Component area in roomsWithSquizo)
         {
             TilemapRoomView view = new TilemapRoomView(tilemap, overlay, rooms[area]);
             views.Add(view);
             RealityViews.Register(view);
         }
+    }
+
+    private static Component PlaceAt(Vector2 point)
+    {
+        Zone zone = Locations.ZoneAt(point);
+        return zone != null ? zone : Locations.FloorAt(point);
     }
 
     private Tile SquizoTileFor(Tile tile)

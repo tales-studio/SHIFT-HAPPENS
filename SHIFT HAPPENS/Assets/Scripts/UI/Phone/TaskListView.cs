@@ -10,8 +10,7 @@ public class TaskListView : MonoBehaviour
 {
     private class FloorGroup
     {
-        public bool HasFloor;
-        public BuildingFloor Floor;
+        public Floor Floor;
         public TMP_Text Header;
         public RectTransform LeftDivider;
         public RectTransform RightDivider;
@@ -20,7 +19,7 @@ public class TaskListView : MonoBehaviour
 
     private class RoomGroup
     {
-        public LocationArea Area;
+        public Zone Room;
         public TMP_Text Header;
         public RectTransform Badge;
         public TMP_Text BadgeCount;
@@ -39,7 +38,6 @@ public class TaskListView : MonoBehaviour
     [SerializeField] private TMP_Text headerTemplate;
     [SerializeField] private TaskEntryView entryTemplate;
     [SerializeField] private GameObject emptyMessage;
-    [SerializeField] private FloorCatalog floorCatalog;
     [SerializeField] private LocalizedString unknownLocation;
     [SerializeField] private Sprite countBadgeSprite;
     [SerializeField] private Color countBadgeColor = new Color(1f, 1f, 1f);
@@ -139,9 +137,10 @@ public class TaskListView : MonoBehaviour
 
     private void AddEntry(TaskLogic task)
     {
-        LocationArea area = LocationArea.At(task.transform.position);
-        FloorGroup floor = GetOrCreateFloor(area);
-        RoomGroup room = GetOrCreateRoom(floor, RoomAreaFor(area));
+        Vector2 position = task.transform.position;
+        Zone zone = Locations.ZoneAt(position);
+        FloorGroup floor = GetOrCreateFloor(zone != null ? zone.Floor : Locations.FloorAt(position));
+        RoomGroup room = GetOrCreateRoom(floor, zone);
 
         TaskEntryView entry = Instantiate(entryTemplate, entryTemplate.transform.parent);
         entry.gameObject.SetActive(true);
@@ -185,55 +184,45 @@ public class TaskListView : MonoBehaviour
         return gameManager.Clock.TimeString;
     }
 
-    private string FloorName(BuildingFloor floor)
-    {
-        return floorCatalog != null ? floorCatalog.GetName(floor) : floor.ToString();
-    }
-
     private string FloorTitle(FloorGroup floor)
     {
-        return floor.HasFloor ? FloorName(floor.Floor) : Translations.Get(unknownLocation);
+        return floor.Floor != null ? floor.Floor.DisplayName : Translations.Get(unknownLocation);
     }
 
-    private static LocationArea RoomAreaFor(LocationArea area)
+    private FloorGroup GetOrCreateFloor(Floor floorComponent)
     {
-        if (area == null || area.IsFloorArea || string.IsNullOrEmpty(area.DisplayName)) return null;
-
-        return area;
-    }
-
-    private FloorGroup GetOrCreateFloor(LocationArea area)
-    {
-        bool hasFloor = area != null;
-        BuildingFloor floorValue = hasFloor ? area.Floor : default;
-
-        FloorGroup floor = floors.Find(f => f.HasFloor == hasFloor && (!hasFloor || f.Floor == floorValue));
+        FloorGroup floor = floors.Find(f => f.Floor == floorComponent);
         if (floor != null) return floor;
 
         floor = new FloorGroup
         {
-            HasFloor = hasFloor,
-            Floor = floorValue,
+            Floor = floorComponent,
             Header = CreateFloorHeader()
         };
         floor.LeftDivider = CreateDivider(floor.Header.rectTransform, 0f, 0.5f);
         floor.RightDivider = CreateDivider(floor.Header.rectTransform, 0.5f, 1f);
 
-        int index = floors.FindIndex(f => !f.HasFloor || (hasFloor && f.Floor > floorValue));
+        int index = floors.FindIndex(f => ComesAfter(f.Floor, floorComponent));
         if (index < 0) floors.Add(floor);
         else floors.Insert(index, floor);
 
         return floor;
     }
 
-    private static RoomGroup GetOrCreateRoom(FloorGroup floor, LocationArea roomArea)
+    private static bool ComesAfter(Floor existing, Floor added)
     {
-        RoomGroup room = floor.Rooms.Find(r => r.Area == roomArea);
+        if (existing == null) return true;
+        return added != null && existing.Value > added.Value;
+    }
+
+    private static RoomGroup GetOrCreateRoom(FloorGroup floor, Zone zone)
+    {
+        RoomGroup room = floor.Rooms.Find(r => r.Room == zone);
         if (room != null) return room;
 
-        room = new RoomGroup { Area = roomArea };
+        room = new RoomGroup { Room = zone };
 
-        if (roomArea == null) floor.Rooms.Insert(0, room);
+        if (zone == null) floor.Rooms.Insert(0, room);
         else floor.Rooms.Add(room);
 
         return room;
@@ -346,10 +335,10 @@ public class TaskListView : MonoBehaviour
 
             foreach (RoomGroup room in floor.Rooms)
             {
-                if (room.Area != null)
+                if (room.Room != null)
                 {
                     if (room.Header == null) CreateRoomHeader(room);
-                    room.Header.text = room.Area.DisplayName;
+                    room.Header.text = room.Room.DisplayName;
                     PlaceCountBadge(room);
                     rows.Add(new Row { Rect = room.Header.rectTransform, Height = headerHeight, X = headerX });
                 }

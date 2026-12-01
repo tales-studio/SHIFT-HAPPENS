@@ -7,7 +7,6 @@ using UnityEngine;
 public class FloorBannerView : MonoBehaviour, ITransitionCard
 {
     [SerializeField] private TMP_Text titleText;
-    [SerializeField] private FloorCatalog floorCatalog;
     [SerializeField, Min(0f)] private float fadeInDuration = 0.2f;
     [SerializeField, Min(0f)] private float holdDuration = 0.5f;
     [SerializeField, Min(0f)] private float fadeOutDuration = 0.4f;
@@ -38,14 +37,14 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
     {
         if (!isActiveAndEnabled) yield break;
 
-        LocationArea origin = LocationArea.At(from);
-        LocationArea destination = LocationArea.At(to);
+        Floor origin = Locations.FloorAt(from);
+        Floor destination = Locations.FloorAt(to);
 
-        if (origin == null || destination == null || origin.Floor == destination.Floor) yield break;
+        if (origin == null || destination == null || origin == destination) yield break;
 
         if (playRoutine != null) StopCoroutine(playRoutine);
         readyToReveal = false;
-        playRoutine = StartCoroutine(PlayRoutine(destination.Floor));
+        playRoutine = StartCoroutine(PlayRoutine(destination));
 
         while (!readyToReveal && playRoutine != null)
         {
@@ -53,11 +52,11 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
         }
     }
 
-    private IEnumerator PlayRoutine(BuildingFloor floor)
+    private IEnumerator PlayRoutine(Floor floor)
     {
         if (titleText != null)
         {
-            titleText.text = floorCatalog != null ? floorCatalog.GetName(floor) : floor.ToString();
+            titleText.text = floor.DisplayName;
         }
 
         yield return FadeTo(1f, fadeInDuration);

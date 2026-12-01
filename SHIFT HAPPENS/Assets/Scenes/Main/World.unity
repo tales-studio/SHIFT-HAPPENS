@@ -9365,7 +9365,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 202872702}
-  - component: {fileID: 202872703}
   - component: {fileID: 900200101}
   m_Layer: 0
   m_Name: Trash Room
@@ -9391,34 +9390,6 @@ Transform:
   - {fileID: 900300122}
   m_Father: {fileID: 900100011}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &202872703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 202872701}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocationArea
-  areaName: Trash Room
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 468371337134080
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 0
-  size: {x: 57, y: 24}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1001 &204214855
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55598,7 +55569,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100011}
-  - component: {fileID: 900100012}
   - component: {fileID: 900200010}
   m_Layer: 0
   m_Name: Basement
@@ -55625,34 +55595,6 @@ Transform:
   - {fileID: 202872702}
   m_Father: {fileID: 900100002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Basement
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2101
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 0
-  size: {x: 146.2, y: 122.6}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100020
 GameObject:
   m_ObjectHideFlags: 0
@@ -55662,7 +55604,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100021}
-  - component: {fileID: 900100022}
   - component: {fileID: 900200020}
   m_Layer: 0
   m_Name: Ground Floor
@@ -55693,34 +55634,6 @@ Transform:
   - {fileID: 900100122}
   m_Father: {fileID: 900100002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100020}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Ground Floor
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2106
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 258, y: 122}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100030
 GameObject:
   m_ObjectHideFlags: 0
@@ -55730,7 +55643,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100031}
-  - component: {fileID: 900100032}
   - component: {fileID: 900200030}
   m_Layer: 0
   m_Name: First Floor
@@ -55757,34 +55669,6 @@ Transform:
   - {fileID: 900100134}
   m_Father: {fileID: 900100002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100030}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: First Floor
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2105
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 2
-  size: {x: 258, y: 122}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100040
 GameObject:
   m_ObjectHideFlags: 0
@@ -55794,7 +55678,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100041}
-  - component: {fileID: 900100042}
   - component: {fileID: 900200040}
   m_Layer: 0
   m_Name: Second Floor
@@ -55821,34 +55704,6 @@ Transform:
   - {fileID: 900100143}
   m_Father: {fileID: 900100002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Second Floor
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2113
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 3
-  size: {x: 258, y: 122}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100064
 GameObject:
   m_ObjectHideFlags: 0
@@ -55920,7 +55775,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100104}
-  - component: {fileID: 900100105}
   - component: {fileID: 900200104}
   m_Layer: 0
   m_Name: Study Room
@@ -55947,34 +55801,6 @@ Transform:
   - {fileID: 900300022}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100103}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Study Room
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2116
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 75, y: 73}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100106
 GameObject:
   m_ObjectHideFlags: 0
@@ -55984,7 +55810,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100107}
-  - component: {fileID: 900100108}
   - component: {fileID: 900200105}
   m_Layer: 0
   m_Name: Lobby
@@ -56011,34 +55836,6 @@ Transform:
   - {fileID: 900300102}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100106}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Lobby
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2110
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 86, y: 55}
-  shadeWithHallway: 1
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100109
 GameObject:
   m_ObjectHideFlags: 0
@@ -56048,7 +55845,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100110}
-  - component: {fileID: 900100111}
   - component: {fileID: 900200106}
   m_Layer: 0
   m_Name: Common Room
@@ -56075,34 +55871,6 @@ Transform:
   - {fileID: 900300072}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Common Room
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2104
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 87, y: 67}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100112
 GameObject:
   m_ObjectHideFlags: 0
@@ -56112,7 +55880,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100113}
-  - component: {fileID: 900100114}
   - component: {fileID: 900200107}
   m_Layer: 0
   m_Name: Kitchen
@@ -56138,34 +55905,6 @@ Transform:
   - {fileID: 900300082}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Kitchen
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2108
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 82, y: 67}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100115
 GameObject:
   m_ObjectHideFlags: 0
@@ -56175,7 +55914,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100116}
-  - component: {fileID: 900100117}
   - component: {fileID: 900200108}
   m_Layer: 0
   m_Name: Janitor's Office
@@ -56201,34 +55939,6 @@ Transform:
   - {fileID: 900300032}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100117
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Janitor's Office
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2107
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 30.8, y: 37}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100118
 GameObject:
   m_ObjectHideFlags: 0
@@ -56238,7 +55948,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100119}
-  - component: {fileID: 900100120}
   - component: {fileID: 900200109}
   m_Layer: 0
   m_Name: Storage Room
@@ -56264,34 +55973,6 @@ Transform:
   - {fileID: 900300042}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Storage Room
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2115
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 25.2, y: 37}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100121
 GameObject:
   m_ObjectHideFlags: 0
@@ -56301,7 +55982,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100122}
-  - component: {fileID: 900100123}
   - component: {fileID: 900200110}
   m_Layer: 0
   m_Name: Staff Bathroom
@@ -56327,34 +56007,6 @@ Transform:
   - {fileID: 900300052}
   m_Father: {fileID: 900100021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100123
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Staff Bathroom
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2114
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 1
-  size: {x: 41, y: 37}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100124
 GameObject:
   m_ObjectHideFlags: 0
@@ -56364,7 +56016,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100125}
-  - component: {fileID: 900100126}
   - component: {fileID: 900200103}
   m_Layer: 0
   m_Name: Laundry Room
@@ -56390,34 +56041,6 @@ Transform:
   - {fileID: 900300112}
   m_Father: {fileID: 900100011}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100124}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Laundry Room
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2109
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 0
-  size: {x: 57, y: 74}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100127
 GameObject:
   m_ObjectHideFlags: 0
@@ -56427,7 +56050,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100128}
-  - component: {fileID: 900100129}
   - component: {fileID: 900200111}
   m_Layer: 0
   m_Name: Bedrooms 1F
@@ -56456,34 +56078,6 @@ Transform:
   - {fileID: 900300172}
   m_Father: {fileID: 900100031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Bedrooms 1F
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2102
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 2
-  size: {x: 260, y: 57}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100130
 GameObject:
   m_ObjectHideFlags: 0
@@ -56493,7 +56087,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100131}
-  - component: {fileID: 900100132}
   - component: {fileID: 900200112}
   m_Layer: 0
   m_Name: Men's Bathroom 1F
@@ -56519,34 +56112,6 @@ Transform:
   - {fileID: 900300182}
   m_Father: {fileID: 900100031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Men's Bathroom 1F
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2111
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 2
-  size: {x: 72, y: 47}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100133
 GameObject:
   m_ObjectHideFlags: 0
@@ -56556,7 +56121,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100134}
-  - component: {fileID: 900100135}
   - component: {fileID: 900200113}
   m_Layer: 0
   m_Name: Women's Bathroom 1F
@@ -56582,34 +56146,6 @@ Transform:
   - {fileID: 900300192}
   m_Father: {fileID: 900100031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100133}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Women's Bathroom 1F
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2117
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 2
-  size: {x: 73, y: 47}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100136
 GameObject:
   m_ObjectHideFlags: 0
@@ -56619,7 +56155,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100137}
-  - component: {fileID: 900100138}
   - component: {fileID: 900200114}
   m_Layer: 0
   m_Name: Bedrooms 2F
@@ -56648,34 +56183,6 @@ Transform:
   - {fileID: 900300232}
   m_Father: {fileID: 900100041}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Bedrooms 2F
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2103
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 3
-  size: {x: 260, y: 57}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100139
 GameObject:
   m_ObjectHideFlags: 0
@@ -56685,7 +56192,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100140}
-  - component: {fileID: 900100141}
   - component: {fileID: 900200115}
   m_Layer: 0
   m_Name: Men's Bathroom 2F
@@ -56711,34 +56217,6 @@ Transform:
   - {fileID: 900300242}
   m_Father: {fileID: 900100041}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100141
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Men's Bathroom 2F
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2112
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 3
-  size: {x: 72, y: 47}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &900100142
 GameObject:
   m_ObjectHideFlags: 0
@@ -56748,7 +56226,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 900100143}
-  - component: {fileID: 900100144}
   - component: {fileID: 900200116}
   m_Layer: 0
   m_Name: Women's Bathroom 2F
@@ -56774,34 +56251,6 @@ Transform:
   - {fileID: 900300252}
   m_Father: {fileID: 900100041}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900100144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900100142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  areaName: Women's Bathroom 2F
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 2118
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 3
-  size: {x: 73, y: 47}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!114 &900200010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162926,7 +162375,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1737408824}
-  - component: {fileID: 1737408825}
   - component: {fileID: 900200102}
   m_Layer: 0
   m_Name: Boiler Room
@@ -162952,34 +162400,6 @@ Transform:
   - {fileID: 900300132}
   m_Father: {fileID: 900100011}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1737408825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737408823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e190b6e4ef143c2a7ed44739765f265, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocationArea
-  areaName: Boiler Room
-  localizedName:
-    m_TableReference:
-      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
-    m_TableEntryReference:
-      m_KeyId: 469973917777920
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  floor: 0
-  size: {x: 26, y: 26}
-  shadeWithHallway: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!4 &1738654800 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6550857399260555657, guid: 380a3775d8b913a4d8bab38ae2e83cd0, type: 3}

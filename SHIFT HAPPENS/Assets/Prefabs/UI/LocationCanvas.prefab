@@ -155,7 +155,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocationHudView
   locationText: {fileID: 6440536903071100928}
   background: {fileID: 3249495444018797601}
-  floorCatalog: {fileID: 11400000, guid: 8e7845cf250a4b619ec9b49908af13df, type: 2}
   floorSizePercent: 130
   roomSizePercent: 85
   changeFadeDuration: 0.25

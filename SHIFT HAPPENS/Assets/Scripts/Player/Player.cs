@@ -11,7 +11,6 @@ public class Player : MonoBehaviour
     public PlayerTeleporter Teleporter { get; private set; }
     public FlashlightLogic Flashlight { get; private set; }
     public PlayerInteract Interaction { get; private set; }
-    public PlayerLocationTracker LocationTracker { get; private set; }
     public PlayerLocation Location { get; private set; }
 
     // Percepciones del jugador
@@ -49,7 +48,6 @@ public class Player : MonoBehaviour
         Teleporter = GetComponent<PlayerTeleporter>();
         Flashlight = GetComponentInChildren<FlashlightLogic>(true);
         Interaction = GetComponentInChildren<PlayerInteract>(true);
-        LocationTracker = GetComponent<PlayerLocationTracker>();
         Location = GetComponent<PlayerLocation>();
     }
 

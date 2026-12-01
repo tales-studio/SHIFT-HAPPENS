@@ -1949,7 +1949,6 @@ MonoBehaviour:
   headerTemplate: {fileID: 6820020822681657217}
   entryTemplate: {fileID: 6820020822681657312}
   emptyMessage: {fileID: 6820020822681657291}
-  floorCatalog: {fileID: 11400000, guid: 8e7845cf250a4b619ec9b49908af13df, type: 2}
   unknownLocation:
     m_TableReference:
       m_TableCollectionName: GUID:0a7f68879e7ba6449960906f041745c6

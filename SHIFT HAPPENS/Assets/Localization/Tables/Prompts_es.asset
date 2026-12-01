@@ -98,6 +98,10 @@ MonoBehaviour:
     m_Localized: "Mantén {0} para saltar"
     m_Metadata:
       m_Items: []
+  - m_Id: 5021
+    m_Localized: "Mantén para saltar"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -9,9 +9,12 @@ public class ActionPromptLabel : MonoBehaviour
 {
     [SerializeField] private InputActionReference action;
     [SerializeField] private LocalizedString format;
+    [SerializeField] private LocalizedString keyboardMouseFormat;
 
     private TMP_Text label;
     private InputPrompts prompts;
+
+    private bool UsesKeyboardMouseFormat => prompts.Device == InputDeviceKind.KeyboardMouse && !keyboardMouseFormat.IsEmpty;
 
     private void Awake()
     {
@@ -34,7 +37,7 @@ public class ActionPromptLabel : MonoBehaviour
     {
         if (prompts == null) return;
 
-        label.text = Formatted(prompts.GetLabel(action));
+        label.text = UsesKeyboardMouseFormat ? Translations.Get(keyboardMouseFormat) : Formatted(prompts.GetLabel(action));
     }
 
     private string Formatted(string key)

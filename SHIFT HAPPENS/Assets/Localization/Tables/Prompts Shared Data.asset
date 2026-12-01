@@ -95,6 +95,10 @@ MonoBehaviour:
     m_Key: prompt.hold_to_skip
     m_Metadata:
       m_Items: []
+  - m_Id: 5021
+    m_Key: prompt.hold_to_skip_plain
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

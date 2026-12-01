@@ -23,6 +23,10 @@ public class Zone : MonoBehaviour
         if (shapes.Length == 0) Debug.LogWarning($"{name}: this Zone has no RoomShape children.", this);
     }
 
+    private void OnEnable() => Locations.Register(this);
+
+    private void OnDisable() => Locations.Unregister(this);
+
     public bool Contains(Vector2 point)
     {
         foreach (RoomShape shape in shapes)

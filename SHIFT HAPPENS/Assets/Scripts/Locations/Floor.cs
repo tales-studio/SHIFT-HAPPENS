@@ -14,6 +14,10 @@ public class Floor : MonoBehaviour
 
     public bool Contains(Vector2 point) => Bounds.Contains(point);
 
+    private void OnEnable() => Locations.Register(this);
+
+    private void OnDisable() => Locations.Unregister(this);
+
     private void OnDrawGizmos()
     {
         Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.6f);

@@ -11,15 +11,14 @@ public class SubtitleView : MonoBehaviour
     private static readonly IReadOnlyList<SubtitleCue> NoCues = new SubtitleCue[0];
 
     [SerializeField] private MonoBehaviour playerBehaviour;
-    [SerializeField] private RectTransform container;
-    [SerializeField] private TextRole role = TextRole.Body;
+    [SerializeField] private RectTransform box;
+    [SerializeField] private LayoutGroup boxLayout;
+    [SerializeField] private TMP_Text text;
+    [SerializeField] private LayoutElement textLayout;
+    [SerializeField, Range(0.1f, 1f)] private float maxWidthFraction = 0.7f;
     [SerializeField, Min(1f)] private float smallFontSize = 24f;
     [SerializeField, Min(1f), FormerlySerializedAs("fontSize")] private float mediumFontSize = 30f;
     [SerializeField, Min(1f)] private float largeFontSize = 40f;
-    [SerializeField] private Color textColor = Color.white;
-    [SerializeField] private Color backgroundColor = new Color(0.07f, 0.07f, 0.09f, 0.85f);
-    [SerializeField] private Vector2 padding = new Vector2(28f, 12f);
-    [SerializeField, Min(0f)] private float bottomMargin = 90f;
 
     private readonly ISubtitleParser parser = new SrtParser();
     private ICutscenePlayer player;
@@ -27,14 +26,16 @@ public class SubtitleView : MonoBehaviour
     private IReadOnlyList<SubtitleCue> cues = NoCues;
     private Cutscene current;
     private int shownIndex = -1;
-    private GameObject box;
-    private TMP_Text text;
+    private float fittedAreaWidth = -1f;
+
+    private float AreaWidth => ((RectTransform)box.parent).rect.width;
+
+    private float MaxTextWidth => AreaWidth * maxWidthFraction - boxLayout.padding.horizontal;
 
     private void Awake()
     {
         player = playerBehaviour as ICutscenePlayer;
         clock = playerBehaviour as IPlaybackClock;
-        CreateBox();
         Show(-1);
     }
 
@@ -83,6 +84,7 @@ public class SubtitleView : MonoBehaviour
 
         int index = CueIndexAt(clock.PlaybackTime);
         if (index != shownIndex) Show(index);
+        else if (box.gameObject.activeSelf && !Mathf.Approximately(AreaWidth, fittedAreaWidth)) FitWidth();
     }
 
     private void HandleStarted(Cutscene cutscene)
@@ -129,48 +131,18 @@ public class SubtitleView : MonoBehaviour
     {
         shownIndex = index;
         bool visible = SubtitleSettings.Enabled && index >= 0 && index < cues.Count;
-        if (visible) text.text = cues[index].Text;
-        box.SetActive(visible);
+        if (visible)
+        {
+            text.text = cues[index].Text;
+            FitWidth();
+        }
+        box.gameObject.SetActive(visible);
     }
 
-    private void CreateBox()
+    private void FitWidth()
     {
-        box = new GameObject("Subtitles", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
-        box.layer = container.gameObject.layer;
-
-        RectTransform boxRect = (RectTransform)box.transform;
-        boxRect.SetParent(container, false);
-        boxRect.SetAsLastSibling();
-        boxRect.anchorMin = new Vector2(0.5f, 0f);
-        boxRect.anchorMax = new Vector2(0.5f, 0f);
-        boxRect.pivot = new Vector2(0.5f, 0f);
-        boxRect.anchoredPosition = new Vector2(0f, bottomMargin);
-
-        Image background = box.GetComponent<Image>();
-        background.color = backgroundColor;
-        background.raycastTarget = false;
-
-        HorizontalLayoutGroup layout = box.GetComponent<HorizontalLayoutGroup>();
-        layout.padding = new RectOffset(Mathf.RoundToInt(padding.x), Mathf.RoundToInt(padding.x), Mathf.RoundToInt(padding.y), Mathf.RoundToInt(padding.y));
-        layout.childAlignment = TextAnchor.MiddleCenter;
-        layout.childControlWidth = true;
-        layout.childControlHeight = true;
-        layout.childForceExpandWidth = false;
-        layout.childForceExpandHeight = false;
-
-        ContentSizeFitter fitter = box.GetComponent<ContentSizeFitter>();
-        fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        GameObject label = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-        label.layer = box.layer;
-        label.transform.SetParent(boxRect, false);
-        label.AddComponent<TextStyle>().SetRole(role);
-
-        text = label.GetComponent<TextMeshProUGUI>();
-        text.color = textColor;
-        text.alignment = TextAlignmentOptions.Center;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.raycastTarget = false;
+        fittedAreaWidth = AreaWidth;
+        float naturalWidth = text.GetPreferredValues(text.text).x;
+        textLayout.preferredWidth = MaxTextWidth > 0f ? Mathf.Min(naturalWidth, MaxTextWidth) : naturalWidth;
     }
 }

@@ -20117,7 +20117,7 @@ GameObject:
   - component: {fileID: 425452706}
   - component: {fileID: 425452705}
   - component: {fileID: 425452708}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

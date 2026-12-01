@@ -521,6 +521,10 @@ MonoBehaviour:
   interactableLayers:
     serializedVersion: 2
     m_Bits: 55
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  wallTolerance: 0.5
 --- !u!114 &7314159265358979321
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -8,6 +8,8 @@ public class PlayerInteract : MonoBehaviour, ILockable
 
     [Tooltip("Layers whose colliders count as interactable. Exclude helper triggers like FadeZone.")]
     [SerializeField] private LayerMask interactableLayers = ~0;
+    [SerializeField] private LayerMask wallLayers;
+    [SerializeField] private float wallTolerance = 0.5f;
 
     private readonly List<Collider2D> overlaps = new List<Collider2D>();
     private readonly LockSet locks = new LockSet();
@@ -95,6 +97,7 @@ public class PlayerInteract : MonoBehaviour, ILockable
         {
             IInteractable interactable = overlap.GetComponentInParent<IInteractable>();
             if (interactable == null || !interactable.CanInteract) continue;
+            if (IsBehindWall(position, overlap)) continue;
 
             float sqrDistance = (position - (Vector2)interactable.GetTransform().position).sqrMagnitude;
 
@@ -105,5 +108,14 @@ public class PlayerInteract : MonoBehaviour, ILockable
             }
         }
         return closest;
+    }
+
+    private bool IsBehindWall(Vector2 position, Collider2D target)
+    {
+        Vector2 targetPoint = target.ClosestPoint(position);
+        RaycastHit2D hit = Physics2D.Linecast(position, targetPoint, wallLayers);
+        if (hit.collider == null) return false;
+
+        return Vector2.Distance(hit.point, targetPoint) > wallTolerance;
     }
 }

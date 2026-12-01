@@ -1661,7 +1661,8 @@ Transform:
   m_LocalPosition: {x: 28, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 314203101}
   m_Father: {fileID: 314159002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &314202802
@@ -2085,3 +2086,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialBarrier
   tutorial: {fileID: 314159004}
+--- !u!1001 &314203100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 314202801}
+    m_Modifications:
+    - target: {fileID: 314270000, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+      propertyPath: m_Name
+      value: WaitingBubble
+      objectReference: {fileID: 0}
+    - target: {fileID: 314270001, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 314270001, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 314270001, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 314270002, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+      propertyPath: sequence
+      value: 
+      objectReference: {fileID: 314159004}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+--- !u!4 &314203101 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 314270001, guid: 1079231c345d4562bfe9a91b81cc7b2f, type: 3}
+  m_PrefabInstance: {fileID: 314203100}
+  m_PrefabAsset: {fileID: 0}

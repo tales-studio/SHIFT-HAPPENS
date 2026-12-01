@@ -11,9 +11,11 @@ public class Sequence : MonoBehaviour
     private Action onFinished;
 
     public bool IsPlaying { get; private set; }
+    public SequenceStep Current => current;
 
     public event Action Started;
     public event Action Ended;
+    public event Action<SequenceStep> StepStarted;
 
     public void Play(Action finished = null)
     {
@@ -85,6 +87,7 @@ public class Sequence : MonoBehaviour
 
         current = steps[index];
         current.Completed += HandleStepCompleted;
+        StepStarted?.Invoke(current);
         current.Enter();
     }
 

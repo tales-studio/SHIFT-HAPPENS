@@ -596,7 +596,7 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 1}
   material: {fileID: 2100000, guid: 0fe3ed4eb3834a8d80195645d6617879, type: 2}
   heightOffset: 0.6
-  sortingOrder: 500
+  sortingOrder: 2000
   backgroundColor: {r: 0, g: 0, b: 0, a: 0.75}
   backgroundPadding: {x: 0.3, y: 0.18}
 --- !u!114 &5550381707414048225

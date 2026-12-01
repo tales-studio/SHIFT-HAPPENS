@@ -10,7 +10,7 @@ public class InteractSign : MonoBehaviour
     [SerializeField] private Color color = Color.white;
     [SerializeField] private Material material;
     [SerializeField] private float heightOffset = 0.6f;
-    [SerializeField] private int sortingOrder = 500;
+    [SerializeField] private int sortingOrder = 2000;
     [SerializeField] private Color backgroundColor = new Color(0f, 0f, 0f, 0.75f);
     [SerializeField] private Vector2 backgroundPadding = new Vector2(0.3f, 0.18f);
 

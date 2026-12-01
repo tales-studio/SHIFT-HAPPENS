@@ -6,12 +6,11 @@ public class LocationHudView : MonoBehaviour
 {
     [SerializeField] private TMP_Text locationText;
     [SerializeField] private GameObject background;
-    [SerializeField] private FloorCatalog floorCatalog;
     [SerializeField, Min(1f)] private float floorSizePercent = 130f;
     [SerializeField, Min(1f)] private float roomSizePercent = 85f;
     [SerializeField, Min(0f)] private float changeFadeDuration = 0.25f;
 
-    private PlayerLocationTracker tracker;
+    private PlayerLocation location;
     private float baseAlpha = 1f;
     private float fadeElapsed = float.MaxValue;
 
@@ -20,32 +19,21 @@ public class LocationHudView : MonoBehaviour
         if (locationText != null) baseAlpha = locationText.alpha;
         Translations.Changed += HandleTranslationsChanged;
 
-        if (Player.Instance != null) tracker = Player.Instance.LocationTracker;
-        if (tracker == null)
-        {
-            Show(LocationInfo.None, false);
-            return;
-        }
+        if (Player.Instance != null) location = Player.Instance.Location;
+        if (location != null) location.Changed += HandleLocationChanged;
 
-        tracker.LocationChanged += HandleLocationChanged;
-        Show(tracker.Current, false);
+        Show(false);
     }
 
     private void OnDestroy()
     {
-        if (tracker != null) tracker.LocationChanged -= HandleLocationChanged;
+        if (location != null) location.Changed -= HandleLocationChanged;
         Translations.Changed -= HandleTranslationsChanged;
     }
 
-    private void HandleTranslationsChanged()
-    {
-        Show(tracker != null ? tracker.Current : LocationInfo.None, false);
-    }
+    private void HandleTranslationsChanged() => Show(false);
 
-    private void HandleLocationChanged(LocationInfo location)
-    {
-        Show(location, true);
-    }
+    private void HandleLocationChanged() => Show(true);
 
     private void Update()
     {
@@ -55,11 +43,11 @@ public class LocationHudView : MonoBehaviour
         locationText.alpha = baseAlpha * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(fadeElapsed / changeFadeDuration));
     }
 
-    private void Show(LocationInfo location, bool animate)
+    private void Show(bool animate)
     {
         if (locationText == null) return;
 
-        string text = Format(location);
+        string text = Format();
         locationText.text = text;
         if (background != null) background.SetActive(!string.IsNullOrEmpty(text));
 
@@ -74,17 +62,14 @@ public class LocationHudView : MonoBehaviour
         locationText.alpha = baseAlpha;
     }
 
-    private string Format(LocationInfo location)
+    private string Format()
     {
-        if (!location.HasArea) return string.Empty;
+        if (location == null || location.Floor == null) return string.Empty;
 
-        string floorName = floorCatalog != null ? floorCatalog.GetName(location.Floor) : location.Floor.ToString();
-        string roomName = location.RoomName;
-        string floorLine = Sized($"{floorName}", floorSizePercent);
+        string floorLine = Sized(location.Floor.DisplayName, floorSizePercent);
+        if (location.InHallway) return floorLine;
 
-        if (string.IsNullOrEmpty(roomName) || location.Area.IsFloorArea) return floorLine;
-
-        return floorLine + "\n" + Sized($"- {roomName} -", roomSizePercent);
+        return floorLine + "\n" + Sized($"- {location.Room.DisplayName} -", roomSizePercent);
     }
 
     private static string Sized(string text, float percent)

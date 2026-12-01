@@ -5,7 +5,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
 {
     [SerializeField] private Color _outlineColor = Color.white;
     [SerializeField] private Color _taskOutlineColor = new Color(0f, 0.6f, 1f, 1f);
-    [SerializeField, Range(0f, 64f)] private float _outlineThickness = 4f;
+    [SerializeField, Range(0f, 64f)] private float _outlineThickness = 5.5f;
     [SerializeField] private int _outlineSortingOrderOffset = 50;
     [SerializeField] private bool _previewInEditor;
 

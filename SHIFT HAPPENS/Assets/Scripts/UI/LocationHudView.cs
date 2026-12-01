@@ -14,10 +14,16 @@ public class LocationHudView : MonoBehaviour
     private float baseAlpha = 1f;
     private float fadeElapsed = float.MaxValue;
 
+    private Floor ShownFloor => LocationPreview.IsActive ? LocationPreview.Floor : PlayerFloor;
+    private Zone ShownRoom => LocationPreview.IsActive ? LocationPreview.Room : PlayerRoom;
+    private Floor PlayerFloor => location != null ? location.Floor : null;
+    private Zone PlayerRoom => location != null ? location.Room : null;
+
     private void Start()
     {
         if (locationText != null) baseAlpha = locationText.alpha;
         Translations.Changed += HandleTranslationsChanged;
+        LocationPreview.Changed += HandleLocationChanged;
 
         if (Player.Instance != null) location = Player.Instance.Location;
         if (location != null) location.Changed += HandleLocationChanged;
@@ -29,6 +35,7 @@ public class LocationHudView : MonoBehaviour
     {
         if (location != null) location.Changed -= HandleLocationChanged;
         Translations.Changed -= HandleTranslationsChanged;
+        LocationPreview.Changed -= HandleLocationChanged;
     }
 
     private void HandleTranslationsChanged() => Show(false);
@@ -64,12 +71,14 @@ public class LocationHudView : MonoBehaviour
 
     private string Format()
     {
-        if (location == null || location.Floor == null) return string.Empty;
+        Floor floor = ShownFloor;
+        if (floor == null) return string.Empty;
 
-        string floorLine = Sized(location.Floor.DisplayName, floorSizePercent);
-        if (location.InHallway) return floorLine;
+        string floorLine = Sized(floor.DisplayName, floorSizePercent);
+        Zone room = ShownRoom;
+        if (room == null) return floorLine;
 
-        return floorLine + "\n" + Sized($"- {location.Room.DisplayName} -", roomSizePercent);
+        return floorLine + "\n" + Sized($"- {room.DisplayName} -", roomSizePercent);
     }
 
     private static string Sized(string text, float percent)

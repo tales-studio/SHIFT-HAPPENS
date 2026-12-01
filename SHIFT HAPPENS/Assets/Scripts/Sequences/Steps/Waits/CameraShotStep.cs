@@ -83,6 +83,9 @@ public class CameraShotStep : SequenceStep
         activeShot = target;
         if (activeShot != null) activeShot.gameObject.SetActive(true);
 
+        if (activeShot != null) LocationPreview.Show(activeShot.transform.position);
+        else LocationPreview.Clear();
+
         Camera main = Camera.main;
         CinemachineBrain brain = main != null ? main.GetComponent<CinemachineBrain>() : null;
         if (brain != null) brain.ResetState();

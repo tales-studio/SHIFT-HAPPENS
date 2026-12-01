@@ -18,6 +18,12 @@ public static class Translations
         return text.GetLocalizedString();
     }
 
+    public static string GetOr(LocalizedString text, string fallback)
+    {
+        string translated = Get(text);
+        return string.IsNullOrEmpty(translated) ? fallback : translated;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Hook()
     {

@@ -10,6 +10,9 @@ public class BlackoutSequence : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float darkIntensity = 0.25f;
     [SerializeField] private Color hostileColor = new Color(0.7f, 0.75f, 1f);
 
+    [Header("Lamps")]
+    [SerializeField, Range(0f, 1f)] private float lampDarkIntensity = 0.5f;
+
     [Header("Global light")]
     [Tooltip("Global Light 2D de la escena. Tras el apagón toma estos valores exactos.")]
     [SerializeField] private Light2D globalLight;
@@ -36,6 +39,8 @@ public class BlackoutSequence : MonoBehaviour
     private GameManager gameManager;
     private PlayerMovement lockedMovement;
     private float[] originalIntensities;
+    private Light2D[] lamps;
+    private float[] lampIntensities;
     private Coroutine routine;
 
     private void Start()
@@ -71,7 +76,8 @@ public class BlackoutSequence : MonoBehaviour
         SaveLights();
 
         yield return Flicker();
-        SetLights(darkIntensity, hostileColor);
+        SetLights(lights, originalIntensities, darkIntensity, hostileColor);
+        SetLights(lamps, lampIntensities, lampDarkIntensity, hostileColor);
         ApplyBlackoutLighting();
         AudioServices.Sfx.Play(darknessSound);
 
@@ -94,11 +100,11 @@ public class BlackoutSequence : MonoBehaviour
     {
         for (int i = 0; i < flickerCount; i++)
         {
-            SetLights(0f, null);
+            SetAllLights(0f);
             AudioServices.Sfx.Play(flickerSound);
             yield return new WaitForSeconds(flickerInterval * Random.Range(0.5f, 1.5f));
 
-            SetLights(1f, null);
+            SetAllLights(1f);
             yield return new WaitForSeconds(flickerInterval * Random.Range(0.5f, 1.5f));
         }
     }
@@ -118,21 +124,46 @@ public class BlackoutSequence : MonoBehaviour
 
     private void SaveLights()
     {
-        originalIntensities = new float[lights.Length];
-        for (int i = 0; i < lights.Length; i++)
-        {
-            if (lights[i] != null) originalIntensities[i] = lights[i].intensity;
-        }
+        lamps = FindLampLights();
+        originalIntensities = SaveIntensities(lights);
+        lampIntensities = SaveIntensities(lamps);
     }
 
-    private void SetLights(float intensityMultiplier, Color? color)
+    private static Light2D[] FindLampLights()
     {
-        for (int i = 0; i < lights.Length; i++)
+        LightSwitch[] switches = FindObjectsByType<LightSwitch>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Light2D[] found = new Light2D[switches.Length];
+        for (int i = 0; i < switches.Length; i++)
         {
-            Light2D target = lights[i];
+            found[i] = switches[i].GetComponent<Light2D>();
+        }
+        return found;
+    }
+
+    private static float[] SaveIntensities(Light2D[] targets)
+    {
+        float[] intensities = new float[targets.Length];
+        for (int i = 0; i < targets.Length; i++)
+        {
+            if (targets[i] != null) intensities[i] = targets[i].intensity;
+        }
+        return intensities;
+    }
+
+    private void SetAllLights(float intensityMultiplier)
+    {
+        SetLights(lights, originalIntensities, intensityMultiplier, null);
+        SetLights(lamps, lampIntensities, intensityMultiplier, null);
+    }
+
+    private static void SetLights(Light2D[] targets, float[] intensities, float intensityMultiplier, Color? color)
+    {
+        for (int i = 0; i < targets.Length; i++)
+        {
+            Light2D target = targets[i];
             if (target == null) continue;
 
-            target.intensity = originalIntensities[i] * intensityMultiplier;
+            target.intensity = intensities[i] * intensityMultiplier;
             if (color.HasValue) target.color = color.Value;
         }
     }

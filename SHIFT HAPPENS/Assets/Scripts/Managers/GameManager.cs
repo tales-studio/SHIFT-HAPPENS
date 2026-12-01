@@ -67,6 +67,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        if (clock == null) return;
+
         clock.OnHourChanged += HandleHourChanged;
         clock.OnShiftEnded += HandleShiftEnded;
 

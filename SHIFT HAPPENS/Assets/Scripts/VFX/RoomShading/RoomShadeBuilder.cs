@@ -12,56 +12,16 @@ public class RoomShadeBuilder
         this.settings = settings;
     }
 
-    public Dictionary<LocationArea, IRoomShade> BuildAll()
+    public ZoneLayout<IRoomShade> BuildAll() => new ZoneLayout<IRoomShade>(Build);
+
+    private IRoomShade Build(string name, Floor floor, List<Rect> shapes)
     {
-        Dictionary<LocationArea, IRoomShade> shades = new Dictionary<LocationArea, IRoomShade>();
-        Dictionary<BuildingFloor, IRoomShade> hallways = new Dictionary<BuildingFloor, IRoomShade>();
-
-        foreach (LocationArea area in LocationArea.All)
-        {
-            if (area.IsFloorArea)
-            {
-                IRoomShade hallway = BuildHallway(area);
-                hallways[area.Floor] = hallway;
-                shades[area] = hallway;
-            }
-        }
-
-        foreach (LocationArea area in LocationArea.All)
-        {
-            if (!area.IsFloorArea)
-            {
-                if (area.ShadeWithHallway && hallways.TryGetValue(area.Floor, out IRoomShade hallway))
-                    shades[area] = hallway;
-                else
-                    shades[area] = BuildRoom(area);
-            }
-        }
-
-        return shades;
-    }
-
-    private IRoomShade BuildRoom(LocationArea room)
-    {
-        List<Rect> rects = AreaShapes.Of(room);
-        if (rects.Count == 1) return BuildRect(rects[0], $"Room Shade - {room.AreaName}");
+        if (shapes.Count == 1) return BuildRect(shapes[0], $"Shade - {name}");
 
         List<IRoomShade> pieces = new List<IRoomShade>();
-        foreach (Rect rect in rects)
+        foreach (Rect shape in shapes)
         {
-            pieces.Add(BuildRect(rect, $"Room Shade - {room.AreaName}"));
-        }
-
-        return new ShadeGroup(pieces);
-    }
-
-    private IRoomShade BuildHallway(LocationArea floorArea)
-    {
-        List<IRoomShade> pieces = new List<IRoomShade>();
-
-        foreach (Rect piece in AreaShapes.HallwayOf(floorArea))
-        {
-            pieces.Add(BuildRect(piece, $"Hallway Shade - {floorArea.AreaName}"));
+            pieces.Add(BuildRect(shape, $"Shade - {name}"));
         }
 
         return new ShadeGroup(pieces);

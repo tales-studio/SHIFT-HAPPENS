@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -8,26 +7,23 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
 
     private readonly LockSet locks = new LockSet();
 
-    private Dictionary<LocationArea, IRoomShade> shades = new Dictionary<LocationArea, IRoomShade>();
-    private HashSet<IRoomShade> uniqueShades = new HashSet<IRoomShade>();
-    private PlayerLocationTracker tracker;
+    private ZoneLayout<IRoomShade> shades;
+    private PlayerLocation location;
     private PlayerTeleporter teleporter;
 
     public LockTarget LockTarget => LockTarget.RoomShading;
     public bool IsLocked => locks.IsLocked;
 
-    private LocationInfo CurrentLocation => tracker != null ? tracker.Current : LocationInfo.None;
-
     public void AddLock(object source)
     {
         locks.Add(source);
-        Apply(CurrentLocation, false);
+        Apply(false);
     }
 
     public void RemoveLock(object source)
     {
         locks.Remove(source);
-        Apply(CurrentLocation, false);
+        Apply(false);
     }
 
     private void OnEnable()
@@ -49,40 +45,33 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
         }
 
         shades = new RoomShadeBuilder(transform, settings).BuildAll();
-        uniqueShades = new HashSet<IRoomShade>(shades.Values);
 
-        tracker = Player.Instance != null ? Player.Instance.LocationTracker : null;
+        location = Player.Instance != null ? Player.Instance.Location : null;
         teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
 
-        if (tracker != null) tracker.LocationChanged += HandleLocationChanged;
-        if (tracker != null && teleporter != null) teleporter.OnTeleported += HandleTeleported;
+        if (location != null) location.Changed += HandleLocationChanged;
+        if (teleporter != null) teleporter.OnTeleported += HandleTeleported;
 
-        Apply(CurrentLocation, true);
+        Apply(true);
     }
 
     private void OnDestroy()
     {
-        if (tracker != null) tracker.LocationChanged -= HandleLocationChanged;
+        if (location != null) location.Changed -= HandleLocationChanged;
         if (teleporter != null) teleporter.OnTeleported -= HandleTeleported;
     }
 
-    private void HandleLocationChanged(LocationInfo location)
-    {
-        Apply(location, false);
-    }
+    private void HandleLocationChanged() => Apply(false);
 
-    private void HandleTeleported()
-    {
-        tracker.Refresh();
-        Apply(tracker.Current, true);
-    }
+    private void HandleTeleported() => Apply(true);
 
-    private void Apply(LocationInfo location, bool instant)
+    private void Apply(bool instant)
     {
-        IRoomShade litShade = null;
-        if (location.Area != null) shades.TryGetValue(location.Area, out litShade);
+        if (shades == null) return;
 
-        foreach (IRoomShade shade in uniqueShades)
+        IRoomShade litShade = location != null ? shades.For(location.Floor, location.Room) : null;
+
+        foreach (IRoomShade shade in shades.Units)
         {
             shade.SetLit(IsLocked || shade == litShade, instant);
         }

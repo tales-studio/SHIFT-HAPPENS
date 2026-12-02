@@ -6,7 +6,9 @@ public class TilemapRoomView : IRealityView
 {
     private readonly Tilemap original;
     private readonly Tilemap overlay;
-    private readonly Dictionary<Vector3Int, Tile> squizoTiles;
+    private readonly Vector3Int[] cells;
+    private readonly TileChangeData[] squizoTiles;
+    private readonly TileBase[] noTiles;
 
     private RealityLayer layer;
 
@@ -14,12 +16,19 @@ public class TilemapRoomView : IRealityView
     {
         this.original = original;
         this.overlay = overlay;
-        this.squizoTiles = squizoTiles;
 
-        foreach (Vector3Int cell in squizoTiles.Keys)
+        cells = new Vector3Int[squizoTiles.Count];
+        this.squizoTiles = new TileChangeData[squizoTiles.Count];
+        noTiles = new TileBase[squizoTiles.Count];
+
+        int index = 0;
+        foreach (KeyValuePair<Vector3Int, Tile> cell in squizoTiles)
         {
-            original.RemoveTileFlags(cell, TileFlags.LockColor);
-            Position = original.GetCellCenterWorld(cell);
+            cells[index] = cell.Key;
+            this.squizoTiles[index] = SquizoChange(cell.Key, cell.Value);
+            original.RemoveTileFlags(cell.Key, TileFlags.LockColor);
+            Position = original.GetCellCenterWorld(cell.Key);
+            index++;
         }
     }
 
@@ -32,11 +41,19 @@ public class TilemapRoomView : IRealityView
         layer = newLayer;
         bool squizo = layer == RealityLayer.Squizo;
 
-        foreach (KeyValuePair<Vector3Int, Tile> cell in squizoTiles)
+        if (squizo) overlay.SetTiles(squizoTiles, true);
+        else overlay.SetTiles(cells, noTiles);
+
+        Color originalColor = squizo ? Color.clear : Color.white;
+        foreach (Vector3Int cell in cells)
         {
-            overlay.SetTile(cell.Key, squizo ? cell.Value : null);
-            overlay.SetTransformMatrix(cell.Key, original.GetTransformMatrix(cell.Key) * cell.Value.transform);
-            original.SetColor(cell.Key, squizo ? Color.clear : Color.white);
+            original.SetColor(cell, originalColor);
         }
+    }
+
+    private TileChangeData SquizoChange(Vector3Int cell, Tile tile)
+    {
+        Matrix4x4 transform = original.GetTransformMatrix(cell) * tile.transform;
+        return new TileChangeData(cell, tile, Color.white, transform);
     }
 }

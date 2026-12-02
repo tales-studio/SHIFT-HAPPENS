@@ -30,10 +30,11 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     private void OnDisable()
     {
         RealityViews.Unregister(this);
+        SquizoSpriteWatcher.Unwatch(this);
         RestoreNormal();
     }
 
-    private void LateUpdate()
+    public void RefreshIfChanged()
     {
         if (spriteRenderer != null && spriteRenderer.sprite != lastShown) Apply();
     }
@@ -69,9 +70,13 @@ public class SquizoSprite : MonoBehaviour, IRealityView
 
         if (spriteRenderer.sprite != lastShown) normalSprite = spriteRenderer.sprite;
 
-        Sprite wanted = Layer == RealityLayer.Squizo ? SquizoOf(normalSprite) : normalSprite;
+        bool squizo = Layer == RealityLayer.Squizo;
+        Sprite wanted = squizo ? SquizoOf(normalSprite) : normalSprite;
         spriteRenderer.sprite = wanted;
         lastShown = wanted;
+
+        if (squizo) SquizoSpriteWatcher.Watch(this);
+        else SquizoSpriteWatcher.Unwatch(this);
     }
 
     private void RestoreNormal()

@@ -111,6 +111,14 @@ MonoBehaviour:
     m_Key: room.boiler_room
     m_Metadata:
       m_Items: []
+  - m_Id: 2201
+    m_Key: sign.stairs_up_heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2202
+    m_Key: sign.stairs_down_heading
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

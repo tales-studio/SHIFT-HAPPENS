@@ -56,7 +56,7 @@ public class TaskRealityListener : MonoBehaviour
         SquizoSprite view = ViewOf(task);
         if (view == null || policy == null || director.IsLocked) return;
 
-        RealityRoom room = director.RoomAt(view.Position);
+        RealityRegion room = director.RegionAt(view.Position);
         if (policy.DecideTask(task, room) == RealityLayer.Squizo) view.SetTaskLayer(RealityLayer.Squizo);
     }
 

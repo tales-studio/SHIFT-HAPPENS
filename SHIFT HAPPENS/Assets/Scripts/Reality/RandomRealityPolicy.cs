@@ -14,9 +14,9 @@ public class RandomRealityPolicy : MonoBehaviour, IRealityPolicy
 
     private static float Anxiety => AnxietyManager.Instance != null ? AnxietyManager.Instance.NormalizedAnxiety : 0f;
 
-    public RealityLayer DecideRoom(RealityRoom room) => Roll(CurrentRoomChance);
+    public RealityLayer DecideRoom(RealityRegion room) => Roll(CurrentRoomChance);
 
-    public RealityLayer DecideTask(TaskLogic task, RealityRoom room) => Roll(CurrentTaskChance);
+    public RealityLayer DecideTask(TaskLogic task, RealityRegion room) => Roll(CurrentTaskChance);
 
     private float WithAnxiety(float chance) => Mathf.Clamp01(chance * AnxietyMultiplier);
 

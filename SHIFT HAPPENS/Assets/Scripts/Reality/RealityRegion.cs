@@ -1,28 +1,27 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RealityRoom
+public class RealityRegion
 {
-    private readonly List<Rect> areaShapes;
+    private readonly List<Rect> shapes;
     private readonly List<IRealityView> views = new List<IRealityView>();
 
-    public RealityRoom(string name, BuildingFloor floor, List<Rect> areaShapes)
+    public RealityRegion(string name, List<Rect> shapes)
     {
         Name = name;
-        Floor = floor;
-        this.areaShapes = areaShapes;
+        this.shapes = shapes;
+        TotalArea = AreaOf(shapes);
     }
 
     public string Name { get; }
-    public BuildingFloor Floor { get; }
+    public float TotalArea { get; }
     public RealityLayer Layer { get; private set; }
     public IReadOnlyList<IRealityView> Views => views;
-
-    public IReadOnlyList<Rect> Shapes => areaShapes;
+    public IReadOnlyList<Rect> Shapes => shapes;
 
     public bool Touches(Rect area)
     {
-        foreach (Rect shape in areaShapes)
+        foreach (Rect shape in shapes)
         {
             if (shape.Overlaps(area)) return true;
         }
@@ -51,5 +50,16 @@ public class RealityRoom
         {
             view.SetLayer(layer);
         }
+    }
+
+    private static float AreaOf(List<Rect> rects)
+    {
+        float area = 0f;
+        foreach (Rect rect in rects)
+        {
+            area += rect.width * rect.height;
+        }
+
+        return area;
     }
 }

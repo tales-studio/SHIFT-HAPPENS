@@ -7,27 +7,29 @@ public class RealityDirector : MonoBehaviour, ILockable
     [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
     [SerializeField, Min(0f)] private float rollCooldown = 10f;
 
-    private readonly Dictionary<IRealityView, RealityRoom> roomOfView = new Dictionary<IRealityView, RealityRoom>();
-    private readonly Dictionary<RealityRoom, float> nextRollTime = new Dictionary<RealityRoom, float>();
-    private readonly HashSet<RealityRoom> lockedRooms = new HashSet<RealityRoom>();
+    private readonly Dictionary<IRealityView, RealityRegion> regionOfView = new Dictionary<IRealityView, RealityRegion>();
+    private readonly Dictionary<RealityRegion, float> nextRollTime = new Dictionary<RealityRegion, float>();
+    private readonly HashSet<RealityRegion> lockedRegions = new HashSet<RealityRegion>();
     private readonly LockSet locks = new LockSet();
 
-    private ZoneLayout<RealityRoom> rooms;
-    private HashSet<RealityRoom> uniqueRooms = new HashSet<RealityRoom>();
+    private ZoneRegions regions;
     private IRealityObserver observer;
     private IRealityPolicy policy;
     private PlayerTeleporter teleporter;
     private GameManager game;
-    private BuildingFloor playerFloor;
     private float nextCheckTime;
 
-    public IEnumerable<RealityRoom> Rooms => uniqueRooms;
+    public IEnumerable<RealityRegion> Regions => Layout().All;
     public LockTarget LockTarget => LockTarget.Reality;
     public bool IsLocked => locks.IsLocked;
+
+    private static Vector2 PlayerPosition => Player.Instance != null ? (Vector2)Player.Instance.transform.position : Vector2.zero;
 
     public void AddLock(object source) => locks.Add(source);
 
     public void RemoveLock(object source) => locks.Remove(source);
+
+    public RealityRegion RegionAt(Vector2 point) => Layout().At(point);
 
     private void OnEnable()
     {
@@ -50,9 +52,6 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private void Start()
     {
-        rooms = new RealityRoomBuilder().BuildAll();
-        uniqueRooms = new HashSet<RealityRoom>(rooms.Units);
-
         foreach (IRealityView view in RealityViews.All)
         {
             Assign(view);
@@ -80,10 +79,16 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (game != null) game.OnPhaseChanged -= HandlePhaseChanged;
     }
 
+    private ZoneRegions Layout()
+    {
+        if (regions == null) regions = new ZoneRegions();
+        return regions;
+    }
+
     private void HandlePhaseChanged(GamePhase phase)
     {
         LockDuringTutorial(phase);
-        if (phase == GamePhase.Normal || phase == GamePhase.Tutorial) ResetHiddenRooms();
+        if (phase == GamePhase.Normal || phase == GamePhase.Tutorial) ResetHiddenRegions();
     }
 
     private void LockDuringTutorial(GamePhase phase)
@@ -92,13 +97,13 @@ public class RealityDirector : MonoBehaviour, ILockable
         else RemoveLock(game);
     }
 
-    private void ResetHiddenRooms()
+    private void ResetHiddenRegions()
     {
         Rect lockRect = observer != null ? observer.LockRect : Rect.zero;
 
-        foreach (RealityRoom room in uniqueRooms)
+        foreach (RealityRegion region in Layout().All)
         {
-            if (lockRect == Rect.zero || !room.Touches(lockRect)) room.SetLayer(RealityLayer.Normal);
+            if (lockRect == Rect.zero || !region.Touches(lockRect)) region.SetLayer(RealityLayer.Normal);
         }
     }
 
@@ -106,19 +111,10 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         if (!teleporter.IsTeleporting || policy == null || IsLocked) return;
 
-        UpdatePlayerFloor();
-        RerollFloor(playerFloor);
-    }
-
-    private void RerollFloor(BuildingFloor floor)
-    {
-        foreach (RealityRoom room in uniqueRooms)
+        foreach (RealityRegion region in Layout().OnFloorAt(PlayerPosition))
         {
-            if (room.Floor == floor)
-            {
-                TryRoll(room);
-                lockedRooms.Remove(room);
-            }
+            TryRoll(region);
+            lockedRegions.Remove(region);
         }
     }
 
@@ -127,104 +123,90 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (observer == null || policy == null || IsLocked || Time.time < nextCheckTime) return;
 
         nextCheckTime = Time.time + checkInterval;
-        CheckRooms();
+        CheckRegions();
     }
 
-    private void CheckRooms()
+    private void CheckRegions()
     {
         Rect lockRect = observer.LockRect;
         if (lockRect == Rect.zero) return;
 
-        UpdatePlayerFloor();
-
-        foreach (RealityRoom room in uniqueRooms)
+        foreach (RealityRegion region in Layout().All)
         {
-            if (room.Floor == playerFloor) CheckRoom(room, lockRect);
+            CheckRegion(region, lockRect);
         }
     }
 
-    private void CheckRoom(RealityRoom room, Rect lockRect)
+    private void CheckRegion(RealityRegion region, Rect lockRect)
     {
-        bool isLocked = room.Touches(lockRect);
-        bool wasLocked = lockedRooms.Contains(room);
+        bool isLocked = region.Touches(lockRect);
+        bool wasLocked = lockedRegions.Contains(region);
 
-        if (isLocked) lockedRooms.Add(room);
-        else lockedRooms.Remove(room);
+        if (isLocked) lockedRegions.Add(region);
+        else lockedRegions.Remove(region);
 
-        if (wasLocked && !isLocked) TryRoll(room);
+        if (wasLocked && !isLocked) TryRoll(region);
     }
 
-    private void TryRoll(RealityRoom room)
+    private void TryRoll(RealityRegion region)
     {
-        if (nextRollTime.TryGetValue(room, out float readyAt) && Time.time < readyAt) return;
+        if (nextRollTime.TryGetValue(region, out float readyAt) && Time.time < readyAt) return;
 
-        room.SetLayer(policy.DecideRoom(room));
-        nextRollTime[room] = Time.time + rollCooldown;
+        region.SetLayer(policy.DecideRoom(region));
+        nextRollTime[region] = Time.time + rollCooldown;
     }
-
-    private void UpdatePlayerFloor()
-    {
-        Floor floor = Player.Instance != null ? Player.Instance.Location.Floor : null;
-        if (floor != null) playerFloor = floor.Value;
-    }
-
-    public RealityRoom RoomAt(Vector2 point) => rooms?.At(point);
 
     private void Assign(IRealityView view)
     {
-        RealityRoom room = RoomAt(view.Position);
-        if (room == null) return;
+        RealityRegion region = RegionAt(view.Position);
+        if (region == null) return;
 
-        room.Add(view);
-        roomOfView[view] = room;
+        region.Add(view);
+        regionOfView[view] = region;
     }
 
     private void Unassign(IRealityView view)
     {
-        if (!roomOfView.TryGetValue(view, out RealityRoom room)) return;
+        if (!regionOfView.TryGetValue(view, out RealityRegion region)) return;
 
-        room.Remove(view);
-        roomOfView.Remove(view);
-    }
-
-    private RealityRoom PlayerRoom()
-    {
-        PlayerLocation location = Player.Instance != null ? Player.Instance.Location : null;
-        return location != null ? rooms?.For(location.Floor, location.Room) : null;
+        region.Remove(view);
+        regionOfView.Remove(view);
     }
 
     [ContextMenu("Make Player Room Squizo")]
-    private void MakePlayerRoomSquizo() => PlayerRoom()?.SetLayer(RealityLayer.Squizo);
+    private void MakePlayerRoomSquizo() => RegionAt(PlayerPosition)?.SetLayer(RealityLayer.Squizo);
 
     [ContextMenu("Make Player Room Normal")]
-    private void MakePlayerRoomNormal() => PlayerRoom()?.SetLayer(RealityLayer.Normal);
+    private void MakePlayerRoomNormal() => RegionAt(PlayerPosition)?.SetLayer(RealityLayer.Normal);
 
     [ContextMenu("Make Everything Normal")]
     private void MakeEverythingNormal()
     {
-        foreach (RealityRoom room in uniqueRooms)
+        foreach (RealityRegion region in Layout().All)
         {
-            room.SetLayer(RealityLayer.Normal);
+            region.SetLayer(RealityLayer.Normal);
         }
     }
 
     private void OnDrawGizmosSelected()
     {
-        foreach (RealityRoom room in uniqueRooms)
-        {
-            Gizmos.color = GizmoColor(room);
+        if (regions == null) return;
 
-            foreach (Rect shape in room.Shapes)
+        foreach (RealityRegion region in regions.All)
+        {
+            Gizmos.color = GizmoColor(region);
+
+            foreach (Rect shape in region.Shapes)
             {
                 Gizmos.DrawWireCube(shape.center, shape.size);
             }
         }
     }
 
-    private Color GizmoColor(RealityRoom room)
+    private Color GizmoColor(RealityRegion region)
     {
-        Color color = room.Layer == RealityLayer.Squizo ? new Color(0.8f, 0.2f, 1f) : new Color(0.2f, 1f, 0.4f);
-        color.a = lockedRooms.Contains(room) ? 1f : 0.35f;
+        Color color = region.Layer == RealityLayer.Squizo ? new Color(0.8f, 0.2f, 1f) : new Color(0.2f, 1f, 0.4f);
+        color.a = lockedRegions.Contains(region) ? 1f : 0.35f;
         return color;
     }
 }

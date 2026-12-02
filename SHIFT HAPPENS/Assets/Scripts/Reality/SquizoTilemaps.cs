@@ -10,8 +10,17 @@ public class SquizoTilemaps : MonoBehaviour
     private readonly Dictionary<Tile, Tile> squizoTiles = new Dictionary<Tile, Tile>();
     private readonly List<TilemapRoomView> views = new List<TilemapRoomView>();
 
+    private RealityDirector director;
+
     private void Start()
     {
+        director = GetComponent<RealityDirector>();
+        if (director == null)
+        {
+            Debug.LogWarning("SquizoTilemaps: no RealityDirector on this object, tiles will not change.", this);
+            return;
+        }
+
         foreach (Tilemap tilemap in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
         {
             AddViews(tilemap);
@@ -28,14 +37,16 @@ public class SquizoTilemaps : MonoBehaviour
 
     private void AddViews(Tilemap tilemap)
     {
-        Dictionary<Component, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<Component, Dictionary<Vector3Int, Tile>>();
-        HashSet<Component> roomsWithSquizo = new HashSet<Component>();
+        Dictionary<RealityRegion, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<RealityRegion, Dictionary<Vector3Int, Tile>>();
+        HashSet<RealityRegion> roomsWithSquizo = new HashSet<RealityRegion>();
 
         foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
         {
             Tile tile = tilemap.GetTile<Tile>(cell);
-            Component area = PlaceAt(tilemap.GetCellCenterWorld(cell));
-            if (tile == null || area == null) continue;
+            if (tile == null) continue;
+
+            RealityRegion area = director.RegionAt(tilemap.GetCellCenterWorld(cell));
+            if (area == null) continue;
 
             Tile squizo = SquizoTileFor(tile);
             if (squizo != null) roomsWithSquizo.Add(area);
@@ -48,18 +59,12 @@ public class SquizoTilemaps : MonoBehaviour
 
         Tilemap overlay = CreateOverlay(tilemap);
 
-        foreach (Component area in roomsWithSquizo)
+        foreach (RealityRegion area in roomsWithSquizo)
         {
             TilemapRoomView view = new TilemapRoomView(tilemap, overlay, rooms[area]);
             views.Add(view);
             RealityViews.Register(view);
         }
-    }
-
-    private static Component PlaceAt(Vector2 point)
-    {
-        Zone zone = Locations.ZoneAt(point);
-        return zone != null ? zone : Locations.FloorAt(point);
     }
 
     private Tile SquizoTileFor(Tile tile)

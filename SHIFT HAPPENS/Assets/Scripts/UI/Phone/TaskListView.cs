@@ -93,16 +93,16 @@ public class TaskListView : MonoBehaviour
         taskManager = TaskManager.Instance;
         if (taskManager != null) taskManager.OnTaskActivated += AddEntry;
         if (phone != null) phone.OnOpenChanged += HandlePhoneOpenChanged;
-        Translations.Changed += Refresh;
+        Translations.Changed += Rebuild;
 
-        Refresh();
+        Rebuild();
     }
 
     private void OnDestroy()
     {
         if (taskManager != null) taskManager.OnTaskActivated -= AddEntry;
         if (phone != null) phone.OnOpenChanged -= HandlePhoneOpenChanged;
-        Translations.Changed -= Refresh;
+        Translations.Changed -= Rebuild;
     }
 
     private void HandleScroll(InputAction.CallbackContext context)
@@ -147,7 +147,7 @@ public class TaskListView : MonoBehaviour
         entry.Bind(task, CurrentTime(), RemoveEntry);
 
         room.Entries.Add(entry);
-        Refresh();
+        Rebuild();
     }
 
     private void RemoveEntry(TaskEntryView entry)
@@ -173,7 +173,7 @@ public class TaskListView : MonoBehaviour
         }
 
         Destroy(entry.gameObject);
-        Refresh();
+        Rebuild();
     }
 
     private static string CurrentTime()
@@ -279,7 +279,6 @@ public class TaskListView : MonoBehaviour
 
     private void PlaceCountBadge(RoomGroup room)
     {
-        room.BadgeCount.text = room.Entries.Count.ToString();
         room.Badge.anchoredPosition = new Vector2(room.Header.preferredWidth + countBadgeSpacing, 0f);
     }
 
@@ -324,21 +323,41 @@ public class TaskListView : MonoBehaviour
         floor.RightDivider.offsetMax = new Vector2(0f, halfThickness);
     }
 
+    private void Rebuild()
+    {
+        ApplyTexts();
+        Refresh();
+    }
+
+    private void ApplyTexts()
+    {
+        foreach (FloorGroup floor in floors)
+        {
+            floor.Header.text = FloorTitle(floor);
+
+            foreach (RoomGroup room in floor.Rooms)
+            {
+                if (room.Room == null) continue;
+
+                if (room.Header == null) CreateRoomHeader(room);
+                room.Header.text = room.Room.DisplayName;
+                room.BadgeCount.SetText("{0}", room.Entries.Count);
+            }
+        }
+    }
+
     private void Refresh()
     {
         rows.Clear();
         foreach (FloorGroup floor in floors)
         {
-            floor.Header.text = FloorTitle(floor);
             PlaceDividers(floor);
             rows.Add(new Row { Rect = floor.Header.rectTransform, Height = floorHeaderHeight, X = headerX, Gap = floorGap });
 
             foreach (RoomGroup room in floor.Rooms)
             {
-                if (room.Room != null)
+                if (room.Header != null)
                 {
-                    if (room.Header == null) CreateRoomHeader(room);
-                    room.Header.text = room.Room.DisplayName;
                     PlaceCountBadge(room);
                     rows.Add(new Row { Rect = room.Header.rectTransform, Height = headerHeight, X = headerX });
                 }

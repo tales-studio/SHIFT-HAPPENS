@@ -72,12 +72,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4817305926148302171}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2a880edb67188c4493747b80654a52a, type: 3}
+  m_Script: {fileID: 11500000, guid: cc20cf6f58ee67916f4007e5cb7810e2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RandomRealityPolicy
-  roomChance: 0.05
-  taskChance: 0.05
-  maxAnxietyMultiplier: 2
+  m_EditorClassIdentifier: Assembly-CSharp::RoomRoller
+  anxietyPerRoom: 0.2
+  maxSquizoRooms: 5
+  checkInterval: 0.2
 --- !u!114 &4817305926148302176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,6 +90,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb970c927b0145ada3cb70a0d764487f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskRealityListener
+  taskChance: 0.05
+  maxAnxietyMultiplier: 2
 --- !u!114 &4817305926148302177
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     private float nextCheckTime;
 
     public event Action<RealityRegion> Applied;
+    public event Action AllReset;
 
     public IEnumerable<RealityRegion> Regions => Layout().All;
     public RealityCamera RealityCamera => realityCamera;
@@ -39,6 +40,16 @@ public class RealityDirector : MonoBehaviour, ILockable
         foreach (RealityRegion region in Layout().All)
         {
             region.SetTarget(RealityLayer.Normal);
+        }
+
+        AllReset?.Invoke();
+    }
+
+    public void ApplyAllNow()
+    {
+        foreach (RealityRegion region in Layout().All)
+        {
+            if (region.IsPending) Apply(region);
         }
     }
 
@@ -113,11 +124,14 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         foreach (RealityRegion region in Layout().All)
         {
-            if (!region.IsPending || !realityCamera.IsHidden(region)) continue;
-
-            region.ApplyTarget();
-            Applied?.Invoke(region);
+            if (region.IsPending && realityCamera.IsHidden(region)) Apply(region);
         }
+    }
+
+    private void Apply(RealityRegion region)
+    {
+        region.ApplyTarget();
+        Applied?.Invoke(region);
     }
 
     private void Assign(IRealityView view)

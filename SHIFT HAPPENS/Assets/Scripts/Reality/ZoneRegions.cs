@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class ZoneRegions
 {
+    private static readonly List<RealityRegion> NoRegions = new List<RealityRegion>();
+
     private readonly Dictionary<Floor, List<RealityRegion>> regionsByFloor = new Dictionary<Floor, List<RealityRegion>>();
     private readonly ZoneLayout<RealityRegion> layout;
 
@@ -18,7 +20,7 @@ public class ZoneRegions
     public IReadOnlyList<RealityRegion> OnFloorAt(Vector2 point)
     {
         Floor floor = Locations.FloorAt(point);
-        return floor != null && regionsByFloor.TryGetValue(floor, out List<RealityRegion> regions) ? regions : new List<RealityRegion>();
+        return floor != null && regionsByFloor.TryGetValue(floor, out List<RealityRegion> regions) ? regions : NoRegions;
     }
 
     private RealityRegion Create(string name, Floor floor, List<Rect> shapes)

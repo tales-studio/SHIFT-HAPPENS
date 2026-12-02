@@ -4,15 +4,20 @@ using UnityEngine;
 [RequireComponent(typeof(RealityDirector))]
 public class TaskRealityListener : MonoBehaviour
 {
+    [SerializeField, Range(0f, 1f)] private float taskChance = 0.05f;
+    [SerializeField, Min(1f)] private float maxAnxietyMultiplier = 2f;
+
     private TaskManager tasks;
     private GameManager game;
     private RealityDirector director;
-    private IRealityPolicy policy;
+
+    public float CurrentTaskChance => Mathf.Clamp01(taskChance * Mathf.Lerp(1f, maxAnxietyMultiplier, Anxiety));
+
+    private static float Anxiety => AnxietyManager.Instance != null ? AnxietyManager.Instance.NormalizedAnxiety : 0f;
 
     private void Awake()
     {
         director = GetComponent<RealityDirector>();
-        policy = GetComponent<IRealityPolicy>();
     }
 
     private void Start()
@@ -54,10 +59,9 @@ public class TaskRealityListener : MonoBehaviour
     private void HandleStarted(TaskLogic task)
     {
         SquizoSprite view = ViewOf(task);
-        if (view == null || policy == null || director.IsLocked) return;
+        if (view == null || director.IsLocked) return;
 
-        RealityRegion room = director.RegionAt(view.Position);
-        if (policy.DecideTask(task, room) == RealityLayer.Squizo) view.SetTaskLayer(RealityLayer.Squizo);
+        if (Random.value < CurrentTaskChance) view.SetTaskLayer(RealityLayer.Squizo);
     }
 
     private void HandleEnded(TaskLogic task)

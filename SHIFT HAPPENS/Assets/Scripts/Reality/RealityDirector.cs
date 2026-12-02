@@ -19,8 +19,8 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     public event Action<RealityRegion> Applied;
     public event Action AllReset;
+    public event Action Ticked;
 
-    public IReadOnlyList<RealityRegion> Regions => AllRegions();
     public RealityCamera RealityCamera => realityCamera;
     public LockTarget LockTarget => LockTarget.Reality;
     public bool IsLocked => locks.IsLocked;
@@ -142,6 +142,7 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (realityCamera == null || Time.time < nextCheckTime) return;
 
         nextCheckTime = Time.time + checkInterval;
+        Ticked?.Invoke();
         ApplyHiddenTargets();
     }
 
@@ -226,6 +227,10 @@ public class RealityDirector : MonoBehaviour, ILockable
             {
                 Gizmos.DrawWireCube(shape.center, shape.size);
             }
+
+#if UNITY_EDITOR
+            if (region.Shapes.Count > 0) UnityEditor.Handles.Label(region.Shapes[0].center, region.Name);
+#endif
         }
     }
 

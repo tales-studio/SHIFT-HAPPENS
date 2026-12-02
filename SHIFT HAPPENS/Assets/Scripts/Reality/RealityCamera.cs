@@ -6,7 +6,6 @@ public class RealityCamera : MonoBehaviour
     [SerializeField] private Camera targetCamera;
     [SerializeField, Min(0f)] private float margin = 3f;
 
-    public float Margin => margin;
     public Rect ViewRect => VisibleArea(ActiveCamera);
     public Rect LockRect => Expand(ViewRect, margin);
 

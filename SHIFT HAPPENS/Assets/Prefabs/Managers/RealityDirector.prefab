@@ -75,10 +75,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc20cf6f58ee67916f4007e5cb7810e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomRoller
-  anxietyPerRoom: 0.2
+  baseSquizoRooms: 1
+  anxietyPerExtraRoom: 0.2
   maxSquizoRooms: 5
   seenFraction: 0.3
-  checkInterval: 0.2
 --- !u!114 &4817305926148302176
 MonoBehaviour:
   m_ObjectHideFlags: 0

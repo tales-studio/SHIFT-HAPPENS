@@ -7,10 +7,10 @@ public class RoomRoller : MonoBehaviour
 {
     private const float StepEpsilon = 0.0001f;
 
-    [SerializeField, Range(0.05f, 1f)] private float anxietyPerRoom = 0.2f;
+    [SerializeField, Min(0)] private int baseSquizoRooms = 1;
+    [SerializeField, Range(0.05f, 1f)] private float anxietyPerExtraRoom = 0.2f;
     [SerializeField, Min(0)] private int maxSquizoRooms = 5;
     [SerializeField, Range(0.01f, 1f)] private float seenFraction = 0.3f;
-    [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
 
     private readonly Dictionary<IReadOnlyList<RealityRegion>, ShuffleBag<RealityRegion>> bags = new Dictionary<IReadOnlyList<RealityRegion>, ShuffleBag<RealityRegion>>();
     private readonly List<RealityRegion> squizoRooms = new List<RealityRegion>();
@@ -19,11 +19,10 @@ public class RoomRoller : MonoBehaviour
     private RealityDirector director;
     private PlayerTeleporter teleporter;
     private IReadOnlyList<RealityRegion> floor = new List<RealityRegion>();
-    private float nextCheckTime;
 
-    public int WantedSquizoRooms => Mathf.Min(AnxietySteps, maxSquizoRooms, floor.Count);
+    private int WantedSquizoRooms => Mathf.Min(baseSquizoRooms + AnxietyBonus, maxSquizoRooms, floor.Count);
 
-    private int AnxietySteps => Mathf.FloorToInt(Anxiety / anxietyPerRoom + StepEpsilon);
+    private int AnxietyBonus => Mathf.FloorToInt(Anxiety / anxietyPerExtraRoom + StepEpsilon);
 
     private static float Anxiety => AnxietyManager.Instance != null ? AnxietyManager.Instance.NormalizedAnxiety : 0f;
 
@@ -40,6 +39,7 @@ public class RoomRoller : MonoBehaviour
 
         director.Applied += HandleApplied;
         director.AllReset += HandleAllReset;
+        director.Ticked += HandleTicked;
 
         teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
         if (teleporter != null) teleporter.OnTeleported += HandleTeleported;
@@ -51,16 +51,15 @@ public class RoomRoller : MonoBehaviour
         {
             director.Applied -= HandleApplied;
             director.AllReset -= HandleAllReset;
+            director.Ticked -= HandleTicked;
         }
 
         if (teleporter != null) teleporter.OnTeleported -= HandleTeleported;
     }
 
-    private void Update()
+    private void HandleTicked()
     {
-        if (Time.time < nextCheckTime) return;
-
-        nextCheckTime = Time.time + checkInterval;
+        FollowPlayerFloor();
         if (director.IsLocked || director.RealityCamera == null) return;
 
         RotateSeenRooms(director.RealityCamera);
@@ -89,16 +88,50 @@ public class RoomRoller : MonoBehaviour
     {
         int wanted = WantedSquizoRooms;
 
-        while (squizoRooms.Count > wanted)
+        while (squizoRooms.Count > wanted && TryGetOldestSeen(out RealityRegion seen))
         {
-            ReturnToNormal(squizoRooms[0]);
+            ReturnToNormal(seen);
         }
 
-        while (squizoRooms.Count < wanted && BagOf(floor).TryGetNext(candidate => IsFree(candidate) && canChange(candidate), out RealityRegion region))
+        while (squizoRooms.Count < wanted && TryPick(candidate => IsFree(candidate) && canChange(candidate), out RealityRegion region))
         {
             squizoRooms.Add(region);
             director.Request(region, RealityLayer.Squizo);
         }
+    }
+
+    private bool TryGetOldestSeen(out RealityRegion room)
+    {
+        foreach (RealityRegion candidate in squizoRooms)
+        {
+            if (!seenRooms.Contains(candidate)) continue;
+
+            room = candidate;
+            return true;
+        }
+
+        room = null;
+        return false;
+    }
+
+    private bool TryPick(System.Predicate<RealityRegion> canPick, out RealityRegion region)
+    {
+        ShuffleBag<RealityRegion> bag = BagOf(floor);
+        if (bag.TryGetNext(canPick, out region)) return true;
+        if (!AnyOnFloor(canPick)) return false;
+
+        bag.StartNewRound();
+        return bag.TryGetNext(canPick, out region);
+    }
+
+    private bool AnyOnFloor(System.Predicate<RealityRegion> canPick)
+    {
+        foreach (RealityRegion region in floor)
+        {
+            if (canPick(region)) return true;
+        }
+
+        return false;
     }
 
     private bool IsFree(RealityRegion region)
@@ -126,18 +159,24 @@ public class RoomRoller : MonoBehaviour
 
     private void HandleTeleported()
     {
-        if (!teleporter.IsTeleporting) return;
+        FollowPlayerFloor();
+        if (!teleporter.IsTeleporting || director.IsLocked) return;
+
+        MatchCount(_ => true);
+        director.ApplyAllNow();
+    }
+
+    private void FollowPlayerFloor()
+    {
+        IReadOnlyList<RealityRegion> current = director.RegionsOnFloorAt(PlayerPosition);
+        if (current == floor) return;
 
         while (squizoRooms.Count > 0)
         {
             ReturnToNormal(squizoRooms[0]);
         }
 
-        floor = director.RegionsOnFloorAt(PlayerPosition);
-        if (director.IsLocked) return;
-
-        MatchCount(_ => true);
-        director.ApplyAllNow();
+        floor = current;
     }
 
     private ShuffleBag<RealityRegion> BagOf(IReadOnlyList<RealityRegion> regions)
@@ -149,5 +188,18 @@ public class RoomRoller : MonoBehaviour
         }
 
         return bag;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.white;
+
+        foreach (RealityRegion room in seenRooms)
+        {
+            foreach (Rect shape in room.Shapes)
+            {
+                Gizmos.DrawWireCube(shape.center, shape.size * 0.95f);
+            }
+        }
     }
 }

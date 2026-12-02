@@ -8,8 +8,6 @@ public class SquizoPalette : ScriptableObject
 
     private Dictionary<Sprite, Sprite> squizoOf;
 
-    public IReadOnlyList<SpritePair> Pairs => pairs;
-
     public Sprite SquizoOf(Sprite normal)
     {
         if (normal == null) return null;

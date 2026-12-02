@@ -18,7 +18,6 @@ public class RealityRegion
     public RealityLayer Layer { get; private set; }
     public RealityLayer Target { get; private set; }
     public bool IsPending => Target != Layer;
-    public IReadOnlyList<IRealityView> Views => views;
     public IReadOnlyList<Rect> Shapes => shapes;
 
     public bool Touches(Rect area)

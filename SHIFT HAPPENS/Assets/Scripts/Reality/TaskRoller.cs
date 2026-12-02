@@ -13,7 +13,7 @@ public class TaskRoller : MonoBehaviour
     private TaskManager tasks;
     private RealityDirector director;
 
-    public float CurrentTaskChance => Mathf.Clamp01(taskChance * Mathf.Lerp(1f, maxAnxietyMultiplier, Anxiety));
+    private float CurrentTaskChance => Mathf.Clamp01(taskChance * Mathf.Lerp(1f, maxAnxietyMultiplier, Anxiety));
 
     private static float Anxiety => AnxietyManager.Instance != null ? AnxietyManager.Instance.NormalizedAnxiety : 0f;
 

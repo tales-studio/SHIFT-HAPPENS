@@ -1,0 +1,329 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6903fd962df5c2f4a9e9e6501a424f4b, type: 3}
+  m_Name: SquizoPalette
+  m_EditorClassIdentifier: Assembly-CSharp::SquizoPalette
+  pairs:
+  - normal: {fileID: 21300000, guid: eac39cbfb2b26f84cbe9e78f50300a0a, type: 3}
+    squizo: {fileID: 21300000, guid: 8dddd75634964719aac19f92f89901df, type: 3}
+  - normal: {fileID: 21300000, guid: b9a11a46cae4c94428b358ac168d5e18, type: 3}
+    squizo: {fileID: 21300000, guid: b3d617fa8a6f4bc7aa75522907bda9f1, type: 3}
+  - normal: {fileID: 21300000, guid: 6704ee64f0480e9408a0c8ec76e8a4e8, type: 3}
+    squizo: {fileID: 21300000, guid: 37e1738f3e8f4055af7c1b514f49033d, type: 3}
+  - normal: {fileID: 21300000, guid: b11b0732f64d95b469eaf66547a52df0, type: 3}
+    squizo: {fileID: 21300000, guid: f33cce664eb14247b1044cb3222d1d45, type: 3}
+  - normal: {fileID: 21300000, guid: 5dfc49fe7dc19c647b818567e5b17f73, type: 3}
+    squizo: {fileID: 21300000, guid: 6b4819ac931d46819f936ed8a7803b41, type: 3}
+  - normal: {fileID: 21300000, guid: 64b9009776d67454e9ee5588b9b4ac37, type: 3}
+    squizo: {fileID: 21300000, guid: 3ead9ab6db614e9b946823b9851ce082, type: 3}
+  - normal: {fileID: 21300000, guid: 0f71c69c305bcd24ca020f455f7e3efd, type: 3}
+    squizo: {fileID: 21300000, guid: f22c9e48a8dd460a90cd2fdf9e215d4f, type: 3}
+  - normal: {fileID: 21300000, guid: 0893bc46d56d98349bc7971b69dd54e5, type: 3}
+    squizo: {fileID: 21300000, guid: d21e4cccda2d4f54abefc21ebd42317d, type: 3}
+  - normal: {fileID: 21300000, guid: 487fbbe04177e574cb564d53104d1c90, type: 3}
+    squizo: {fileID: 21300000, guid: 5e56e358efe14d04af17d248c3a56efe, type: 3}
+  - normal: {fileID: 21300000, guid: fc9f756a0ee5280469d31ff295e1bee1, type: 3}
+    squizo: {fileID: 21300000, guid: 69f0e2c5ee8e4cca93e265790ca68c21, type: 3}
+  - normal: {fileID: 21300000, guid: a26bfa70dd092a74d869d9944c1fb208, type: 3}
+    squizo: {fileID: 21300000, guid: d7a92de71eeb4c4791bd17534a58587d, type: 3}
+  - normal: {fileID: 21300000, guid: 5d634ae1eee815543a7096588216d692, type: 3}
+    squizo: {fileID: 21300000, guid: 32c408f958df4393808d8164847a5637, type: 3}
+  - normal: {fileID: 21300000, guid: 81e9d714c9da3d942a255c9888694c1c, type: 3}
+    squizo: {fileID: 21300000, guid: 1ab00da3bb4c4060851daf3e06889a6f, type: 3}
+  - normal: {fileID: 21300000, guid: 3dcb74c1bd3d67343863d412287eba78, type: 3}
+    squizo: {fileID: 21300000, guid: a0af62fa93df4757b13968ae841c30f5, type: 3}
+  - normal: {fileID: 21300000, guid: a6daeafee5d527e4db500d6da66637d0, type: 3}
+    squizo: {fileID: 21300000, guid: dd48cf8373bf4ef6afa2c645f849b55b, type: 3}
+  - normal: {fileID: 21300000, guid: 984a71b31a9222d44bf07a1f893945c9, type: 3}
+    squizo: {fileID: 21300000, guid: 4b545af285ac4fe783d0ea8c4b779981, type: 3}
+  - normal: {fileID: 21300000, guid: 469e9d271b21fa34090df4e59b4e8e30, type: 3}
+    squizo: {fileID: 21300000, guid: d214018c2fee4b6697e50d97921f89f3, type: 3}
+  - normal: {fileID: 21300000, guid: 0382d495c16b29b4c9197e4f76209b32, type: 3}
+    squizo: {fileID: 21300000, guid: 5909648a8a824d4e873c932e10734bab, type: 3}
+  - normal: {fileID: 21300000, guid: 7812a43db79421a499ca8e8b629a1cdf, type: 3}
+    squizo: {fileID: 21300000, guid: 13889a80a2e44948a2ae4ff0f9ee857a, type: 3}
+  - normal: {fileID: 21300000, guid: f728a9c75da30894e94bc156b42fb35c, type: 3}
+    squizo: {fileID: 21300000, guid: 673ad6e98ffd4c93ac49eefdfdcadba4, type: 3}
+  - normal: {fileID: 21300000, guid: adfbc17404645d341a522ca0a3276c54, type: 3}
+    squizo: {fileID: 21300000, guid: cf9a3c407d8b4a5ebd6d990e9a83db1b, type: 3}
+  - normal: {fileID: 21300000, guid: cec68b09b4b996646beb5ddb129a31a7, type: 3}
+    squizo: {fileID: 21300000, guid: e5842e0fd53e4a34add478bd5b17d734, type: 3}
+  - normal: {fileID: 21300000, guid: 7d57fccf5d10d4a40b17a18250d1e251, type: 3}
+    squizo: {fileID: 21300000, guid: 2eae50832af34f628a44db64e382f3af, type: 3}
+  - normal: {fileID: 21300000, guid: 0f8976cfb73e85748916819b79bf00e6, type: 3}
+    squizo: {fileID: 21300000, guid: 7f85ed87f042476aa7d082966f4c8106, type: 3}
+  - normal: {fileID: 21300000, guid: ce92590338192134cac175680f100286, type: 3}
+    squizo: {fileID: 21300000, guid: bc695331466643d79374d655bca356e0, type: 3}
+  - normal: {fileID: 21300000, guid: 627d564545409d749b3e8286704d0d00, type: 3}
+    squizo: {fileID: 21300000, guid: 49b990919b5b42639fd58c8acdba35da, type: 3}
+  - normal: {fileID: 21300000, guid: ff11df16d6fa8e346936927db2ace3ba, type: 3}
+    squizo: {fileID: 21300000, guid: ff50c9033ddb499abd7cca1f18ba98bc, type: 3}
+  - normal: {fileID: 21300000, guid: 69d00df435a9ee440ae4eda6df443760, type: 3}
+    squizo: {fileID: 21300000, guid: 8135dd7b1e6a445faa9785e92152cf9b, type: 3}
+  - normal: {fileID: 21300000, guid: 157d04b5513699b4caf8e9f9c0e6608c, type: 3}
+    squizo: {fileID: 21300000, guid: 50a418d7092d4fe08ced41ef2666e07a, type: 3}
+  - normal: {fileID: 21300000, guid: 3ae57bd7c3e3f884893a64d786c22702, type: 3}
+    squizo: {fileID: 21300000, guid: 805cc79a31044f86b6c1af4829e4e4d6, type: 3}
+  - normal: {fileID: 21300000, guid: 95b786b2ec8a26345add5cfa53c3af22, type: 3}
+    squizo: {fileID: 21300000, guid: d66fb9732a3d49a7a09dbaa2012fa0ee, type: 3}
+  - normal: {fileID: 21300000, guid: a339a3605b95bf5479b0c5f63fd121cf, type: 3}
+    squizo: {fileID: 21300000, guid: 68941170a9eb41a0a11901707366ad0c, type: 3}
+  - normal: {fileID: 21300000, guid: 4b3bdc6ded02afd4d80fb3ffa09cff0d, type: 3}
+    squizo: {fileID: 21300000, guid: 75b11b56750043cab0906c50475ec84a, type: 3}
+  - normal: {fileID: 21300000, guid: d78652726405352499c639d3dfff119c, type: 3}
+    squizo: {fileID: 21300000, guid: 181e4f7da8d24821bdb609e1a961a1fd, type: 3}
+  - normal: {fileID: 21300000, guid: 14bc6427d2eb86349b780a1b58215c9d, type: 3}
+    squizo: {fileID: 21300000, guid: 7154bbd8615e413db1bb1a25a5896fff, type: 3}
+  - normal: {fileID: 21300000, guid: 4a8acf02808fee241a96a38ade17f01b, type: 3}
+    squizo: {fileID: 21300000, guid: 4963f807ec77431db9cca898a1b2cfd8, type: 3}
+  - normal: {fileID: 21300000, guid: 6f507a4d6ba96bc46aed30a376b0f1eb, type: 3}
+    squizo: {fileID: 21300000, guid: cf1bb3f51255427eb08f6a7eba0fa46a, type: 3}
+  - normal: {fileID: 21300000, guid: 6b857089a7a9c7c4c97d7db37e9a0a66, type: 3}
+    squizo: {fileID: 21300000, guid: b21e67fbe67e4738b86bb083fbd9c800, type: 3}
+  - normal: {fileID: 21300000, guid: 387920c717de50443bc4f613823024fa, type: 3}
+    squizo: {fileID: 21300000, guid: f90ca59a07b14e9f820c884cc95b748f, type: 3}
+  - normal: {fileID: 21300000, guid: 955884b0212f7d64faec2452a974de36, type: 3}
+    squizo: {fileID: 21300000, guid: 08a9a23cc237448bb74b99c66b7678c8, type: 3}
+  - normal: {fileID: 21300000, guid: bf18902ac6c9d0e428d3908e76d3b1d3, type: 3}
+    squizo: {fileID: 21300000, guid: 5a14e3dc2eaf4ea09bba6af7892f2a19, type: 3}
+  - normal: {fileID: 21300000, guid: 2357b26e79145c24ab5c4a21c270e72c, type: 3}
+    squizo: {fileID: 21300000, guid: 38a985be07d74f729ea02393c314b44a, type: 3}
+  - normal: {fileID: 21300000, guid: b1b7af411b093df4fac2c2e59e7323f5, type: 3}
+    squizo: {fileID: 21300000, guid: a558e9f7c1824bc3a1f32ead86ba3942, type: 3}
+  - normal: {fileID: 21300000, guid: ea83651a362640e4e950d577a0764fad, type: 3}
+    squizo: {fileID: 21300000, guid: f1cc4cd62aed42c49d014d2e73cbb99f, type: 3}
+  - normal: {fileID: 21300000, guid: 67d997f278814f341ae1b33cbc59538c, type: 3}
+    squizo: {fileID: 21300000, guid: 754c9d7b99e24729b7f6b6619f0b6365, type: 3}
+  - normal: {fileID: 21300000, guid: 57be3e75657b8d84799d08ff01318da7, type: 3}
+    squizo: {fileID: 21300000, guid: 5626cb85f9774b5bbb38a37bddef409e, type: 3}
+  - normal: {fileID: 21300000, guid: 42e16503a9acb1343b5d15c8040ef091, type: 3}
+    squizo: {fileID: 21300000, guid: 1e4b234768714232bf4140dcb35c43b4, type: 3}
+  - normal: {fileID: 21300000, guid: 72e1c8eb49984ca48a9d2a7d80b45bcf, type: 3}
+    squizo: {fileID: 21300000, guid: 0ba77f6c1a724ac4b0d1c5f888bde34c, type: 3}
+  - normal: {fileID: 21300000, guid: 55334a917b4c41849977295bc5699064, type: 3}
+    squizo: {fileID: 21300000, guid: 927c67545a874c31ac1db05657cf260a, type: 3}
+  - normal: {fileID: 21300000, guid: e89ab6407897a7849af0d169da9a5255, type: 3}
+    squizo: {fileID: 21300000, guid: 656316e4bb664a1bbf43c251dbb7cdbe, type: 3}
+  - normal: {fileID: 21300000, guid: 6aed8d9993a94e44f87ad26c79594be0, type: 3}
+    squizo: {fileID: 21300000, guid: 6236c2edf5314c6693ac8786d1a10da7, type: 3}
+  - normal: {fileID: 21300000, guid: 514295ab2e79d38469e056766c7cd608, type: 3}
+    squizo: {fileID: 21300000, guid: 8b064e508c7342e7ba629bedf2574d05, type: 3}
+  - normal: {fileID: 21300000, guid: 7e989a269b806d74cb6ebc3eec6efb3c, type: 3}
+    squizo: {fileID: 21300000, guid: d8e08ad578254daea33b7974773bfe2c, type: 3}
+  - normal: {fileID: 21300000, guid: 8f4e1f8b9d7c55d43b305ac0a5d40e03, type: 3}
+    squizo: {fileID: 21300000, guid: 06095311c7584abc8d464908cba770bc, type: 3}
+  - normal: {fileID: 21300000, guid: 7fb8da8c483d0ff43a5445cadc864ace, type: 3}
+    squizo: {fileID: 21300000, guid: a06a38bcd3aa4e56933b0c28a1c4f299, type: 3}
+  - normal: {fileID: 21300000, guid: 053c48319556df140969500e49e2f1de, type: 3}
+    squizo: {fileID: 21300000, guid: 1ceb42c41b524399ae0065716ad67b95, type: 3}
+  - normal: {fileID: 21300000, guid: 962a3e575b80e3b45b7618e4c9cab210, type: 3}
+    squizo: {fileID: 21300000, guid: e0cbec0c0b104a99a1f0fcc1ed83da21, type: 3}
+  - normal: {fileID: 21300000, guid: 7405add2876be9548b7328cd8b64262c, type: 3}
+    squizo: {fileID: 21300000, guid: 2f63205d12db416391b9b8a31d3113a7, type: 3}
+  - normal: {fileID: 21300000, guid: 31dc8d8d9d9c8f347ad1d86d2adbfe1d, type: 3}
+    squizo: {fileID: 21300000, guid: 829a5f45003d44e1a0201bad74042e34, type: 3}
+  - normal: {fileID: 21300000, guid: ebaa18db6f6050e4aa580455e94c5ef9, type: 3}
+    squizo: {fileID: 21300000, guid: 97ec7e815d404f5782cde6ae18db72e7, type: 3}
+  - normal: {fileID: 21300000, guid: 31c0cf8749a5c394c8cd4a9d50a9475e, type: 3}
+    squizo: {fileID: 21300000, guid: 327f87277b55411b9d064f8dffe6b889, type: 3}
+  - normal: {fileID: 21300000, guid: aed3584a699104242896baf28975d887, type: 3}
+    squizo: {fileID: 21300000, guid: 5cd42b8b46f94ee2bd8ad2264739f17d, type: 3}
+  - normal: {fileID: 21300000, guid: 39e5314e365ce674c8f98513c431840e, type: 3}
+    squizo: {fileID: 21300000, guid: 83912ec15d2b4a88af54b1cce303b159, type: 3}
+  - normal: {fileID: 21300000, guid: 79906323459e77c40ae95cd44e29f1e2, type: 3}
+    squizo: {fileID: 21300000, guid: da7554dc1d624e7b977efcfa6bf49919, type: 3}
+  - normal: {fileID: 21300000, guid: 66afa845750342e42b96350c4f61a9fe, type: 3}
+    squizo: {fileID: 21300000, guid: 96eb3aaf51ba48799a600c87810f05a6, type: 3}
+  - normal: {fileID: 21300000, guid: 9dd517aadb787c54b90ec0125ee22ab9, type: 3}
+    squizo: {fileID: 21300000, guid: c7d2f7e9b82b4cc6a5e4cc77deb4060a, type: 3}
+  - normal: {fileID: 21300000, guid: fd3e5d21917127747927b48939bc6f79, type: 3}
+    squizo: {fileID: 21300000, guid: c9124025989d4f179852ed57597f8fdc, type: 3}
+  - normal: {fileID: 21300000, guid: f111a5303e60aca48b689ca0a1bd3918, type: 3}
+    squizo: {fileID: 21300000, guid: e26df0f85b29479aa2514c002bece64a, type: 3}
+  - normal: {fileID: 21300000, guid: a3f02b80e0c178e4b9b3b0196247c605, type: 3}
+    squizo: {fileID: 21300000, guid: b9e49a2349d24e0b905686d010f31192, type: 3}
+  - normal: {fileID: 21300000, guid: 380d8f336056bb447a8c977d029ed8d4, type: 3}
+    squizo: {fileID: 21300000, guid: dcedd0bdfa1d4aa18a6592fb568bf188, type: 3}
+  - normal: {fileID: 21300000, guid: b6d4bbd44b80fc54d830e8c1e8fc327e, type: 3}
+    squizo: {fileID: 21300000, guid: 6c9504a9bcd94aaba54cfb87dd0cee86, type: 3}
+  - normal: {fileID: 21300000, guid: ed4d5c1d42eb8ff49b26d916ddc3b3b2, type: 3}
+    squizo: {fileID: 21300000, guid: e969f74ed78044de9a8fc55f23346d1c, type: 3}
+  - normal: {fileID: 21300000, guid: 01d989f7caffba24e8cd409b7e56895e, type: 3}
+    squizo: {fileID: 21300000, guid: afb09c88803a40b78646863bb1b2d725, type: 3}
+  - normal: {fileID: 21300000, guid: b8bf2249d868b7a418349e95853f5ae2, type: 3}
+    squizo: {fileID: 21300000, guid: e7b3f636b7d64401bbad754d0de528dc, type: 3}
+  - normal: {fileID: 21300000, guid: 1872ac4272d661e4b8ee3e536e353835, type: 3}
+    squizo: {fileID: 21300000, guid: 2be15f66d50e41dd84f628e5c186ffcd, type: 3}
+  - normal: {fileID: 21300000, guid: 26924687075144de96b14b96a0566799, type: 3}
+    squizo: {fileID: 21300000, guid: ebf98f1308fc444a859ec9548c59c483, type: 3}
+  - normal: {fileID: 21300000, guid: f8a3743461a74d63a2e8c6ada219f1d6, type: 3}
+    squizo: {fileID: 21300000, guid: 26bcf4b880e944e2a2ae7f405cfa940b, type: 3}
+  - normal: {fileID: 21300000, guid: 0c369a7ec8d14e6cbb57c37c628b37a7, type: 3}
+    squizo: {fileID: 21300000, guid: 09946f6799484417955b7a49cdbf929f, type: 3}
+  - normal: {fileID: 21300000, guid: 483eadbc578a4a8d83a9c54f376049ff, type: 3}
+    squizo: {fileID: 21300000, guid: 0644f5bfda404296870868d26f56d979, type: 3}
+  - normal: {fileID: 21300000, guid: 74b50a400de24e0796c64c1ede2c30cc, type: 3}
+    squizo: {fileID: 21300000, guid: 63f93a2514324b309d018496104883c6, type: 3}
+  - normal: {fileID: 21300000, guid: 6b6a9a19faa746bc8423d2ffa0a470fc, type: 3}
+    squizo: {fileID: 21300000, guid: 749fee0945e74b67bfda9c7b6176ab69, type: 3}
+  - normal: {fileID: 21300000, guid: 276e1ccd816e94b438fa232204d7b763, type: 3}
+    squizo: {fileID: 21300000, guid: 0fc104a50ad84703ad8ddc8a6134a637, type: 3}
+  - normal: {fileID: 21300000, guid: 0ebfb26e35d475344b49d3100671e6fc, type: 3}
+    squizo: {fileID: 21300000, guid: f559593fa2844be39046c14244c172e6, type: 3}
+  - normal: {fileID: 21300000, guid: 2bcbcb005ce8b194e8ec013dfc7410ad, type: 3}
+    squizo: {fileID: 21300000, guid: c8281f7bc1bc4877848751ce9d687dbf, type: 3}
+  - normal: {fileID: 21300000, guid: cbf52b5f86ca7f6429985dbe32aab1ff, type: 3}
+    squizo: {fileID: 21300000, guid: 875317dfcf9542d58acc69eb5a729aad, type: 3}
+  - normal: {fileID: 21300000, guid: 157715ad5e874ed4bb7c48e8232a0f13, type: 3}
+    squizo: {fileID: 21300000, guid: 6ab94c9bc8024721b1ff098189da89ba, type: 3}
+  - normal: {fileID: 21300000, guid: bf7da3f4685150d49a5dde0f15c20876, type: 3}
+    squizo: {fileID: 21300000, guid: 20ba7eaee3374505ba0a63efe4845056, type: 3}
+  - normal: {fileID: 21300000, guid: 91f3452fe164620469f6e576ed6a422c, type: 3}
+    squizo: {fileID: 21300000, guid: 319cca44e3bb47229a499c40a09a2b69, type: 3}
+  - normal: {fileID: 21300000, guid: 41ca57525a3261841a45ca6f3c370844, type: 3}
+    squizo: {fileID: 21300000, guid: 2d7ce650e9114cb1af4b0a49d658c83e, type: 3}
+  - normal: {fileID: 21300000, guid: c287e6a2f0815a542be9189e963e707f, type: 3}
+    squizo: {fileID: 21300000, guid: f54971975e5647b1a1709b4b97aa02ba, type: 3}
+  - normal: {fileID: 21300000, guid: 7ef04556368daf2489adbd2b7ca3740e, type: 3}
+    squizo: {fileID: 21300000, guid: 8e227833a6964d309a028594cac9e5e8, type: 3}
+  - normal: {fileID: 21300000, guid: fd002c2b6500e3e4ea7c07ad15605b5e, type: 3}
+    squizo: {fileID: 21300000, guid: ee3b8c458362415db9431dd13f04062a, type: 3}
+  - normal: {fileID: 21300000, guid: 52d6e706d9a09d746a853c9953c5719c, type: 3}
+    squizo: {fileID: 21300000, guid: 52442aa2f4e44f1c81d43194e99ade0d, type: 3}
+  - normal: {fileID: 21300000, guid: cadc1782220abc5438fe0f3121314a1a, type: 3}
+    squizo: {fileID: 21300000, guid: f31b02811936443588a413d25b55e96d, type: 3}
+  - normal: {fileID: 21300000, guid: 6ac5c22937cbfb0488bd719f082fe4df, type: 3}
+    squizo: {fileID: 21300000, guid: f2ed7a89cc3f4f8686d016515a4b903c, type: 3}
+  - normal: {fileID: 21300000, guid: 4e2b87101e2a49478fba4d25a1168433, type: 3}
+    squizo: {fileID: 21300000, guid: febcbe3dd055489a927f11828f9052bf, type: 3}
+  - normal: {fileID: 21300000, guid: a2a20905e15d455baf541f1fac3b0c02, type: 3}
+    squizo: {fileID: 21300000, guid: 358f2810963140eab63aba05b5f1850a, type: 3}
+  - normal: {fileID: 21300000, guid: 080cd2e694bd4a6e80b208b03b86ce12, type: 3}
+    squizo: {fileID: 21300000, guid: 212702930bb84fffb28da9de7564721c, type: 3}
+  - normal: {fileID: 6147558050822098061, guid: 9dd5462b134a77e44b3f3010d72318c2, type: 3}
+    squizo: {fileID: 21300000, guid: 0dbf88bae1a147f295ae92e9dfd68272, type: 3}
+  - normal: {fileID: 21300000, guid: 4907facb18b7d3c4b8a47c6878439378, type: 3}
+    squizo: {fileID: 21300000, guid: 3e8cc4bfbeca4100a666e31bf0789bee, type: 3}
+  - normal: {fileID: 21300000, guid: 15247e63d5cdf044792dc7b75560e276, type: 3}
+    squizo: {fileID: 21300000, guid: 7bca75b657874f019f2bac94e681d774, type: 3}
+  - normal: {fileID: 21300000, guid: 1d548f88b9b0a19469d7df8886e0df64, type: 3}
+    squizo: {fileID: 21300000, guid: 7dddb3619d104d4093511753bb73199d, type: 3}
+  - normal: {fileID: 21300000, guid: e0246a42a6431ac478d87b43d0801d9d, type: 3}
+    squizo: {fileID: 21300000, guid: 763a3346912b490dbab3593a2d4d9e48, type: 3}
+  - normal: {fileID: 21300000, guid: a9bc5b204a6c535479b5e95a1be68257, type: 3}
+    squizo: {fileID: 21300000, guid: 49b990919b5b42639fd58c8acdba35da, type: 3}
+  - normal: {fileID: 21300000, guid: f461a253e28dc2c459d93456d13b8bcb, type: 3}
+    squizo: {fileID: 21300000, guid: 03f84c63a553470a8b24aa866b140dd1, type: 3}
+  - normal: {fileID: 21300000, guid: 631c8104c5cc9c841886a3d603a63bb3, type: 3}
+    squizo: {fileID: 21300000, guid: 398a2bbc62b24707a7a6d2fa38371880, type: 3}
+  - normal: {fileID: 21300000, guid: 82dfe3d7357e84e46baf5c22cd7d6f48, type: 3}
+    squizo: {fileID: 21300000, guid: 580e9c9dd2e34c3f81ad2620dba2f424, type: 3}
+  - normal: {fileID: 21300000, guid: 1dc4659487e8d054ea1ac331f9322cae, type: 3}
+    squizo: {fileID: 21300000, guid: ab38f79c26ab41769650d32c6a21a7df, type: 3}
+  - normal: {fileID: 21300000, guid: 4dc4eed7b844767488c901503a1fa7dc, type: 3}
+    squizo: {fileID: 21300000, guid: 868b49731e544f56ac4b59c876c452cb, type: 3}
+  - normal: {fileID: 21300000, guid: 2f3de51e219de4b44b282a0cf11b158a, type: 3}
+    squizo: {fileID: 21300000, guid: c98e415655614018a8fa312fb8de2026, type: 3}
+  - normal: {fileID: 21300000, guid: fe8bf3b9a6d6db6448e603e83cc0dae7, type: 3}
+    squizo: {fileID: 21300000, guid: 42c7a52c8998400da9fe8fe627f3bda2, type: 3}
+  - normal: {fileID: 21300000, guid: 3a1d60e1f3914a345b48567add6f42c3, type: 3}
+    squizo: {fileID: 21300000, guid: c872c3eb10ff43558ed2688efaae5d4e, type: 3}
+  - normal: {fileID: 21300000, guid: 10e809e503f181649b9453b7a496dc93, type: 3}
+    squizo: {fileID: 21300000, guid: c872c3eb10ff43558ed2688efaae5d4e, type: 3}
+  - normal: {fileID: 21300000, guid: 808df0e762bae884184cf48ecc7ab3db, type: 3}
+    squizo: {fileID: 21300000, guid: f698204697c644ebb999d735c839a65c, type: 3}
+  - normal: {fileID: 21300000, guid: 27a210d6c45d7c14981c06ba25b0d258, type: 3}
+    squizo: {fileID: 21300000, guid: 9ef83f6e05b44c5f9a3598f4cda70e71, type: 3}
+  - normal: {fileID: 21300000, guid: cc5bfa067d3e6544381d7e4dcae37912, type: 3}
+    squizo: {fileID: 21300000, guid: 4a46981f44624dd8a82a8f0b35940300, type: 3}
+  - normal: {fileID: 21300000, guid: e40ab8c7440a570489bf7d5bb807ecad, type: 3}
+    squizo: {fileID: 21300000, guid: dd7693eaca9f45b085e952e73252fc0b, type: 3}
+  - normal: {fileID: 21300000, guid: 3a48162e5e4c6bb40bdd62eccd04bf79, type: 3}
+    squizo: {fileID: 21300000, guid: 67a9c1f2c3e644489ca88ed2a38a12ee, type: 3}
+  - normal: {fileID: 21300000, guid: f98df95229c44e2478dbd8ffa2a869c2, type: 3}
+    squizo: {fileID: 21300000, guid: c233d98e752b46e7916187b82be5d736, type: 3}
+  - normal: {fileID: 21300000, guid: 09924757d057e3b45943e388613ac4b4, type: 3}
+    squizo: {fileID: 21300000, guid: be19e9f9c43e4997bb92462b90c44654, type: 3}
+  - normal: {fileID: 21300000, guid: 835d5950371d0a84ead1a739f5363a3a, type: 3}
+    squizo: {fileID: 21300000, guid: be19e9f9c43e4997bb92462b90c44654, type: 3}
+  - normal: {fileID: 21300000, guid: 5baebb1e5b904cc43835fca7bab451ed, type: 3}
+    squizo: {fileID: 21300000, guid: 684f7738afc9480ba45557db4bdc5ee8, type: 3}
+  - normal: {fileID: 21300000, guid: 7b4ec52d78077864293c569b12f09cff, type: 3}
+    squizo: {fileID: 21300000, guid: 7de21ea0194d4855b20d9144e647d462, type: 3}
+  - normal: {fileID: 21300000, guid: 22547ccf20c6cc743ad5ed4917868e6d, type: 3}
+    squizo: {fileID: 21300000, guid: 665f3db2af834c25a29aecfc8ddf7aba, type: 3}
+  - normal: {fileID: 21300000, guid: ea994d434c4d3b6429f1c097bab4f00f, type: 3}
+    squizo: {fileID: 21300000, guid: 8ea2882fe2574b69b2e5aefbd1a623f5, type: 3}
+  - normal: {fileID: 21300000, guid: 818795f08f377a64b9b2968ef924d93e, type: 3}
+    squizo: {fileID: 21300000, guid: 44cbcfaedc804e77aca290541a04f4c4, type: 3}
+  - normal: {fileID: 21300000, guid: 68c8f6a9027316943b92e61cf1ffc169, type: 3}
+    squizo: {fileID: 21300000, guid: 67daffcd0e5b438d83a8866fb793db14, type: 3}
+  - normal: {fileID: 21300000, guid: d256138b71e3d5243a0f8287a19396a2, type: 3}
+    squizo: {fileID: 21300000, guid: 06d25e15fd2a455ab45760d7f0239d48, type: 3}
+  - normal: {fileID: 21300000, guid: 3c5a400e01d5d5247bef27f221c5b524, type: 3}
+    squizo: {fileID: 21300000, guid: 1c95b60ba46c4208868536c40e5bc82c, type: 3}
+  - normal: {fileID: 21300000, guid: d3e3eccf5bdeb7b48af137d826a226c1, type: 3}
+    squizo: {fileID: 21300000, guid: 1c95b60ba46c4208868536c40e5bc82c, type: 3}
+  - normal: {fileID: 21300000, guid: 212a29848d6f83a469511210b8aec7cc, type: 3}
+    squizo: {fileID: 21300000, guid: 5f831a842b854d49aa07b45ba69cf64d, type: 3}
+  - normal: {fileID: 21300000, guid: 6e08999c1ba192c47afe7d104d8bf85a, type: 3}
+    squizo: {fileID: 21300000, guid: 8e4a4d01b4df4b64a1a1061d7f7bcfeb, type: 3}
+  - normal: {fileID: 21300000, guid: d5f93bbcb9a4cff4d9eab634ea832da6, type: 3}
+    squizo: {fileID: 21300000, guid: e451d7eab43640eea68ab67baea3283d, type: 3}
+  - normal: {fileID: 21300000, guid: abeae3cb163543a4f8c623aa7ed6f3c5, type: 3}
+    squizo: {fileID: 21300000, guid: e451d7eab43640eea68ab67baea3283d, type: 3}
+  - normal: {fileID: 21300000, guid: d71ec54ceb4062e44847316dc4c52e74, type: 3}
+    squizo: {fileID: 21300000, guid: 54f49f88f6184d5e9e8be00839803ea1, type: 3}
+  - normal: {fileID: 21300000, guid: f9e2a9f99b54f6e4a98546a732439e19, type: 3}
+    squizo: {fileID: 21300000, guid: 54f49f88f6184d5e9e8be00839803ea1, type: 3}
+  - normal: {fileID: 21300000, guid: 174f3c31a07e7b445a05b8b6252d7d96, type: 3}
+    squizo: {fileID: 21300000, guid: 5baed4b24376418382e8ff7db7f71146, type: 3}
+  - normal: {fileID: 21300000, guid: b71432718899e6546b8875541d776d8e, type: 3}
+    squizo: {fileID: 21300000, guid: 5baed4b24376418382e8ff7db7f71146, type: 3}
+  - normal: {fileID: 21300000, guid: a8c915b1b6027354b9c84ff36e913960, type: 3}
+    squizo: {fileID: 21300000, guid: b9bd4aae3fb44325ba85b8dd40f27946, type: 3}
+  - normal: {fileID: 21300000, guid: 2f8cb0ac17c3d1944b378e2448aa0e25, type: 3}
+    squizo: {fileID: 21300000, guid: b9bd4aae3fb44325ba85b8dd40f27946, type: 3}
+  - normal: {fileID: 21300000, guid: 42786f51b104fd94698935c43dabb3f6, type: 3}
+    squizo: {fileID: 21300000, guid: ebd8e16bacfa4daf99da7ab815893085, type: 3}
+  - normal: {fileID: 21300000, guid: e830f6311fad8014fa273446cd813be6, type: 3}
+    squizo: {fileID: 21300000, guid: 3734b9e6e85846ce85d8a82176ad5a60, type: 3}
+  - normal: {fileID: 21300000, guid: 66093680aecad2f4691aeea3f36737d2, type: 3}
+    squizo: {fileID: 21300000, guid: e315b17a145942a9a986d1a88c19ab74, type: 3}
+  - normal: {fileID: 21300000, guid: d28fb9c3afd52514e92f413c545eee8d, type: 3}
+    squizo: {fileID: 21300000, guid: 03e08ff5b75f461f997ee23a99993138, type: 3}
+  - normal: {fileID: 21300000, guid: 7cb7581d646db7448997f82a33c4ec5a, type: 3}
+    squizo: {fileID: 21300000, guid: 01b182d01e884e8492d9ce2d40fa9e31, type: 3}
+  - normal: {fileID: 21300000, guid: b09c54d1055e4f74599c0fd5fe69b96b, type: 3}
+    squizo: {fileID: 21300000, guid: 817e2fc6d5a34d96b51621135d27ed7b, type: 3}
+  - normal: {fileID: 21300000, guid: ac4622bc0a0cd904483718b6442dec62, type: 3}
+    squizo: {fileID: 21300000, guid: 20e531d6f20b4720b2f14a70c5792e35, type: 3}
+  - normal: {fileID: 21300000, guid: 737b62f5b393464419678bad50cbe83d, type: 3}
+    squizo: {fileID: 21300000, guid: e4f3813afe224cc1b344199417098fa4, type: 3}
+  - normal: {fileID: 21300000, guid: 471e1b31a1a98ae46b7a7e37c478196d, type: 3}
+    squizo: {fileID: 21300000, guid: e31174a3f776456585b0dd29cd08a8ee, type: 3}
+  - normal: {fileID: 21300000, guid: c973f29a91264f344afa7e551f8672fe, type: 3}
+    squizo: {fileID: 21300000, guid: 246973cad7dd45f9a6c70a5a43f20fea, type: 3}
+  - normal: {fileID: 21300000, guid: 20df3ccb7b0d9e9488102019e044c39c, type: 3}
+    squizo: {fileID: 21300000, guid: 5e81008b95944b618666a7b835a69b37, type: 3}
+  - normal: {fileID: 21300000, guid: 281a076b768b39f42971374ea8dd1e91, type: 3}
+    squizo: {fileID: 21300000, guid: a355d076ed6d40fe84ffe82b2da9f060, type: 3}
+  - normal: {fileID: 21300000, guid: 8b6a984d66fdfbd44a5d87169a4ffdd2, type: 3}
+    squizo: {fileID: 21300000, guid: c6a7f621b6af4c5fbfa6f27e815855cf, type: 3}
+  - normal: {fileID: 21300000, guid: 790b13593efac604492f2fc152764d33, type: 3}
+    squizo: {fileID: 21300000, guid: fc6d90def2324f1ab5ffbc7799b1c091, type: 3}
+  - normal: {fileID: 21300000, guid: 64463a3a860d64144a6649e22253058c, type: 3}
+    squizo: {fileID: 21300000, guid: 17adb51cc9b64053a4e4c28132fc10a4, type: 3}
+  - normal: {fileID: 21300000, guid: e48f134e709fd2d47a55373e5b0de326, type: 3}
+    squizo: {fileID: 21300000, guid: 88b5877fbfa747e2af0757cd3407b437, type: 3}
+  - normal: {fileID: 21300000, guid: aab7df3cccc23e34c96e12b98b9e906f, type: 3}
+    squizo: {fileID: 21300000, guid: 7e694422d75c47aba82d326406ee66b9, type: 3}

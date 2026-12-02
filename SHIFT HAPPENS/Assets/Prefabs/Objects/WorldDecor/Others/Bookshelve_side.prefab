@@ -169,6 +169,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
   spriteRenderer: {fileID: 1265491486616943939}
-  pairs:
-  - normal: {fileID: 21300000, guid: 31dc8d8d9d9c8f347ad1d86d2adbfe1d, type: 3}
-    squizo: {fileID: 21300000, guid: 829a5f45003d44e1a0201bad74042e34, type: 3}
+  palette: {fileID: 11400000, guid: 9ecc86181fa7346b273fee601e221728, type: 2}

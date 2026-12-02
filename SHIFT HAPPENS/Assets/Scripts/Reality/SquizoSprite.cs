@@ -4,11 +4,12 @@ using UnityEngine;
 public class SquizoSprite : MonoBehaviour, IRealityView
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private SpritePair[] pairs = new SpritePair[0];
+    [SerializeField] private SquizoPalette palette;
 
     private RealityLayer roomLayer;
     private RealityLayer taskLayer;
     private bool hasTaskLayer;
+    private Sprite normalSprite;
     private Sprite lastShown;
 
     public RealityLayer Layer => hasTaskLayer ? taskLayer : roomLayer;
@@ -17,6 +18,7 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     private void Awake()
     {
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (palette == null) Debug.LogWarning($"{name}: this SquizoSprite has no SquizoPalette.", this);
     }
 
     private void OnEnable()
@@ -28,7 +30,7 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     private void OnDisable()
     {
         RealityViews.Unregister(this);
-        if (spriteRenderer != null) spriteRenderer.sprite = NormalOf(spriteRenderer.sprite);
+        RestoreNormal();
     }
 
     private void LateUpdate()
@@ -65,30 +67,24 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     {
         if (!isActiveAndEnabled || spriteRenderer == null) return;
 
-        Sprite current = spriteRenderer.sprite;
-        Sprite wanted = Layer == RealityLayer.Squizo ? SquizoOf(current) : NormalOf(current);
+        if (spriteRenderer.sprite != lastShown) normalSprite = spriteRenderer.sprite;
 
+        Sprite wanted = Layer == RealityLayer.Squizo ? SquizoOf(normalSprite) : normalSprite;
         spriteRenderer.sprite = wanted;
         lastShown = wanted;
     }
 
-    private Sprite SquizoOf(Sprite sprite)
+    private void RestoreNormal()
     {
-        foreach (SpritePair pair in pairs)
-        {
-            if (pair.normal == sprite && pair.squizo != null) return pair.squizo;
-        }
+        if (spriteRenderer == null || spriteRenderer.sprite != lastShown) return;
 
-        return sprite;
+        spriteRenderer.sprite = normalSprite;
+        lastShown = normalSprite;
     }
 
-    private Sprite NormalOf(Sprite sprite)
+    private Sprite SquizoOf(Sprite sprite)
     {
-        foreach (SpritePair pair in pairs)
-        {
-            if (pair.squizo == sprite && pair.normal != null) return pair.normal;
-        }
-
-        return sprite;
+        Sprite squizo = palette != null ? palette.SquizoOf(sprite) : null;
+        return squizo != null ? squizo : sprite;
     }
 }

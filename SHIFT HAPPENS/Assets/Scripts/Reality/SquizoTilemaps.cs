@@ -5,7 +5,7 @@ using UnityEngine.Tilemaps;
 [DisallowMultipleComponent]
 public class SquizoTilemaps : MonoBehaviour
 {
-    [SerializeField] private SpritePair[] pairs = new SpritePair[0];
+    [SerializeField] private SquizoPalette palette;
 
     private readonly Dictionary<Tile, Tile> squizoTiles = new Dictionary<Tile, Tile>();
     private readonly List<TilemapRoomView> views = new List<TilemapRoomView>();
@@ -67,7 +67,7 @@ public class SquizoTilemaps : MonoBehaviour
         if (tile == null) return null;
         if (squizoTiles.TryGetValue(tile, out Tile cached)) return cached;
 
-        Sprite squizoSprite = SquizoSpriteFor(tile.sprite);
+        Sprite squizoSprite = palette != null ? palette.SquizoOf(tile.sprite) : null;
         Tile squizo = squizoSprite != null ? ScriptableObject.CreateInstance<Tile>() : null;
         if (squizo != null)
         {
@@ -82,16 +82,6 @@ public class SquizoTilemaps : MonoBehaviour
     private static Vector2 PivotOffset(Sprite normal, Sprite squizo)
     {
         return squizo.pivot / squizo.pixelsPerUnit - normal.pivot / normal.pixelsPerUnit;
-    }
-
-    private Sprite SquizoSpriteFor(Sprite sprite)
-    {
-        foreach (SpritePair pair in pairs)
-        {
-            if (pair.normal == sprite) return pair.squizo;
-        }
-
-        return null;
     }
 
     private static Tilemap CreateOverlay(Tilemap original)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -6,14 +7,24 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private SquizoPalette palette;
 
-    private RealityLayer roomLayer;
-    private RealityLayer taskLayer;
-    private bool hasTaskLayer;
+    private readonly HashSet<RealityRegion> squizoSources = new HashSet<RealityRegion>();
+
     private Sprite normalSprite;
     private Sprite lastShown;
 
-    public RealityLayer Layer => hasTaskLayer ? taskLayer : roomLayer;
+    public RealityLayer Layer => squizoSources.Count > 0 ? RealityLayer.Squizo : RealityLayer.Normal;
     public Vector2 Position => transform.position;
+
+    public Rect WorldBounds()
+    {
+        Sprite sprite = spriteRenderer != null ? spriteRenderer.sprite : null;
+        if (sprite == null) return new Rect(Position, Vector2.zero);
+
+        Transform target = spriteRenderer.transform;
+        Vector2 a = target.TransformPoint(sprite.bounds.min);
+        Vector2 b = target.TransformPoint(sprite.bounds.max);
+        return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+    }
 
     private void Awake()
     {
@@ -39,30 +50,19 @@ public class SquizoSprite : MonoBehaviour, IRealityView
         if (spriteRenderer != null && spriteRenderer.sprite != lastShown) Apply();
     }
 
-    public void SetLayer(RealityLayer layer)
+    public void SetLayer(RealityRegion source, RealityLayer layer)
     {
-        roomLayer = layer;
-        Apply();
-    }
+        if (layer == RealityLayer.Squizo) squizoSources.Add(source);
+        else squizoSources.Remove(source);
 
-    public void SetTaskLayer(RealityLayer layer)
-    {
-        taskLayer = layer;
-        hasTaskLayer = true;
-        Apply();
-    }
-
-    public void ClearTaskLayer()
-    {
-        hasTaskLayer = false;
         Apply();
     }
 
     [ContextMenu("Set Normal")]
-    private void SetNormalFromMenu() => SetLayer(RealityLayer.Normal);
+    private void SetNormalFromMenu() => SetLayer(null, RealityLayer.Normal);
 
     [ContextMenu("Set Squizo")]
-    private void SetSquizoFromMenu() => SetLayer(RealityLayer.Squizo);
+    private void SetSquizoFromMenu() => SetLayer(null, RealityLayer.Squizo);
 
     private void Apply()
     {

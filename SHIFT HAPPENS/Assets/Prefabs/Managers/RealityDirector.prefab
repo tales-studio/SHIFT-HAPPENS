@@ -90,7 +90,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb970c927b0145ada3cb70a0d764487f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TaskRealityListener
+  m_EditorClassIdentifier: Assembly-CSharp::TaskRoller
   taskChance: 0.05
   maxAnxietyMultiplier: 2
 --- !u!114 &4817305926148302177

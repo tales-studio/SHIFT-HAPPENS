@@ -4,5 +4,5 @@ public interface IRealityView
 {
     Vector2 Position { get; }
 
-    void SetLayer(RealityLayer layer);
+    void SetLayer(RealityRegion source, RealityLayer layer);
 }

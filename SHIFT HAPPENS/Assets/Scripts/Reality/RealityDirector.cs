@@ -7,7 +7,9 @@ public class RealityDirector : MonoBehaviour, ILockable
 {
     [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
 
-    private readonly Dictionary<IRealityView, RealityRegion> regionOfView = new Dictionary<IRealityView, RealityRegion>();
+    private readonly Dictionary<IRealityView, List<RealityRegion>> regionsOfView = new Dictionary<IRealityView, List<RealityRegion>>();
+    private readonly Dictionary<IRealityView, List<RealityRegion>> extraRegionsOfView = new Dictionary<IRealityView, List<RealityRegion>>();
+    private readonly List<RealityRegion> allRegions = new List<RealityRegion>();
     private readonly LockSet locks = new LockSet();
 
     private ZoneRegions regions;
@@ -18,7 +20,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     public event Action<RealityRegion> Applied;
     public event Action AllReset;
 
-    public IEnumerable<RealityRegion> Regions => Layout().All;
+    public IReadOnlyList<RealityRegion> Regions => AllRegions();
     public RealityCamera RealityCamera => realityCamera;
     public LockTarget LockTarget => LockTarget.Reality;
     public bool IsLocked => locks.IsLocked;
@@ -37,7 +39,7 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     public void ResetAll()
     {
-        foreach (RealityRegion region in Layout().All)
+        foreach (RealityRegion region in AllRegions())
         {
             region.SetTarget(RealityLayer.Normal);
         }
@@ -45,9 +47,23 @@ public class RealityDirector : MonoBehaviour, ILockable
         AllReset?.Invoke();
     }
 
+    public void AddRegion(RealityRegion region, IEnumerable<IRealityView> views)
+    {
+        AllRegions().Add(region);
+
+        foreach (IRealityView view in views)
+        {
+            ExtraRegionsOf(view).Add(region);
+            if (!regionsOfView.TryGetValue(view, out List<RealityRegion> joined)) continue;
+
+            region.Add(view);
+            joined.Add(region);
+        }
+    }
+
     public void ApplyAllNow()
     {
-        foreach (RealityRegion region in Layout().All)
+        foreach (RealityRegion region in AllRegions())
         {
             if (region.IsPending) Apply(region);
         }
@@ -96,8 +112,17 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private ZoneRegions Layout()
     {
-        if (regions == null) regions = new ZoneRegions();
+        if (regions != null) return regions;
+
+        regions = new ZoneRegions();
+        allRegions.AddRange(regions.All);
         return regions;
+    }
+
+    private List<RealityRegion> AllRegions()
+    {
+        Layout();
+        return allRegions;
     }
 
     private void HandlePhaseChanged(GamePhase phase)
@@ -122,7 +147,7 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private void ApplyHiddenTargets()
     {
-        foreach (RealityRegion region in Layout().All)
+        foreach (RealityRegion region in AllRegions())
         {
             if (region.IsPending && realityCamera.IsHidden(region)) Apply(region);
         }
@@ -136,19 +161,42 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private void Assign(IRealityView view)
     {
-        RealityRegion region = RegionAt(view.Position);
-        if (region == null) return;
+        List<RealityRegion> joined = new List<RealityRegion>();
 
-        region.Add(view);
-        regionOfView[view] = region;
+        RealityRegion room = RegionAt(view.Position);
+        if (room != null) joined.Add(room);
+        if (extraRegionsOfView.TryGetValue(view, out List<RealityRegion> extra)) joined.AddRange(extra);
+        if (joined.Count == 0) return;
+
+        foreach (RealityRegion region in joined)
+        {
+            region.Add(view);
+        }
+
+        regionsOfView[view] = joined;
     }
 
     private void Unassign(IRealityView view)
     {
-        if (!regionOfView.TryGetValue(view, out RealityRegion region)) return;
+        if (!regionsOfView.TryGetValue(view, out List<RealityRegion> joined)) return;
 
-        region.Remove(view);
-        regionOfView.Remove(view);
+        foreach (RealityRegion region in joined)
+        {
+            region.Remove(view);
+        }
+
+        regionsOfView.Remove(view);
+    }
+
+    private List<RealityRegion> ExtraRegionsOf(IRealityView view)
+    {
+        if (!extraRegionsOfView.TryGetValue(view, out List<RealityRegion> extra))
+        {
+            extra = new List<RealityRegion>();
+            extraRegionsOfView[view] = extra;
+        }
+
+        return extra;
     }
 
     [ContextMenu("Make Player Room Squizo")]
@@ -160,7 +208,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     [ContextMenu("Make Everything Normal")]
     private void MakeEverythingNormal()
     {
-        foreach (RealityRegion region in Layout().All)
+        foreach (RealityRegion region in AllRegions())
         {
             region.SetLayerNow(RealityLayer.Normal);
         }
@@ -170,7 +218,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         if (regions == null) return;
 
-        foreach (RealityRegion region in regions.All)
+        foreach (RealityRegion region in allRegions)
         {
             Gizmos.color = GizmoColor(region);
 

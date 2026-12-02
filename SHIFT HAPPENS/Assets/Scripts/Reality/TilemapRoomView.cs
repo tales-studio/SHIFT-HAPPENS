@@ -34,7 +34,7 @@ public class TilemapRoomView : IRealityView
 
     public Vector2 Position { get; }
 
-    public void SetLayer(RealityLayer newLayer)
+    public void SetLayer(RealityRegion source, RealityLayer newLayer)
     {
         if (newLayer == layer) return;
 

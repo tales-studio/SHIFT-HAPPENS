@@ -49,12 +49,12 @@ public class RealityRegion
         if (views.Contains(view)) return;
 
         views.Add(view);
-        view.SetLayer(Layer);
+        view.SetLayer(this, Layer);
     }
 
     public void Remove(IRealityView view)
     {
-        views.Remove(view);
+        if (views.Remove(view)) view.SetLayer(this, RealityLayer.Normal);
     }
 
     public void SetTarget(RealityLayer layer) => Target = layer;
@@ -65,7 +65,7 @@ public class RealityRegion
 
         foreach (IRealityView view in views)
         {
-            view.SetLayer(Layer);
+            view.SetLayer(this, Layer);
         }
     }
 

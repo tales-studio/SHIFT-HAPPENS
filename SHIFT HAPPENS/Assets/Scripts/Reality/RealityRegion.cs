@@ -16,6 +16,8 @@ public class RealityRegion
     public string Name { get; }
     public float TotalArea { get; }
     public RealityLayer Layer { get; private set; }
+    public RealityLayer Target { get; private set; }
+    public bool IsPending => Target != Layer;
     public IReadOnlyList<IRealityView> Views => views;
     public IReadOnlyList<Rect> Shapes => shapes;
 
@@ -27,6 +29,19 @@ public class RealityRegion
         }
 
         return false;
+    }
+
+    public float AreaInside(Rect area)
+    {
+        float inside = 0f;
+        foreach (Rect shape in shapes)
+        {
+            float width = Mathf.Min(shape.xMax, area.xMax) - Mathf.Max(shape.xMin, area.xMin);
+            float height = Mathf.Min(shape.yMax, area.yMax) - Mathf.Max(shape.yMin, area.yMin);
+            if (width > 0f && height > 0f) inside += width * height;
+        }
+
+        return inside;
     }
 
     public void Add(IRealityView view)
@@ -42,14 +57,22 @@ public class RealityRegion
         views.Remove(view);
     }
 
-    public void SetLayer(RealityLayer layer)
+    public void SetTarget(RealityLayer layer) => Target = layer;
+
+    public void ApplyTarget()
     {
-        Layer = layer;
+        Layer = Target;
 
         foreach (IRealityView view in views)
         {
-            view.SetLayer(layer);
+            view.SetLayer(Layer);
         }
+    }
+
+    public void SetLayerNow(RealityLayer layer)
+    {
+        SetTarget(layer);
+        ApplyTarget();
     }
 
     private static float AreaOf(List<Rect> rects)

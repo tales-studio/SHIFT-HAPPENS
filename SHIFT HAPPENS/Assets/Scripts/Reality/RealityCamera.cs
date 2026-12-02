@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class CameraRealityObserver : MonoBehaviour, IRealityObserver
+public class RealityCamera : MonoBehaviour
 {
     [SerializeField] private Camera targetCamera;
     [SerializeField, Min(0f)] private float margin = 3f;
@@ -11,6 +11,19 @@ public class CameraRealityObserver : MonoBehaviour, IRealityObserver
     public Rect LockRect => Expand(ViewRect, margin);
 
     private Camera ActiveCamera => targetCamera != null ? targetCamera : Camera.main;
+
+    public bool IsHidden(RealityRegion region)
+    {
+        Rect lockRect = LockRect;
+        return lockRect == Rect.zero || !region.Touches(lockRect);
+    }
+
+    public float VisibleFraction(RealityRegion region)
+    {
+        Rect view = ViewRect;
+        float reference = Mathf.Min(region.TotalArea, view.width * view.height);
+        return reference > 0f ? region.AreaInside(view) / reference : 0f;
+    }
 
     private static Rect VisibleArea(Camera camera)
     {

@@ -5,7 +5,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     [SerializeField] private Color _outlineColor = Color.white;
     [SerializeField] private Color _taskOutlineColor = new Color(0f, 0.6f, 1f, 1f);
     [SerializeField, Range(0f, 64f)] private float _outlineThickness = 5.5f;
-    [SerializeField] private int _outlineSortingOrderOffset = 50;
+    [SerializeField] private int _outlineSortingOrderOffset = 0;
     [SerializeField] private bool _previewInEditor;
     [SerializeField] private Material _outlineMaterialTemplate;
 
@@ -162,6 +162,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
         _outlineRenderer.flipY = _spriteRenderer.flipY;
         _outlineRenderer.drawMode = _spriteRenderer.drawMode;
         _outlineRenderer.size = _spriteRenderer.size;
+        _outlineRenderer.spriteSortPoint = _spriteRenderer.spriteSortPoint;
         _outlineRenderer.sortingLayerID = _spriteRenderer.sortingLayerID;
         _outlineRenderer.sortingOrder = _spriteRenderer.sortingOrder + _outlineSortingOrderOffset;
 

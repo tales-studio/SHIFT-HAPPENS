@@ -132,6 +132,6 @@ MonoBehaviour:
   _outlineColor: {r: 1, g: 1, b: 1, a: 1}
   _taskOutlineColor: {r: 0, g: 0.6, b: 1, a: 1}
   _outlineThickness: 5.5
-  _outlineSortingOrderOffset: 50
+  _outlineSortingOrderOffset: 0
   _previewInEditor: 0
   _outlineMaterialTemplate: {fileID: 2100000, guid: 9fc27d776826ef64f9c57bf4c14fd50d, type: 2}

@@ -109,7 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HighlightVFX
   _outlineColor: {r: 1, g: 1, b: 1, a: 1}
   _outlineThickness: 5.5
-  _outlineSortingOrderOffset: 50
+  _outlineSortingOrderOffset: 0
   _previewInEditor: 1
 --- !u!70 &2267101500186196878
 CapsuleCollider2D:

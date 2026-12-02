@@ -12,6 +12,7 @@ public class PlayerInteract : MonoBehaviour, ILockable
     [SerializeField] private float wallTolerance = 0.5f;
 
     private readonly List<Collider2D> overlaps = new List<Collider2D>();
+    private readonly Dictionary<Collider2D, IInteractable> interactables = new Dictionary<Collider2D, IInteractable>();
     private readonly LockSet locks = new LockSet();
     private ContactFilter2D filter;
     private PlayerInputReader input;
@@ -95,7 +96,7 @@ public class PlayerInteract : MonoBehaviour, ILockable
 
         foreach (Collider2D overlap in overlaps)
         {
-            IInteractable interactable = overlap.GetComponentInParent<IInteractable>();
+            IInteractable interactable = InteractableOf(overlap);
             if (interactable == null || !interactable.CanInteract) continue;
             if (IsBehindWall(position, overlap)) continue;
 
@@ -108,6 +109,15 @@ public class PlayerInteract : MonoBehaviour, ILockable
             }
         }
         return closest;
+    }
+
+    private IInteractable InteractableOf(Collider2D collider)
+    {
+        if (interactables.TryGetValue(collider, out IInteractable interactable)) return interactable;
+
+        interactable = collider.GetComponentInParent<IInteractable>();
+        interactables[collider] = interactable;
+        return interactable;
     }
 
     private bool IsBehindWall(Vector2 position, Collider2D target)

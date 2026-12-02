@@ -27,6 +27,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     [SerializeField] private InputActionReference advanceAction;
 
     private DialogueData current;
+    private string[] plainLines;
     private int lineIndex;
     private bool holdLastLine;
     private bool isTyping;
@@ -36,11 +37,15 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private InputPrompts prompts;
     private bool promptsChanged;
 
-    public bool IsShowing => current != null;
+    public bool IsShowing => current != null || plainLines != null;
 
-    private bool IsLastLine => lineIndex >= current.Lines.Length - 1;
+    private bool IsPlain => plainLines != null;
 
-    private string CurrentLine => Translations.Get(current.Lines[lineIndex]);
+    private int LineCount => IsPlain ? plainLines.Length : current.Lines.Length;
+
+    private bool IsLastLine => lineIndex >= LineCount - 1;
+
+    private string CurrentLine => IsPlain ? plainLines[lineIndex] : Translations.Get(current.Lines[lineIndex]);
 
     private void Awake()
     {
@@ -82,16 +87,36 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
             return;
         }
 
-        StopTyping();
         current = data;
+        plainLines = null;
+        Begin(Translations.Get(data.speakerName), data.portrait, finished, holdLast);
+    }
+
+    public void PlayText(string speaker, string[] lines, Action finished = null)
+    {
+        if (lines == null || lines.Length == 0)
+        {
+            Hide();
+            finished?.Invoke();
+            return;
+        }
+
+        current = null;
+        plainLines = lines;
+        Begin(speaker, null, finished, false);
+    }
+
+    private void Begin(string speaker, Sprite portraitSprite, Action finished, bool holdLast)
+    {
+        StopTyping();
         onFinished = finished;
         holdLastLine = holdLast;
         isHolding = false;
         lineIndex = 0;
 
-        speakerText.text = Translations.Get(data.speakerName);
-        portrait.sprite = data.portrait;
-        portrait.enabled = data.portrait != null;
+        speakerText.text = speaker;
+        portrait.sprite = portraitSprite;
+        portrait.enabled = portraitSprite != null;
 
         box.SetActive(true);
         ShowLine();
@@ -107,6 +132,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     {
         StopTyping();
         current = null;
+        plainLines = null;
         onFinished = null;
         isHolding = false;
         box.SetActive(false);
@@ -124,7 +150,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private void Advance()
     {
-        if (current == null || isHolding) return;
+        if (!IsShowing || isHolding) return;
 
         if (isTyping)
         {
@@ -178,7 +204,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private void HandlePromptsChanged()
     {
-        if (current == null) return;
+        if (!IsShowing) return;
 
         if (isTyping)
         {
@@ -225,7 +251,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         isTyping = false;
         lineText.maxVisibleCharacters = AllCharacters;
 
-        if (current == null) return;
+        if (!IsShowing) return;
 
         if (promptsChanged)
         {

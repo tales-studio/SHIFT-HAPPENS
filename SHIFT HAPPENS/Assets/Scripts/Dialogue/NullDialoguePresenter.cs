@@ -13,5 +13,10 @@ public sealed class NullDialoguePresenter : IDialoguePresenter
         finished?.Invoke();
     }
 
+    public void PlayText(string speaker, string[] lines, Action finished = null)
+    {
+        finished?.Invoke();
+    }
+
     public void Hide() { }
 }

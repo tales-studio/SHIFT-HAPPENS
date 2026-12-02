@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 [RequireComponent(typeof(InteractableObject))]
 public class StairSign : MonoBehaviour
 {
-    private const string RoomSeparator = ", ";
+    private const string RoomSeparator = " - ";
 
     [SerializeField] private StairDirection direction;
     [SerializeField] private LocalizedString headingFormat;

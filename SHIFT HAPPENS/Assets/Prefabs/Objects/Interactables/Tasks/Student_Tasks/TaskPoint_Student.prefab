@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8185209364000004}
   - component: {fileID: 8185209364000005}
   - component: {fileID: 8185209364000010}
+  - component: {fileID: 8185209364000006}
   m_Layer: 0
   m_Name: TaskPoint_Student
   m_TagString: Untagged
@@ -116,3 +117,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.6
+--- !u!114 &8185209364000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8185209364000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075a194dda342c54fae5b5470370bd96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightVFX
+  _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  _taskOutlineColor: {r: 0, g: 0.6, b: 1, a: 1}
+  _outlineThickness: 5.5
+  _outlineSortingOrderOffset: 50
+  _previewInEditor: 0
+  _outlineMaterialTemplate: {fileID: 2100000, guid: 9fc27d776826ef64f9c57bf4c14fd50d, type: 2}

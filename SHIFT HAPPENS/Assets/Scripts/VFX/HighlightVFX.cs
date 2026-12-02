@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
 public class HighlightVFX : MonoBehaviour, IHighlightable
 {
     [SerializeField] private Color _outlineColor = Color.white;
@@ -8,6 +7,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     [SerializeField, Range(0f, 64f)] private float _outlineThickness = 5.5f;
     [SerializeField] private int _outlineSortingOrderOffset = 50;
     [SerializeField] private bool _previewInEditor;
+    [SerializeField] private Material _outlineMaterialTemplate;
 
     private static readonly int _ColorID = Shader.PropertyToID("_OutlineColor");
     private static readonly int _ThicknessID = Shader.PropertyToID("_OutlineThickness");
@@ -28,6 +28,8 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
 
     private bool CanShow => _interactable == null || _interactable.CanInteract;
     private Color OutlineColor => _isTask ? _taskOutlineColor : _outlineColor;
+    private bool OwnsSprite => _spriteRenderer.gameObject == gameObject;
+    private Material OutlineMaterialSource => _outlineMaterialTemplate != null ? _outlineMaterialTemplate : _spriteRenderer.sharedMaterial;
 
     private void Awake()
     {
@@ -76,15 +78,16 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
 
     private void Apply()
     {
-        if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
+        if (_spriteRenderer == null) _spriteRenderer = GetComponentInParent<SpriteRenderer>(true);
+        if (_spriteRenderer == null) return;
 
         if (Application.isPlaying) ApplyInPlayMode();
-        else ApplyEditorPreview();
+        else if (OwnsSprite) ApplyEditorPreview();
     }
 
     private void ApplyInPlayMode()
     {
-        _spriteRenderer.SetPropertyBlock(null);
+        if (OwnsSprite) _spriteRenderer.SetPropertyBlock(null);
 
         if (_isHighlighted && _outlineRenderer == null) CreateOutlineRenderer();
         if (_outlineRenderer == null) return;
@@ -145,8 +148,8 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private void CreateOutlineRenderer()
     {
         GameObject outline = new GameObject($"{name}_Outline");
-        outline.transform.SetParent(transform, false);
-        _outlineMaterial = new Material(_spriteRenderer.sharedMaterial) { name = $"{name}_OutlineMaterial" };
+        outline.transform.SetParent(_spriteRenderer.transform, false);
+        _outlineMaterial = new Material(OutlineMaterialSource) { name = $"{name}_OutlineMaterial" };
         _outlineRenderer = outline.AddComponent<SpriteRenderer>();
         _outlineRenderer.sharedMaterial = _outlineMaterial;
         _outlineRenderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;

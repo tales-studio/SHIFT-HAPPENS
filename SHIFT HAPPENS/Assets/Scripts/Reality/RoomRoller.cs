@@ -9,10 +9,12 @@ public class RoomRoller : MonoBehaviour
 
     [SerializeField, Range(0.05f, 1f)] private float anxietyPerRoom = 0.2f;
     [SerializeField, Min(0)] private int maxSquizoRooms = 5;
+    [SerializeField, Range(0.01f, 1f)] private float seenFraction = 0.3f;
     [SerializeField, Min(0.05f)] private float checkInterval = 0.2f;
 
     private readonly Dictionary<IReadOnlyList<RealityRegion>, ShuffleBag<RealityRegion>> bags = new Dictionary<IReadOnlyList<RealityRegion>, ShuffleBag<RealityRegion>>();
     private readonly List<RealityRegion> squizoRooms = new List<RealityRegion>();
+    private readonly HashSet<RealityRegion> seenRooms = new HashSet<RealityRegion>();
 
     private RealityDirector director;
     private PlayerTeleporter teleporter;
@@ -61,7 +63,26 @@ public class RoomRoller : MonoBehaviour
         nextCheckTime = Time.time + checkInterval;
         if (director.IsLocked || director.RealityCamera == null) return;
 
+        RotateSeenRooms(director.RealityCamera);
         MatchCount(region => director.RealityCamera.IsHidden(region));
+    }
+
+    private void RotateSeenRooms(RealityCamera realityCamera)
+    {
+        for (int i = squizoRooms.Count - 1; i >= 0; i--)
+        {
+            RealityRegion room = squizoRooms[i];
+            if (room.Layer != RealityLayer.Squizo || room.IsPending) continue;
+
+            if (!seenRooms.Contains(room))
+            {
+                if (realityCamera.VisibleFraction(room) >= seenFraction) seenRooms.Add(room);
+            }
+            else if (realityCamera.IsHidden(room))
+            {
+                ReturnToNormal(room);
+            }
+        }
     }
 
     private void MatchCount(System.Predicate<RealityRegion> canChange)
@@ -88,6 +109,7 @@ public class RoomRoller : MonoBehaviour
     private void ReturnToNormal(RealityRegion region)
     {
         squizoRooms.Remove(region);
+        seenRooms.Remove(region);
         director.Request(region, RealityLayer.Normal);
     }
 
@@ -96,7 +118,11 @@ public class RoomRoller : MonoBehaviour
         if (region.Layer == RealityLayer.Squizo && squizoRooms.Contains(region)) BagOf(floor).MarkUsed(region);
     }
 
-    private void HandleAllReset() => squizoRooms.Clear();
+    private void HandleAllReset()
+    {
+        squizoRooms.Clear();
+        seenRooms.Clear();
+    }
 
     private void HandleTeleported()
     {

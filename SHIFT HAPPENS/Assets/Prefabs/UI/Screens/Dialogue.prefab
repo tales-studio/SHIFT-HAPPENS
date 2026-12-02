@@ -423,6 +423,7 @@ MonoBehaviour:
   charactersPerSecond: 40
   highlightColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   previewDialogue: {fileID: 11400000, guid: b5edd3f3d2a14dcd95c48f200f9bef9a, type: 2}
+  noPortraitInset: 60
   advanceAction: {fileID: 1466683984403757890, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &4658949953824747559
 GameObject:

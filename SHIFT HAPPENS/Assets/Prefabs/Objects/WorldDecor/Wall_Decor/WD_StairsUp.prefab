@@ -11,6 +11,10 @@ GameObject:
   - component: {fileID: 3916907801467069637}
   - component: {fileID: 2758316076967181446}
   - component: {fileID: 6567112116267491328}
+  - component: {fileID: 233920229771891032}
+  - component: {fileID: 487591299783647433}
+  - component: {fileID: 840641483207328214}
+  - component: {fileID: 1147211720662191266}
   m_Layer: 0
   m_Name: WD_StairsUp
   m_TagString: Untagged
@@ -106,3 +110,108 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SquizoSprite
   spriteRenderer: {fileID: 2758316076967181446}
   palette: {fileID: 11400000, guid: 9ecc86181fa7346b273fee601e221728, type: 2}
+--- !u!61 &233920229771891032
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780707106216841508}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.6, y: 2}
+  m_EdgeRadius: 0
+--- !u!114 &487591299783647433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780707106216841508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d996ad2380f7864b8d809a99546bcb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
+  canInteract: 1
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &840641483207328214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780707106216841508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd0ffa9afd1cc7d52184f49ebdc15c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StairSign
+  direction: 0
+  headingFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2201
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &1147211720662191266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780707106216841508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075a194dda342c54fae5b5470370bd96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightVFX
+  _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  _taskOutlineColor: {r: 0, g: 0.6, b: 1, a: 1}
+  _outlineThickness: 5.5
+  _outlineSortingOrderOffset: 0
+  _previewInEditor: 0
+  _outlineMaterialTemplate: {fileID: 2100000, guid: 9fc27d776826ef64f9c57bf4c14fd50d, type: 2}

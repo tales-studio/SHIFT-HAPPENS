@@ -22,6 +22,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     [SerializeField, Min(1f)] private float charactersPerSecond = 40f;
     [SerializeField] private Color highlightColor = new Color(0.45f, 0.85f, 1f, 1f);
     [SerializeField] private DialogueData previewDialogue;
+    [SerializeField] private float noPortraitInset = 60f;
 
     [Header("Input")]
     [SerializeField] private InputActionReference advanceAction;
@@ -36,6 +37,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private Coroutine typeRoutine;
     private InputPrompts prompts;
     private bool promptsChanged;
+    private float speakerPortraitInset;
+    private float linePortraitInset;
 
     public bool IsShowing => current != null || plainLines != null;
 
@@ -50,6 +53,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private void Awake()
     {
         box.SetActive(false);
+        speakerPortraitInset = speakerText.rectTransform.offsetMin.x;
+        linePortraitInset = lineText.rectTransform.offsetMin.x;
         DialogueServices.Register(this);
     }
 
@@ -117,9 +122,21 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         speakerText.text = speaker;
         portrait.sprite = portraitSprite;
         portrait.enabled = portraitSprite != null;
+        ApplyTextInset(portraitSprite != null);
 
         box.SetActive(true);
         ShowLine();
+    }
+
+    private void ApplyTextInset(bool hasPortrait)
+    {
+        SetLeftInset(speakerText.rectTransform, hasPortrait ? speakerPortraitInset : noPortraitInset);
+        SetLeftInset(lineText.rectTransform, hasPortrait ? linePortraitInset : noPortraitInset);
+    }
+
+    private static void SetLeftInset(RectTransform rect, float inset)
+    {
+        rect.offsetMin = new Vector2(inset, rect.offsetMin.y);
     }
 
     [ContextMenu("Play Preview")]

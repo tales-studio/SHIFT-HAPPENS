@@ -5,21 +5,34 @@ using UnityEngine;
 [RequireComponent(typeof(RealityDirector))]
 public class TaskRoller : MonoBehaviour
 {
-    [SerializeField, Range(0f, 1f)] private float taskChance = 0.05f;
-    [SerializeField, Min(1f)] private float maxAnxietyMultiplier = 2f;
+    private const float StepEpsilon = 0.0001f;
+
+    [SerializeField, Min(1)] private int bagSize = 20;
+    [SerializeField, Min(0)] private int squizoSlots = 1;
+    [SerializeField, Range(0.05f, 1f)] private float anxietyPerExtraSlot = 1f;
 
     private readonly Dictionary<TaskLogic, RealityRegion> regionOfTask = new Dictionary<TaskLogic, RealityRegion>();
 
+    private ShuffleBag<int> outcomes;
     private TaskManager tasks;
     private RealityDirector director;
 
-    private float CurrentTaskChance => Mathf.Clamp01(taskChance * Mathf.Lerp(1f, maxAnxietyMultiplier, Anxiety));
+    private int SquizoSlotsNow => Mathf.Min(squizoSlots + Mathf.FloorToInt(Anxiety / anxietyPerExtraSlot + StepEpsilon), bagSize);
 
     private static float Anxiety => AnxietyManager.Instance != null ? AnxietyManager.Instance.NormalizedAnxiety : 0f;
 
     private void Awake()
     {
         director = GetComponent<RealityDirector>();
+        outcomes = new ShuffleBag<int>(Slots(bagSize));
+    }
+
+    private static IEnumerable<int> Slots(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            yield return i;
+        }
     }
 
     private void Start()
@@ -66,7 +79,15 @@ public class TaskRoller : MonoBehaviour
     {
         if (director.IsLocked || !regionOfTask.TryGetValue(task, out RealityRegion region)) return;
 
-        if (Random.value < CurrentTaskChance) director.Request(region, RealityLayer.Squizo);
+        if (DrawSquizo()) director.Request(region, RealityLayer.Squizo);
+    }
+
+    private bool DrawSquizo()
+    {
+        if (!outcomes.TryGetNext(_ => true, out int slot)) return false;
+
+        outcomes.MarkUsed(slot);
+        return slot < SquizoSlotsNow;
     }
 
     private void HandleEnded(TaskLogic task)

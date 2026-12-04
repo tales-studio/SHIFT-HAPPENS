@@ -9,9 +9,6 @@ namespace ShiftHappens.Input
     [CreateAssetMenu(fileName = "PromptLabels", menuName = "Shift Happens/Input Prompt Labels")]
     public class InputPromptLabels : ScriptableObject
     {
-        private const string KeyboardMouseGroup = "Keyboard&Mouse";
-        private const string GamepadGroup = "Gamepad";
-
         [Serializable]
         public class Entry
         {
@@ -21,6 +18,8 @@ namespace ShiftHappens.Input
             public LocalizedString webKeyboardLabel;
         }
 
+        [SerializeField] private string keyboardMouseGroup = "Keyboard&Mouse";
+        [SerializeField] private string gamepadGroup = "Gamepad";
         [SerializeField] private Entry[] entries = new Entry[0];
 
         public string GetLabel(InputAction action, InputDeviceKind device)
@@ -58,9 +57,9 @@ namespace ShiftHappens.Input
             return text.GetLocalizedString();
         }
 
-        private static string FromBindings(InputAction action, InputDeviceKind device)
+        private string FromBindings(InputAction action, InputDeviceKind device)
         {
-            string group = device == InputDeviceKind.Gamepad ? GamepadGroup : KeyboardMouseGroup;
+            string group = device == InputDeviceKind.Gamepad ? gamepadGroup : keyboardMouseGroup;
             return action.GetBindingDisplayString(InputBinding.MaskByGroup(group));
         }
     }

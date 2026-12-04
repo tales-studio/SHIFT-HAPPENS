@@ -10,11 +10,16 @@ public class CameraShotStep : SequenceStep
     [SerializeField] private bool returnToPlayer = true;
     [SerializeField, Min(0f)] private float fadeDuration = 0.4f;
 
-    private static CinemachineCamera activeShot;
-
+    private CameraShots shots;
     private Coroutine routine;
     private DialogueHandle dialogueHandle;
     private bool finished;
+
+    private void Awake()
+    {
+        shots = GetComponentInParent<CameraShots>();
+        if (shots == null) Debug.LogWarning($"{name}: no CameraShots on a parent, the camera won't change.", this);
+    }
 
     protected override void OnEnter()
     {
@@ -33,17 +38,12 @@ public class CameraShotStep : SequenceStep
         DialogueServices.Presenter.Hide(dialogueHandle);
         dialogueHandle = null;
 
-        if (!finished)
-        {
-            SetActiveShot(null);
-            ClearFade();
-        }
+        if (!finished) ReturnToPlayerNow();
     }
 
     protected override void OnFastForward()
     {
-        SetActiveShot(null);
-        ClearFade();
+        ReturnToPlayerNow();
     }
 
     private void PlayDialogue()
@@ -70,7 +70,7 @@ public class CameraShotStep : SequenceStep
         IScreenFader fader = SceneServices.Fader;
 
         yield return fader.FadeOut(fadeDuration);
-        SetActiveShot(target);
+        ShowShot(target);
         yield return null;
         yield return fader.FadeIn(fadeDuration);
 
@@ -78,25 +78,14 @@ public class CameraShotStep : SequenceStep
         then();
     }
 
-    private static void SetActiveShot(CinemachineCamera target)
+    private void ReturnToPlayerNow()
     {
-        if (activeShot == target) return;
-
-        if (activeShot != null) activeShot.gameObject.SetActive(false);
-        activeShot = target;
-        if (activeShot != null) activeShot.gameObject.SetActive(true);
-
-        if (activeShot != null) LocationPreview.Show(activeShot.transform.position);
-        else LocationPreview.Clear();
-
-        Camera main = Camera.main;
-        CinemachineBrain brain = main != null ? main.GetComponent<CinemachineBrain>() : null;
-        if (brain != null) brain.ResetState();
+        ShowShot(null);
+        SceneServices.Fader.ClearNow();
     }
 
-    private static void ClearFade()
+    private void ShowShot(CinemachineCamera target)
     {
-        IEnumerator fade = SceneServices.Fader.FadeIn(0f);
-        while (fade.MoveNext()) { }
+        if (shots != null) shots.Show(target);
     }
 }

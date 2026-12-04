@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 314159002}
   - component: {fileID: 314159003}
   - component: {fileID: 314159004}
+  - component: {fileID: 314159007}
   m_Layer: 0
   m_Name: Tutorial
   m_TagString: Untagged
@@ -79,6 +80,18 @@ MonoBehaviour:
   progress: {fileID: 11400000, guid: a4b58c0388214eb9b745f2fbdca723eb, type: 2}
   firstRunOnly:
   - {fileID: 314202500}
+--- !u!114 &314159007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314159001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85976b7f4e2e48e7b9d48c6fb6b7f93b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShots
 --- !u!114 &314159004
 MonoBehaviour:
   m_ObjectHideFlags: 0

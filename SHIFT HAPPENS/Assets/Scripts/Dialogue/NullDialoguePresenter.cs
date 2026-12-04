@@ -8,14 +8,14 @@ public sealed class NullDialoguePresenter : IDialoguePresenter
 
     public bool IsShowing => false;
 
-    public void Play(DialogueData data, Action finished = null, bool holdLast = false)
+    public DialogueHandle Play(DialogueData data, Action finished = null, bool holdLast = false)
     {
-        finished?.Invoke();
+        return DialogueHandle.Completed(finished);
     }
 
-    public void PlayText(string speaker, string[] lines, Action finished = null)
+    public DialogueHandle PlayText(string speaker, string[] lines, Action finished = null)
     {
-        finished?.Invoke();
+        return DialogueHandle.Completed(finished);
     }
 
     public void Hide() { }

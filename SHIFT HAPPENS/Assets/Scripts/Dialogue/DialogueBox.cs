@@ -33,7 +33,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private bool holdLastLine;
     private bool isTyping;
     private bool isHolding;
-    private Action onFinished;
+    private DialogueHandle activeHandle;
     private Coroutine typeRoutine;
     private InputPrompts prompts;
     private bool promptsChanged;
@@ -83,38 +83,44 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (lineText != null) lineText.maxVisibleCharacters = AllCharacters;
     }
 
-    public void Play(DialogueData data, Action finished = null, bool holdLast = false)
+    public DialogueHandle Play(DialogueData data, Action finished = null, bool holdLast = false)
     {
-        if (data == null || data.Lines == null || data.Lines.Length == 0)
-        {
-            Hide();
-            finished?.Invoke();
-            return;
-        }
+        if (data == null || data.Lines == null || data.Lines.Length == 0) return Skip(finished);
 
         current = data;
         plainLines = null;
-        Begin(Translations.Get(data.speakerName), data.portrait, finished, holdLast);
+        return Begin(Translations.Get(data.speakerName), data.portrait, finished, holdLast);
     }
 
-    public void PlayText(string speaker, string[] lines, Action finished = null)
+    public DialogueHandle PlayText(string speaker, string[] lines, Action finished = null)
     {
-        if (lines == null || lines.Length == 0)
-        {
-            Hide();
-            finished?.Invoke();
-            return;
-        }
+        if (lines == null || lines.Length == 0) return Skip(finished);
 
         current = null;
         plainLines = lines;
-        Begin(speaker, null, finished, false);
+        return Begin(speaker, null, finished, false);
     }
 
-    private void Begin(string speaker, Sprite portraitSprite, Action finished, bool holdLast)
+    private DialogueHandle Skip(Action finished)
     {
+        Hide();
+        return DialogueHandle.Completed(finished);
+    }
+
+    private DialogueHandle TakeActiveHandle()
+    {
+        DialogueHandle handle = activeHandle;
+        activeHandle = null;
+        return handle;
+    }
+
+    private DialogueHandle Begin(string speaker, Sprite portraitSprite, Action finished, bool holdLast)
+    {
+        DialogueHandle previous = TakeActiveHandle();
+        DialogueHandle handle = new DialogueHandle(finished);
+        activeHandle = handle;
+
         StopTyping();
-        onFinished = finished;
         holdLastLine = holdLast;
         isHolding = false;
         lineIndex = 0;
@@ -126,6 +132,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
         box.SetActive(true);
         ShowLine();
+
+        previous?.End(DialogueEnd.Interrupted);
+        return handle;
     }
 
     private void ApplyTextInset(bool hasPortrait)
@@ -147,12 +156,15 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     public void Hide()
     {
+        DialogueHandle previous = TakeActiveHandle();
+
         StopTyping();
         current = null;
         plainLines = null;
-        onFinished = null;
         isHolding = false;
         box.SetActive(false);
+
+        previous?.End(DialogueEnd.Interrupted);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -178,9 +190,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
         if (IsLastLine)
         {
-            Action finished = onFinished;
+            DialogueHandle handle = TakeActiveHandle();
             Hide();
-            finished?.Invoke();
+            handle?.End(DialogueEnd.Completed);
             return;
         }
 
@@ -279,9 +291,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (holdLastLine && IsLastLine)
         {
             isHolding = true;
-            Action finished = onFinished;
-            onFinished = null;
-            finished?.Invoke();
+            TakeActiveHandle()?.End(DialogueEnd.Completed);
             return;
         }
 

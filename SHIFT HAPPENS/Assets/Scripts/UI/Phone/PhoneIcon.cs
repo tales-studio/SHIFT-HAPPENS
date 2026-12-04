@@ -18,19 +18,19 @@ public class PhoneIcon : MonoBehaviour
     [SerializeField, Min(1)] private int buzzShakes = 4;
 
     private readonly HashSet<TaskLogic> unread = new HashSet<TaskLogic>();
-    private TaskManager taskManager;
+    private ITaskEvents tasks;
     private Coroutine buzzRoutine;
 
     private void Start()
     {
         phone.OnOpenChanged += HandleOpenChanged;
 
-        taskManager = TaskManager.Instance;
-        if (taskManager != null)
+        tasks = UIServices.Tasks;
+        if (tasks != null)
         {
-            taskManager.OnTaskActivated += HandleTaskActivated;
-            taskManager.OnTaskCompleted += HandleTaskFinished;
-            taskManager.OnTaskFailed += HandleTaskFinished;
+            tasks.OnTaskActivated += HandleTaskActivated;
+            tasks.OnTaskCompleted += HandleTaskFinished;
+            tasks.OnTaskFailed += HandleTaskFinished;
         }
 
         HandleOpenChanged(phone.IsOpen);
@@ -41,11 +41,11 @@ public class PhoneIcon : MonoBehaviour
     {
         if (phone != null) phone.OnOpenChanged -= HandleOpenChanged;
 
-        if (taskManager == null) return;
+        if (tasks == null) return;
 
-        taskManager.OnTaskActivated -= HandleTaskActivated;
-        taskManager.OnTaskCompleted -= HandleTaskFinished;
-        taskManager.OnTaskFailed -= HandleTaskFinished;
+        tasks.OnTaskActivated -= HandleTaskActivated;
+        tasks.OnTaskCompleted -= HandleTaskFinished;
+        tasks.OnTaskFailed -= HandleTaskFinished;
     }
 
     private void HandleTaskActivated(TaskLogic task)

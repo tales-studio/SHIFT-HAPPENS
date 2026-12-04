@@ -567,7 +567,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e34928fd3e688cf419a409f99710010b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftClockDisplay
-  clock: {fileID: 0}
   timeText: {fileID: 3423000104868015337}
   hourPulse: 0.15
   fastForwardDarken: 0.35

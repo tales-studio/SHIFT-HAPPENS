@@ -62,7 +62,7 @@ public class TaskListView : MonoBehaviour
 
     private readonly List<FloorGroup> floors = new List<FloorGroup>();
     private readonly List<Row> rows = new List<Row>();
-    private TaskManager taskManager;
+    private ITaskEvents tasks;
     private float top;
     private float headerX;
     private float entryX;
@@ -92,8 +92,8 @@ public class TaskListView : MonoBehaviour
 
     private void Start()
     {
-        taskManager = TaskManager.Instance;
-        if (taskManager != null) taskManager.OnTaskActivated += AddEntry;
+        tasks = UIServices.Tasks;
+        if (tasks != null) tasks.OnTaskActivated += AddEntry;
         if (phone != null) phone.OnOpenChanged += HandlePhoneOpenChanged;
         Translations.Changed += Rebuild;
 
@@ -102,7 +102,7 @@ public class TaskListView : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (taskManager != null) taskManager.OnTaskActivated -= AddEntry;
+        if (tasks != null) tasks.OnTaskActivated -= AddEntry;
         if (phone != null) phone.OnOpenChanged -= HandlePhoneOpenChanged;
         Translations.Changed -= Rebuild;
     }
@@ -190,10 +190,8 @@ public class TaskListView : MonoBehaviour
 
     private static string CurrentTime()
     {
-        GameManager gameManager = GameManager.Instance;
-        if (gameManager == null || gameManager.Clock == null) return string.Empty;
-
-        return gameManager.Clock.TimeString;
+        IClockSource clock = UIServices.Clock;
+        return clock != null ? clock.TimeString : string.Empty;
     }
 
     private string FloorTitle(FloorGroup floor)

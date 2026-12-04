@@ -24,6 +24,6 @@ public class AutoPause : MonoBehaviour
 
     private static void PauseGame()
     {
-        if (GameManager.Instance != null) GameManager.Instance.Pause();
+        if (UIServices.Pause != null) UIServices.Pause.Pause();
     }
 }

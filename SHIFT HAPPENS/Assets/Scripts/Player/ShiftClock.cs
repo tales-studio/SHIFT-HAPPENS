@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class ShiftClock : MonoBehaviour
+public class ShiftClock : MonoBehaviour, IClockSource
 {
     [SerializeField] private int startHour = 22;
     [SerializeField] private int endHour = 6;

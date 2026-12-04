@@ -50,9 +50,10 @@ public class BPMDisplay : MonoBehaviour
 
     private void Update()
     {
-        if (AnxietyManager.Instance == null) return;
+        IAnxietySource anxiety = UIServices.Anxiety;
+        if (anxiety == null) return;
 
-        float targetBpm = Mathf.Lerp(minBpm, maxBpm, AnxietyManager.Instance.NormalizedAnxiety);
+        float targetBpm = Mathf.Lerp(minBpm, maxBpm, anxiety.NormalizedAnxiety);
 
         displayedBpm = Mathf.Lerp(displayedBpm, targetBpm, smoothSpeed * Time.deltaTime);
 

@@ -23,7 +23,7 @@ public class BatteryHudView : MonoBehaviour
     [SerializeField, Min(0.1f)] private float buzzInterval = 1.5f;
 
     private CanvasGroup group;
-    private FlashlightBattery battery;
+    private IBatteryState battery;
     private int shownBars = -1;
     private bool shownLow;
     private bool shownEmpty;
@@ -43,10 +43,8 @@ public class BatteryHudView : MonoBehaviour
 
     private void Start()
     {
-        if (Player.Instance != null && Player.Instance.Flashlight != null)
-            battery = Player.Instance.Flashlight.GetComponent<FlashlightBattery>();
-
-        if (battery == null) Debug.LogWarning(name + ": no FlashlightBattery found on the player.", this);
+        battery = UIServices.Battery;
+        if (battery == null) Debug.LogWarning(name + ": no battery registered in UIServices.", this);
     }
 
     private void Update()

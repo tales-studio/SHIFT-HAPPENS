@@ -11,6 +11,6 @@ public class ResumeButton : MonoBehaviour
 
     private void Resume()
     {
-        if (GameManager.Instance != null) GameManager.Instance.Resume();
+        if (UIServices.Pause != null) UIServices.Pause.Resume();
     }
 }

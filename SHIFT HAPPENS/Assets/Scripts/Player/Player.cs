@@ -49,10 +49,12 @@ public class Player : MonoBehaviour
         Flashlight = GetComponentInChildren<FlashlightLogic>(true);
         Interaction = GetComponentInChildren<PlayerInteract>(true);
         Location = GetComponent<PlayerLocation>();
+        UIServices.Register(Flashlight != null ? Flashlight.GetComponent<FlashlightBattery>() : null);
     }
 
     private void OnDestroy()
     {
+        if (Flashlight != null) UIServices.Unregister(Flashlight.GetComponent<FlashlightBattery>());
         if (Instance == this) Instance = null;
     }
 }

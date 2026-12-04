@@ -6,7 +6,7 @@ using UnityEngine;
 public class PhoneClock : MonoBehaviour
 {
     private TMP_Text label;
-    private ShiftClock clock;
+    private IClockSource clock;
 
     private void Awake()
     {
@@ -15,7 +15,7 @@ public class PhoneClock : MonoBehaviour
 
     private void Start()
     {
-        if (GameManager.Instance != null) clock = GameManager.Instance.Clock;
+        clock = UIServices.Clock;
         if (clock == null) return;
 
         clock.OnTimeAdvanced += HandleTimeAdvanced;

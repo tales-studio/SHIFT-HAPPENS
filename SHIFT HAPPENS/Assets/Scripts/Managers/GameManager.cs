@@ -11,7 +11,7 @@ public enum GamePhase
     Ended,
     Tutorial
 }
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour, IPauseService
 {
     public static GameManager Instance { get; private set; }
 
@@ -54,6 +54,8 @@ public class GameManager : MonoBehaviour
         }
         Instance = this;
         ResolveClock();
+        UIServices.Register(this);
+        UIServices.Register(clock);
     }
 
     private void ResolveClock()
@@ -86,6 +88,8 @@ public class GameManager : MonoBehaviour
             clock.OnHourChanged -= HandleHourChanged;
             clock.OnShiftEnded -= HandleShiftEnded;
         }
+        UIServices.Unregister(this);
+        UIServices.Unregister(clock);
         if (Instance == this) Instance = null;
     }
 

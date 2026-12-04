@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 
-public class TaskManager : MonoBehaviour
+public class TaskManager : MonoBehaviour, ITaskEvents
 {
     public static TaskManager Instance { get; private set; }
 
@@ -45,11 +45,13 @@ public class TaskManager : MonoBehaviour
             return;
         }
         Instance = this;
+        UIServices.Register(this);
         spawnTimer = firstTaskDelay;
     }
 
     private void OnDestroy()
     {
+        UIServices.Unregister(this);
         if (Instance == this) Instance = null;
     }
 

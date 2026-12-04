@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class ShiftClockDisplay : MonoBehaviour
 {
-    [SerializeField] private ShiftClock clock;
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private float hourPulse = 0.15f;
     [SerializeField, Range(0f, 1f)] private float fastForwardDarken = 0.35f;
     [SerializeField] private float darkenFadeSpeed = 6f;
 
+    private IClockSource clock;
     private float pulse;
     private float darken;
     private Color baseColor;
@@ -19,7 +19,7 @@ public class ShiftClockDisplay : MonoBehaviour
         baseScale = transform.localScale;
         if (timeText != null) baseColor = timeText.color;
 
-        if (clock == null && GameManager.Instance != null) clock = GameManager.Instance.Clock;
+        clock = UIServices.Clock;
         if (clock == null) return;
 
         clock.OnTimeAdvanced += HandleTimeAdvanced;

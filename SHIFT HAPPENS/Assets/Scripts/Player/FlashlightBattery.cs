@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(FlashlightLogic))]
-public class FlashlightBattery : MonoBehaviour, ILockable
+public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState
 {
     [SerializeField, Min(1f)] private float secondsPerBattery = 50f;
     [SerializeField, Min(0f)] private float swapSeconds = 2.5f;

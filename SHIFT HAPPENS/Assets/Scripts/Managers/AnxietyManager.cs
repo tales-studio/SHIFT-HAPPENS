@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class AnxietyManager : MonoBehaviour
+public class AnxietyManager : MonoBehaviour, IAnxietySource
 {
     public static AnxietyManager Instance { get; private set; }
 
@@ -27,6 +27,7 @@ public class AnxietyManager : MonoBehaviour
             return;
         }
         Instance = this;
+        UIServices.Register(this);
     }
     private void Start()
     {
@@ -57,6 +58,7 @@ public class AnxietyManager : MonoBehaviour
 
         if (Instance == this)
         {
+            UIServices.Unregister(this);
             Instance = null;
         }
     }

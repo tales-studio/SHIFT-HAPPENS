@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(FlashlightLogic))]
-public class FlashlightBattery : MonoBehaviour
+public class FlashlightBattery : MonoBehaviour, ILockable
 {
     [SerializeField, Min(1f)] private float secondsPerBattery = 50f;
     [SerializeField, Min(0f)] private float swapSeconds = 2.5f;
@@ -16,6 +16,7 @@ public class FlashlightBattery : MonoBehaviour
     [SerializeField] private SoundId lowBatterySound = SoundId.FlashlightLowBattery;
 
     private FlashlightLogic flashlight;
+    private readonly LockSet locks = new LockSet();
 
     private PlayerInputReader input;
     private Light2D[] beams;
@@ -30,8 +31,22 @@ public class FlashlightBattery : MonoBehaviour
     public bool IsEmpty => charge <= 0f;
     public bool IsLow => ChargeNormalization <= lowThreshold;
     public bool IsSwapping => swapTimer > 0f;
-    public bool IsShown => isShown;
+    public bool IsShown => isShown && !IsLocked;
     public bool IsLit => IsShown && !IsEmpty && !IsSwapping;
+    public LockTarget LockTarget => LockTarget.Flashlight;
+    public bool IsLocked => locks.IsLocked;
+
+    public void AddLock(object source)
+    {
+        locks.Add(source);
+        ApplyLight();
+    }
+
+    public void RemoveLock(object source)
+    {
+        locks.Remove(source);
+        ApplyLight();
+    }
 
     private void Awake()
     {
@@ -47,16 +62,20 @@ public class FlashlightBattery : MonoBehaviour
     private void OnEnable()
     {
         if (input != null) input.Reloaded += HandleButton;
+        Lockables.Register(this);
     }
 
     private void OnDisable()
     {
         if (input != null) input.Reloaded -= HandleButton;
+        Lockables.Unregister(this);
     }
 
     private void Update()
     {
         FadeLights(Time.deltaTime);
+        if (IsLocked) return;
+
         if (IsSwapping)
         {
             TickSwap(Time.deltaTime);
@@ -68,7 +87,7 @@ public class FlashlightBattery : MonoBehaviour
 
     private void HandleButton()
     {
-        if (IsSwapping) return;
+        if (IsLocked || IsSwapping) return;
 
         if (IsEmpty) StartSwap();
         else Toggle();

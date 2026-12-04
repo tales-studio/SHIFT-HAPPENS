@@ -4,5 +4,6 @@ public enum LockTarget
     Phone,
     Interaction,
     RoomShading,
-    Reality
+    Reality,
+    Flashlight
 }

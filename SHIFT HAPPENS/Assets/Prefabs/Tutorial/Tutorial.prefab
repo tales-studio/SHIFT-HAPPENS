@@ -510,6 +510,7 @@ GameObject:
   - component: {fileID: 314200805}
   - component: {fileID: 314200806}
   - component: {fileID: 314200807}
+  - component: {fileID: 314200808}
   m_Layer: 0
   m_Name: 00 Setup
   m_TagString: Untagged
@@ -615,6 +616,20 @@ MonoBehaviour:
   element: 1
   visible: 0
   instant: 1
+--- !u!114 &314200808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314200800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockStep
+  target: 5
+  locked: 1
 --- !u!1 &314200900
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,6 +1471,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 314202401}
+  - component: {fileID: 314202403}
   - component: {fileID: 314202402}
   m_Layer: 0
   m_Name: 16 Shift Start
@@ -1479,6 +1495,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 314159002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &314202403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314202400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockStep
+  target: 5
+  locked: 0
 --- !u!114 &314202402
 MonoBehaviour:
   m_ObjectHideFlags: 0

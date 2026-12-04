@@ -10,6 +10,7 @@ public class PlayerInputReader : MonoBehaviour
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private InputActionReference aimAction;
     [SerializeField] private InputActionReference aimStickAction;
+    [SerializeField] private InputActionReference reloadAction;
 
     private PlayerInput playerInput;
     private InputAction move;
@@ -17,9 +18,11 @@ public class PlayerInputReader : MonoBehaviour
     private InputAction interact;
     private InputAction aim;
     private InputAction aimStick;
+    private InputAction reload;
     private bool resolved;
 
     public event Action Interacted;
+    public event Action Reloaded;
 
     public Vector2 Move => Resolved().move.ReadValue<Vector2>();
     public bool IsSneakHeld => Resolved().sneak.IsPressed();
@@ -27,6 +30,7 @@ public class PlayerInputReader : MonoBehaviour
     public Vector2 AimStick => Resolved().aimStick.ReadValue<Vector2>();
     public bool IsAimActive => Resolved().aim.enabled;
     public InputAction InteractAction => Resolved().interact;
+    public InputAction ReloadAction => Resolved().reload;
     public bool UsingGamepad => Resolved().HasGamepad();
 
     private void Awake()
@@ -62,6 +66,7 @@ public class PlayerInputReader : MonoBehaviour
         interact = Resolve(interactAction);
         aim = Resolve(aimAction);
         aimStick = Resolve(aimStickAction);
+        reload = Resolve(reloadAction);
     }
 
     private void Start()
@@ -73,11 +78,13 @@ public class PlayerInputReader : MonoBehaviour
     {
         ResolveActions();
         interact.performed += HandleInteract;
+        reload.performed += HandleReload;
     }
 
     private void OnDisable()
     {
         interact.performed -= HandleInteract;
+        reload.performed -= HandleReload;
     }
 
     private InputAction Resolve(InputActionReference reference)
@@ -90,5 +97,10 @@ public class PlayerInputReader : MonoBehaviour
     private void HandleInteract(InputAction.CallbackContext context)
     {
         Interacted?.Invoke();
+    }
+
+    private void HandleReload(InputAction.CallbackContext context)
+    {
+        Reloaded?.Invoke();
     }
 }

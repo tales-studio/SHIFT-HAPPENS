@@ -1,4 +1,5 @@
 using System.Collections;
+using ShiftHappens.Dialogue;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 

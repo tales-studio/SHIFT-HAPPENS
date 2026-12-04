@@ -1,3 +1,4 @@
+using ShiftHappens.Dialogue;
 using UnityEngine;
 
 public class DialogueStep : SequenceStep

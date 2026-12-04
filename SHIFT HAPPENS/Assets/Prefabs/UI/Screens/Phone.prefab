@@ -1892,7 +1892,6 @@ MonoBehaviour:
   slideDuration: 0.25
   openSound: 907
   closeSound: 908
-  toggleAction: {fileID: -957765200136340706, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &6820020822681657325
 GameObject:
   m_ObjectHideFlags: 0
@@ -1979,7 +1978,6 @@ MonoBehaviour:
     entryHeight: 98
     scrollBar: {fileID: 6820020822681657189}
     scrollThumb: {fileID: 6820020822681657208}
-  scrollAction: {fileID: -6631448921105046318, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   references:
     version: 2
     RefIds: []

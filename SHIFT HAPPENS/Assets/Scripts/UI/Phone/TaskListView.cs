@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Localization;
-using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 public class TaskListView : MonoBehaviour
@@ -10,12 +8,12 @@ public class TaskListView : MonoBehaviour
     [SerializeField] private TaskEntryView entryTemplate;
     [SerializeField] private GameObject emptyMessage;
     [SerializeField] private LocalizedString unknownLocation;
-    [SerializeField] private InputActionReference scrollAction;
     [SerializeField] private TaskHeaderBuilder headers = new TaskHeaderBuilder();
     [SerializeField] private TaskListLayout layout = new TaskListLayout();
 
     private readonly TaskGroups groups = new TaskGroups();
     private ITaskEvents tasks;
+    private IHudInput hud;
 
     private bool IsPhoneOpen => phone == null || phone.IsOpen;
 
@@ -32,12 +30,13 @@ public class TaskListView : MonoBehaviour
 
     private void OnEnable()
     {
-        scrollAction.AddPerformed(HandleScroll);
+        hud = UIServices.Hud;
+        hud.TasksScrolled += HandleScroll;
     }
 
     private void OnDisable()
     {
-        scrollAction.RemovePerformed(HandleScroll);
+        hud.TasksScrolled -= HandleScroll;
     }
 
     private void Start()
@@ -65,11 +64,9 @@ public class TaskListView : MonoBehaviour
         Translations.Changed -= Rebuild;
     }
 
-    private void HandleScroll(InputAction.CallbackContext context)
+    private void HandleScroll(float scroll)
     {
         if (!IsPhoneOpen) return;
-
-        float scroll = context.ReadValue<float>();
         if (scroll == 0f) return;
 
         layout.Scroll(scroll > 0f ? -1 : 1);

@@ -1,10 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using ShiftHappens.Sequences;
 using ShiftHappens.UI;
-using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
@@ -18,10 +16,8 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
     [SerializeField] private SoundId openSound = SoundId.PhoneOpen;
     [SerializeField] private SoundId closeSound = SoundId.PhoneClose;
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference toggleAction;
-
     private GameManager gameManager;
+    private IHudInput hud;
     private Coroutine slideRoutine;
     private readonly LockSet locks = new LockSet();
 
@@ -48,13 +44,14 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 
     private void OnEnable()
     {
-        toggleAction.AddPerformed(HandleToggle);
+        hud = UIServices.Hud;
+        hud.PhoneToggled += HandleToggle;
         Lockables.Register(this);
     }
 
     private void OnDisable()
     {
-        toggleAction.RemovePerformed(HandleToggle);
+        hud.PhoneToggled -= HandleToggle;
         Lockables.Unregister(this);
     }
 
@@ -96,7 +93,7 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 
     public ISnapshot Capture() => new Snapshot(this);
 
-    private void HandleToggle(InputAction.CallbackContext context)
+    private void HandleToggle()
     {
         if (IsLocked) return;
 

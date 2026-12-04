@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using ShiftHappens.UI;
-using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 public class GameplayUI : MonoBehaviour
@@ -14,22 +12,20 @@ public class GameplayUI : MonoBehaviour
     [SerializeField] private UIScreen failedScreen;
     [SerializeField] private GameObject survivedBackdrop;
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference pauseAction;
-    [SerializeField] private InputActionReference backAction;
-
     private GameManager gameManager;
+    private IHudInput hud;
 
     private void OnEnable()
     {
-        pauseAction.AddPerformed(HandlePauseInput);
-        backAction.AddPerformed(HandleBackInput);
+        hud = UIServices.Hud;
+        hud.PausePressed += HandlePauseInput;
+        hud.BackPressed += HandleBackInput;
     }
 
     private void OnDisable()
     {
-        pauseAction.RemovePerformed(HandlePauseInput);
-        backAction.RemovePerformed(HandleBackInput);
+        hud.PausePressed -= HandlePauseInput;
+        hud.BackPressed -= HandleBackInput;
     }
 
     private void Start()
@@ -51,7 +47,7 @@ public class GameplayUI : MonoBehaviour
         gameManager.OnShiftEnded -= HandleShiftEnded;
     }
 
-    private void HandlePauseInput(InputAction.CallbackContext context)
+    private void HandlePauseInput()
     {
         if (gameManager == null) return;
 
@@ -60,7 +56,7 @@ public class GameplayUI : MonoBehaviour
         else GoBack();
     }
 
-    private void HandleBackInput(InputAction.CallbackContext context)
+    private void HandleBackInput()
     {
         if (gameManager == null) return;
 

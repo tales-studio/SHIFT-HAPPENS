@@ -144,8 +144,6 @@ MonoBehaviour:
   survivedScreen: {fileID: 8400718573357853094}
   failedScreen: {fileID: 6100000000000000097}
   survivedBackdrop: {fileID: 6100000000000000058}
-  pauseAction: {fileID: 2837265099270423165, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  backAction: {fileID: 8273400945198953526, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &6100000000000000900
 MonoBehaviour:
   m_ObjectHideFlags: 0

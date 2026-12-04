@@ -115,12 +115,15 @@ namespace ShiftHappens.Input
             {
                 foreach (InputAction action in map.actions)
                 {
-                    if (IsUIAction(uiModule, action)) continue;
-
-                    if (profile != null && profile.Allows(action)) action.Enable();
-                    else action.Disable();
+                    if (!IsUIAction(uiModule, action)) SetEnabled(action, profile != null && profile.Allows(action));
                 }
             }
+        }
+
+        private static void SetEnabled(InputAction action, bool enabled)
+        {
+            if (enabled) action.Enable();
+            else action.Disable();
         }
 
         private static InputSystemUIInputModule FindUIModule()

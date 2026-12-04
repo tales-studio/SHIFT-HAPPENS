@@ -12,8 +12,6 @@ public class PlayerInputReader : MonoBehaviour
     [SerializeField] private InputActionReference aimStickAction;
     [SerializeField] private InputActionReference reloadAction;
 
-    private PlayerInput playerInput;
-
     public event Action Interacted;
     public event Action Reloaded;
 
@@ -24,17 +22,7 @@ public class PlayerInputReader : MonoBehaviour
     public bool IsAimActive => aimAction.action.enabled;
     public InputAction InteractAction => interactAction.action;
     public InputAction ReloadAction => reloadAction.action;
-    public bool UsingGamepad => HasGamepad();
-
-    private void Awake()
-    {
-        playerInput = GetComponent<PlayerInput>();
-    }
-
-    private void Start()
-    {
-        if (InputContextService.Instance != null) InputContextService.Instance.Refresh();
-    }
+    public bool UsingGamepad => InputDeviceTracker.Instance != null && InputDeviceTracker.Instance.Current == InputDeviceKind.Gamepad;
 
     private void OnEnable()
     {
@@ -46,16 +34,6 @@ public class PlayerInputReader : MonoBehaviour
     {
         interactAction.action.performed -= HandleInteract;
         reloadAction.action.performed -= HandleReload;
-    }
-
-    private bool HasGamepad()
-    {
-        if (playerInput == null) return false;
-
-        foreach (InputDevice device in playerInput.devices)
-            if (device is Gamepad) return true;
-
-        return false;
     }
 
     private void HandleInteract(InputAction.CallbackContext context)

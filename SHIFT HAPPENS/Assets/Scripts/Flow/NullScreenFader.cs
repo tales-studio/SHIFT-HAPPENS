@@ -10,4 +10,5 @@ public sealed class NullScreenFader : IScreenFader
 
     public IEnumerator FadeOut(float duration = -1f) { yield break; }
     public IEnumerator FadeIn(float duration = -1f) { yield break; }
+    public void ClearNow() { }
 }

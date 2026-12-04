@@ -39,6 +39,12 @@ public class ScreenFader : MonoBehaviour, IScreenFader
 
     public IEnumerator FadeIn(float duration = -1f) => FadeTo(0f, duration);
 
+    public void ClearNow()
+    {
+        fadeVersion++;
+        SetAlpha(0f);
+    }
+
     private IEnumerator FadeTo(float target, float duration)
     {
         int version = ++fadeVersion;

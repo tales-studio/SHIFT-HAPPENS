@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 075a194dda342c54fae5b5470370bd96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighlightVFX
-  _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  _outlineColor: {r: 1, g: 0.45, b: 0, a: 1}
   _taskOutlineColor: {r: 0, g: 0.6, b: 1, a: 1}
   _outlineThickness: 5.5
   _outlineSortingOrderOffset: 0

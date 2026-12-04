@@ -5,8 +5,8 @@ using UnityEngine.UI;
 public class ReplayTutorialButton : MonoBehaviour
 {
     [SerializeField] private SceneId scene = SceneId.Gameplay;
+    [SerializeField] private TutorialProgress progress;
 
-    private readonly ITutorialProgress progress = new PlayerPrefsTutorialProgress();
     private Button button;
 
     private void Awake()
@@ -31,7 +31,7 @@ public class ReplayTutorialButton : MonoBehaviour
             return;
         }
 
-        progress.Reset();
+        if (progress != null) progress.Reset();
         SceneServices.Loader.Load(scene);
     }
 }

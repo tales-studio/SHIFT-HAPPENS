@@ -5,9 +5,9 @@ using UnityEngine;
 [RequireComponent(typeof(Sequence))]
 public class TutorialDirector : MonoBehaviour, IShiftIntro
 {
+    [SerializeField] private TutorialProgress progress;
     [SerializeField] private GameObject[] firstRunOnly = new GameObject[0];
 
-    private readonly ITutorialProgress progress = new PlayerPrefsTutorialProgress();
     private Sequence sequence;
     private ISnapshot beforeReplay;
     private Action onIntroFinished;
@@ -16,10 +16,12 @@ public class TutorialDirector : MonoBehaviour, IShiftIntro
 
     private static GameManager Game => GameManager.Instance;
     private bool Replaying => beforeReplay != null;
+    private bool HasSeen => progress != null && progress.HasSeen;
 
     private void Awake()
     {
         sequence = GetComponent<Sequence>();
+        if (progress == null) Debug.LogWarning($"{name}: no TutorialProgress asset, the tutorial will play every time.", this);
     }
 
     public void Play(Action started, Action finished)
@@ -29,7 +31,7 @@ public class TutorialDirector : MonoBehaviour, IShiftIntro
         onIntroFinished = finished;
         SetFirstRunOnly(true);
 
-        if (progress.HasSeen)
+        if (HasSeen)
         {
             sequence.FastForward(Finish);
             return;
@@ -51,7 +53,7 @@ public class TutorialDirector : MonoBehaviour, IShiftIntro
 
     private void Finish()
     {
-        progress.MarkSeen();
+        if (progress != null) progress.MarkSeen();
 
         if (Replaying) EndReplay();
         else EndIntro();
@@ -85,6 +87,6 @@ public class TutorialDirector : MonoBehaviour, IShiftIntro
     [ContextMenu("Reset Tutorial Progress")]
     private void ResetProgress()
     {
-        progress.Reset();
+        if (progress != null) progress.Reset();
     }
 }

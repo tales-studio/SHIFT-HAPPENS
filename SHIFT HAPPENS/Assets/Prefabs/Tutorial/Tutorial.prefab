@@ -76,6 +76,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8a6ac4e94e2423aa4935550fa728325, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialDirector
+  progress: {fileID: 11400000, guid: a4b58c0388214eb9b745f2fbdca723eb, type: 2}
   firstRunOnly:
   - {fileID: 314202500}
 --- !u!114 &314159004

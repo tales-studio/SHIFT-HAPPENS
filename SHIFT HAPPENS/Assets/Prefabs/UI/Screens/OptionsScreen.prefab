@@ -634,6 +634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReplayTutorialButton
   scene: 1
+  progress: {fileID: 11400000, guid: a4b58c0388214eb9b745f2fbdca723eb, type: 2}
 --- !u!1 &1010990135789822431
 GameObject:
   m_ObjectHideFlags: 0

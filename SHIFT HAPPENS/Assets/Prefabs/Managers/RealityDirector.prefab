@@ -91,8 +91,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb970c927b0145ada3cb70a0d764487f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskRoller
-  taskChance: 0.05
-  maxAnxietyMultiplier: 2
+  bagSize: 20
+  squizoSlots: 1
+  anxietyPerExtraSlot: 1
 --- !u!114 &4817305926148302177
 MonoBehaviour:
   m_ObjectHideFlags: 0

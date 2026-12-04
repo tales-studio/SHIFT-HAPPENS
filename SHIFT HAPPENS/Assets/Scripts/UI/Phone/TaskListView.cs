@@ -42,7 +42,11 @@ public class TaskListView : MonoBehaviour
     private void Start()
     {
         tasks = UIServices.Tasks;
-        if (tasks != null) tasks.OnTaskActivated += AddEntry;
+        if (tasks != null)
+        {
+            tasks.OnTaskActivated += HandleTaskActivated;
+            tasks.OnTaskRestored += HandleTaskRestored;
+        }
         if (phone != null) phone.OnOpenChanged += HandlePhoneOpenChanged;
         Translations.Changed += Rebuild;
 
@@ -51,7 +55,11 @@ public class TaskListView : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (tasks != null) tasks.OnTaskActivated -= AddEntry;
+        if (tasks != null)
+        {
+            tasks.OnTaskActivated -= HandleTaskActivated;
+            tasks.OnTaskRestored -= HandleTaskRestored;
+        }
         if (phone != null) phone.OnOpenChanged -= HandlePhoneOpenChanged;
         Translations.Changed -= Rebuild;
     }
@@ -83,7 +91,11 @@ public class TaskListView : MonoBehaviour
             entry.SetNew(false);
     }
 
-    private void AddEntry(TaskLogic task)
+    private void HandleTaskActivated(TaskLogic task) => AddEntry(task);
+
+    private void HandleTaskRestored(TaskLogic task) => AddEntry(task).SetNew(false);
+
+    private TaskEntryView AddEntry(TaskLogic task)
     {
         Vector2 position = task.transform.position;
         Zone zone = Locations.ZoneAt(position);
@@ -92,15 +104,17 @@ public class TaskListView : MonoBehaviour
         TaskRoomGroup room = groups.GetOrCreate(floor, zone, out TaskFloorGroup floorGroup);
         if (floorGroup.Header == null) floorGroup.Header = headers.CreateFloorHeader();
 
-        room.Entries.Add(CreateEntry(task));
+        TaskEntryView entry = CreateEntry(task);
+        room.Entries.Add(entry);
         Rebuild();
+        return entry;
     }
 
     private TaskEntryView CreateEntry(TaskLogic task)
     {
         TaskEntryView entry = Instantiate(entryTemplate, entryTemplate.transform.parent);
         entry.gameObject.SetActive(true);
-        entry.Bind(task, CurrentTime(), RemoveEntry);
+        entry.Bind(task, task.ActivatedAt, RemoveEntry);
         entry.SetTicking(IsPhoneOpen);
         return entry;
     }
@@ -113,12 +127,6 @@ public class TaskListView : MonoBehaviour
 
         Destroy(entry.gameObject);
         Rebuild();
-    }
-
-    private static string CurrentTime()
-    {
-        IClockSource clock = UIServices.Clock;
-        return clock != null ? clock.TimeString : string.Empty;
     }
 
     private string FloorTitle(TaskFloorGroup floor)

@@ -15,6 +15,7 @@ public class TaskLogic : MonoBehaviour
     public bool isActive { get; private set; }
     public bool CanSpawnRandomly => canSpawnRandomly;
     public float remainingTime { get; private set; }
+    public string ActivatedAt { get; private set; } = string.Empty;
     public float NormalizedTime
     {
         get
@@ -66,14 +67,27 @@ public class TaskLogic : MonoBehaviour
             Fail();
     }
 
-    public void Activate()
+    public void Activate(string activatedAt)
     {
         if (isActive || task == null) return;
 
-        remainingTime = task.expirationSeconds;
+        Begin(task.expirationSeconds, activatedAt);
+        Debug.Log(task.name);
+    }
+
+    public void Restore(float remaining, string activatedAt)
+    {
+        if (isActive || task == null) return;
+
+        Begin(remaining, activatedAt);
+    }
+
+    private void Begin(float remaining, string activatedAt)
+    {
+        remainingTime = remaining;
+        ActivatedAt = activatedAt;
         interactable.SetCanInteract(true);
         SetActiveState(true);
-        Debug.Log(task.name);
     }
 
     public void Complete()

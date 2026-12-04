@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
-public class PhoneView : MonoBehaviour, ILockable
+public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 {
     [SerializeField] private RectTransform body;
     [SerializeField] private Vector2 hiddenPosition = new Vector2(-40f, -720f);
@@ -80,6 +80,20 @@ public class PhoneView : MonoBehaviour, ILockable
         OnOpenChanged?.Invoke(open);
     }
 
+    public void SetOpenInstantly(bool open)
+    {
+        if (slideRoutine != null) StopCoroutine(slideRoutine);
+        slideRoutine = null;
+        body.anchoredPosition = open ? shownPosition : hiddenPosition;
+
+        if (IsOpen == open) return;
+
+        IsOpen = open;
+        OnOpenChanged?.Invoke(open);
+    }
+
+    public ISnapshot Capture() => new Snapshot(this);
+
     private void HandleToggle(InputAction.CallbackContext context)
     {
         if (IsLocked) return;
@@ -96,5 +110,22 @@ public class PhoneView : MonoBehaviour, ILockable
     {
         yield return UITween.Move(body, target, slideDuration);
         slideRoutine = null;
+    }
+
+    private sealed class Snapshot : ISnapshot
+    {
+        private readonly PhoneView phone;
+        private readonly bool isOpen;
+
+        public Snapshot(PhoneView phone)
+        {
+            this.phone = phone;
+            isOpen = phone.IsOpen;
+        }
+
+        public void Restore()
+        {
+            if (phone != null) phone.SetOpenInstantly(isOpen);
+        }
     }
 }

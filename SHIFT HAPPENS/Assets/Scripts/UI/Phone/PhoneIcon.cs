@@ -32,6 +32,7 @@ public class PhoneIcon : MonoBehaviour
             tasks.OnTaskActivated += HandleTaskActivated;
             tasks.OnTaskCompleted += HandleTaskFinished;
             tasks.OnTaskFailed += HandleTaskFinished;
+            tasks.OnTaskCleared += HandleTaskFinished;
         }
 
         HandleOpenChanged(phone.IsOpen);
@@ -47,6 +48,7 @@ public class PhoneIcon : MonoBehaviour
         tasks.OnTaskActivated -= HandleTaskActivated;
         tasks.OnTaskCompleted -= HandleTaskFinished;
         tasks.OnTaskFailed -= HandleTaskFinished;
+        tasks.OnTaskCleared -= HandleTaskFinished;
     }
 
     private void HandleTaskActivated(TaskLogic task)

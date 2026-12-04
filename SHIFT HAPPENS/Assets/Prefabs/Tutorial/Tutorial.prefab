@@ -506,6 +506,8 @@ GameObject:
   m_Component:
   - component: {fileID: 314200801}
   - component: {fileID: 314200809}
+  - component: {fileID: 314200810}
+  - component: {fileID: 314200812}
   - component: {fileID: 314200802}
   - component: {fileID: 314200803}
   - component: {fileID: 314200804}
@@ -547,6 +549,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d82c5e79b84415aadec56b9428f56c0, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ResetClockStep
+--- !u!114 &314200810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314200800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bbd156d5c1f45e4b52057f15246b32a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ClearTasksStep
+--- !u!114 &314200812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314200800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1850719419cc4d94800c01bde3251004, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SetPhoneOpenStep
+  open: 0
 --- !u!114 &314200802
 MonoBehaviour:
   m_ObjectHideFlags: 0

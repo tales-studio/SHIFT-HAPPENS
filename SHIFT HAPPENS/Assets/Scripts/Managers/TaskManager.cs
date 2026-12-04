@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 
-public class TaskManager : MonoBehaviour, ITaskEvents
+public class TaskManager : MonoBehaviour, ITaskEvents, ISnapshotSource
 {
     public static TaskManager Instance { get; private set; }
 
@@ -20,6 +20,8 @@ public class TaskManager : MonoBehaviour, ITaskEvents
     public event Action<TaskLogic> OnTaskActivated;
     public event Action<TaskLogic> OnTaskCompleted;
     public event Action<TaskLogic> OnTaskFailed;
+    public event Action<TaskLogic> OnTaskCleared;
+    public event Action<TaskLogic> OnTaskRestored;
 
     public int ActiveTaskCount
     {
@@ -82,11 +84,39 @@ public class TaskManager : MonoBehaviour, ITaskEvents
 
     public void ClearTasks()
     {
+        ResetAll();
+        spawnTimer = firstTaskDelay;
+    }
+
+    public ISnapshot Capture() => new Snapshot(this);
+
+    private void ResetAll()
+    {
         foreach (TaskLogic logic in allTasks)
         {
-            logic.ResetTask();
+            Clear(logic);
         }
-        spawnTimer = firstTaskDelay;
+    }
+
+    private void Clear(TaskLogic logic)
+    {
+        bool wasActive = logic.isActive;
+        logic.ResetTask();
+        if (wasActive) OnTaskCleared?.Invoke(logic);
+    }
+
+    private void Restore(TaskLogic logic, float remaining, string activatedAt)
+    {
+        if (logic == null) return;
+
+        logic.Restore(remaining, activatedAt);
+        OnTaskRestored?.Invoke(logic);
+    }
+
+    private static string CurrentTime()
+    {
+        IClockSource clock = UIServices.Clock;
+        return clock != null ? clock.TimeString : string.Empty;
     }
 
     public void ReportCompleted(TaskLogic taskLogic)
@@ -141,8 +171,52 @@ public class TaskManager : MonoBehaviour, ITaskEvents
 
     private void ActivateTask(TaskLogic task)
     {
-        task.Activate();
+        task.Activate(CurrentTime());
         OnTaskActivated?.Invoke(task);
+    }
+
+    private sealed class Snapshot : ISnapshot
+    {
+        private readonly TaskManager manager;
+        private readonly float spawnTimer;
+        private readonly List<SavedTask> active = new List<SavedTask>();
+
+        public Snapshot(TaskManager manager)
+        {
+            this.manager = manager;
+            spawnTimer = manager.spawnTimer;
+
+            foreach (TaskLogic logic in manager.allTasks)
+            {
+                if (logic.isActive) active.Add(new SavedTask(logic));
+            }
+        }
+
+        public void Restore()
+        {
+            if (manager == null) return;
+
+            manager.ResetAll();
+            foreach (SavedTask saved in active)
+            {
+                manager.Restore(saved.Task, saved.RemainingTime, saved.ActivatedAt);
+            }
+            manager.spawnTimer = spawnTimer;
+        }
+    }
+
+    private readonly struct SavedTask
+    {
+        public readonly TaskLogic Task;
+        public readonly float RemainingTime;
+        public readonly string ActivatedAt;
+
+        public SavedTask(TaskLogic task)
+        {
+            Task = task;
+            RemainingTime = task.remainingTime;
+            ActivatedAt = task.ActivatedAt;
+        }
     }
 
 }

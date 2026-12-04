@@ -30,7 +30,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private DialogueData current;
     private string[] plainLines;
     private int lineIndex;
-    private bool holdLastLine;
+    private DialogueEndMode endMode;
     private bool isTyping;
     private bool isHolding;
     private DialogueHandle activeHandle;
@@ -83,13 +83,13 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (lineText != null) lineText.maxVisibleCharacters = AllCharacters;
     }
 
-    public DialogueHandle Play(DialogueData data, Action finished = null, bool holdLast = false)
+    public DialogueHandle Play(DialogueData data, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance)
     {
         if (data == null || data.Lines == null || data.Lines.Length == 0) return Skip(finished);
 
         current = data;
         plainLines = null;
-        return Begin(Translations.Get(data.speakerName), data.portrait, finished, holdLast);
+        return Begin(Translations.Get(data.speakerName), data.portrait, finished, endMode);
     }
 
     public DialogueHandle PlayText(string speaker, string[] lines, Action finished = null)
@@ -98,7 +98,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
         current = null;
         plainLines = lines;
-        return Begin(speaker, null, finished, false);
+        return Begin(speaker, null, finished, DialogueEndMode.WaitForAdvance);
     }
 
     private static DialogueHandle Skip(Action finished)
@@ -113,14 +113,14 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         return handle;
     }
 
-    private DialogueHandle Begin(string speaker, Sprite portraitSprite, Action finished, bool holdLast)
+    private DialogueHandle Begin(string speaker, Sprite portraitSprite, Action finished, DialogueEndMode mode)
     {
         DialogueHandle previous = TakeActiveHandle();
         DialogueHandle handle = new DialogueHandle(finished);
         activeHandle = handle;
 
         StopTyping();
-        holdLastLine = holdLast;
+        endMode = mode;
         isHolding = false;
         lineIndex = 0;
 
@@ -294,7 +294,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
             lineText.text = FormatLine(CurrentLine);
         }
 
-        if (holdLastLine && IsLastLine)
+        if (endMode == DialogueEndMode.HoldLastLine && IsLastLine)
         {
             isHolding = true;
             activeHandle?.End(DialogueEnd.Completed);

@@ -8,7 +8,7 @@ public abstract class PromptedStep : SequenceStep
 
     protected sealed override void OnEnter()
     {
-        if (prompt != null) promptHandle = DialogueServices.Presenter.Play(prompt, null, true);
+        if (prompt != null) promptHandle = DialogueServices.Presenter.Play(prompt, null, DialogueEndMode.HoldLastLine);
         BeginWait();
     }
 

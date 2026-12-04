@@ -31,6 +31,7 @@ public class FlashlightBattery : MonoBehaviour, ILockable
     public bool IsEmpty => charge <= 0f;
     public bool IsLow => ChargeNormalization <= lowThreshold;
     public bool IsSwapping => swapTimer > 0f;
+    public float SwapNormalization => swapSeconds > 0f ? 1f - swapTimer / swapSeconds : 1f;
     public bool IsShown => isShown && !IsLocked;
     public bool IsLit => IsShown && !IsEmpty && !IsSwapping;
     public LockTarget LockTarget => LockTarget.Flashlight;

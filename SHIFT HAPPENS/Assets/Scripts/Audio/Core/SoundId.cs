@@ -37,6 +37,7 @@ public enum SoundId
     ToolLadder = 407,
     ElectricalPanelRepair = 408,
     ObjectInteract = 409,
+    FlashlightReload = 410,
 
     TaskPrinterPrint = 500,
     TaskPrinterRepair = 501,

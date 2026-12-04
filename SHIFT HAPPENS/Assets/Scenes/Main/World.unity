@@ -45045,6 +45045,7 @@ GameObject:
   - component: {fileID: 686508859}
   - component: {fileID: 686508858}
   - component: {fileID: 686508861}
+  - component: {fileID: 686508862}
   m_Layer: 0
   m_Name: FlashLight
   m_TagString: Untagged
@@ -45148,6 +45149,29 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightBattery
   secondsPerBattery: 50
+  swapSeconds: 2.5
+  lowThreshold: 0.2
+  fadeDuration: 0.25
+  flicker: {fileID: 686508862}
+  swapSound: 410
+  lowBatterySound: 402
+--- !u!114 &686508862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686508856}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5db4034aaa0a862591f2e44a9eaef80c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  speed: 7
+  intensityFlicker: 1
+  radiusFlicker: 0.1
+  sway: 0
+  followers: []
 --- !u!114 &686508860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45173,7 +45197,7 @@ MonoBehaviour:
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
   m_AlphaBlendOnOverlap: 0
-  m_OverlapOperation: 1
+  m_OverlapOperation: 0
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
   m_UseNormalMap: 0

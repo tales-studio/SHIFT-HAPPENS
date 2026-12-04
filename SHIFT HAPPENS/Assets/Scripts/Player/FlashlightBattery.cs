@@ -6,45 +6,161 @@ using UnityEngine.Rendering.Universal;
 public class FlashlightBattery : MonoBehaviour
 {
     [SerializeField, Min(1f)] private float secondsPerBattery = 50f;
+    [SerializeField, Min(0f)] private float swapSeconds = 2.5f;
+    [SerializeField, Range(0f, 1f)] private float lowThreshold = 0.2f;
+    [SerializeField, Min(0.01f)] private float fadeDuration = 0.25f;
+    [SerializeField] private LightFlicker flicker;
+    [SerializeField] private SoundId showSound = SoundId.FlashlightOn;
+    [SerializeField] private SoundId hideSound = SoundId.FlashlightOff;
+    [SerializeField] private SoundId swapSound = SoundId.FlashlightReload;
+    [SerializeField] private SoundId lowBatterySound = SoundId.FlashlightLowBattery;
 
     private FlashlightLogic flashlight;
-    private Light2D beam;
+
+    private PlayerInputReader input;
+    private Light2D[] beams;
+    private float[] beamIntensities;
+    private float lightFade;
     private float charge;
+    private float swapTimer;
+    private bool isShown;
+    private bool warnedLow;
 
     public float ChargeNormalization => charge / secondsPerBattery;
     public bool IsEmpty => charge <= 0f;
-    public bool IsLit => !IsEmpty;
+    public bool IsLow => ChargeNormalization <= lowThreshold;
+    public bool IsSwapping => swapTimer > 0f;
+    public bool IsShown => isShown;
+    public bool IsLit => IsShown && !IsEmpty && !IsSwapping;
 
     private void Awake()
     {
         flashlight = GetComponent<FlashlightLogic>();
-        beam = GetComponent<Light2D>();
+        beams = GetComponentsInChildren<Light2D>(true);
+        beamIntensities = SaveIntensities(beams);
+        input = GetComponentInParent<PlayerInputReader>();
+        if (flicker == null) flicker = GetComponent<LightFlicker>();
         charge = secondsPerBattery;
         ApplyLight();
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        if (!IsLit) return;
-
-        Drain(Time.deltaTime);
+        if (input != null) input.Reloaded += HandleButton;
     }
 
-    public void Refill()
+    private void OnDisable()
+    {
+        if (input != null) input.Reloaded -= HandleButton;
+    }
+
+    private void Update()
+    {
+        FadeLights(Time.deltaTime);
+        if (IsSwapping)
+        {
+            TickSwap(Time.deltaTime);
+            return;
+        }
+
+        if (IsLit) Drain(Time.deltaTime);
+    }
+
+    private void HandleButton()
+    {
+        if (IsSwapping) return;
+
+        if (IsEmpty) StartSwap();
+        else Toggle();
+    }
+
+    private void Toggle()
+    {
+        isShown = !isShown;
+        AudioServices.Sfx.Play(isShown ? showSound : hideSound);
+        ApplyLight();
+    }
+
+    private void StartSwap()
+    {
+        isShown = true;
+        swapTimer = swapSeconds;
+        ApplyLight();
+        AudioServices.Sfx.Play(swapSound);
+
+        if (!IsSwapping) FinishSwap();
+    }
+
+    private void TickSwap(float seconds)
+    {
+        swapTimer -= seconds;
+        if (IsSwapping) return;
+
+        swapTimer = 0f;
+        FinishSwap();
+    }
+
+    private void FinishSwap()
     {
         charge = secondsPerBattery;
+        warnedLow = false;
         ApplyLight();
     }
 
     private void Drain(float seconds)
     {
         charge = Mathf.Max(0f, charge - seconds);
+        if (IsLow) WarnLow();
         if (IsEmpty) ApplyLight();
+    }
+
+    private void WarnLow()
+    {
+        if (warnedLow) return;
+
+        warnedLow = true;
+        AudioServices.Sfx.Play(lowBatterySound);
+        ApplyLight();
+    }
+
+    private void FadeLights(float seconds)
+    {
+        float target = IsLit ? 1f : 0f;
+        if (Mathf.Approximately(lightFade, target)) return;
+
+        lightFade = Mathf.MoveTowards(lightFade, target, seconds / fadeDuration);
+        ApplyLight();
     }
 
     private void ApplyLight()
     {
         flashlight.IsOn = IsLit;
-        if (beam != null) beam.enabled = IsLit;
+        bool flickering = IsLit && IsLow && lightFade >= 1f;
+
+        if (flicker != null && !flickering) flicker.enabled = false;
+        ApplyBeams();
+        if (flicker != null && flickering) flicker.enabled = true;
+    }
+
+    private void ApplyBeams()
+    {
+        bool flickerOwnsIntensity = flicker != null && flicker.enabled;
+
+        for (int i = 0; i < beams.Length; i++)
+        {
+            beams[i].enabled = lightFade > 0f;
+            if (!flickerOwnsIntensity) beams[i].intensity = beamIntensities[i] * lightFade;
+        }
+    }
+
+    private static float[] SaveIntensities(Light2D[] lights)
+    {
+        float[] intensities = new float[lights.Length];
+        for (int i = 0; i < lights.Length; i++)
+        {
+            intensities[i] = lights[i].intensity;
+        }
+
+        return intensities;
     }
 }

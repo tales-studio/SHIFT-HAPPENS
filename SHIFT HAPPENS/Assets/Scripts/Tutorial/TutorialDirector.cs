@@ -47,11 +47,8 @@ public class TutorialDirector : MonoBehaviour
     {
         if (!CanReplay) return;
 
-        GameManager gameManager = GameManager.Instance;
-        gameManager.Resume();
-        gameManager.AddShiftHold(this);
-
         beforeReplay = SceneSnapshot.Capture();
+        GameManager.Instance.BeginTutorialReplay(this);
         SetFirstRunOnly(false);
         sequence.Play(Finish);
     }
@@ -82,7 +79,7 @@ public class TutorialDirector : MonoBehaviour
 
         snapshot.Restore();
         SetFirstRunOnly(true);
-        if (gameManager != null) gameManager.RemoveShiftHold(this);
+        if (gameManager != null) gameManager.EndTutorialReplay(this);
     }
 
     private void SetFirstRunOnly(bool active)

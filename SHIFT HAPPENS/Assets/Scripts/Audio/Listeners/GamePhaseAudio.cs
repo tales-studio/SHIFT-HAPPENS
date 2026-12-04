@@ -72,17 +72,28 @@ public class GamePhaseAudio : MonoBehaviour
             return;
         }
 
-        subscribedTo.OnPhaseChanged += Apply;
-        Apply(subscribedTo.CurrentPhase);
+        subscribedTo.OnPhaseChanged += HandlePhaseChanged;
+        subscribedTo.OnTutorialReplayChanged += HandleTutorialReplayChanged;
+        Apply(AudiblePhase, true);
     }
 
     private void OnDestroy()
     {
-        if (subscribedTo != null) subscribedTo.OnPhaseChanged -= Apply;
+        if (subscribedTo != null)
+        {
+            subscribedTo.OnPhaseChanged -= HandlePhaseChanged;
+            subscribedTo.OnTutorialReplayChanged -= HandleTutorialReplayChanged;
+        }
         StopAmbience(0f);
     }
 
-    private void Apply(GamePhase phase)
+    private GamePhase AudiblePhase => subscribedTo.IsReplayingTutorial ? GamePhase.Tutorial : subscribedTo.CurrentPhase;
+
+    private void HandlePhaseChanged(GamePhase phase) => Apply(AudiblePhase, true);
+
+    private void HandleTutorialReplayChanged(bool replaying) => Apply(AudiblePhase, false);
+
+    private void Apply(GamePhase phase, bool withStingers)
     {
         if (currentPhase == phase) return;
         currentPhase = phase;
@@ -95,14 +106,19 @@ public class GamePhaseAudio : MonoBehaviour
         sfx.Distorted = config.distorted;
         AudioServices.Music.PlayMusic(config.music);
 
-        foreach (SoundId stinger in config.stingers)
-            sfx.Play(stinger);
+        if (withStingers) PlayStingers(config);
 
         foreach (SoundId loop in config.ambience)
         {
             SoundHandle handle = sfx.Play(loop);
             if (handle.IsPlaying) ambienceHandles.Add(handle);
         }
+    }
+
+    private static void PlayStingers(PhaseAudio config)
+    {
+        foreach (SoundId stinger in config.stingers)
+            AudioServices.Sfx.Play(stinger);
     }
 
     private void StopAmbience(float fade)

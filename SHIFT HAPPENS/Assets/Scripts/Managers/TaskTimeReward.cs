@@ -32,6 +32,6 @@ public class TaskTimeReward : MonoBehaviour
         GameManager gameManager = GameManager.Instance;
         if (gameManager == null) return true;
 
-        return gameManager.IsShiftRunning || gameManager.CurrentPhase == GamePhase.Tutorial;
+        return gameManager.IsShiftRunning || gameManager.IsInTutorial;
     }
 }

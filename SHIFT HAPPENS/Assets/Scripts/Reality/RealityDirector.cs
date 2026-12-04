@@ -99,7 +99,6 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (game == null) return;
 
         game.OnPhaseChanged += HandlePhaseChanged;
-        LockDuringTutorial(game.CurrentPhase);
     }
 
     private void OnDestroy()
@@ -127,14 +126,7 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     private void HandlePhaseChanged(GamePhase phase)
     {
-        LockDuringTutorial(phase);
         if (phase == GamePhase.Normal || phase == GamePhase.Tutorial) ResetAll();
-    }
-
-    private void LockDuringTutorial(GamePhase phase)
-    {
-        if (phase == GamePhase.Tutorial) AddLock(game);
-        else RemoveLock(game);
     }
 
     private void Update()

@@ -23,11 +23,14 @@ public class GameManager : MonoBehaviour, IPauseService
     public bool isPlaying => CurrentPhase == GamePhase.Tutorial || CurrentPhase == GamePhase.Normal || CurrentPhase == GamePhase.Blackout || CurrentPhase == GamePhase.Outbreak;
     public bool IsShiftRunning => !IsShiftHeld && (CurrentPhase == GamePhase.Normal || CurrentPhase == GamePhase.Blackout || CurrentPhase == GamePhase.Outbreak);
     public bool IsShiftHeld => shiftHolds.Count > 0;
+    public bool IsReplayingTutorial { get; private set; }
+    public bool IsInTutorial => CurrentPhase == GamePhase.Tutorial || IsReplayingTutorial;
     public bool IsPaused { get; private set; }
     public ShiftResult Result { get; private set; }
     public ShiftClock Clock => clock;
 
     public event Action<GamePhase> OnPhaseChanged;
+    public event Action<bool> OnTutorialReplayChanged;
     public event Action OnBlackout;
     public event Action<ShiftResult> OnShiftEnded;
     public event Action OnPaused;
@@ -43,6 +46,27 @@ public class GameManager : MonoBehaviour, IPauseService
     public void RemoveShiftHold(object source)
     {
         shiftHolds.Remove(source);
+    }
+
+    public void BeginTutorialReplay(object source)
+    {
+        Resume();
+        AddShiftHold(source);
+        SetReplayingTutorial(true);
+    }
+
+    public void EndTutorialReplay(object source)
+    {
+        SetReplayingTutorial(false);
+        RemoveShiftHold(source);
+    }
+
+    private void SetReplayingTutorial(bool replaying)
+    {
+        if (IsReplayingTutorial == replaying) return;
+
+        IsReplayingTutorial = replaying;
+        OnTutorialReplayChanged?.Invoke(replaying);
     }
 
     private void Awake()

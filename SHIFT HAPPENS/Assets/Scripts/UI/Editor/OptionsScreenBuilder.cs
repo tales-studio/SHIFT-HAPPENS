@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using ShiftHappens.UI;
 
-public static class OptionsScreenBuilder
+public static partial class OptionsScreenBuilder
 {
     private const string ScreenName = "OptionsScreen";
     private const string ContainerName = "VolumeRows";

@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(CanvasGroup))]

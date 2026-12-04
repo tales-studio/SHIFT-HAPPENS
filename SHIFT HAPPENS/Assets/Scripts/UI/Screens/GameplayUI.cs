@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
 public class GameplayUI : MonoBehaviour

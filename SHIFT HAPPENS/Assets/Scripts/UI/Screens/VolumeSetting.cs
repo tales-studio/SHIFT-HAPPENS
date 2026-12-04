@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using ShiftHappens.UI;
 
 public class VolumeSetting : MonoBehaviour
 {

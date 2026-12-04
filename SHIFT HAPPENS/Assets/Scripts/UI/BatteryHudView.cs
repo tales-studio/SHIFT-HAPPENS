@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(CanvasGroup))]

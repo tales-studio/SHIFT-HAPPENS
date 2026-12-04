@@ -8,6 +8,7 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using ShiftHappens.UI;
 
 public static class CreditsScreenBuilder
 {

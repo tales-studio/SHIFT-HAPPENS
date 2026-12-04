@@ -12,9 +12,9 @@ public class ActionPromptLabel : MonoBehaviour
     [SerializeField] private LocalizedString keyboardMouseFormat;
 
     private TMP_Text label;
-    private InputPrompts prompts;
+    private IInputPrompts prompts;
 
-    private bool UsesKeyboardMouseFormat => prompts.Device == InputDeviceKind.KeyboardMouse && !keyboardMouseFormat.IsEmpty;
+    private bool UsesKeyboardMouseFormat => InputServices.Device.Current == InputDeviceKind.KeyboardMouse && !keyboardMouseFormat.IsEmpty;
 
     private void Awake()
     {
@@ -23,20 +23,18 @@ public class ActionPromptLabel : MonoBehaviour
 
     private void OnEnable()
     {
-        prompts = InputPrompts.Instance;
-        if (prompts != null) prompts.Changed += Refresh;
+        prompts = InputServices.Prompts;
+        prompts.Changed += Refresh;
         Refresh();
     }
 
     private void OnDisable()
     {
-        if (prompts != null) prompts.Changed -= Refresh;
+        prompts.Changed -= Refresh;
     }
 
     private void Refresh()
     {
-        if (prompts == null) return;
-
         label.text = UsesKeyboardMouseFormat ? Translations.Get(keyboardMouseFormat) : Formatted(prompts.GetLabel(action));
     }
 

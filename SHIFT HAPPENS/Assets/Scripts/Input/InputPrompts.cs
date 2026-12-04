@@ -1,27 +1,24 @@
 using System;
-using ShiftHappens.Dialogue;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(InputDeviceTracker))]
-public class InputPrompts : MonoBehaviour, ITokenResolver
+public class InputPrompts : MonoBehaviour, IInputPrompts
 {
-    public static InputPrompts Instance { get; private set; }
-
     [SerializeField] private InputActionAsset actions;
     [SerializeField] private InputPromptLabels labels;
 
-    private InputDeviceTracker tracker;
+    private IInputDevice tracker;
 
-    public InputDeviceKind Device => tracker != null ? tracker.Current : InputDeviceKind.KeyboardMouse;
+    private InputDeviceKind Device => tracker != null ? tracker.Current : InputDeviceKind.KeyboardMouse;
 
     public event Action Changed;
 
     private void Awake()
     {
-        Instance = this;
-        tracker = GetComponent<InputDeviceTracker>();
+        tracker = GetComponent<IInputDevice>();
+        InputServices.RegisterPrompts(this);
     }
 
     private void OnEnable()
@@ -38,7 +35,7 @@ public class InputPrompts : MonoBehaviour, ITokenResolver
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        InputServices.Unregister(this);
     }
 
     public string GetLabel(InputActionReference reference)
@@ -63,8 +60,6 @@ public class InputPrompts : MonoBehaviour, ITokenResolver
 
         return action != null;
     }
-
-    public bool TryResolve(string token, out string value) => TryGetLabel(token, out value);
 
     private void HandleDeviceChanged(InputDeviceKind device)
     {

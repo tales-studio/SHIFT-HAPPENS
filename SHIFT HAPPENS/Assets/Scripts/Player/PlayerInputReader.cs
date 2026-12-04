@@ -22,7 +22,7 @@ public class PlayerInputReader : MonoBehaviour
     public bool IsAimActive => aimAction.action.enabled;
     public InputAction InteractAction => interactAction.action;
     public InputAction ReloadAction => reloadAction.action;
-    public bool UsingGamepad => InputDeviceTracker.Instance != null && InputDeviceTracker.Instance.Current == InputDeviceKind.Gamepad;
+    public bool UsingGamepad => InputServices.Device.Current == InputDeviceKind.Gamepad;
 
     private void OnEnable()
     {

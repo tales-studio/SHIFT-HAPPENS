@@ -3,17 +3,15 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [DisallowMultipleComponent]
-public class InputDeviceTracker : MonoBehaviour
+public class InputDeviceTracker : MonoBehaviour, IInputDevice
 {
-    public static InputDeviceTracker Instance { get; private set; }
-
     public InputDeviceKind Current { get; private set; } = InputDeviceKind.KeyboardMouse;
 
     public event Action<InputDeviceKind> Changed;
 
     private void Awake()
     {
-        Instance = this;
+        InputServices.RegisterDevice(this);
     }
 
     private void OnEnable()
@@ -28,7 +26,7 @@ public class InputDeviceTracker : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        InputServices.Unregister(this);
     }
 
     private void HandleActionChange(object target, InputActionChange change)

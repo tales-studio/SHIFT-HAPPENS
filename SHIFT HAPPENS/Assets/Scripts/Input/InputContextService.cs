@@ -6,10 +6,8 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
-public class InputContextService : MonoBehaviour
+public class InputContextService : MonoBehaviour, IInputContexts
 {
-    public static InputContextService Instance { get; private set; }
-
     [SerializeField] private InputActionAsset actions;
     [SerializeField] private InputActionReference[] menuActions;
     [SerializeField] private InputActionReference[] cutsceneActions;
@@ -18,6 +16,7 @@ public class InputContextService : MonoBehaviour
     private ICutscenePlayer cutscenePlayer;
     private BaseInputModule blockedModule;
     private bool cutscenePlaying;
+    private bool registered;
 
     public InputContext Current { get; private set; } = InputContext.Idle;
 
@@ -25,14 +24,15 @@ public class InputContextService : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (InputServices.HasContexts)
         {
             enabled = false;
             Destroy(this);
             return;
         }
 
-        Instance = this;
+        registered = true;
+        InputServices.RegisterContexts(this);
     }
 
     private void OnEnable()
@@ -59,7 +59,7 @@ public class InputContextService : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance != this) return;
+        if (!registered) return;
 
         if (cutscenePlayer != null)
         {
@@ -69,10 +69,10 @@ public class InputContextService : MonoBehaviour
 
         BindGameManager(null);
         UnblockMenus();
-        Instance = null;
+        InputServices.Unregister(this);
     }
 
-    public void Refresh()
+    private void Refresh()
     {
         InputContext context = Resolve();
         ApplyActions(context);

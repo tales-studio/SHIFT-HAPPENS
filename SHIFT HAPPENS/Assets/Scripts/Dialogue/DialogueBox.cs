@@ -25,18 +25,18 @@ public class DialogueBox : MonoBehaviour
 
     private void OnEnable()
     {
-        tokens = InputPrompts.Instance;
+        tokens = new PromptTokenResolver(InputServices.Prompts);
         runner.SetFormatters(BuildFormatters());
 
         input.AdvanceRequested += runner.Advance;
-        if (tokens != null) tokens.Changed += runner.Refresh;
+        tokens.Changed += runner.Refresh;
         Translations.Changed += runner.Refresh;
     }
 
     private void OnDisable()
     {
         input.AdvanceRequested -= runner.Advance;
-        if (tokens != null) tokens.Changed -= runner.Refresh;
+        tokens.Changed -= runner.Refresh;
         Translations.Changed -= runner.Refresh;
     }
 

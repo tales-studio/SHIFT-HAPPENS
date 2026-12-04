@@ -20,7 +20,7 @@ public class InteractSign : MonoBehaviour
     private Texture2D backgroundTexture;
     private Sprite backgroundSprite;
     private PlayerInputReader input;
-    private InputPrompts prompts;
+    private IInputPrompts prompts;
 
     private void Awake()
     {
@@ -30,14 +30,14 @@ public class InteractSign : MonoBehaviour
 
     private void OnEnable()
     {
-        prompts = InputPrompts.Instance;
-        if (prompts != null) prompts.Changed += RefreshText;
+        prompts = InputServices.Prompts;
+        prompts.Changed += RefreshText;
         RefreshText();
     }
 
     private void OnDisable()
     {
-        if (prompts != null) prompts.Changed -= RefreshText;
+        prompts.Changed -= RefreshText;
         Hide();
     }
 
@@ -103,7 +103,7 @@ public class InteractSign : MonoBehaviour
     {
         if (sign == null) return;
 
-        string label = prompts != null && input != null ? prompts.GetLabel(input.InteractAction) : null;
+        string label = input != null ? prompts.GetLabel(input.InteractAction) : null;
         sign.text = string.IsNullOrEmpty(label) ? fallbackText : label;
         FitBackground();
     }

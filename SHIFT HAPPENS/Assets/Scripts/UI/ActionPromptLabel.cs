@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
+using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(TMP_Text))]

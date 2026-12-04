@@ -1,5 +1,6 @@
 using ShiftHappens.Dialogue;
 using UnityEngine;
+using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 public class DialogueBox : MonoBehaviour

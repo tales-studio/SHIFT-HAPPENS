@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using ShiftHappens.Sequences;
 using ShiftHappens.UI;
+using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource

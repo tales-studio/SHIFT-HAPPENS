@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using ShiftHappens.UI;
+using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 public class InteractSign : MonoBehaviour

@@ -1,0 +1,19 @@
+{
+    "name": "ShiftHappens.Input",
+    "rootNamespace": "ShiftHappens.Input",
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.Localization",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,5 +1,6 @@
 using System;
 using ShiftHappens.Dialogue;
+using ShiftHappens.Input;
 
 public sealed class PromptTokenResolver : ITokenResolver
 {

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,14 +8,12 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandler
 {
-    private const int AllCharacters = 99999;
-
     [SerializeField] private GameObject box;
     [SerializeField] private Image portrait;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text lineText;
     [SerializeField] private GameObject continueIndicator;
-    [SerializeField, Min(1f)] private float charactersPerSecond = 40f;
+    [SerializeField] private Typewriter typewriter;
     [SerializeField] private Color highlightColor = new Color(0.45f, 0.85f, 1f, 1f);
     [SerializeField] private DialogueData previewDialogue;
     [SerializeField] private float noPortraitInset = 60f;
@@ -27,10 +24,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private IDialogueSource source;
     private int lineIndex;
     private DialogueEndMode endMode;
-    private bool isTyping;
     private bool isHolding;
     private DialogueHandle activeHandle;
-    private Coroutine typeRoutine;
     private ITokenResolver tokens;
     private ILineFormatter[] formatters;
     private bool formatChanged;
@@ -59,6 +54,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private void OnEnable()
     {
         advanceAction.action.performed += HandleAdvance;
+        typewriter.Finished += HandleTypingFinished;
 
         tokens = InputPrompts.Instance;
         formatters = BuildFormatters();
@@ -78,12 +74,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private void OnDisable()
     {
         advanceAction.action.performed -= HandleAdvance;
+        typewriter.Finished -= HandleTypingFinished;
         if (tokens != null) tokens.Changed -= HandleFormatChanged;
         Translations.Changed -= HandleTranslationsChanged;
-
-        typeRoutine = null;
-        isTyping = false;
-        if (lineText != null) lineText.maxVisibleCharacters = AllCharacters;
     }
 
     public DialogueHandle Play(IDialogueSource dialogue, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance)
@@ -106,7 +99,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         DialogueHandle handle = new DialogueHandle(finished);
         activeHandle = handle;
 
-        StopTyping();
+        typewriter.Stop();
         source = dialogue;
         endMode = mode;
         isHolding = false;
@@ -153,7 +146,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     {
         DialogueHandle previous = TakeActiveHandle();
 
-        StopTyping();
+        typewriter.Stop();
         source = null;
         isHolding = false;
         box.SetActive(false);
@@ -175,10 +168,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     {
         if (!IsShowing || isHolding) return;
 
-        if (isTyping)
+        if (typewriter.IsTyping)
         {
-            StopTyping();
-            FinishTyping();
+            typewriter.Complete();
             return;
         }
 
@@ -196,12 +188,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private void ShowLine()
     {
-        lineText.text = FormatLine(CurrentLine);
         formatChanged = false;
-        lineText.maxVisibleCharacters = 0;
         continueIndicator.SetActive(false);
-        isTyping = true;
-        typeRoutine = StartCoroutine(TypeLine());
+        typewriter.Type(FormatLine(CurrentLine));
     }
 
     private string FormatLine(string line)
@@ -222,7 +211,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     {
         if (!IsShowing) return;
 
-        if (isTyping)
+        if (typewriter.IsTyping)
         {
             formatChanged = true;
             return;
@@ -231,36 +220,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         lineText.text = FormatLine(CurrentLine);
     }
 
-    private IEnumerator TypeLine()
+    private void HandleTypingFinished()
     {
-        lineText.ForceMeshUpdate();
-        int total = lineText.textInfo.characterCount;
-        float shown = 0f;
-
-        while (shown < total)
-        {
-            shown += charactersPerSecond * Time.deltaTime;
-            lineText.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
-            yield return null;
-        }
-
-        typeRoutine = null;
-        FinishTyping();
-    }
-
-    private void StopTyping()
-    {
-        if (typeRoutine == null) return;
-
-        StopCoroutine(typeRoutine);
-        typeRoutine = null;
-    }
-
-    private void FinishTyping()
-    {
-        isTyping = false;
-        lineText.maxVisibleCharacters = AllCharacters;
-
         if (!IsShowing) return;
 
         if (formatChanged)

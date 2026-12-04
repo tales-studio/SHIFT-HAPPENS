@@ -4,15 +4,7 @@ using UnityEngine.UI;
 
 public class VolumeSetting : MonoBehaviour
 {
-    public enum Channel
-    {
-        Master,
-        Music,
-        Sfx,
-        UI
-    }
-
-    [SerializeField] private Channel channel = Channel.Master;
+    [SerializeField] private AudioChannel channel = AudioChannel.Master;
     [SerializeField] private Slider slider;
     [SerializeField] private Toggle toggle;
     [SerializeField] private TMP_Text valueLabel;
@@ -24,7 +16,6 @@ public class VolumeSetting : MonoBehaviour
     private SliderDragRelay dragRelay;
     private float lastPushed;
     private float lastAudible = -1f;
-    private bool[] savedEnabled;
 
     private bool IsDragging => dragRelay != null && dragRelay.IsHeld;
 
@@ -143,65 +134,11 @@ public class VolumeSetting : MonoBehaviour
 
     private IAudioVolumeService Volume => service ?? AudioServices.Volume;
 
-    private float GetVolume()
-    {
-        switch (channel)
-        {
-            case Channel.Music: return Volume.MusicVolume;
-            case Channel.Sfx: return Volume.SfxVolume;
-            case Channel.UI: return Volume.UiVolume;
-            default: return Volume.MasterVolume;
-        }
-    }
+    private float GetVolume() => Volume.GetVolume(channel);
 
-    private void SetVolume(float value)
-    {
-        switch (channel)
-        {
-            case Channel.Music: Volume.MusicVolume = value; break;
-            case Channel.Sfx: Volume.SfxVolume = value; break;
-            case Channel.UI: Volume.UiVolume = value; break;
-            default: Volume.MasterVolume = value; break;
-        }
-    }
+    private void SetVolume(float value) => Volume.SetVolume(channel, value);
 
-    private bool GetEnabled()
-    {
-        switch (channel)
-        {
-            case Channel.Music: return Volume.MusicEnabled;
-            case Channel.Sfx: return Volume.SfxEnabled;
-            case Channel.UI: return Volume.UiEnabled;
-            default: return Volume.MusicEnabled || Volume.SfxEnabled || Volume.UiEnabled;
-        }
-    }
+    private bool GetEnabled() => Volume.IsEnabled(channel);
 
-    private void SetEnabled(bool isOn)
-    {
-        switch (channel)
-        {
-            case Channel.Music: Volume.MusicEnabled = isOn; break;
-            case Channel.Sfx: Volume.SfxEnabled = isOn; break;
-            case Channel.UI: Volume.UiEnabled = isOn; break;
-            default: SetAllEnabled(isOn); break;
-        }
-    }
-
-    private void SetAllEnabled(bool isOn)
-    {
-        if (!isOn)
-        {
-            if (GetEnabled()) savedEnabled = new[] { Volume.MusicEnabled, Volume.SfxEnabled, Volume.UiEnabled };
-            Volume.MusicEnabled = false;
-            Volume.SfxEnabled = false;
-            Volume.UiEnabled = false;
-            return;
-        }
-
-        bool restore = savedEnabled != null && (savedEnabled[0] || savedEnabled[1] || savedEnabled[2]);
-        Volume.MusicEnabled = !restore || savedEnabled[0];
-        Volume.SfxEnabled = !restore || savedEnabled[1];
-        Volume.UiEnabled = !restore || savedEnabled[2];
-        savedEnabled = null;
-    }
+    private void SetEnabled(bool isOn) => Volume.SetEnabled(channel, isOn);
 }

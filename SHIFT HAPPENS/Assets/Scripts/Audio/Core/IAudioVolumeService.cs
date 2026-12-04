@@ -2,16 +2,13 @@ using System;
 
 public interface IAudioVolumeService
 {
-    float MasterVolume { get; set; }
+    float GetVolume(AudioChannel channel);
+    void SetVolume(AudioChannel channel, float value);
 
-    bool MusicEnabled { get; set; }
-    float MusicVolume { get; set; }
+    bool IsEnabled(AudioChannel channel);
+    void SetEnabled(AudioChannel channel, bool enabled);
 
-    bool SfxEnabled { get; set; }
-    float SfxVolume { get; set; }
-
-    bool UiEnabled { get; set; }
-    float UiVolume { get; set; }
+    float GetBusVolume(AudioBus bus);
 
     event Action VolumeChanged;
 }

@@ -209,10 +209,10 @@ public static class OptionsScreenBuilder
 
         RectTransform container = CreateContainer(screen);
 
-        Slider master = BuildRow(container, "MASTER", VolumeSetting.Channel.Master, resources, out Toggle masterToggle);
-        Slider music = BuildRow(container, "MUSIC", VolumeSetting.Channel.Music, resources, out Toggle musicToggle);
-        Slider sfx = BuildRow(container, "SFX", VolumeSetting.Channel.Sfx, resources, out Toggle sfxToggle);
-        Slider ui = BuildRow(container, "UI", VolumeSetting.Channel.UI, resources, out Toggle uiToggle);
+        Slider master = BuildRow(container, "MASTER", AudioChannel.Master, resources, out Toggle masterToggle);
+        Slider music = BuildRow(container, "MUSIC", AudioChannel.Music, resources, out Toggle musicToggle);
+        Slider sfx = BuildRow(container, "SFX", AudioChannel.Sfx, resources, out Toggle sfxToggle);
+        Slider ui = BuildRow(container, "UI", AudioChannel.UI, resources, out Toggle uiToggle);
 
         Button back = FindBackButton(screen);
 
@@ -617,7 +617,7 @@ public static class OptionsScreenBuilder
         return rect;
     }
 
-    private static Slider BuildRow(RectTransform container, string label, VolumeSetting.Channel channel, DefaultControls.Resources resources, out Toggle toggle)
+    private static Slider BuildRow(RectTransform container, string label, AudioChannel channel, DefaultControls.Resources resources, out Toggle toggle)
     {
         GameObject row = new GameObject(Capitalize(label) + "Row", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
         row.layer = container.gameObject.layer;

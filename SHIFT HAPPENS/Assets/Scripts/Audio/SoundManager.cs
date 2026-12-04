@@ -190,46 +190,22 @@ public class SoundManager : MonoBehaviour, ISfxService, IMusicService, IAudioVol
         if (initialized) music.Stop(fade < 0f ? defaultMusicFade : fade);
     }
 
-    public float MasterVolume
+    public float GetVolume(AudioChannel channel) => volume.GetVolume(channel);
+
+    public bool IsEnabled(AudioChannel channel) => volume.IsEnabled(channel);
+
+    public float GetBusVolume(AudioBus bus) => volume.GetBusVolume(bus);
+
+    public void SetVolume(AudioChannel channel, float value)
     {
-        get => volume.MasterVolume;
-        set { volume.MasterVolume = value; OnPlayerChangedVolume(); }
+        volume.SetVolume(channel, value);
+        OnPlayerChangedVolume();
     }
 
-    public bool MusicEnabled
+    public void SetEnabled(AudioChannel channel, bool enabled)
     {
-        get => volume.MusicEnabled;
-        set { volume.MusicEnabled = value; OnPlayerChangedVolume(); }
-    }
-
-    public float MusicVolume
-    {
-        get => volume.MusicVolume;
-        set { volume.MusicVolume = value; OnPlayerChangedVolume(); }
-    }
-
-    public bool SfxEnabled
-    {
-        get => volume.SfxEnabled;
-        set { volume.SfxEnabled = value; OnPlayerChangedVolume(); }
-    }
-
-    public float SfxVolume
-    {
-        get => volume.SfxVolume;
-        set { volume.SfxVolume = value; OnPlayerChangedVolume(); }
-    }
-
-    public bool UiEnabled
-    {
-        get => volume.UiEnabled;
-        set { volume.UiEnabled = value; OnPlayerChangedVolume(); }
-    }
-
-    public float UiVolume
-    {
-        get => volume.UiVolume;
-        set { volume.UiVolume = value; OnPlayerChangedVolume(); }
+        volume.SetEnabled(channel, enabled);
+        OnPlayerChangedVolume();
     }
 
     private void OnPlayerChangedVolume()

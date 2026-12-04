@@ -28,33 +28,81 @@ public class AudioVolumeSettings
     [SerializeField] private bool uiEnabled = true;
     [SerializeField, Range(0f, 1f)] private float uiVolume = 0.8f;
 
-    public float MasterVolume { get => masterVolume; set => masterVolume = Mathf.Clamp01(value); }
-    public bool MusicEnabled { get => musicEnabled; set => musicEnabled = value; }
-    public float MusicVolume { get => musicVolume; set => musicVolume = Mathf.Clamp01(value); }
-    public bool SfxEnabled { get => sfxEnabled; set => sfxEnabled = value; }
-    public float SfxVolume { get => sfxVolume; set => sfxVolume = Mathf.Clamp01(value); }
-    public bool UiEnabled { get => uiEnabled; set => uiEnabled = value; }
-    public float UiVolume { get => uiVolume; set => uiVolume = Mathf.Clamp01(value); }
+    private bool[] enabledBeforeMute;
 
-    public bool IsEnabled(AudioBus bus)
+    public float GetVolume(AudioChannel channel)
     {
-        switch (bus)
+        switch (channel)
         {
-            case AudioBus.Music: return musicEnabled;
-            case AudioBus.UI: return uiEnabled;
-            default: return sfxEnabled;
+            case AudioChannel.Music: return musicVolume;
+            case AudioChannel.Sfx: return sfxVolume;
+            case AudioChannel.UI: return uiVolume;
+            default: return masterVolume;
         }
     }
 
-    public float GetBusVolume(AudioBus bus)
+    public void SetVolume(AudioChannel channel, float value)
     {
-        if (!IsEnabled(bus)) return 0f;
-        switch (bus)
+        value = Mathf.Clamp01(value);
+
+        switch (channel)
         {
-            case AudioBus.Music: return masterVolume * musicVolume;
-            case AudioBus.UI: return masterVolume * uiVolume;
-            default: return masterVolume * sfxVolume;
+            case AudioChannel.Music: musicVolume = value; break;
+            case AudioChannel.Sfx: sfxVolume = value; break;
+            case AudioChannel.UI: uiVolume = value; break;
+            default: masterVolume = value; break;
         }
+    }
+
+    public bool IsEnabled(AudioChannel channel)
+    {
+        switch (channel)
+        {
+            case AudioChannel.Music: return musicEnabled;
+            case AudioChannel.Sfx: return sfxEnabled;
+            case AudioChannel.UI: return uiEnabled;
+            default: return musicEnabled || sfxEnabled || uiEnabled;
+        }
+    }
+
+    public void SetEnabled(AudioChannel channel, bool enabled)
+    {
+        switch (channel)
+        {
+            case AudioChannel.Music: musicEnabled = enabled; break;
+            case AudioChannel.Sfx: sfxEnabled = enabled; break;
+            case AudioChannel.UI: uiEnabled = enabled; break;
+            default: SetAllEnabled(enabled); break;
+        }
+    }
+
+    public bool IsEnabled(AudioBus bus) => IsEnabled(bus.ToChannel());
+
+    public float GetBusVolume(AudioBus bus) => IsEnabled(bus) ? masterVolume * GetVolume(bus.ToChannel()) : 0f;
+
+    private void SetAllEnabled(bool enabled)
+    {
+        if (enabled) RestoreAfterMute();
+        else MuteAll();
+    }
+
+    private void MuteAll()
+    {
+        if (IsEnabled(AudioChannel.Master)) enabledBeforeMute = new[] { musicEnabled, sfxEnabled, uiEnabled };
+
+        musicEnabled = false;
+        sfxEnabled = false;
+        uiEnabled = false;
+    }
+
+    private void RestoreAfterMute()
+    {
+        bool restore = enabledBeforeMute != null && (enabledBeforeMute[0] || enabledBeforeMute[1] || enabledBeforeMute[2]);
+
+        musicEnabled = !restore || enabledBeforeMute[0];
+        sfxEnabled = !restore || enabledBeforeMute[1];
+        uiEnabled = !restore || enabledBeforeMute[2];
+        enabledBeforeMute = null;
     }
 
     public void Save()

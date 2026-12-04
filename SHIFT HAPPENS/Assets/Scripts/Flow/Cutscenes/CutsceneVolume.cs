@@ -21,6 +21,6 @@ public class CutsceneVolume : MonoBehaviour
 
     private void Apply()
     {
-        audioSource.volume = volume.MusicEnabled ? volume.MasterVolume * volume.MusicVolume : 0f;
+        audioSource.volume = volume.GetBusVolume(AudioBus.Music);
     }
 }

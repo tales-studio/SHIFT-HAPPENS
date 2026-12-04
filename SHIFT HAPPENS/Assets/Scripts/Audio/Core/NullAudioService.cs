@@ -21,13 +21,11 @@ public sealed class NullAudioService : ISfxService, IMusicService, IAudioVolumeS
     public void PlayMusic(SoundData sound, float fade = -1f) { }
     public void StopMusic(float fade = -1f) { }
 
-    public float MasterVolume { get => 1f; set { } }
-    public bool MusicEnabled { get => true; set { } }
-    public float MusicVolume { get => 1f; set { } }
-    public bool SfxEnabled { get => true; set { } }
-    public float SfxVolume { get => 1f; set { } }
-    public bool UiEnabled { get => true; set { } }
-    public float UiVolume { get => 1f; set { } }
+    public float GetVolume(AudioChannel channel) => 1f;
+    public void SetVolume(AudioChannel channel, float value) { }
+    public bool IsEnabled(AudioChannel channel) => true;
+    public void SetEnabled(AudioChannel channel, bool enabled) { }
+    public float GetBusVolume(AudioBus bus) => 1f;
 
     public event Action VolumeChanged { add { } remove { } }
 }

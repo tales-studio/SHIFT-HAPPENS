@@ -45044,6 +45044,7 @@ GameObject:
   - component: {fileID: 686508860}
   - component: {fileID: 686508859}
   - component: {fileID: 686508858}
+  - component: {fileID: 686508861}
   m_Layer: 0
   m_Name: FlashLight
   m_TagString: Untagged
@@ -45134,6 +45135,19 @@ MonoBehaviour:
   cam: {fileID: 7542443}
   stickDeadzone: 0.3
   isOn: 1
+--- !u!114 &686508861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686508856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37542c86212344a9a61b6b4730d8c9e7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightBattery
+  secondsPerBattery: 50
 --- !u!114 &686508860
 MonoBehaviour:
   m_ObjectHideFlags: 0

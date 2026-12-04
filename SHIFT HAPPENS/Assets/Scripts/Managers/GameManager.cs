@@ -141,6 +141,11 @@ public class GameManager : MonoBehaviour, IPauseService
         if (!clockAlreadyStarted) clock.StartClock();
     }
 
+    public void StartShiftAfterTutorial()
+    {
+        if (IsValidTransition(CurrentPhase, GamePhase.Normal)) StartShift();
+    }
+
     private void HandleHourChanged(int hour)
     {
         if (CurrentPhase == GamePhase.Normal && hour == blackoutHour)

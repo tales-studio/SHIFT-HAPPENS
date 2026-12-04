@@ -13,11 +13,6 @@ public class StartShiftStep : SequenceStep
 
     private static void StartShift()
     {
-        GameManager gameManager = GameManager.Instance;
-        if (gameManager == null) return;
-
-        GamePhase phase = gameManager.CurrentPhase;
-        if (phase == GamePhase.Menu || phase == GamePhase.Tutorial)
-            gameManager.StartShift();
+        if (GameManager.Instance != null) GameManager.Instance.StartShiftAfterTutorial();
     }
 }

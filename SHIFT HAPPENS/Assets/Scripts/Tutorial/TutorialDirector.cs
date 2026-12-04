@@ -65,11 +65,7 @@ public class TutorialDirector : MonoBehaviour
             return;
         }
 
-        if (gameManager == null) return;
-
-        GamePhase phase = gameManager.CurrentPhase;
-        if (phase == GamePhase.Menu || phase == GamePhase.Tutorial)
-            gameManager.StartShift();
+        if (gameManager != null) gameManager.StartShiftAfterTutorial();
     }
 
     private void EndReplay(GameManager gameManager)

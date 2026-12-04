@@ -21,6 +21,7 @@ public class BPMDisplay : MonoBehaviour
     private float displayedBpm;
     private float beatPhase;
     private string format = DefaultFormat;
+    private int shownBpm = -1;
 
     public event Action Beat;
 
@@ -39,6 +40,7 @@ public class BPMDisplay : MonoBehaviour
     {
         string text = Translations.Get(bpmFormat);
         format = string.IsNullOrEmpty(text) ? DefaultFormat : text;
+        shownBpm = -1;
     }
 
     private void Start()
@@ -54,8 +56,16 @@ public class BPMDisplay : MonoBehaviour
 
         displayedBpm = Mathf.Lerp(displayedBpm, targetBpm, smoothSpeed * Time.deltaTime);
 
-        bpmText.text = string.Format(format, Mathf.RoundToInt(displayedBpm));
+        ShowBpm(Mathf.RoundToInt(displayedBpm));
         HeartbeatAnim();
+    }
+
+    private void ShowBpm(int bpm)
+    {
+        if (bpm == shownBpm) return;
+
+        shownBpm = bpm;
+        bpmText.text = string.Format(format, bpm);
     }
 
     private void HeartbeatAnim()

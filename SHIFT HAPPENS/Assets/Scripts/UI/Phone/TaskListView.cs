@@ -68,6 +68,8 @@ public class TaskListView : MonoBehaviour
     private float entryX;
     private int scrollIndex;
 
+    private bool IsPhoneOpen => phone == null || phone.IsOpen;
+
     private void Awake()
     {
         top = headerTemplate.rectTransform.anchoredPosition.y;
@@ -107,7 +109,7 @@ public class TaskListView : MonoBehaviour
 
     private void HandleScroll(InputAction.CallbackContext context)
     {
-        if (phone != null && !phone.IsOpen) return;
+        if (!IsPhoneOpen) return;
 
         float scroll = context.ReadValue<float>();
         if (scroll == 0f) return;
@@ -118,6 +120,9 @@ public class TaskListView : MonoBehaviour
 
     private void HandlePhoneOpenChanged(bool open)
     {
+        foreach (TaskEntryView entry in AllEntries())
+            entry.SetTicking(open);
+
         if (open)
         {
             scrollIndex = 0;
@@ -125,12 +130,18 @@ public class TaskListView : MonoBehaviour
             return;
         }
 
+        foreach (TaskEntryView entry in AllEntries())
+            entry.SetNew(false);
+    }
+
+    private IEnumerable<TaskEntryView> AllEntries()
+    {
         foreach (FloorGroup floor in floors)
         {
             foreach (RoomGroup room in floor.Rooms)
             {
                 foreach (TaskEntryView entry in room.Entries)
-                    entry.SetNew(false);
+                    yield return entry;
             }
         }
     }
@@ -145,6 +156,7 @@ public class TaskListView : MonoBehaviour
         TaskEntryView entry = Instantiate(entryTemplate, entryTemplate.transform.parent);
         entry.gameObject.SetActive(true);
         entry.Bind(task, CurrentTime(), RemoveEntry);
+        entry.SetTicking(IsPhoneOpen);
 
         room.Entries.Add(entry);
         Rebuild();

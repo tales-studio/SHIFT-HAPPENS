@@ -30,6 +30,8 @@ public class TaskEntryView : MonoBehaviour
         PlaceDot();
     }
 
+    public void SetTicking(bool ticking) => enabled = ticking;
+
     public void Bind(TaskLogic taskLogic, string createdAt, Action<TaskEntryView> finished)
     {
         task = taskLogic;

@@ -8,9 +8,15 @@ using UnityEngine.SceneManagement;
 [DisallowMultipleComponent]
 public class InputContextService : MonoBehaviour, IInputContexts
 {
+    [Serializable]
+    private class ContextProfile
+    {
+        public InputContext context;
+        public InputContextProfile profile;
+    }
+
     [SerializeField] private InputActionAsset actions;
-    [SerializeField] private InputActionReference[] menuActions;
-    [SerializeField] private InputActionReference[] cutsceneActions;
+    [SerializeField] private ContextProfile[] profiles = new ContextProfile[0];
 
     private GameManager gameManager;
     private ICutscenePlayer cutscenePlayer;
@@ -75,8 +81,9 @@ public class InputContextService : MonoBehaviour, IInputContexts
     private void Refresh()
     {
         InputContext context = Resolve();
-        ApplyActions(context);
-        ApplyMenus(context);
+        InputContextProfile profile = ProfileFor(context);
+        ApplyActions(profile);
+        ApplyMenus(profile);
 
         if (context == Current) return;
 
@@ -95,33 +102,15 @@ public class InputContextService : MonoBehaviour, IInputContexts
         return InputContext.Idle;
     }
 
-    private bool IsAllowed(InputContext context, InputAction action)
+    private InputContextProfile ProfileFor(InputContext context)
     {
-        switch (context)
-        {
-            case InputContext.Gameplay:
-                return true;
-            case InputContext.Paused:
-            case InputContext.Ended:
-                return Contains(menuActions, action);
-            case InputContext.Cutscene:
-                return Contains(cutsceneActions, action);
-            default:
-                return false;
-        }
+        foreach (ContextProfile entry in profiles)
+            if (entry.context == context) return entry.profile;
+
+        return null;
     }
 
-    private static bool Contains(InputActionReference[] references, InputAction action)
-    {
-        if (references == null) return false;
-
-        foreach (InputActionReference reference in references)
-            if (Matches(reference, action)) return true;
-
-        return false;
-    }
-
-    private void ApplyActions(InputContext context)
+    private void ApplyActions(InputContextProfile profile)
     {
         if (actions == null) return;
 
@@ -133,7 +122,7 @@ public class InputContextService : MonoBehaviour, IInputContexts
             {
                 if (IsUIAction(uiModule, action)) continue;
 
-                if (IsAllowed(context, action)) action.Enable();
+                if (profile != null && profile.Allows(action)) action.Enable();
                 else action.Disable();
             }
         }
@@ -166,9 +155,9 @@ public class InputContextService : MonoBehaviour, IInputContexts
         return reference != null && reference.action != null && reference.action.id == action.id;
     }
 
-    private void ApplyMenus(InputContext context)
+    private void ApplyMenus(InputContextProfile profile)
     {
-        if (context == InputContext.Cutscene) BlockMenus();
+        if (profile != null && profile.BlocksUI) BlockMenus();
         else UnblockMenus();
     }
 

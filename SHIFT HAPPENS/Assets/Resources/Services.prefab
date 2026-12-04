@@ -70,13 +70,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputContextService
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  menuActions:
-  - {fileID: 2837265099270423165, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  - {fileID: 8273400945198953526, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  cutsceneActions:
-  - {fileID: -4420630918004054110, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  - {fileID: 7400272632668864824, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  - {fileID: 2300618434148494292, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  profiles:
+  - context: 1
+    profile: {fileID: 11400000, guid: e06f02892acd41038145ab79742ce99b, type: 2}
+  - context: 2
+    profile: {fileID: 11400000, guid: e75a88bb7b8b4c79a1e2584298fe1722, type: 2}
+  - context: 3
+    profile: {fileID: 11400000, guid: e75a88bb7b8b4c79a1e2584298fe1722, type: 2}
+  - context: 4
+    profile: {fileID: 11400000, guid: 95f905c5c6a54642812202843b50916b, type: 2}
 --- !u!114 &5527390148261937104
 MonoBehaviour:
   m_ObjectHideFlags: 0

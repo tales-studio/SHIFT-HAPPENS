@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
-public class PlayerInputReader : MonoBehaviour
+public class PlayerInputReader : MonoBehaviour, IPlayerInput
 {
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference sneakAction;
@@ -16,25 +16,24 @@ public class PlayerInputReader : MonoBehaviour
     public event Action Interacted;
     public event Action Reloaded;
 
-    public Vector2 Move => moveAction.action.ReadValue<Vector2>();
-    public bool IsSneakHeld => sneakAction.action.IsPressed();
-    public Vector2 AimScreenPosition => aimAction.action.ReadValue<Vector2>();
-    public Vector2 AimStick => aimStickAction.action.ReadValue<Vector2>();
-    public bool IsAimActive => aimAction.action.enabled;
-    public InputAction InteractAction => interactAction.action;
-    public InputAction ReloadAction => reloadAction.action;
+    public Vector2 Move => moveAction.ReadValueOrDefault<Vector2>();
+    public bool IsSneakHeld => sneakAction.IsHeld();
+    public Vector2 AimScreenPosition => aimAction.ReadValueOrDefault<Vector2>();
+    public Vector2 AimStick => aimStickAction.ReadValueOrDefault<Vector2>();
+    public bool IsAimActive => aimAction.IsEnabled();
     public bool UsingGamepad => InputServices.Device.Current == InputDeviceKind.Gamepad;
+    public string InteractPrompt => InputServices.Prompts.GetLabel(interactAction);
 
     private void OnEnable()
     {
-        interactAction.action.performed += HandleInteract;
-        reloadAction.action.performed += HandleReload;
+        interactAction.AddPerformed(HandleInteract);
+        reloadAction.AddPerformed(HandleReload);
     }
 
     private void OnDisable()
     {
-        interactAction.action.performed -= HandleInteract;
-        reloadAction.action.performed -= HandleReload;
+        interactAction.RemovePerformed(HandleInteract);
+        reloadAction.RemovePerformed(HandleReload);
     }
 
     private void HandleInteract(InputAction.CallbackContext context)

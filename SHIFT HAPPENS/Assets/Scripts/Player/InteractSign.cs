@@ -20,12 +20,12 @@ public class InteractSign : MonoBehaviour
     private Transform background;
     private Texture2D backgroundTexture;
     private Sprite backgroundSprite;
-    private PlayerInputReader input;
+    private IPlayerInput input;
     private IInputPrompts prompts;
 
     private void Awake()
     {
-        input = GetComponent<PlayerInputReader>();
+        input = GetComponent<IPlayerInput>();
         CreateSign();
     }
 
@@ -104,7 +104,7 @@ public class InteractSign : MonoBehaviour
     {
         if (sign == null) return;
 
-        string label = input != null ? prompts.GetLabel(input.InteractAction) : null;
+        string label = input != null ? input.InteractPrompt : null;
         sign.text = string.IsNullOrEmpty(label) ? fallbackText : label;
         FitBackground();
     }

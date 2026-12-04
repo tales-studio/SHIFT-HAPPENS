@@ -19,7 +19,7 @@ public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState, ISnaps
     private FlashlightLogic flashlight;
     private readonly LockSet locks = new LockSet();
 
-    private PlayerInputReader input;
+    private IPlayerInput input;
     private Light2D[] beams;
     private float[] beamIntensities;
     private float lightFade;
@@ -57,7 +57,7 @@ public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState, ISnaps
         flashlight = GetComponent<FlashlightLogic>();
         beams = GetComponentsInChildren<Light2D>(true);
         beamIntensities = SaveIntensities(beams);
-        input = GetComponentInParent<PlayerInputReader>();
+        input = GetComponentInParent<IPlayerInput>();
         if (flicker == null) flicker = GetComponent<LightFlicker>();
         charge = secondsPerBattery;
         ApplyLight();

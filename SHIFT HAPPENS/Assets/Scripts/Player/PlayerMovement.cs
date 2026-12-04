@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour, ILockable
     [SerializeField] private float sneakSpeed = 2.5f;
 
     private Rigidbody2D rb;
-    private PlayerInputReader input;
+    private IPlayerInput input;
 
     private Vector2 movement;
     private Vector2 lastMovement = Vector2.down;
@@ -43,7 +43,7 @@ public class PlayerMovement : MonoBehaviour, ILockable
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        input = GetComponent<PlayerInputReader>();
+        input = GetComponent<IPlayerInput>();
     }
 
     private void OnEnable()

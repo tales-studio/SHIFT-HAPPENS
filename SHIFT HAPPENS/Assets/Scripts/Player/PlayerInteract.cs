@@ -15,7 +15,7 @@ public class PlayerInteract : MonoBehaviour, ILockable
     private readonly Dictionary<Collider2D, IInteractable> interactables = new Dictionary<Collider2D, IInteractable>();
     private readonly LockSet locks = new LockSet();
     private ContactFilter2D filter;
-    private PlayerInputReader input;
+    private IPlayerInput input;
     private PlayerMovement movement;
     private InteractSign sign;
 
@@ -38,7 +38,7 @@ public class PlayerInteract : MonoBehaviour, ILockable
         filter.SetLayerMask(interactableLayers);
         filter.useTriggers = true;
 
-        input = GetComponent<PlayerInputReader>();
+        input = GetComponent<IPlayerInput>();
         movement = GetComponent<PlayerMovement>();
         sign = GetComponent<InteractSign>();
     }

@@ -18,7 +18,7 @@ public class FlashlightLogic : MonoBehaviour
     [Tooltip("Desactívalo para simular la linterna apagada.")]
     [SerializeField] private bool isOn = true;
 
-    private PlayerInputReader input;
+    private IPlayerInput input;
     private FlashlightHand hand;
 
     private Vector2 AimOrigin => hand != null ? hand.AimOrigin : (Vector2)transform.position;
@@ -31,9 +31,9 @@ public class FlashlightLogic : MonoBehaviour
 
     private void Awake()
     {
-        input = GetComponentInParent<PlayerInputReader>();
+        input = GetComponentInParent<IPlayerInput>();
         hand = GetComponent<FlashlightHand>();
-        if (input == null) Debug.LogWarning(name + ": la linterna no encuentra el PlayerInputReader.", this);
+        if (input == null) Debug.LogWarning(name + ": la linterna no encuentra el input del jugador.", this);
     }
 
     private void Update()

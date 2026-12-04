@@ -377,6 +377,8 @@ GameObject:
   - component: {fileID: 4658949953824747545}
   - component: {fileID: 4658949953824747544}
   - component: {fileID: 4658949953824747599}
+  - component: {fileID: 4658949953824747598}
+  - component: {fileID: 4658949953824747597}
   m_Layer: 5
   m_Name: Dialogue
   m_TagString: Untagged
@@ -416,15 +418,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb3e783f734441419d810d4e0b4c91e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueBox
+  view: {fileID: 4658949953824747598}
+  input: {fileID: 4658949953824747597}
+  highlightColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  previewDialogue: {fileID: 11400000, guid: b5edd3f3d2a14dcd95c48f200f9bef9a, type: 2}
+--- !u!114 &4658949953824747598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4658949953824747546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f63c820cdf4b47acb7702e43b4f164, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueView
   box: {fileID: 4658949953824747537}
   portrait: {fileID: 4658949953824747532}
   speakerText: {fileID: 4658949953824747578}
   lineText: {fileID: 4658949953824747568}
   continueIndicator: {fileID: 4658949953824747561}
   typewriter: {fileID: 4658949953824747599}
-  highlightColor: {r: 0.45, g: 0.85, b: 1, a: 1}
-  previewDialogue: {fileID: 11400000, guid: b5edd3f3d2a14dcd95c48f200f9bef9a, type: 2}
   noPortraitInset: 60
+--- !u!114 &4658949953824747597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4658949953824747546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97bd246cefe84aff862f9a0c3f409321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueInput
   advanceAction: {fileID: 1466683984403757890, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &4658949953824747599
 MonoBehaviour:
@@ -440,7 +468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Typewriter
   target: {fileID: 4658949953824747568}
   charactersPerSecond: 40
-  useUnscaledTime: 0
+  useUnscaledTime: 1
 --- !u!1 &4658949953824747559
 GameObject:
   m_ObjectHideFlags: 0

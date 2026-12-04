@@ -23,20 +23,24 @@ MonoBehaviour:
     m_LocalVariables: []
   portrait: {fileID: 8001473604841077134, guid: 85365c847ce778f4da0641f923f0c863, type: 3}
   lines:
-  - m_TableReference:
-      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
-    m_TableEntryReference:
-      m_KeyId: 3001
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
-    m_TableEntryReference:
-      m_KeyId: 3002
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
+  - speaker: {fileID: 0}
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+      m_TableEntryReference:
+        m_KeyId: 3001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - speaker: {fileID: 0}
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+      m_TableEntryReference:
+        m_KeyId: 3002
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   webLines: []

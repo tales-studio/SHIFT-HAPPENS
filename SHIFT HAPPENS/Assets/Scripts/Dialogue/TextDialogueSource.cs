@@ -12,11 +12,11 @@ public sealed class TextDialogueSource : IDialogueSource
         this.lines = lines ?? Array.Empty<Func<string>>();
     }
 
-    public string Speaker => speaker != null ? speaker() : string.Empty;
-
-    public Sprite Portrait => null;
-
     public int LineCount => lines.Length;
 
     public string LineAt(int index) => lines[index]();
+
+    public string SpeakerAt(int index) => speaker != null ? speaker() : string.Empty;
+
+    public Sprite PortraitAt(int index) => null;
 }

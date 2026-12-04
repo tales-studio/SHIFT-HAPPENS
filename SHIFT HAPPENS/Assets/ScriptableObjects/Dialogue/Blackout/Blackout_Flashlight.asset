@@ -23,28 +23,34 @@ MonoBehaviour:
     m_LocalVariables: []
   portrait: {fileID: -856673946713234275, guid: d6f89de056a8e014da98d7912eaadf5a, type: 3}
   lines:
-  - m_TableReference:
-      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
-    m_TableEntryReference:
-      m_KeyId: 3027
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
-    m_TableEntryReference:
-      m_KeyId: 3029
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
-    m_TableEntryReference:
-      m_KeyId: 3028
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
+  - speaker: {fileID: 0}
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+      m_TableEntryReference:
+        m_KeyId: 3027
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - speaker: {fileID: 0}
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+      m_TableEntryReference:
+        m_KeyId: 3029
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - speaker: {fileID: 0}
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+      m_TableEntryReference:
+        m_KeyId: 3028
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   webLines: []

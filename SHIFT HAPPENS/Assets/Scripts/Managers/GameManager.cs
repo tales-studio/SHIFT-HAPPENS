@@ -100,9 +100,19 @@ public class GameManager : MonoBehaviour, IPauseService
 
         if (!startOnPlay) return;
 
-        TutorialDirector tutorial = FindFirstObjectByType<TutorialDirector>();
-        if (tutorial != null) tutorial.Begin();
+        IShiftIntro intro = FindIntro();
+        if (intro != null) intro.Play(StartTutorial, StartShiftAfterTutorial);
         else StartShift();
+    }
+
+    private static IShiftIntro FindIntro()
+    {
+        foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+        {
+            if (behaviour is IShiftIntro intro) return intro;
+        }
+
+        return null;
     }
 
     private void OnDestroy()

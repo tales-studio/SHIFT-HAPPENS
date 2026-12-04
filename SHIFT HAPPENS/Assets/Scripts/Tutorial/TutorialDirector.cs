@@ -1,36 +1,32 @@
+using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Sequence))]
-public class TutorialDirector : MonoBehaviour
+public class TutorialDirector : MonoBehaviour, IShiftIntro
 {
     [SerializeField] private GameObject[] firstRunOnly = new GameObject[0];
 
     private readonly ITutorialProgress progress = new PlayerPrefsTutorialProgress();
     private Sequence sequence;
     private ISnapshot beforeReplay;
+    private Action onIntroFinished;
 
+    public bool CanReplay => Game != null && Game.IsShiftRunning && !sequence.IsPlaying;
+
+    private static GameManager Game => GameManager.Instance;
     private bool Replaying => beforeReplay != null;
-
-    public bool CanReplay
-    {
-        get
-        {
-            GameManager gameManager = GameManager.Instance;
-            return gameManager != null && !sequence.IsPlaying && gameManager.IsShiftRunning;
-        }
-    }
 
     private void Awake()
     {
         sequence = GetComponent<Sequence>();
     }
 
-    public void Begin()
+    public void Play(Action started, Action finished)
     {
-        GameManager gameManager = GameManager.Instance;
-        if (gameManager == null || sequence.IsPlaying) return;
+        if (sequence.IsPlaying) return;
 
+        onIntroFinished = finished;
         SetFirstRunOnly(true);
 
         if (progress.HasSeen)
@@ -39,7 +35,7 @@ public class TutorialDirector : MonoBehaviour
             return;
         }
 
-        gameManager.StartTutorial();
+        started?.Invoke();
         sequence.Play(Finish);
     }
 
@@ -48,7 +44,7 @@ public class TutorialDirector : MonoBehaviour
         if (!CanReplay) return;
 
         beforeReplay = SceneSnapshot.Capture();
-        GameManager.Instance.BeginTutorialReplay(this);
+        Game.BeginTutorialReplay(this);
         SetFirstRunOnly(false);
         sequence.Play(Finish);
     }
@@ -57,25 +53,25 @@ public class TutorialDirector : MonoBehaviour
     {
         progress.MarkSeen();
 
-        GameManager gameManager = GameManager.Instance;
-
-        if (Replaying)
-        {
-            EndReplay(gameManager);
-            return;
-        }
-
-        if (gameManager != null) gameManager.StartShiftAfterTutorial();
+        if (Replaying) EndReplay();
+        else EndIntro();
     }
 
-    private void EndReplay(GameManager gameManager)
+    private void EndIntro()
+    {
+        Action finished = onIntroFinished;
+        onIntroFinished = null;
+        finished?.Invoke();
+    }
+
+    private void EndReplay()
     {
         ISnapshot snapshot = beforeReplay;
         beforeReplay = null;
 
         snapshot.Restore();
         SetFirstRunOnly(true);
-        if (gameManager != null) gameManager.EndTutorialReplay(this);
+        if (Game != null) Game.EndTutorialReplay(this);
     }
 
     private void SetFirstRunOnly(bool active)

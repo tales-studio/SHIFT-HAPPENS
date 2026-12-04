@@ -8,7 +8,9 @@ public class TutorialDirector : MonoBehaviour
 
     private readonly ITutorialProgress progress = new PlayerPrefsTutorialProgress();
     private Sequence sequence;
-    private bool replaying;
+    private ISnapshot beforeReplay;
+
+    private bool Replaying => beforeReplay != null;
 
     public bool CanReplay
     {
@@ -49,7 +51,7 @@ public class TutorialDirector : MonoBehaviour
         gameManager.Resume();
         gameManager.AddShiftHold(this);
 
-        replaying = true;
+        beforeReplay = SceneSnapshot.Capture();
         SetFirstRunOnly(false);
         sequence.Play(Finish);
     }
@@ -60,11 +62,9 @@ public class TutorialDirector : MonoBehaviour
 
         GameManager gameManager = GameManager.Instance;
 
-        if (replaying)
+        if (Replaying)
         {
-            replaying = false;
-            SetFirstRunOnly(true);
-            if (gameManager != null) gameManager.RemoveShiftHold(this);
+            EndReplay(gameManager);
             return;
         }
 
@@ -73,6 +73,16 @@ public class TutorialDirector : MonoBehaviour
         GamePhase phase = gameManager.CurrentPhase;
         if (phase == GamePhase.Menu || phase == GamePhase.Tutorial)
             gameManager.StartShift();
+    }
+
+    private void EndReplay(GameManager gameManager)
+    {
+        ISnapshot snapshot = beforeReplay;
+        beforeReplay = null;
+
+        snapshot.Restore();
+        SetFirstRunOnly(true);
+        if (gameManager != null) gameManager.RemoveShiftHold(this);
     }
 
     private void SetFirstRunOnly(bool active)

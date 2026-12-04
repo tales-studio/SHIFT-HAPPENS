@@ -1,6 +1,6 @@
 using System;
 
-public sealed class DialogueRunner : IDialoguePresenter
+public sealed class DialogueRunner : IDialoguePresenter, IDialogueEvents
 {
     private readonly IDialogueView view;
 
@@ -17,6 +17,12 @@ public sealed class DialogueRunner : IDialoguePresenter
         this.view = view;
         view.TypingFinished += HandleTypingFinished;
     }
+
+    public event Action Started;
+
+    public event Action<int> LineStarted;
+
+    public event Action Closed;
 
     public bool IsShowing => source != null;
 
@@ -43,6 +49,7 @@ public sealed class DialogueRunner : IDialoguePresenter
         lineIndex = 0;
 
         view.Open();
+        Started?.Invoke();
         ShowLine();
 
         previous?.End(DialogueEnd.Interrupted);
@@ -107,6 +114,7 @@ public sealed class DialogueRunner : IDialoguePresenter
         source = null;
         isHolding = false;
         view.Close();
+        Closed?.Invoke();
 
         previous?.End(DialogueEnd.Interrupted);
     }
@@ -117,6 +125,7 @@ public sealed class DialogueRunner : IDialoguePresenter
         view.ShowContinue(false);
         ShowSpeaker();
         view.TypeLine(CurrentLine);
+        LineStarted?.Invoke(lineIndex);
     }
 
     private void ShowSpeaker()

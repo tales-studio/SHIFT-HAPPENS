@@ -16,6 +16,8 @@ public class Typewriter : MonoBehaviour
 
     public event Action Finished;
 
+    public event Action<char> CharacterRevealed;
+
     public bool IsTyping => routine != null;
 
     private float DeltaTime => useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
@@ -54,17 +56,29 @@ public class Typewriter : MonoBehaviour
     {
         target.ForceMeshUpdate();
         int total = target.textInfo.characterCount;
+        int visible = 0;
         float shown = 0f;
 
         while (shown < total)
         {
             shown += charactersPerSecond * DeltaTime;
-            target.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
+            int next = Mathf.Min(total, Mathf.FloorToInt(shown));
+            target.maxVisibleCharacters = next;
+            RaiseRevealed(visible, next);
+            visible = next;
             yield return null;
         }
 
         routine = null;
         Finish();
+    }
+
+    private void RaiseRevealed(int from, int to)
+    {
+        if (CharacterRevealed == null) return;
+
+        TMP_CharacterInfo[] characters = target.textInfo.characterInfo;
+        for (int i = from; i < to; i++) CharacterRevealed(characters[i].character);
     }
 
     private void Finish()

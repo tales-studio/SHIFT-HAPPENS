@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5527390148261937105}
   - component: {fileID: 5527390148261937106}
   - component: {fileID: 5527390148261937107}
+  - component: {fileID: 5527390148261937108}
   m_Layer: 0
   m_Name: Services
   m_TagString: Untagged
@@ -104,6 +105,29 @@ MonoBehaviour:
   backAction: {fileID: 8273400945198953526, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   phoneAction: {fileID: -957765200136340706, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   scrollTasksAction: {fileID: -6631448921105046318, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &5527390148261937108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5527390148261937100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f267902579594129b521febd2362d2d4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: ShiftHappens.Input::ShiftHappens.Input.InputBindingStore
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  saveKey: ShiftHappens.Bindings
+  bindingGroup: Keyboard&Mouse
+  controlPath: <Keyboard>
+  cancelPath: <Keyboard>/escape
+  conflictMaps:
+  - Player
+  - HUD
+  - Story
+  rebindingProfile: {fileID: 11400000, guid: 4948ad90a1ba42d6ac198fdaf1135a34, type: 2}
+  matchDelay: 0.1
 --- !u!114 &5527390148261937104
 MonoBehaviour:
   m_ObjectHideFlags: 0

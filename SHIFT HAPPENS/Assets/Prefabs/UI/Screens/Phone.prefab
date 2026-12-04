@@ -1946,7 +1946,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskListView
   phone: {fileID: 6820020822681657322}
-  headerTemplate: {fileID: 6820020822681657217}
   entryTemplate: {fileID: 6820020822681657312}
   emptyMessage: {fileID: 6820020822681657291}
   unknownLocation:
@@ -1958,25 +1957,28 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  countBadgeSprite: {fileID: 21300000, guid: 70f8745c6000439b999065cdf1e53b17, type: 3}
-  countBadgeColor: {r: 1, g: 1, b: 1, a: 1}
-  countTextColor: {r: 0.18, g: 0.173, b: 0.212, a: 1}
-  countBadgeSize: 28
-  countFontSize: 18
-  countBadgeSpacing: 10
-  roomHeaderColor: {r: 1, g: 1, b: 1, a: 1}
-  floorHeaderColor: {r: 0.8, g: 0.22, b: 0.2, a: 1}
-  floorHeaderFontSize: 23
-  floorHeaderSpacing: 10
-  dividerColor: {r: 0.8, g: 0.22, b: 0.2, a: 1}
-  dividerThickness: 2
-  dividerSpacing: 14
-  floorHeaderHeight: 46
-  floorGap: 20
-  headerHeight: 56
-  entryHeight: 98
-  scrollBar: {fileID: 6820020822681657189}
-  scrollThumb: {fileID: 6820020822681657208}
+  headers:
+    template: {fileID: 6820020822681657217}
+    countBadgeSprite: {fileID: 21300000, guid: 70f8745c6000439b999065cdf1e53b17, type: 3}
+    countBadgeColor: {r: 1, g: 1, b: 1, a: 1}
+    countTextColor: {r: 0.18, g: 0.173, b: 0.212, a: 1}
+    countBadgeSize: 28
+    countFontSize: 18
+    countBadgeSpacing: 10
+    roomHeaderColor: {r: 1, g: 1, b: 1, a: 1}
+    floorHeaderColor: {r: 0.8, g: 0.22, b: 0.2, a: 1}
+    floorHeaderFontSize: 23
+    floorHeaderSpacing: 10
+    dividerColor: {r: 0.8, g: 0.22, b: 0.2, a: 1}
+    dividerThickness: 2
+    dividerSpacing: 14
+  layout:
+    floorHeaderHeight: 46
+    floorGap: 20
+    headerHeight: 56
+    entryHeight: 98
+    scrollBar: {fileID: 6820020822681657189}
+    scrollThumb: {fileID: 6820020822681657208}
   scrollAction: {fileID: -6631448921105046318, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   references:
     version: 2

@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(FlashlightLogic))]
-public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState
+public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState, ISnapshotSource
 {
     [SerializeField, Min(1f)] private float secondsPerBattery = 50f;
     [SerializeField, Min(0f)] private float swapSeconds = 2.5f;
@@ -48,6 +48,8 @@ public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState
         locks.Remove(source);
         ApplyLight();
     }
+
+    public ISnapshot Capture() => new Snapshot(this);
 
     private void Awake()
     {
@@ -182,5 +184,34 @@ public class FlashlightBattery : MonoBehaviour, ILockable, IBatteryState
         }
 
         return intensities;
+    }
+
+    private sealed class Snapshot : ISnapshot
+    {
+        private readonly FlashlightBattery battery;
+        private readonly float charge;
+        private readonly float swapTimer;
+        private readonly bool isShown;
+        private readonly bool warnedLow;
+
+        public Snapshot(FlashlightBattery battery)
+        {
+            this.battery = battery;
+            charge = battery.charge;
+            swapTimer = battery.swapTimer;
+            isShown = battery.isShown;
+            warnedLow = battery.warnedLow;
+        }
+
+        public void Restore()
+        {
+            if (battery == null) return;
+
+            battery.charge = charge;
+            battery.swapTimer = swapTimer;
+            battery.isShown = isShown;
+            battery.warnedLow = warnedLow;
+            battery.ApplyLight();
+        }
     }
 }

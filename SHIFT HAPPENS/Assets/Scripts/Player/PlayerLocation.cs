@@ -54,6 +54,14 @@ public class PlayerLocation : MonoBehaviour
         Changed?.Invoke();
     }
 
+    public void RestoreTo(Floor floor, IEnumerable<Zone> zones)
+    {
+        Floor = floor;
+        rooms.Clear();
+        rooms.AddRange(zones);
+        Changed?.Invoke();
+    }
+
     private void HandleTeleported() => ResetTo(Position, !teleporter.IsTeleporting);
 
     private void ResetTo(Vector2 point, bool includeRoom)

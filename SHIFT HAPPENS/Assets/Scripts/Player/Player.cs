@@ -1,9 +1,10 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Punto de acceso único al jugador
 [RequireComponent(typeof(PlayerMovement), typeof(PlayerTeleporter))]
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, ISnapshotSource
 {
     public static Player Instance { get; private set; }
 
@@ -35,6 +36,8 @@ public class Player : MonoBehaviour
         OnHiddenChanged?.Invoke(hidden);
     }
 
+    public ISnapshot Capture() => new Snapshot(this);
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -56,5 +59,32 @@ public class Player : MonoBehaviour
     {
         if (Flashlight != null) UIServices.Unregister(Flashlight.GetComponent<FlashlightBattery>());
         if (Instance == this) Instance = null;
+    }
+
+    private sealed class Snapshot : ISnapshot
+    {
+        private readonly Player player;
+        private readonly Vector2 position;
+        private readonly Vector2 facing;
+        private readonly Floor floor;
+        private readonly List<Zone> rooms;
+
+        public Snapshot(Player player)
+        {
+            this.player = player;
+            position = player.Position;
+            facing = player.Movement.Facing;
+            floor = player.Location != null ? player.Location.Floor : null;
+            rooms = player.Location != null ? new List<Zone>(player.Location.Rooms) : new List<Zone>();
+        }
+
+        public void Restore()
+        {
+            if (player == null) return;
+
+            player.Teleporter.PlaceAt(position);
+            player.Movement.Face(facing);
+            if (player.Location != null) player.Location.RestoreTo(floor, rooms);
+        }
     }
 }

@@ -46,7 +46,8 @@ public class StairSign : MonoBehaviour
         if (target == null || IsReading) return;
 
         SetLocked(true);
-        readHandle = DialogueServices.Presenter.PlayText(Heading(target), new[] { RoomList(target) }, HandleReadEnded);
+        IDialogueSource sign = new TextDialogueSource(() => Heading(target), () => RoomList(target));
+        readHandle = DialogueServices.Presenter.Play(sign, HandleReadEnded);
         if (readHandle.IsDone) readHandle = null;
     }
 

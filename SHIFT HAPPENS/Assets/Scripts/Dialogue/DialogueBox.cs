@@ -27,8 +27,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     [Header("Input")]
     [SerializeField] private InputActionReference advanceAction;
 
-    private DialogueData current;
-    private string[] plainLines;
+    private IDialogueSource source;
     private int lineIndex;
     private DialogueEndMode endMode;
     private bool isTyping;
@@ -40,15 +39,11 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private float speakerPortraitInset;
     private float linePortraitInset;
 
-    public bool IsShowing => current != null || plainLines != null;
+    public bool IsShowing => source != null;
 
-    private bool IsPlain => plainLines != null;
+    private bool IsLastLine => lineIndex >= source.LineCount - 1;
 
-    private int LineCount => IsPlain ? plainLines.Length : current.Lines.Length;
-
-    private bool IsLastLine => lineIndex >= LineCount - 1;
-
-    private string CurrentLine => IsPlain ? plainLines[lineIndex] : Translations.Get(current.Lines[lineIndex]);
+    private string CurrentLine => source.LineAt(lineIndex);
 
     private void Awake()
     {
@@ -83,27 +78,11 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (lineText != null) lineText.maxVisibleCharacters = AllCharacters;
     }
 
-    public DialogueHandle Play(DialogueData data, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance)
+    public DialogueHandle Play(IDialogueSource dialogue, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance)
     {
-        if (data == null || data.Lines == null || data.Lines.Length == 0) return Skip(finished);
+        if (dialogue == null || dialogue.LineCount == 0) return DialogueHandle.Completed(finished);
 
-        current = data;
-        plainLines = null;
-        return Begin(Translations.Get(data.speakerName), data.portrait, finished, endMode);
-    }
-
-    public DialogueHandle PlayText(string speaker, string[] lines, Action finished = null)
-    {
-        if (lines == null || lines.Length == 0) return Skip(finished);
-
-        current = null;
-        plainLines = lines;
-        return Begin(speaker, null, finished, DialogueEndMode.WaitForAdvance);
-    }
-
-    private static DialogueHandle Skip(Action finished)
-    {
-        return DialogueHandle.Completed(finished);
+        return Begin(dialogue, finished, endMode);
     }
 
     private DialogueHandle TakeActiveHandle()
@@ -113,18 +92,20 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         return handle;
     }
 
-    private DialogueHandle Begin(string speaker, Sprite portraitSprite, Action finished, DialogueEndMode mode)
+    private DialogueHandle Begin(IDialogueSource dialogue, Action finished, DialogueEndMode mode)
     {
         DialogueHandle previous = TakeActiveHandle();
         DialogueHandle handle = new DialogueHandle(finished);
         activeHandle = handle;
 
         StopTyping();
+        source = dialogue;
         endMode = mode;
         isHolding = false;
         lineIndex = 0;
 
-        speakerText.text = speaker;
+        Sprite portraitSprite = dialogue.Portrait;
+        speakerText.text = dialogue.Speaker;
         portrait.sprite = portraitSprite;
         portrait.enabled = portraitSprite != null;
         ApplyTextInset(portraitSprite != null);
@@ -150,7 +131,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     [ContextMenu("Play Preview")]
     private void PlayPreview()
     {
-        if (Application.isPlaying) Play(previewDialogue);
+        if (Application.isPlaying) this.Play(previewDialogue);
     }
 
     public void Hide(DialogueHandle handle)
@@ -165,8 +146,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         DialogueHandle previous = TakeActiveHandle();
 
         StopTyping();
-        current = null;
-        plainLines = null;
+        source = null;
         isHolding = false;
         box.SetActive(false);
 
@@ -231,9 +211,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private void HandleTranslationsChanged()
     {
-        if (current == null) return;
+        if (!IsShowing) return;
 
-        speakerText.text = Translations.Get(current.speakerName);
+        speakerText.text = source.Speaker;
         HandlePromptsChanged();
     }
 

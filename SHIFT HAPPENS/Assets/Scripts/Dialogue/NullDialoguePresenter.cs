@@ -8,12 +8,7 @@ public sealed class NullDialoguePresenter : IDialoguePresenter
 
     public bool IsShowing => false;
 
-    public DialogueHandle Play(DialogueData data, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance)
-    {
-        return DialogueHandle.Completed(finished);
-    }
-
-    public DialogueHandle PlayText(string speaker, string[] lines, Action finished = null)
+    public DialogueHandle Play(IDialogueSource source, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance)
     {
         return DialogueHandle.Completed(finished);
     }

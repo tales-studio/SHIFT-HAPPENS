@@ -4,7 +4,6 @@ public interface IDialoguePresenter
 {
     bool IsShowing { get; }
 
-    DialogueHandle Play(DialogueData data, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance);
-    DialogueHandle PlayText(string speaker, string[] lines, Action finished = null);
+    DialogueHandle Play(IDialogueSource source, Action finished = null, DialogueEndMode endMode = DialogueEndMode.WaitForAdvance);
     void Hide(DialogueHandle handle);
 }

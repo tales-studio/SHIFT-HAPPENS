@@ -12,14 +12,16 @@ namespace ShiftHappens.Dialogue
 
         public event Action AdvanceRequested;
 
+        private InputAction Advance => advanceAction != null ? advanceAction.action : null;
+
         private void OnEnable()
         {
-            advanceAction.action.performed += HandleAdvance;
+            if (Advance != null) Advance.performed += HandleAdvance;
         }
 
         private void OnDisable()
         {
-            advanceAction.action.performed -= HandleAdvance;
+            if (Advance != null) Advance.performed -= HandleAdvance;
         }
 
         public void OnPointerClick(PointerEventData eventData)

@@ -31,12 +31,12 @@ public class TaskListView : MonoBehaviour
 
     private void OnEnable()
     {
-        scrollAction.action.performed += HandleScroll;
+        scrollAction.AddPerformed(HandleScroll);
     }
 
     private void OnDisable()
     {
-        scrollAction.action.performed -= HandleScroll;
+        scrollAction.RemovePerformed(HandleScroll);
     }
 
     private void Start()

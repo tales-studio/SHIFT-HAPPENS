@@ -47,13 +47,13 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 
     private void OnEnable()
     {
-        toggleAction.action.performed += HandleToggle;
+        toggleAction.AddPerformed(HandleToggle);
         Lockables.Register(this);
     }
 
     private void OnDisable()
     {
-        toggleAction.action.performed -= HandleToggle;
+        toggleAction.RemovePerformed(HandleToggle);
         Lockables.Unregister(this);
     }
 

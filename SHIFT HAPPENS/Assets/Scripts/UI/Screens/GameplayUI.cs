@@ -21,14 +21,14 @@ public class GameplayUI : MonoBehaviour
 
     private void OnEnable()
     {
-        pauseAction.action.performed += HandlePauseInput;
-        backAction.action.performed += HandleBackInput;
+        pauseAction.AddPerformed(HandlePauseInput);
+        backAction.AddPerformed(HandleBackInput);
     }
 
     private void OnDisable()
     {
-        pauseAction.action.performed -= HandlePauseInput;
-        backAction.action.performed -= HandleBackInput;
+        pauseAction.RemovePerformed(HandlePauseInput);
+        backAction.RemovePerformed(HandleBackInput);
     }
 
     private void Start()

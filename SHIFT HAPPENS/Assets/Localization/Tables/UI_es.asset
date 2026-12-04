@@ -162,6 +162,62 @@ MonoBehaviour:
     m_Localized: "SONIDO"
     m_Metadata:
       m_Items: []
+  - m_Id: 6136
+    m_Localized: "Controles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6137
+    m_Localized: "CONTROLES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6138
+    m_Localized: "ARRIBA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6139
+    m_Localized: "ABAJO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6140
+    m_Localized: "IZQUIERDA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6141
+    m_Localized: "DERECHA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6142
+    m_Localized: "INTERACTUAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6143
+    m_Localized: "SIGILO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6144
+    m_Localized: "RECARGAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6145
+    m_Localized: "MÓVIL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6146
+    m_Localized: "SIGUIENTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6147
+    m_Localized: "SALTAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6148
+    m_Localized: "Pulsa una tecla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149
+    m_Localized: "Restablecer controles"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

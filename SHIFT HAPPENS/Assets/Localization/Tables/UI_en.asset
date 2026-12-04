@@ -162,6 +162,62 @@ MonoBehaviour:
     m_Localized: "SOUND"
     m_Metadata:
       m_Items: []
+  - m_Id: 6136
+    m_Localized: "Controls"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6137
+    m_Localized: "CONTROLS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6138
+    m_Localized: "MOVE UP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6139
+    m_Localized: "MOVE DOWN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6140
+    m_Localized: "MOVE LEFT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6141
+    m_Localized: "MOVE RIGHT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6142
+    m_Localized: "INTERACT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6143
+    m_Localized: "SNEAK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6144
+    m_Localized: "RELOAD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6145
+    m_Localized: "PHONE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6146
+    m_Localized: "NEXT LINE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6147
+    m_Localized: "SKIP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6148
+    m_Localized: "Press a key"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149
+    m_Localized: "Reset controls"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

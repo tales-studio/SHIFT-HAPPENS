@@ -159,6 +159,62 @@ MonoBehaviour:
     m_Key: ui.options.section_sound
     m_Metadata:
       m_Items: []
+  - m_Id: 6136
+    m_Key: ui.options.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6137
+    m_Key: ui.controls.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6138
+    m_Key: ui.controls.move_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6139
+    m_Key: ui.controls.move_down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6140
+    m_Key: ui.controls.move_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6141
+    m_Key: ui.controls.move_right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6142
+    m_Key: ui.controls.interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6143
+    m_Key: ui.controls.sneak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6144
+    m_Key: ui.controls.reload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6145
+    m_Key: ui.controls.phone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6146
+    m_Key: ui.controls.advance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6147
+    m_Key: ui.controls.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6148
+    m_Key: ui.controls.press_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149
+    m_Key: ui.controls.reset
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -45140,6 +45140,58 @@ MonoBehaviour:
   cam: {fileID: 7542443}
   stickDeadzone: 0.3
   isOn: 1
+--- !u!114 &686508860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686508856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.94, b: 0.82, a: 1}
+  m_Intensity: 1
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: cb7872cd0000000045682b13
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 20
+  m_PointLightOuterAngle: 60
+  m_PointLightInnerRadius: 14
+  m_PointLightOuterRadius: 20
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!114 &686508861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45150,13 +45202,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37542c86212344a9a61b6b4730d8c9e7, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightBattery
   secondsPerBattery: 50
   swapSeconds: 2.5
   lowThreshold: 0.2
   fadeDuration: 0.25
   flicker: {fileID: 686508862}
+  showSound: 400
+  hideSound: 401
   swapSound: 410
   lowBatterySound: 402
 --- !u!114 &686508862
@@ -45169,7 +45223,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5db4034aaa0a862591f2e44a9eaef80c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
   speed: 7
   intensityFlicker: 1
@@ -45190,6 +45244,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightSquizoTint
   squizoColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+--- !u!114 &686508864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686508856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69756f7ae1e648a1bedbeaf8dd8ec5ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightHand
+  hand: {fileID: 686508882}
+  frontWrist: {x: 0.92, y: 3.17}
+  backWrist: {x: -0.92, y: 3.17}
+  rightWrist: {x: -0.82, y: 3.08}
+  lensDistance: 1.825
+  frontSortingOrder: 1
+  backSortingOrder: -1
+  fadeDuration: 0.25
 --- !u!1 &686508870
 GameObject:
   m_ObjectHideFlags: 0
@@ -45365,78 +45439,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &686508864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 686508856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69756f7ae1e648a1bedbeaf8dd8ec5ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlashlightHand
-  hand: {fileID: 686508882}
-  frontWrist: {x: 0.92, y: 3.17}
-  backWrist: {x: -0.92, y: 3.17}
-  rightWrist: {x: -0.82, y: 3.08}
-  lensDistance: 1.825
-  frontSortingOrder: 1
-  backSortingOrder: -1
-  fadeDuration: 0.25
---- !u!114 &686508860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 686508856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
-  m_ComponentVersion: 2
-  m_LightType: 3
-  m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 0.94, b: 0.82, a: 1}
-  m_Intensity: 1
-  m_LightVolumeIntensity: 1
-  m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: cb7872cd0000000045682b13
-  m_LightCookieSprite: {fileID: 0}
-  m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 0
-  m_AlphaBlendOnOverlap: 0
-  m_OverlapOperation: 0
-  m_NormalMapDistance: 3
-  m_NormalMapQuality: 2
-  m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
-  m_ShadowIntensity: 0.75
-  m_ShadowSoftness: 0.3
-  m_ShadowSoftnessFalloffIntensity: 0.5
-  m_ShadowVolumeIntensityEnabled: 0
-  m_ShadowVolumeIntensity: 0.75
-  m_LocalBounds:
-    m_Center: {x: 0, y: -0.00000011920929, z: 0}
-    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
-  m_PointLightInnerAngle: 20
-  m_PointLightOuterAngle: 60
-  m_PointLightInnerRadius: 14
-  m_PointLightOuterRadius: 20
-  m_ShapeLightParametricSides: 5
-  m_ShapeLightParametricAngleOffset: 0
-  m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
-  m_ShapeLightFalloffOffset: {x: 0, y: 0}
-  m_ShapePath:
-  - {x: -0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1001 &687852590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54557,13 +54559,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2899961375616802000, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
+      propertyPath: task
+      value: 
+      objectReference: {fileID: 11400000, guid: d1090c768c364b468f84d56225bf8b26, type: 2}
+    - target: {fileID: 2899961375616802000, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
       propertyPath: canSpawnRandomly
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2899961375616802000, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
-      propertyPath: task
-      value:
-      objectReference: {fileID: 11400000, guid: d1090c768c364b468f84d56225bf8b26, type: 2}
     - target: {fileID: 2934145028563142466, guid: 0d2f4a6b8c7e4b235d7f9b1c3e5a6b80, type: 3}
       propertyPath: m_Offset.x
       value: 0
@@ -183202,6 +183204,34 @@ PrefabInstance:
       propertyPath: m_ActiveFontFeatures.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481411253940859417, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 481411253940859419, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -183694,34 +183724,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: globalLight
-      value: 
-      objectReference: {fileID: 619394801}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: wakeUpPoint
-      value: 
-      objectReference: {fileID: 86553949}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: lights.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: 'lights.Array.data[0]'
-      value: 
-      objectReference: {fileID: 619394801}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: blackoutGlobalIntensity
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: enableAfterBlackout.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5915198678057731491, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
-      propertyPath: 'enableAfterBlackout.Array.data[0]'
-      value: 
-      objectReference: {fileID: 955924035}
     - target: {fileID: 5915198678057731601, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -183734,6 +183736,10 @@ PrefabInstance:
       propertyPath: task
       value: 
       objectReference: {fileID: 2899961375274216908}
+    - target: {fileID: 5915198678364566113, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6076008267026195841, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -183914,6 +183920,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7301000000000000005, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: globalLight
+      value: 
+      objectReference: {fileID: 619394801}
+    - target: {fileID: 7301000000000000005, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: lights.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301000000000000005, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: 'lights.Array.data[0]'
+      value: 
+      objectReference: {fileID: 619394801}
+    - target: {fileID: 7301000000000000204, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: targets.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301000000000000204, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: 'targets.Array.data[0]'
+      value: 
+      objectReference: {fileID: 955924035}
+    - target: {fileID: 7301000000000000208, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 86553949}
     - target: {fileID: 7609650415275703007, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

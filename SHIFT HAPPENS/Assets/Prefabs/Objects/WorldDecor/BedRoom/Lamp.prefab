@@ -296,7 +296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5db4034aaa0a862591f2e44a9eaef80c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
-  speed: 2
+  speed: 1
   intensityFlicker: 0.35
   radiusFlicker: 0.12
   sway: 0.15

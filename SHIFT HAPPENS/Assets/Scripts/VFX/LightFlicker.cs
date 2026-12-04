@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 [RequireComponent(typeof(Light2D))]
 public class LightFlicker : MonoBehaviour
 {
-    [SerializeField, Min(0.1f)] private float speed = 2f;
+    [SerializeField, Min(0.1f)] private float speed = 1f;
     [SerializeField, Range(0f, 1f)] private float intensityFlicker = 0.35f;
     [SerializeField, Range(0f, 1f)] private float radiusFlicker = 0.12f;
     [SerializeField, Min(0f)] private float sway = 0.15f;

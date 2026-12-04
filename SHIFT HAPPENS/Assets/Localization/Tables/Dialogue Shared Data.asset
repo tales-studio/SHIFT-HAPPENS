@@ -103,6 +103,22 @@ MonoBehaviour:
     m_Key: dlg.test.02
     m_Metadata:
       m_Items: []
+  - m_Id: 3022
+    m_Key: dlg.tutorial.flashlight.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3023
+    m_Key: dlg.tutorial.flashlight.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3024
+    m_Key: dlg.tutorial.flashlight.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3025
+    m_Key: dlg.tutorial.swap_battery.01
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

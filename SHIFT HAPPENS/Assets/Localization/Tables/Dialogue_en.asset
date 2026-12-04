@@ -106,6 +106,22 @@ MonoBehaviour:
     m_Localized: "Your job is simple. Keep the building running and help the residents with whatever they need."
     m_Metadata:
       m_Items: []
+  - m_Id: 3022
+    m_Localized: "One more thing: take this *flashlight*. You'll need it on the night shift."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3023
+    m_Localized: "The *battery* only drains while it's out. When it starts *flickering*, it's nearly dead."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3024
+    m_Localized: "When it dies, {Reload} swaps the battery, but you'll be *in the dark for a few seconds*, so pick your moment wisely."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3025
+    m_Localized: "I think you've got a few *battery packs* in your overall pockets. Now take it out: press {Reload}."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

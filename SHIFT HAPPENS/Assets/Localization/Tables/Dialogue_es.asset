@@ -106,6 +106,22 @@ MonoBehaviour:
     m_Localized: "Tu trabajo es sencillo. Mantén el edificio en marcha y ayuda a los residentes en lo que necesiten."
     m_Metadata:
       m_Items: []
+  - m_Id: 3022
+    m_Localized: "Una cosa más: toma esta *linterna*. La vas a necesitar en el turno de noche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3023
+    m_Localized: "La *pila* solo se gasta mientras la llevas fuera. Cuando empiece a *parpadear*, está casi gastada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3024
+    m_Localized: "Cuando se agote, {Reload} cambia la pila, pero estarás *a oscuras unos segundos*, así que elige sabiamente el momento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3025
+    m_Localized: "Creo que llevas unas cuantas *pilas* en los bolsillos del mono. Ahora sácala: pulsa {Reload}."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

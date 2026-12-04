@@ -53,6 +53,7 @@ Transform:
   - {fileID: 314202001}
   - {fileID: 314202301}
   - {fileID: 314202201}
+  - {fileID: 314202451}
   - {fileID: 314202401}
   - {fileID: 314202501}
   - {fileID: 314202601}
@@ -1462,6 +1463,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaitForTaskStep
   prompt: {fileID: 11400000, guid: c65bcefdd5de43d6a57c11ae5481f1fd, type: 2}
   source: {fileID: 314201905}
+--- !u!1 &314202450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 314202451}
+  - component: {fileID: 314202403}
+  - component: {fileID: 314202452}
+  - component: {fileID: 314202453}
+  m_Layer: 0
+  m_Name: 15b Flashlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &314202451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314202450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 314159002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &314202452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314202450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e67e05215264d079477500f993cfc3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueStep
+  dialogue: {fileID: 11400000, guid: d10951335d5947cb9d71c1824de3f52e, type: 2}
+--- !u!114 &314202453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314202450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881a7b00d53746c0aa9bc4df6fe41c88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForFlashlightStep
+  prompt: {fileID: 11400000, guid: f66aa5563d3c424babf6b6e0f22b7093, type: 2}
 --- !u!1 &314202400
 GameObject:
   m_ObjectHideFlags: 0
@@ -1471,7 +1532,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 314202401}
-  - component: {fileID: 314202403}
   - component: {fileID: 314202402}
   m_Layer: 0
   m_Name: 16 Shift Start
@@ -1501,7 +1561,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 314202400}
+  m_GameObject: {fileID: 314202450}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}

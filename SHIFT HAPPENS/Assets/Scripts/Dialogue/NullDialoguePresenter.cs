@@ -18,5 +18,5 @@ public sealed class NullDialoguePresenter : IDialoguePresenter
         return DialogueHandle.Completed(finished);
     }
 
-    public void Hide() { }
+    public void Hide(DialogueHandle handle) { }
 }

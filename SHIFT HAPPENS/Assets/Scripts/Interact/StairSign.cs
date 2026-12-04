@@ -11,9 +11,11 @@ public class StairSign : MonoBehaviour
     [SerializeField] private LocalizedString headingFormat;
 
     private InteractableObject interactable;
-    private bool isReading;
+    private DialogueHandle readHandle;
 
-    private int Step => direction == StairDirection.Up ? 1 : -1;
+    private bool IsReading => readHandle != null;
+
+    private int Step =>direction == StairDirection.Up ? 1 : -1;
 
     private string HeadingFormat => Translations.GetOr(headingFormat, "{0}");
 
@@ -38,27 +40,28 @@ public class StairSign : MonoBehaviour
         interactable.SetCanInteract(TargetFloor() != null);
     }
 
-    private void Update()
-    {
-        if (isReading && !DialogueServices.Presenter.IsShowing) StopReading();
-    }
-
     public void Read()
     {
         Floor target = TargetFloor();
-        if (target == null || isReading) return;
+        if (target == null || IsReading) return;
 
-        isReading = true;
         SetLocked(true);
-        DialogueServices.Presenter.PlayText(Heading(target), new[] { RoomList(target) }, StopReading);
+        readHandle = DialogueServices.Presenter.PlayText(Heading(target), new[] { RoomList(target) }, HandleReadEnded);
+        if (readHandle.IsDone) readHandle = null;
+    }
+
+    private void HandleReadEnded()
+    {
+        readHandle = null;
+        SetLocked(false);
     }
 
     private void StopReading()
     {
-        if (!isReading) return;
+        if (!IsReading) return;
 
-        isReading = false;
-        SetLocked(false);
+        DialogueServices.Presenter.Hide(readHandle);
+        if (IsReading) HandleReadEnded();
     }
 
     private void SetLocked(bool locked)

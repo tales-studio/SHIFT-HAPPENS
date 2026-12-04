@@ -12,6 +12,7 @@ public class CameraShotStep : SequenceStep
     private static CinemachineCamera activeShot;
 
     private Coroutine routine;
+    private DialogueHandle dialogueHandle;
     private bool finished;
 
     protected override void OnEnter()
@@ -28,7 +29,8 @@ public class CameraShotStep : SequenceStep
             routine = null;
         }
 
-        DialogueServices.Presenter.Hide();
+        DialogueServices.Presenter.Hide(dialogueHandle);
+        dialogueHandle = null;
 
         if (!finished)
         {
@@ -45,7 +47,7 @@ public class CameraShotStep : SequenceStep
 
     private void PlayDialogue()
     {
-        DialogueServices.Presenter.Play(dialogue, HandleDialogueFinished);
+        dialogueHandle = DialogueServices.Presenter.Play(dialogue, HandleDialogueFinished);
     }
 
     private void HandleDialogueFinished()

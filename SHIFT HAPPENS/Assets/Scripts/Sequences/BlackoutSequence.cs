@@ -43,6 +43,7 @@ public class BlackoutSequence : MonoBehaviour
     private Light2D[] lamps;
     private float[] lampIntensities;
     private Coroutine routine;
+    private DialogueHandle wakeUpHandle;
 
     private void Start()
     {
@@ -61,6 +62,8 @@ public class BlackoutSequence : MonoBehaviour
 
         StopCoroutine(routine);
         routine = null;
+        DialogueServices.Presenter.Hide(wakeUpHandle);
+        wakeUpHandle = null;
         UnlockPlayer();
     }
 
@@ -102,10 +105,12 @@ public class BlackoutSequence : MonoBehaviour
     {
         if (wakeUpDialogue == null) yield break;
 
-        bool finished = false;
-        DialogueServices.Presenter.Play(wakeUpDialogue, () => finished = true);
-        yield return new WaitUntil(() => finished);
+        wakeUpHandle = DialogueServices.Presenter.Play(wakeUpDialogue);
+        yield return new WaitUntil(IsWakeUpDone);
+        wakeUpHandle = null;
     }
+
+    private bool IsWakeUpDone() => wakeUpHandle == null || wakeUpHandle.IsDone;
 
     private IEnumerator Flicker()
     {

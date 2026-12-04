@@ -101,9 +101,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         return Begin(speaker, null, finished, false);
     }
 
-    private DialogueHandle Skip(Action finished)
+    private static DialogueHandle Skip(Action finished)
     {
-        Hide();
         return DialogueHandle.Completed(finished);
     }
 
@@ -154,7 +153,14 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (Application.isPlaying) Play(previewDialogue);
     }
 
-    public void Hide()
+    public void Hide(DialogueHandle handle)
+    {
+        if (handle == null || handle != activeHandle) return;
+
+        HideBox();
+    }
+
+    private void HideBox()
     {
         DialogueHandle previous = TakeActiveHandle();
 
@@ -191,7 +197,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (IsLastLine)
         {
             DialogueHandle handle = TakeActiveHandle();
-            Hide();
+            HideBox();
             handle?.End(DialogueEnd.Completed);
             return;
         }
@@ -291,7 +297,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (holdLastLine && IsLastLine)
         {
             isHolding = true;
-            TakeActiveHandle()?.End(DialogueEnd.Completed);
+            activeHandle?.End(DialogueEnd.Completed);
             return;
         }
 

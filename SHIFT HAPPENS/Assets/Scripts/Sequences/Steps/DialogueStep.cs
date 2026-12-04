@@ -4,13 +4,16 @@ public class DialogueStep : SequenceStep
 {
     [SerializeField] private DialogueData dialogue;
 
+    private DialogueHandle handle;
+
     protected override void OnEnter()
     {
-        DialogueServices.Presenter.Play(dialogue, Complete);
+        handle = DialogueServices.Presenter.Play(dialogue, Complete);
     }
 
     protected override void OnExit()
     {
-        DialogueServices.Presenter.Hide();
+        DialogueServices.Presenter.Hide(handle);
+        handle = null;
     }
 }

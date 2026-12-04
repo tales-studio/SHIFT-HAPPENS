@@ -6,5 +6,5 @@ public interface IDialoguePresenter
 
     DialogueHandle Play(DialogueData data, Action finished = null, bool holdLast = false);
     DialogueHandle PlayText(string speaker, string[] lines, Action finished = null);
-    void Hide();
+    void Hide(DialogueHandle handle);
 }

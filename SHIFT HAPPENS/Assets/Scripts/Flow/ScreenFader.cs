@@ -49,20 +49,9 @@ public class ScreenFader : MonoBehaviour, IScreenFader
         }
 
         float time = duration < 0f ? defaultDuration : duration;
-        float start = fadePanel.alpha;
-        float elapsed = 0f;
-
         fadePanel.blocksRaycasts = true;
 
-        while (elapsed < time)
-        {
-            if (version != fadeVersion) yield break;
-
-            elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / time));
-            fadePanel.alpha = Mathf.Lerp(start, target, progress);
-            yield return null;
-        }
+        yield return UITween.Fade(fadePanel, target, time, () => version != fadeVersion);
 
         if (version == fadeVersion) SetAlpha(target);
     }

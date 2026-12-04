@@ -94,18 +94,7 @@ public class PhoneIcon : MonoBehaviour
 
     private IEnumerator Shake()
     {
-        float elapsed = 0f;
-
-        while (elapsed < buzzDuration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.Clamp01(elapsed / buzzDuration);
-            float angle = Mathf.Sin(progress * buzzShakes * Mathf.PI * 2f) * buzzAngle * (1f - progress);
-            visuals.localRotation = Quaternion.Euler(0f, 0f, angle);
-            yield return null;
-        }
-
-        visuals.localRotation = Quaternion.identity;
+        yield return UITween.Shake(visuals, buzzDuration, buzzShakes, buzzAngle);
         buzzRoutine = null;
     }
 }

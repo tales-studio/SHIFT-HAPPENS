@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,25 +17,12 @@ public class FadeInOnEnable : MonoBehaviour
 
     private void OnEnable()
     {
-        StartCoroutine(Fade());
+        SetAlpha(0f);
+        StartCoroutine(UITween.Run(duration, progress => SetAlpha(targetAlpha * progress)));
     }
 
     private void OnDisable()
     {
-        SetAlpha(targetAlpha);
-    }
-
-    private IEnumerator Fade()
-    {
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            SetAlpha(Mathf.Lerp(0f, targetAlpha, elapsed / duration));
-            yield return null;
-            elapsed += Time.unscaledDeltaTime;
-        }
-
         SetAlpha(targetAlpha);
     }
 

@@ -82,19 +82,10 @@ public class HudGroup : MonoBehaviour
 
     private IEnumerator Fade(float target)
     {
-        float start = group.alpha;
-        float elapsed = 0f;
-
         group.interactable = false;
         group.blocksRaycasts = false;
 
-        while (elapsed < fadeDuration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / fadeDuration));
-            group.alpha = Mathf.Lerp(start, target, progress);
-            yield return null;
-        }
+        yield return UITween.Fade(group, target, fadeDuration);
 
         ApplyAlpha(target);
         fadeRoutine = null;

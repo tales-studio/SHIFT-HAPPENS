@@ -59,34 +59,12 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
             titleText.text = floor.DisplayName;
         }
 
-        yield return FadeTo(1f, fadeInDuration);
-
-        float held = 0f;
-        while (held < holdDuration)
-        {
-            held += Time.unscaledDeltaTime;
-            yield return null;
-        }
+        yield return UITween.Fade(group, 1f, fadeInDuration);
+        yield return new WaitForSecondsRealtime(holdDuration);
 
         readyToReveal = true;
-        yield return FadeTo(0f, fadeOutDuration);
+        yield return UITween.Fade(group, 0f, fadeOutDuration);
         playRoutine = null;
-    }
-
-    private IEnumerator FadeTo(float target, float duration)
-    {
-        float start = group.alpha;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
-            group.alpha = Mathf.Lerp(start, target, progress);
-            yield return null;
-        }
-
-        SetAlpha(target);
     }
 
     private void SetAlpha(float alpha)

@@ -57,7 +57,7 @@ public class ButtonFeedback : MonoBehaviour, ISelectHandler, IDeselectHandler
     public void OnDeselect(BaseEventData eventData)
     {
         SetOutline(false);
-        Animate(ScaleTo(1f, settleDuration));
+        Animate(UITween.Scale(Target, 1f, settleDuration));
     }
 
     private void SetOutline(bool visible)
@@ -75,23 +75,7 @@ public class ButtonFeedback : MonoBehaviour, ISelectHandler, IDeselectHandler
 
     private IEnumerator Pop()
     {
-        yield return ScaleTo(popScale, popDuration);
-        yield return ScaleTo(selectedScale, settleDuration);
-    }
-
-    private IEnumerator ScaleTo(float target, float duration)
-    {
-        float start = Target.localScale.x;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
-            Target.localScale = Vector3.one * Mathf.Lerp(start, target, progress);
-            yield return null;
-        }
-
-        Target.localScale = Vector3.one * target;
+        yield return UITween.Scale(Target, popScale, popDuration);
+        yield return UITween.Scale(Target, selectedScale, settleDuration);
     }
 }

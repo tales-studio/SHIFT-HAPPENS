@@ -93,18 +93,7 @@ public class PhoneView : MonoBehaviour, ILockable
 
     private IEnumerator Slide(Vector2 target)
     {
-        Vector2 start = body.anchoredPosition;
-        float elapsed = 0f;
-
-        while (elapsed < slideDuration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / slideDuration));
-            body.anchoredPosition = Vector2.Lerp(start, target, progress);
-            yield return null;
-        }
-
-        body.anchoredPosition = target;
+        yield return UITween.Move(body, target, slideDuration);
         slideRoutine = null;
     }
 }

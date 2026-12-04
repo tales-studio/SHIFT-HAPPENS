@@ -1,5 +1,6 @@
 using System.Collections;
 using ShiftHappens.Dialogue;
+using ShiftHappens.Sequences;
 using Unity.Cinemachine;
 using UnityEngine;
 

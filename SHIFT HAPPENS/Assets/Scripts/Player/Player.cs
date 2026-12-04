@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ShiftHappens.Sequences;
 using UnityEngine;
 
 // Punto de acceso único al jugador

@@ -1,3 +1,4 @@
+using ShiftHappens.Sequences;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 

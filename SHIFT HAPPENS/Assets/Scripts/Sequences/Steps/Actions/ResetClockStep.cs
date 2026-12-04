@@ -1,3 +1,5 @@
+using ShiftHappens.Sequences;
+
 public class ResetClockStep : SequenceStep
 {
     protected override void OnEnter()

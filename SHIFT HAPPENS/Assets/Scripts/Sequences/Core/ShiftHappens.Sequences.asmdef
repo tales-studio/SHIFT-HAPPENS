@@ -1,0 +1,17 @@
+{
+    "name": "ShiftHappens.Sequences",
+    "rootNamespace": "ShiftHappens.Sequences",
+    "references": [
+        "ShiftHappens.Dialogue",
+        "ShiftHappens.UI.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System;
+using ShiftHappens.Sequences;
 using UnityEngine;
 
 public class TaskManager : MonoBehaviour, ITaskEvents, ISnapshotSource

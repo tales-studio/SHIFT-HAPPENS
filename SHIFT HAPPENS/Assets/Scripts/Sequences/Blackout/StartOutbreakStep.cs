@@ -1,3 +1,5 @@
+using ShiftHappens.Sequences;
+
 public class StartOutbreakStep : SequenceStep
 {
     protected override void OnEnter()

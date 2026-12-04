@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ShiftHappens.Sequences;
 using ShiftHappens.UI;
 
 [DisallowMultipleComponent]

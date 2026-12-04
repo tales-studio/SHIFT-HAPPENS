@@ -1,3 +1,5 @@
+using ShiftHappens.Sequences;
+
 public class StartShiftStep : SequenceStep
 {
     protected override void OnEnter()

@@ -1,4 +1,5 @@
 using ShiftHappens.Dialogue;
+using ShiftHappens.Sequences;
 using UnityEngine;
 
 public class DialogueStep : SequenceStep

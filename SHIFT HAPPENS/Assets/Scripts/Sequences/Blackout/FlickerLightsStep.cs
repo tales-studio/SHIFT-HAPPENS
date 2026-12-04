@@ -1,4 +1,5 @@
 using System.Collections;
+using ShiftHappens.Sequences;
 using UnityEngine;
 
 public class FlickerLightsStep : SequenceStep

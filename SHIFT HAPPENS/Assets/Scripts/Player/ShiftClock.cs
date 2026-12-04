@@ -1,4 +1,5 @@
 using System;
+using ShiftHappens.Sequences;
 using UnityEngine;
 
 public class ShiftClock : MonoBehaviour, IClockSource, ISnapshotSource

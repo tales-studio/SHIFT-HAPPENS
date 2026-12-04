@@ -5,6 +5,9 @@ TextureImporter:
   - first:
       213: -7352058425436103691
     second: sides_0
+  - first:
+      213: 4872319504815263011
+    second: sides_hand
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 400
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,6 +124,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: sides_hand
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 1000
+        width: 300
+        height: 730
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d628c6c123c4459093ab8f470bdaf7b6
+      internalID: 4872319504815263011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -136,6 +161,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       sides_0: -7352058425436103691
+      sides_hand: 4872319504815263011
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

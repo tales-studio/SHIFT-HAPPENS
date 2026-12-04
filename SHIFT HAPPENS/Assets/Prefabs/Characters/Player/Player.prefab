@@ -255,6 +255,7 @@ GameObject:
   - component: {fileID: 2936021255400174294}
   - component: {fileID: 7314159265358979301}
   - component: {fileID: 8390986514315627031}
+  - component: {fileID: 4719305628815467103}
   - component: {fileID: 7314159265358979311}
   - component: {fileID: 6001527583351373628}
   - component: {fileID: 7314159265358979321}
@@ -287,6 +288,18 @@ Transform:
   - {fileID: 859690717880991693}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &4719305628815467103
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5369124962322799454}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!212 &729225397472437396
 SpriteRenderer:
   serializedVersion: 2

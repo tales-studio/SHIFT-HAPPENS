@@ -19,6 +19,9 @@ public class FlashlightLogic : MonoBehaviour
     [SerializeField] private bool isOn = true;
 
     private PlayerInputReader input;
+    private FlashlightHand hand;
+
+    private Vector2 AimOrigin => hand != null ? hand.AimOrigin : (Vector2)transform.position;
 
     public bool IsOn
     {
@@ -29,6 +32,7 @@ public class FlashlightLogic : MonoBehaviour
     private void Awake()
     {
         input = GetComponentInParent<PlayerInputReader>();
+        hand = GetComponent<FlashlightHand>();
         if (input == null) Debug.LogWarning(name + ": la linterna no encuentra el PlayerInputReader.", this);
     }
 
@@ -66,7 +70,7 @@ public class FlashlightLogic : MonoBehaviour
         if (!gamePlane.Raycast(ray, out float distance)) return false;
 
         Vector2 mouseWorld = ray.GetPoint(distance);
-        direction = mouseWorld - (Vector2)transform.position;
+        direction = mouseWorld - AimOrigin;
         return direction.sqrMagnitude >= 0.0001f;
     }
 

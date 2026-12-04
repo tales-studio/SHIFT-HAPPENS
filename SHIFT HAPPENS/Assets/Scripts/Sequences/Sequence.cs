@@ -9,6 +9,8 @@ public class Sequence : MonoBehaviour
     private SequenceStep current;
     private int index = -1;
     private Action onFinished;
+    private bool advancing;
+    private bool nextRequested;
 
     public bool IsPlaying { get; private set; }
     public SequenceStep Current => current;
@@ -84,6 +86,24 @@ public class Sequence : MonoBehaviour
     }
 
     private void Next()
+    {
+        if (advancing)
+        {
+            nextRequested = true;
+            return;
+        }
+
+        advancing = true;
+        do
+        {
+            nextRequested = false;
+            StartNextStep();
+        }
+        while (nextRequested && IsPlaying);
+        advancing = false;
+    }
+
+    private void StartNextStep()
     {
         ReleaseCurrent(false);
 

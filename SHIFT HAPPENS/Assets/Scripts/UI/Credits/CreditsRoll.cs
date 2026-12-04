@@ -5,6 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using UnityEngine.UI;
+using ShiftHappens.Input;
 
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(100)]
@@ -358,9 +359,9 @@ public class CreditsRoll : MonoBehaviour
 
     private void ManualScroll()
     {
-        if (scrollRect == null || scrollAction == null || scrollAction.action == null) return;
+        if (scrollRect == null) return;
 
-        float input = scrollAction.action.ReadValue<Vector2>().y;
+        float input = scrollAction.ReadValueOrDefault<Vector2>().y;
         if (Mathf.Approximately(input, 0f)) return;
 
         float range = content.rect.height - viewport.rect.height;
@@ -370,10 +371,7 @@ public class CreditsRoll : MonoBehaviour
         scrollRect.verticalNormalizedPosition = Mathf.Clamp01(scrollRect.verticalNormalizedPosition + delta);
     }
 
-    private bool IsFastForwarding()
-    {
-        return fastForwardAction != null && fastForwardAction.action != null && fastForwardAction.action.IsPressed();
-    }
+    private bool IsFastForwarding() => fastForwardAction.IsHeld();
 
     private RectTransform CreateRow()
     {

@@ -24,9 +24,19 @@ public class LockStep : SequenceStep
         ApplyOwn();
     }
 
+    protected override void OnCancel()
+    {
+        if (locked) Apply(target, false, Owner());
+    }
+
     private void ApplyOwn()
     {
+        Apply(target, locked, Owner());
+    }
+
+    private object Owner()
+    {
         Sequence owner = GetComponentInParent<Sequence>();
-        Apply(target, locked, owner != null ? owner : (object)this);
+        return owner != null ? owner : (object)this;
     }
 }

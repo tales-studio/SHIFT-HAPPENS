@@ -28,11 +28,18 @@ public abstract class SequenceStep : MonoBehaviour
         OnFastForward();
     }
 
+    public void Cancel()
+    {
+        OnCancel();
+    }
+
     protected abstract void OnEnter();
 
     protected virtual void OnExit() { }
 
     protected virtual void OnFastForward() { }
+
+    protected virtual void OnCancel() { }
 
     protected void Complete()
     {

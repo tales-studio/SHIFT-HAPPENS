@@ -60,7 +60,16 @@ public class Sequence : MonoBehaviour
         IsPlaying = false;
         onFinished = null;
         ReleaseCurrent(true);
+        CancelStarted();
         Ended?.Invoke();
+    }
+
+    private void CancelStarted()
+    {
+        for (int i = Mathf.Min(index, steps.Count - 1); i >= 0; i--)
+        {
+            steps[i].Cancel();
+        }
     }
 
     private void CollectSteps()

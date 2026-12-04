@@ -10,7 +10,7 @@ public class SkipSequenceHold : MonoBehaviour
 
     private void OnEnable()
     {
-        if (sequence == null) return;
+        if (sequence == null || hold == null) return;
 
         sequence.Started += HandleStarted;
         sequence.Ended += HandleEnded;
@@ -19,11 +19,11 @@ public class SkipSequenceHold : MonoBehaviour
 
     private void OnDisable()
     {
-        if (sequence == null) return;
+        if (sequence == null || hold == null) return;
 
         sequence.Started -= HandleStarted;
         sequence.Ended -= HandleEnded;
-        if (hold != null) hold.Hide();
+        hold.Hide();
     }
 
     public void Skip()

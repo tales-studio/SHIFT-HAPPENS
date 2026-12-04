@@ -30,6 +30,7 @@ namespace ShiftHappens.Input
         {
             tracker.Changed += HandleDeviceChanged;
             LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+            InputSystem.onActionChange += HandleActionChange;
             RaiseWhenLocalizationReady();
         }
 
@@ -37,6 +38,7 @@ namespace ShiftHappens.Input
         {
             tracker.Changed -= HandleDeviceChanged;
             LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+            InputSystem.onActionChange -= HandleActionChange;
         }
 
         private void OnDestroy()
@@ -70,6 +72,11 @@ namespace ShiftHappens.Input
         private void HandleDeviceChanged(InputDeviceKind device)
         {
             Changed?.Invoke();
+        }
+
+        private void HandleActionChange(object target, InputActionChange change)
+        {
+            if (change == InputActionChange.BoundControlsChanged) Changed?.Invoke();
         }
 
         private void HandleLocaleChanged(Locale locale)

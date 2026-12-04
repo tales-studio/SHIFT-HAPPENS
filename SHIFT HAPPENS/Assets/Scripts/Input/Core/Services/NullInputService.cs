@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace ShiftHappens.Input
 {
-    public sealed class NullInputService : IInputDevice, IInputPrompts, IInputContexts
+    public sealed class NullInputService : IInputDevice, IInputPrompts, IInputContexts, IInputBindings
     {
         public static readonly NullInputService Instance = new NullInputService();
 
@@ -27,5 +27,11 @@ namespace ShiftHappens.Input
 
         public void Push(InputContextProfile profile, object owner) { }
         public void Release(object owner) { }
+
+        public bool IsRebinding => false;
+
+        public void Rebind(InputAction action, int bindingIndex, Action finished) => finished?.Invoke();
+        public void CancelRebind() { }
+        public void ResetAll() { }
     }
 }

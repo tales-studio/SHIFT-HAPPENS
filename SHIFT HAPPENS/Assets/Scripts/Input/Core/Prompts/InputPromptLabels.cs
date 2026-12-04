@@ -24,11 +24,25 @@ namespace ShiftHappens.Input
 
         public string GetLabel(InputAction action, InputDeviceKind device)
         {
+            if (IsRebound(action, device)) return FromBindings(action, device);
+
             Entry entry = Find(action);
             string label = entry != null ? Localize(Pick(entry, device)) : null;
 
             return string.IsNullOrEmpty(label) ? FromBindings(action, device) : label;
         }
+
+        private bool IsRebound(InputAction action, InputDeviceKind device)
+        {
+            InputBinding mask = InputBinding.MaskByGroup(GroupFor(device));
+
+            foreach (InputBinding binding in action.bindings)
+                if (!string.IsNullOrEmpty(binding.overridePath) && mask.Matches(binding)) return true;
+
+            return false;
+        }
+
+        private string GroupFor(InputDeviceKind device) => device == InputDeviceKind.Gamepad ? gamepadGroup : keyboardMouseGroup;
 
         private Entry Find(InputAction action)
         {
@@ -59,8 +73,7 @@ namespace ShiftHappens.Input
 
         private string FromBindings(InputAction action, InputDeviceKind device)
         {
-            string group = device == InputDeviceKind.Gamepad ? gamepadGroup : keyboardMouseGroup;
-            return action.GetBindingDisplayString(InputBinding.MaskByGroup(group));
+            return action.GetBindingDisplayString(InputBinding.MaskByGroup(GroupFor(device)));
         }
     }
 }

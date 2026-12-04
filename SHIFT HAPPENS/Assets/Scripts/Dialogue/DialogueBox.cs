@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,8 +10,6 @@ using UnityEngine.UI;
 public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandler
 {
     private const int AllCharacters = 99999;
-    private static readonly Regex HighlightPattern = new Regex(@"\*(.+?)\*");
-    private static readonly Regex TokenPattern = new Regex(@"\{(\w+)\}");
 
     [SerializeField] private GameObject box;
     [SerializeField] private Image portrait;
@@ -34,8 +31,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private bool isHolding;
     private DialogueHandle activeHandle;
     private Coroutine typeRoutine;
-    private InputPrompts prompts;
-    private bool promptsChanged;
+    private ITokenResolver tokens;
+    private ILineFormatter[] formatters;
+    private bool formatChanged;
     private float speakerPortraitInset;
     private float linePortraitInset;
 
@@ -62,15 +60,25 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     {
         advanceAction.action.performed += HandleAdvance;
 
-        prompts = InputPrompts.Instance;
-        if (prompts != null) prompts.Changed += HandlePromptsChanged;
+        tokens = InputPrompts.Instance;
+        formatters = BuildFormatters();
+        if (tokens != null) tokens.Changed += HandleFormatChanged;
         Translations.Changed += HandleTranslationsChanged;
+    }
+
+    private ILineFormatter[] BuildFormatters()
+    {
+        return new ILineFormatter[]
+        {
+            new TokenFormatter(tokens, HighlightFormatter.Marker),
+            new HighlightFormatter(highlightColor)
+        };
     }
 
     private void OnDisable()
     {
         advanceAction.action.performed -= HandleAdvance;
-        if (prompts != null) prompts.Changed -= HandlePromptsChanged;
+        if (tokens != null) tokens.Changed -= HandleFormatChanged;
         Translations.Changed -= HandleTranslationsChanged;
 
         typeRoutine = null;
@@ -189,7 +197,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
     private void ShowLine()
     {
         lineText.text = FormatLine(CurrentLine);
-        promptsChanged = false;
+        formatChanged = false;
         lineText.maxVisibleCharacters = 0;
         continueIndicator.SetActive(false);
         isTyping = true;
@@ -198,15 +206,8 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
     private string FormatLine(string line)
     {
-        return ApplyHighlights(ApplyTokens(line));
-    }
-
-    private string ApplyTokens(string line)
-    {
-        if (prompts == null) return line;
-
-        return TokenPattern.Replace(line, match =>
-            prompts.TryGetLabel(match.Groups[1].Value, out string label) ? "*" + label + "*" : match.Value);
+        foreach (ILineFormatter formatter in formatters) line = formatter.Format(line);
+        return line;
     }
 
     private void HandleTranslationsChanged()
@@ -214,26 +215,20 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
         if (!IsShowing) return;
 
         speakerText.text = source.Speaker;
-        HandlePromptsChanged();
+        HandleFormatChanged();
     }
 
-    private void HandlePromptsChanged()
+    private void HandleFormatChanged()
     {
         if (!IsShowing) return;
 
         if (isTyping)
         {
-            promptsChanged = true;
+            formatChanged = true;
             return;
         }
 
         lineText.text = FormatLine(CurrentLine);
-    }
-
-    private string ApplyHighlights(string line)
-    {
-        string hex = ColorUtility.ToHtmlStringRGBA(highlightColor);
-        return HighlightPattern.Replace(line, "<color=#" + hex + ">$1</color>");
     }
 
     private IEnumerator TypeLine()
@@ -268,9 +263,9 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter, IPointerClickHandl
 
         if (!IsShowing) return;
 
-        if (promptsChanged)
+        if (formatChanged)
         {
-            promptsChanged = false;
+            formatChanged = false;
             lineText.text = FormatLine(CurrentLine);
         }
 

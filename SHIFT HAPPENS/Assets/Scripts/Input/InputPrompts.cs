@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(InputDeviceTracker))]
-public class InputPrompts : MonoBehaviour
+public class InputPrompts : MonoBehaviour, ITokenResolver
 {
     public static InputPrompts Instance { get; private set; }
 
@@ -62,6 +62,8 @@ public class InputPrompts : MonoBehaviour
 
         return action != null;
     }
+
+    public bool TryResolve(string token, out string value) => TryGetLabel(token, out value);
 
     private void HandleDeviceChanged(InputDeviceKind device)
     {

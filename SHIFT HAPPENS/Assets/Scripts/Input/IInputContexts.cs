@@ -2,7 +2,10 @@ using System;
 
 public interface IInputContexts
 {
-    InputContext Current { get; }
+    InputContextProfile Current { get; }
 
-    event Action<InputContext> Changed;
+    event Action<InputContextProfile> Changed;
+
+    void Push(InputContextProfile profile, object owner);
+    void Release(object owner);
 }

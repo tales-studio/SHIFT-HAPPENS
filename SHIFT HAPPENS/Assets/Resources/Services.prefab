@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5527390148261937103}
   - component: {fileID: 5527390148261937104}
   - component: {fileID: 5527390148261937105}
+  - component: {fileID: 5527390148261937106}
   m_Layer: 0
   m_Name: Services
   m_TagString: Untagged
@@ -70,15 +71,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputContextService
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  profiles:
-  - context: 1
-    profile: {fileID: 11400000, guid: e06f02892acd41038145ab79742ce99b, type: 2}
-  - context: 2
-    profile: {fileID: 11400000, guid: e75a88bb7b8b4c79a1e2584298fe1722, type: 2}
-  - context: 3
-    profile: {fileID: 11400000, guid: e75a88bb7b8b4c79a1e2584298fe1722, type: 2}
-  - context: 4
-    profile: {fileID: 11400000, guid: 95f905c5c6a54642812202843b50916b, type: 2}
+--- !u!114 &5527390148261937106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5527390148261937100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e2437b576514ba6b4d511bf48614831, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GameInputContexts
+  gameplayProfile: {fileID: 11400000, guid: e06f02892acd41038145ab79742ce99b, type: 2}
+  pausedProfile: {fileID: 11400000, guid: e75a88bb7b8b4c79a1e2584298fe1722, type: 2}
+  endedProfile: {fileID: 11400000, guid: e75a88bb7b8b4c79a1e2584298fe1722, type: 2}
+  cutsceneProfile: {fileID: 11400000, guid: 95f905c5c6a54642812202843b50916b, type: 2}
 --- !u!114 &5527390148261937104
 MonoBehaviour:
   m_ObjectHideFlags: 0

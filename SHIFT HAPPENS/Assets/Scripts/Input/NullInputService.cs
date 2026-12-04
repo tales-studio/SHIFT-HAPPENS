@@ -8,11 +8,11 @@ public sealed class NullInputService : IInputDevice, IInputPrompts, IInputContex
     private NullInputService() { }
 
     InputDeviceKind IInputDevice.Current => InputDeviceKind.KeyboardMouse;
-    InputContext IInputContexts.Current => InputContext.Idle;
+    InputContextProfile IInputContexts.Current => null;
 
     event Action<InputDeviceKind> IInputDevice.Changed { add { } remove { } }
     event Action IInputPrompts.Changed { add { } remove { } }
-    event Action<InputContext> IInputContexts.Changed { add { } remove { } }
+    event Action<InputContextProfile> IInputContexts.Changed { add { } remove { } }
 
     public string GetLabel(InputAction action) => action != null ? action.GetBindingDisplayString() : string.Empty;
     public string GetLabel(InputActionReference reference) => reference != null ? GetLabel(reference.action) : string.Empty;
@@ -22,4 +22,7 @@ public sealed class NullInputService : IInputDevice, IInputPrompts, IInputContex
         label = null;
         return false;
     }
+
+    public void Push(InputContextProfile profile, object owner) { }
+    public void Release(object owner) { }
 }

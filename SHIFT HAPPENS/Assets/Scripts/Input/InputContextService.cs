@@ -1,32 +1,36 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 public class InputContextService : MonoBehaviour, IInputContexts
 {
-    [Serializable]
-    private class ContextProfile
+    private sealed class Entry
     {
-        public InputContext context;
-        public InputContextProfile profile;
+        public readonly object Owner;
+        public InputContextProfile Profile;
+
+        public Entry(object owner, InputContextProfile profile)
+        {
+            Owner = owner;
+            Profile = profile;
+        }
     }
 
     [SerializeField] private InputActionAsset actions;
-    [SerializeField] private ContextProfile[] profiles = new ContextProfile[0];
 
-    private GameManager gameManager;
-    private ICutscenePlayer cutscenePlayer;
+    private readonly List<Entry> stack = new List<Entry>();
     private BaseInputModule blockedModule;
-    private bool cutscenePlaying;
     private bool registered;
 
-    public InputContext Current { get; private set; } = InputContext.Idle;
+    public InputContextProfile Current { get; private set; }
 
-    public event Action<InputContext> Changed;
+    public event Action<InputContextProfile> Changed;
+
+    private InputContextProfile Top => stack.Count > 0 ? stack[stack.Count - 1].Profile : null;
 
     private void Awake()
     {
@@ -41,73 +45,62 @@ public class InputContextService : MonoBehaviour, IInputContexts
         InputServices.RegisterContexts(this);
     }
 
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += HandleSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= HandleSceneLoaded;
-    }
-
     private void Start()
     {
-        cutscenePlayer = CutsceneServices.Player;
-        if (cutscenePlayer != null)
-        {
-            cutscenePlayer.Started += HandleCutsceneStarted;
-            cutscenePlayer.Finished += HandleCutsceneFinished;
-        }
-
-        BindGameManager(GameManager.Instance);
+        Apply(Top);
     }
 
     private void OnDestroy()
     {
         if (!registered) return;
 
-        if (cutscenePlayer != null)
-        {
-            cutscenePlayer.Started -= HandleCutsceneStarted;
-            cutscenePlayer.Finished -= HandleCutsceneFinished;
-        }
-
-        BindGameManager(null);
         UnblockMenus();
         InputServices.Unregister(this);
     }
 
-    private void Refresh()
+    public void Push(InputContextProfile profile, object owner)
     {
-        InputContext context = Resolve();
-        InputContextProfile profile = ProfileFor(context);
-        ApplyActions(profile);
-        ApplyMenus(profile);
+        if (owner == null) return;
 
-        if (context == Current) return;
+        Entry entry = Find(owner);
+        if (entry != null) entry.Profile = profile;
+        else stack.Add(new Entry(owner, profile));
 
-        Current = context;
-        Changed?.Invoke(context);
+        Refresh();
     }
 
-    private InputContext Resolve()
+    public void Release(object owner)
     {
-        if (cutscenePlaying) return InputContext.Cutscene;
-        if (gameManager == null) return InputContext.Idle;
-        if (gameManager.CurrentPhase == GamePhase.Ended) return InputContext.Ended;
-        if (gameManager.IsPaused) return InputContext.Paused;
-        if (gameManager.isPlaying) return InputContext.Gameplay;
+        Entry entry = Find(owner);
+        if (entry == null) return;
 
-        return InputContext.Idle;
+        stack.Remove(entry);
+        Refresh();
     }
 
-    private InputContextProfile ProfileFor(InputContext context)
+    private Entry Find(object owner)
     {
-        foreach (ContextProfile entry in profiles)
-            if (entry.context == context) return entry.profile;
+        foreach (Entry entry in stack)
+            if (ReferenceEquals(entry.Owner, owner)) return entry;
 
         return null;
+    }
+
+    private void Refresh()
+    {
+        InputContextProfile profile = Top;
+        Apply(profile);
+
+        if (profile == Current) return;
+
+        Current = profile;
+        Changed?.Invoke(profile);
+    }
+
+    private void Apply(InputContextProfile profile)
+    {
+        ApplyActions(profile);
+        ApplyMenus(profile);
     }
 
     private void ApplyActions(InputContextProfile profile)
@@ -181,48 +174,5 @@ public class InputContextService : MonoBehaviour, IInputContexts
     {
         if (blockedModule != null) blockedModule.enabled = true;
         blockedModule = null;
-    }
-
-    private void BindGameManager(GameManager manager)
-    {
-        if (gameManager != null)
-        {
-            gameManager.OnPaused -= Refresh;
-            gameManager.OnResumed -= Refresh;
-            gameManager.OnPhaseChanged -= HandlePhaseChanged;
-        }
-
-        gameManager = manager;
-
-        if (gameManager != null)
-        {
-            gameManager.OnPaused += Refresh;
-            gameManager.OnResumed += Refresh;
-            gameManager.OnPhaseChanged += HandlePhaseChanged;
-        }
-
-        Refresh();
-    }
-
-    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        BindGameManager(GameManager.Instance);
-    }
-
-    private void HandlePhaseChanged(GamePhase phase)
-    {
-        Refresh();
-    }
-
-    private void HandleCutsceneStarted(Cutscene cutscene)
-    {
-        cutscenePlaying = true;
-        Refresh();
-    }
-
-    private void HandleCutsceneFinished(Cutscene cutscene)
-    {
-        cutscenePlaying = false;
-        Refresh();
     }
 }

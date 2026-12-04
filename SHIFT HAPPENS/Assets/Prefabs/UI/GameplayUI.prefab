@@ -40,9 +40,10 @@ RectTransform:
   - {fileID: 6600000000000000002}
   - {fileID: 6100000000000000009}
   - {fileID: 5918459027050066861}
+  - {fileID: 8142070383496899694}
   - {fileID: 6100000000000000059}
   - {fileID: 6100000000000000096}
-  - {fileID: 7200000000000000002}
+  - {fileID: 100149822989139971}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -164,6 +165,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6100000000000000002}
     m_Modifications:
+    - target: {fileID: 5800101940848828385, guid: a1efb0f644cfd1b48a2d16ce04693a62, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+    - target: {fileID: 5800101940848828385, guid: a1efb0f644cfd1b48a2d16ce04693a62, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 8894113426808912446, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
     - target: {fileID: 6820020822681657320, guid: a1efb0f644cfd1b48a2d16ce04693a62, type: 3}
       propertyPath: m_Name
       value: Phone
@@ -277,6 +286,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6100000000000000002}
     m_Modifications:
+    - target: {fileID: 5779123498827897320, guid: 7d74d7257d461ee4eb85b09670b5515d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+    - target: {fileID: 5779123498827897320, guid: 7d74d7257d461ee4eb85b09670b5515d, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 8894113426808912446, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
     - target: {fileID: 6562872106194885089, guid: 7d74d7257d461ee4eb85b09670b5515d, type: 3}
       propertyPath: m_Name
       value: PhoneIcon
@@ -708,6 +725,119 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d442432794f946eca8ded0700081115a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIScreen
+--- !u!1001 &6429420291257164540
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6100000000000000002}
+    m_Modifications:
+    - target: {fileID: 822582447715649095, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_Name
+      value: ControlsScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+--- !u!114 &2073194311676780925 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5043069023538414465, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+  m_PrefabInstance: {fileID: 6429420291257164540}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d442432794f946eca8ded0700081115a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIScreen
+--- !u!224 &8142070383496899694 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3010535751111528082, guid: 92f71c045791ba8499617c1337c9469b, type: 3}
+  m_PrefabInstance: {fileID: 6429420291257164540}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6900000000000000001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -821,6 +951,28 @@ PrefabInstance:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7819030740232337408, guid: 800a85f081fe4dc898fbd758ab313a40, type: 3}
   m_PrefabInstance: {fileID: 6900000000000000001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7200000000000000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6100000000000000002}
+    m_Modifications:
+    - target: {fileID: 7100000000000000001, guid: 4d02f280cb4649f58dbe541b112fbf42, type: 3}
+      propertyPath: m_Name
+      value: BatteryIcon
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4d02f280cb4649f58dbe541b112fbf42, type: 3}
+--- !u!224 &100149822989139971 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7100000000000000002, guid: 4d02f280cb4649f58dbe541b112fbf42, type: 3}
+  m_PrefabInstance: {fileID: 7200000000000000001}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8069725253474193437
 PrefabInstance:
@@ -1031,6 +1183,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7335315355723211089, guid: 51e5996bd3b81d64ea312a2afae6b908, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 2073194311676780925}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1051,26 +1207,4 @@ MonoBehaviour:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3010535751111528082, guid: 51e5996bd3b81d64ea312a2afae6b908, type: 3}
   m_PrefabInstance: {fileID: 8927547815355759935}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7200000000000000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6100000000000000002}
-    m_Modifications:
-    - target: {fileID: 7100000000000000001, guid: 4d02f280cb4649f58dbe541b112fbf42, type: 3}
-      propertyPath: m_Name
-      value: BatteryIcon
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4d02f280cb4649f58dbe541b112fbf42, type: 3}
---- !u!224 &7200000000000000002 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7100000000000000002, guid: 4d02f280cb4649f58dbe541b112fbf42, type: 3}
-  m_PrefabInstance: {fileID: 7200000000000000001}
   m_PrefabAsset: {fileID: 0}

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class ShiftClock : MonoBehaviour, IClockSource
+public class ShiftClock : MonoBehaviour, IClockSource, ISnapshotSource
 {
     [SerializeField] private int startHour = 22;
     [SerializeField] private int endHour = 6;
@@ -72,7 +72,12 @@ public class ShiftClock : MonoBehaviour, IClockSource
         hoursNotified = 0;
         targetMinutes = 0f;
         //elapsedTime = 0;
+        NotifyTimeSet();
     }
+
+    public ISnapshot Capture() => new Snapshot(this);
+
+    private void NotifyTimeSet() => OnTimeAdvanced?.Invoke(0f);
 
     public void StopClock() => isRunning = false;
     public void ResumeClock() => isRunning = true;
@@ -105,4 +110,32 @@ public class ShiftClock : MonoBehaviour, IClockSource
         OnShiftEnded?.Invoke();
     }
 
+    private sealed class Snapshot : ISnapshot
+    {
+        private readonly ShiftClock clock;
+        private readonly float elapsedMinutes;
+        private readonly float targetMinutes;
+        private readonly int hoursNotified;
+        private readonly bool isRunning;
+
+        public Snapshot(ShiftClock clock)
+        {
+            this.clock = clock;
+            elapsedMinutes = clock.elapsedMinutes;
+            targetMinutes = clock.targetMinutes;
+            hoursNotified = clock.hoursNotified;
+            isRunning = clock.isRunning;
+        }
+
+        public void Restore()
+        {
+            if (clock == null) return;
+
+            clock.elapsedMinutes = elapsedMinutes;
+            clock.targetMinutes = targetMinutes;
+            clock.hoursNotified = hoursNotified;
+            clock.isRunning = isRunning;
+            clock.NotifyTimeSet();
+        }
+    }
 }

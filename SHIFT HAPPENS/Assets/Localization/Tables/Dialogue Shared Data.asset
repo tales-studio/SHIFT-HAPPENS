@@ -119,6 +119,22 @@ MonoBehaviour:
     m_Key: dlg.tutorial.swap_battery.01
     m_Metadata:
       m_Items: []
+  - m_Id: 3026
+    m_Key: dlg.speaker.ramon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3027
+    m_Key: dlg.blackout.flashlight.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3028
+    m_Key: dlg.blackout.flashlight.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3029
+    m_Key: dlg.blackout.flashlight.03
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

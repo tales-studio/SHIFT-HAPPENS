@@ -122,6 +122,22 @@ MonoBehaviour:
     m_Localized: "Creo que llevas unas cuantas *pilas* en los bolsillos del mono. Ahora sácala: pulsa {Reload}."
     m_Metadata:
       m_Items: []
+  - m_Id: 3026
+    m_Localized: "Ramón"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3027
+    m_Localized: "Genial, se ha ido la luz..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3028
+    m_Localized: "Tengo que volver a encender el *generador*. Si se acaba la pila, tengo de repuesto: {Reload}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3029
+    m_Localized: "Menos mal que tengo la *linterna*."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

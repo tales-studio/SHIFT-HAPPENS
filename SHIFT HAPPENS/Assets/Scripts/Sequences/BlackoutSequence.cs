@@ -35,6 +35,7 @@ public class BlackoutSequence : MonoBehaviour
 
     [Header("Wake up")]
     [SerializeField] private Transform wakeUpPoint;
+    [SerializeField] private DialogueData wakeUpDialogue;
 
     private GameManager gameManager;
     private PlayerMovement lockedMovement;
@@ -90,10 +91,20 @@ public class BlackoutSequence : MonoBehaviour
             Player.Instance.Teleporter.PlaceAt(wakeUpPoint.position);
 
         yield return fader.FadeIn(fadeInDuration);
+        yield return PlayWakeUpDialogue();
 
         UnlockPlayer();
         routine = null;
         gameManager.StartOutbreak();
+    }
+
+    private IEnumerator PlayWakeUpDialogue()
+    {
+        if (wakeUpDialogue == null) yield break;
+
+        bool finished = false;
+        DialogueServices.Presenter.Play(wakeUpDialogue, () => finished = true);
+        yield return new WaitUntil(() => finished);
     }
 
     private IEnumerator Flicker()

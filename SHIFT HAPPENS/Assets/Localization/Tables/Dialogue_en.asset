@@ -122,6 +122,22 @@ MonoBehaviour:
     m_Localized: "I think you've got a few *battery packs* in your overall pockets. Now take it out: press {Reload}."
     m_Metadata:
       m_Items: []
+  - m_Id: 3026
+    m_Localized: "Ramón"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3027
+    m_Localized: "Great, the power's out..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3028
+    m_Localized: "I should get the *generator* running again. If the battery dies, I've got spares: {Reload}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3029
+    m_Localized: "Good thing I've got the *flashlight*."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

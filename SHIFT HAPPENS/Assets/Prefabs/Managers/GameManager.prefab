@@ -72,6 +72,7 @@ MonoBehaviour:
   holdDuration: 2.5
   fadeInDuration: 3
   wakeUpPoint: {fileID: 0}
+  wakeUpDialogue: {fileID: 11400000, guid: 4234042a8dc24e3b8fb063a2ccdeb1ea, type: 2}
 --- !u!1001 &5915198678057731600
 PrefabInstance:
   m_ObjectHideFlags: 0

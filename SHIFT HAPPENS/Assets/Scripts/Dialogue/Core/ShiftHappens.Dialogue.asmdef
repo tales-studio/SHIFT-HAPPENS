@@ -2,6 +2,7 @@
     "name": "ShiftHappens.Dialogue",
     "rootNamespace": "ShiftHappens.Dialogue",
     "references": [
+        "ShiftHappens.Input",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
         "UnityEngine.UI",

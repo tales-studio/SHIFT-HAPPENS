@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using ShiftHappens.Input;
 
 namespace ShiftHappens.UI
 {
@@ -73,19 +74,14 @@ namespace ShiftHappens.UI
             skip?.Invoke();
         }
 
-        private bool IsSkipHeld()
-        {
-            InputAction action = skipAction.action;
-            return action.enabled && action.IsPressed();
-        }
+        private bool IsSkipHeld() => skipAction.IsHeld();
 
         private bool IsPointerHeld()
         {
-            InputAction press = pointerPressAction.action;
-            InputAction position = pointerPositionAction.action;
-            if (!press.enabled || !position.enabled || !press.IsPressed()) return false;
+            if (!pointerPressAction.IsHeld() || !pointerPositionAction.IsEnabled()) return false;
 
-            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position.ReadValue<Vector2>(), null);
+            Vector2 position = pointerPositionAction.ReadValueOrDefault<Vector2>();
+            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, null);
         }
 
         private void SetProgress(float progress)

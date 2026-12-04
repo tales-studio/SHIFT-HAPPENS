@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using ShiftHappens.Input;
 
 namespace ShiftHappens.Dialogue
 {
@@ -12,16 +13,14 @@ namespace ShiftHappens.Dialogue
 
         public event Action AdvanceRequested;
 
-        private InputAction Advance => advanceAction != null ? advanceAction.action : null;
-
         private void OnEnable()
         {
-            if (Advance != null) Advance.performed += HandleAdvance;
+            advanceAction.AddPerformed(HandleAdvance);
         }
 
         private void OnDisable()
         {
-            if (Advance != null) Advance.performed -= HandleAdvance;
+            advanceAction.RemovePerformed(HandleAdvance);
         }
 
         public void OnPointerClick(PointerEventData eventData)

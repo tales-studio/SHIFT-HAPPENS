@@ -17,7 +17,10 @@ MonoBehaviour:
   skippable: 1
   skipHoldDuration: 1
   subtitles:
-  - localeCode: en
-    file: {fileID: -4456660881026831015, guid: 0578a5457827d79408128e1e07f2d222, type: 3}
-  - localeCode: es
-    file: {fileID: -4456660881026831015, guid: 198b16d1474c910449d7154d27a36d10, type: 3}
+    m_TableReference:
+      m_TableCollectionName: GUID:915acb3de3d27fb4b945aa6ddf611d28
+    m_TableEntryReference:
+      m_KeyId: 3194765312
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0

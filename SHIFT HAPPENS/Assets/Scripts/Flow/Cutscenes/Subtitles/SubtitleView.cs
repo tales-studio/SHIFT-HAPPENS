@@ -8,6 +8,9 @@ using ShiftHappens.Localization;
 [DisallowMultipleComponent]
 public class SubtitleView : MonoBehaviour
 {
+    private const string UnlinkedWarning = "SubtitleView: cutscene '{0}' has no subtitle table entry. Run Shift Happens/Localization/Build Subtitle Table.";
+    private const string MissingWarning = "SubtitleView: no subtitle file found for cutscene '{0}' in '{1}'.";
+
     private static readonly IReadOnlyList<SubtitleCue> NoCues = new SubtitleCue[0];
 
     [SerializeField] private MonoBehaviour playerBehaviour;
@@ -26,6 +29,7 @@ public class SubtitleView : MonoBehaviour
     private IReadOnlyList<SubtitleCue> cues = NoCues;
     private Cutscene current;
     private int shownIndex = -1;
+    private int loadRequest;
     private float fittedAreaWidth = -1f;
 
     private float AreaWidth => ((RectTransform)box.parent).rect.width;
@@ -96,8 +100,7 @@ public class SubtitleView : MonoBehaviour
     private void HandleFinished(Cutscene cutscene)
     {
         current = null;
-        cues = NoCues;
-        Show(-1);
+        ShowCues(NoCues);
     }
 
     private void HandleTranslationsChanged()
@@ -107,8 +110,31 @@ public class SubtitleView : MonoBehaviour
 
     private void Load()
     {
-        TextAsset file = current.SubtitlesFor(LocalizationServices.Languages.Current);
-        cues = file != null ? parser.Parse(file.text) : NoCues;
+        ShowCues(NoCues);
+
+        LocalizedTextAsset subtitles = current.Subtitles;
+        if (subtitles == null || subtitles.IsEmpty)
+        {
+            Debug.LogWarning(string.Format(UnlinkedWarning, current.Id), current);
+            return;
+        }
+
+        int request = loadRequest;
+        subtitles.LoadAssetAsync().Completed += handle => HandleLoaded(request, handle.Result);
+    }
+
+    private void HandleLoaded(int request, TextAsset file)
+    {
+        if (request != loadRequest || current == null) return;
+        if (file == null) Debug.LogWarning(string.Format(MissingWarning, current.Id, LocalizationServices.Languages.Current), current);
+
+        ShowCues(file != null ? parser.Parse(file.text) : NoCues);
+    }
+
+    private void ShowCues(IReadOnlyList<SubtitleCue> loaded)
+    {
+        loadRequest++;
+        cues = loaded;
         Show(-1);
     }
 

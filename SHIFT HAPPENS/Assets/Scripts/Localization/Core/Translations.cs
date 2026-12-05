@@ -1,8 +1,5 @@
 using System;
-using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace ShiftHappens.Localization
 {
@@ -10,54 +7,22 @@ namespace ShiftHappens.Localization
     {
         public const string LanguagePrefsKey = "ShiftHappens.Language";
 
-        public static event Action Changed;
-
-        public static bool IsReady => LocalizationSettings.InitializationOperation.IsDone;
-
-        public static string Get(LocalizedString text)
+        public static event Action Changed
         {
-            return CanTranslate(text) ? text.GetLocalizedString() : string.Empty;
+            add => LocalizationServices.Changed += value;
+            remove => LocalizationServices.Changed -= value;
         }
 
-        public static string GetOr(LocalizedString text, string fallback)
-        {
-            return OrFallback(Get(text), fallback);
-        }
+        public static bool IsReady => LocalizationServices.Text.IsReady;
 
-        public static string Format(LocalizedString text, params object[] arguments)
-        {
-            return CanTranslate(text) ? text.GetLocalizedString(arguments) : string.Empty;
-        }
+        public static string Get(LocalizedString text) => LocalizationServices.Text.Get(text);
 
-        public static string FormatOr(LocalizedString text, string fallback, params object[] arguments)
-        {
-            return OrFallback(Format(text, arguments), fallback);
-        }
+        public static string GetOr(LocalizedString text, string fallback) => OrFallback(Get(text), fallback);
 
-        private static bool CanTranslate(LocalizedString text) => text != null && !text.IsEmpty && IsReady;
+        public static string Format(LocalizedString text, params object[] arguments) => LocalizationServices.Text.Format(text, arguments);
+
+        public static string FormatOr(LocalizedString text, string fallback, params object[] arguments) => OrFallback(Format(text, arguments), fallback);
 
         private static string OrFallback(string translated, string fallback) => string.IsNullOrEmpty(translated) ? fallback : translated;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Hook()
-        {
-            LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
-            LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
-            RaiseWhenReady();
-        }
-
-        private static void HandleLocaleChanged(Locale locale) => RaiseWhenReady();
-
-        private static void RaiseWhenReady()
-        {
-            AsyncOperationHandle<LocalizationSettings> operation = LocalizationSettings.InitializationOperation;
-            if (operation.IsDone) Raise();
-            else operation.Completed += _ => Raise();
-        }
-
-        private static void Raise() => Changed?.Invoke();
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => Changed = null;
     }
 }

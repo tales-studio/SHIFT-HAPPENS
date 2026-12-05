@@ -48,8 +48,8 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(original.Spaces.Count, rebuilt.Spaces.Count);
             for (int i = 0; i < original.Spaces.Count; i++)
             {
-                Space a = original.Spaces[i];
-                Space b = rebuilt.Spaces[i];
+                LocationSpace a = original.Spaces[i];
+                LocationSpace b = rebuilt.Spaces[i];
                 Assert.AreEqual((a.Floor, a.Kind, a.Parent, a.Name, a.Key, a.Label), (b.Floor, b.Kind, b.Parent, b.Name, b.Key, b.Label));
                 CollectionAssert.AreEquivalent(a.Cells, b.Cells);
             }

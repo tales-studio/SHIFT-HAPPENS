@@ -9,7 +9,7 @@ namespace ShiftHappens.Locations
         private static readonly int[] NoConnections = Array.Empty<int>();
 
         private readonly SpaceGrid grid;
-        private readonly Space[] spaces;
+        private readonly LocationSpace[] spaces;
         private readonly Connection[] connections;
         private readonly SpaceId[][] spacesByFloor;
         private readonly SpaceId[][] children;
@@ -17,14 +17,14 @@ namespace ShiftHappens.Locations
         private readonly SpaceId[] roots;
         private readonly Dictionary<SpaceKey, SpaceId> byKey;
 
-        public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<Space> spaces, IEnumerable<Connection> connections, int floorCount)
+        public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<LocationSpace> spaces, IEnumerable<Connection> connections, int floorCount)
         {
             if (floorCount < 0) throw new ArgumentOutOfRangeException(nameof(floorCount));
 
             Layout = layout;
             FloorCount = floorCount;
             this.grid = grid ?? throw new ArgumentNullException(nameof(grid));
-            this.spaces = new List<Space>(spaces ?? Array.Empty<Space>()).ToArray();
+            this.spaces = new List<LocationSpace>(spaces ?? Array.Empty<LocationSpace>()).ToArray();
             this.connections = new List<Connection>(connections ?? Array.Empty<Connection>()).ToArray();
 
             ValidateSpaces();
@@ -38,13 +38,13 @@ namespace ShiftHappens.Locations
 
         public CellLayout Layout { get; }
         public int FloorCount { get; }
-        public IReadOnlyList<Space> Spaces => spaces;
+        public IReadOnlyList<LocationSpace> Spaces => spaces;
         public IReadOnlyList<Connection> Connections => connections;
         public CellRect Bounds => grid.Bounds;
 
         public bool Contains(SpaceId id) => id.Value >= 0 && id.Value < spaces.Length;
 
-        public Space Get(SpaceId id) => Contains(id) ? spaces[id.Value] : null;
+        public LocationSpace Get(SpaceId id) => Contains(id) ? spaces[id.Value] : null;
 
         public SpaceId SpaceAt(Cell cell) => grid.SpaceAt(cell);
 
@@ -69,7 +69,7 @@ namespace ShiftHappens.Locations
         {
             for (int i = 0; i < spaces.Length; i++)
             {
-                Space space = spaces[i];
+                LocationSpace space = spaces[i];
                 if (space == null) throw new ArgumentException($"Space {i} is missing.");
                 if (space.Id.Value != i) throw new ArgumentException($"Space at index {i} has id {space.Id.Value}.");
                 if (!space.Floor.IsValid || space.Floor.Value >= FloorCount) throw new ArgumentException($"{space} is on an unknown floor.");
@@ -88,14 +88,14 @@ namespace ShiftHappens.Locations
         private SpaceId[][] GroupByFloor()
         {
             var lists = NewLists<SpaceId>(FloorCount);
-            foreach (Space space in spaces) lists[space.Floor.Value].Add(space.Id);
+            foreach (LocationSpace space in spaces) lists[space.Floor.Value].Add(space.Id);
             return ToArrays(lists);
         }
 
         private SpaceId[][] GroupChildren()
         {
             var lists = NewLists<SpaceId>(spaces.Length);
-            foreach (Space space in spaces)
+            foreach (LocationSpace space in spaces)
             {
                 if (space.HasParent) lists[space.Parent.Value].Add(space.Id);
             }
@@ -116,7 +116,7 @@ namespace ShiftHappens.Locations
         private Dictionary<SpaceKey, SpaceId> MapKeys()
         {
             var map = new Dictionary<SpaceKey, SpaceId>();
-            foreach (Space space in spaces)
+            foreach (LocationSpace space in spaces)
             {
                 if (space.Key.IsValid && !map.TryAdd(space.Key, space.Id)) throw new ArgumentException($"{space} shares {space.Key} with another space.");
             }
@@ -130,9 +130,9 @@ namespace ShiftHappens.Locations
             return result;
         }
 
-        private SpaceId WalkToRoot(Space space)
+        private SpaceId WalkToRoot(LocationSpace space)
         {
-            Space current = space;
+            LocationSpace current = space;
             for (int steps = 0; current.HasParent; steps++)
             {
                 if (steps >= spaces.Length) throw new ArgumentException($"{space} has a parent loop.");

@@ -66,7 +66,7 @@ namespace ShiftHappens.Locations.Tests
                 #...####
                 #...#
                 #####").Map;
-            Space room = map.Spaces.Single();
+            LocationSpace room = map.Spaces.Single();
             List<CellRect> rects = RectMerger.Merge(room.Cells);
 
             Assert.AreEqual(room.Area, rects.Sum(rect => rect.Area));

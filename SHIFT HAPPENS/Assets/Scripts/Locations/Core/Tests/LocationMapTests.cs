@@ -52,8 +52,8 @@ namespace ShiftHappens.Locations.Tests
         {
             TextMap text = TextMap.Parse(TwoRoomsAndHallway);
             LocationMap map = text.ToMap();
-            Space room = map.Get(text.IdOf('A'));
-            Space lobby = map.Get(text.IdOf('l'));
+            LocationSpace room = map.Get(text.IdOf('A'));
+            LocationSpace lobby = map.Get(text.IdOf('l'));
 
             Assert.AreEqual(SpaceKind.Closed, room.Kind);
             Assert.AreEqual(SpaceKind.Open, lobby.Kind);
@@ -120,10 +120,10 @@ namespace ShiftHappens.Locations.Tests
         {
             var grid = new SpaceGrid(new CellRect(0, 0, 2, 2));
             var layout = new CellLayout(0f, 0f, 1f);
-            var wrongId = new Space(new SpaceId(1), new FloorId(0), SpaceKind.Closed, SpaceId.None, "X", Array.Empty<Cell>());
-            var unknownFloor = new Space(new SpaceId(0), new FloorId(3), SpaceKind.Closed, SpaceId.None, "X", Array.Empty<Cell>());
-            var loopA = new Space(new SpaceId(0), new FloorId(0), SpaceKind.Open, new SpaceId(1), "A", Array.Empty<Cell>());
-            var loopB = new Space(new SpaceId(1), new FloorId(0), SpaceKind.Open, new SpaceId(0), "B", Array.Empty<Cell>());
+            var wrongId = new LocationSpace(new SpaceId(1), new FloorId(0), SpaceKind.Closed, SpaceId.None, "X", Array.Empty<Cell>());
+            var unknownFloor = new LocationSpace(new SpaceId(0), new FloorId(3), SpaceKind.Closed, SpaceId.None, "X", Array.Empty<Cell>());
+            var loopA = new LocationSpace(new SpaceId(0), new FloorId(0), SpaceKind.Open, new SpaceId(1), "A", Array.Empty<Cell>());
+            var loopB = new LocationSpace(new SpaceId(1), new FloorId(0), SpaceKind.Open, new SpaceId(0), "B", Array.Empty<Cell>());
 
             Assert.Throws<ArgumentException>(() => new LocationMap(layout, grid, new[] { wrongId }, null, 1));
             Assert.Throws<ArgumentException>(() => new LocationMap(layout, grid, new[] { unknownFloor }, null, 1));

@@ -69,7 +69,7 @@ namespace ShiftHappens.Locations.Tests
             return new LocationMap(layout ?? new CellLayout(0f, 0f, 1f), grid, spaces, connections, floorCount);
         }
 
-        private Space BuildSpace(char letter, IReadOnlyDictionary<char, int> floors, IReadOnlyDictionary<char, char> parents, SpaceGrid grid)
+        private LocationSpace BuildSpace(char letter, IReadOnlyDictionary<char, int> floors, IReadOnlyDictionary<char, char> parents, SpaceGrid grid)
         {
             SpaceId id = IdOf(letter);
             var floor = new FloorId(FloorOf(letter, floors));
@@ -82,7 +82,7 @@ namespace ShiftHappens.Locations.Tests
 
             SpaceKind kind = char.IsUpper(letter) ? SpaceKind.Closed : SpaceKind.Open;
             SpaceId parent = parents != null && parents.TryGetValue(letter, out char parentLetter) ? IdOf(parentLetter) : SpaceId.None;
-            return new Space(id, floor, kind, parent, letter.ToString(), cells);
+            return new LocationSpace(id, floor, kind, parent, letter.ToString(), cells);
         }
 
         private static int FloorOf(char letter, IReadOnlyDictionary<char, int> floors) =>

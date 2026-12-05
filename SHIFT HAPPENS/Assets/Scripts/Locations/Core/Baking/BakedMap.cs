@@ -78,7 +78,7 @@ namespace ShiftHappens.Locations.Baking
             return new LocationMap(Layout, grid, built, connections.Select(ToConnection), floorCount);
         }
 
-        private static BakedSpace ToRecord(Space space) => new BakedSpace
+        private static BakedSpace ToRecord(LocationSpace space) => new BakedSpace
         {
             floor = space.Floor.Value,
             kind = space.Kind,
@@ -102,8 +102,8 @@ namespace ShiftHappens.Locations.Baking
             source = connection.Source
         };
 
-        private static Space ToSpace(BakedSpace record, int index, List<Cell> cells) =>
-            new Space(
+        private static LocationSpace ToSpace(BakedSpace record, int index, List<Cell> cells) =>
+            new LocationSpace(
                 new SpaceId(index),
                 new FloorId(record.floor),
                 record.kind,

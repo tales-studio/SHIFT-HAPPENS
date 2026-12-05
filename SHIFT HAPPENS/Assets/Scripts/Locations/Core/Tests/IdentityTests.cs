@@ -83,7 +83,7 @@ namespace ShiftHappens.Locations.Tests
             var overrides = new OverrideData(new[] { new SpaceOverride(staffKey, "Staff Bathroom") });
 
             LocationMap map = Generate(text, IdentitySnapshot.From(first), overrides).Map;
-            Space staff = map.Get(map.SpaceAt(new Cell(9, 4)));
+            LocationSpace staff = map.Get(map.SpaceAt(new Cell(9, 4)));
 
             Assert.AreEqual("Bathroom 3", first.Get(first.SpaceAt(new Cell(9, 4))).Name);
             Assert.AreEqual("Staff Bathroom", staff.Name);

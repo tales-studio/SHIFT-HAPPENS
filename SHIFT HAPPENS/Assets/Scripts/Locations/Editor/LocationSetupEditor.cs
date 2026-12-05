@@ -5,7 +5,6 @@ using ShiftHappens.Locations.Baking;
 using ShiftHappens.Locations.Unity;
 using UnityEditor;
 using UnityEngine;
-using Space = ShiftHappens.Locations.Space;
 
 [CustomEditor(typeof(LocationSetup))]
 public class LocationSetupEditor : UnityEditor.Editor
@@ -101,7 +100,7 @@ public class LocationSetupEditor : UnityEditor.Editor
         }
     }
 
-    private void DrawSpace(LocationMap map, Space space, LocationOverrides overrides)
+    private void DrawSpace(LocationMap map, LocationSpace space, LocationOverrides overrides)
     {
         BakedOverride entry = overrides.Find(space.Key);
         EditorGUILayout.BeginVertical(EditorStyles.helpBox);
@@ -129,7 +128,7 @@ public class LocationSetupEditor : UnityEditor.Editor
         return index + 1;
     }
 
-    private void Apply(LocationOverrides overrides, Space space, string newName, int typeIndex, int kindIndex)
+    private void Apply(LocationOverrides overrides, LocationSpace space, string newName, int typeIndex, int kindIndex)
     {
         Undo.RecordObject(overrides, "Edit Location Override");
         BakedOverride entry = overrides.GetOrAdd(space.Key, space.Name);

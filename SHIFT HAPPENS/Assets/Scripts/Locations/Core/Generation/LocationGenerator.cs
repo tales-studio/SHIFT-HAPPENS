@@ -45,7 +45,7 @@ namespace ShiftHappens.Locations.Generation
 
         private static LocationMap BuildMap(GenerationContext context)
         {
-            var spaces = new Space[context.Spaces.Count];
+            var spaces = new LocationSpace[context.Spaces.Count];
             for (int i = 0; i < spaces.Length; i++) spaces[i] = context.Spaces[i].ToSpace(new SpaceId(i));
             return new LocationMap(context.Cells.Layout, context.Grid, spaces, context.Connections, context.FloorCount);
         }

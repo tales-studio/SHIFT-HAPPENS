@@ -32,7 +32,7 @@ namespace ShiftHappens.Locations.Tests
             LocationMap map = result.Map;
             SpaceId hallway = At(map, text, 'h');
             SpaceId lobby = At(map, text, '~');
-            Space lobbySpace = map.Get(lobby);
+            LocationSpace lobbySpace = map.Get(lobby);
 
             Assert.IsFalse(result.HasIssues);
             Assert.AreEqual(4, map.Spaces.Count);

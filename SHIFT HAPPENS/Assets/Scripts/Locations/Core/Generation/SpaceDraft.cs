@@ -29,7 +29,7 @@ namespace ShiftHappens.Locations.Generation
         public bool HasCustomName => !string.IsNullOrEmpty(CustomName);
         public bool HasForcedType => !string.IsNullOrEmpty(ForcedTypeId);
 
-        public Space ToSpace(SpaceId id) =>
-            new Space(id, Floor, Kind, Parent, string.IsNullOrEmpty(Name) ? $"Space {id.Value}" : Name, Cells, Label, Key);
+        public LocationSpace ToSpace(SpaceId id) =>
+            new LocationSpace(id, Floor, Kind, Parent, string.IsNullOrEmpty(Name) ? $"Space {id.Value}" : Name, Cells, Label, Key);
     }
 }

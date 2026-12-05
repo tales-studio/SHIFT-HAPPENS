@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace ShiftHappens.Locations
 {
-    public sealed class Space
+    public sealed class LocationSpace
     {
         private readonly Cell[] cells;
 
-        public Space(SpaceId id, FloorId floor, SpaceKind kind, SpaceId parent, string name, IEnumerable<Cell> cells, SpaceLabel label = default, SpaceKey? key = null)
+        public LocationSpace(SpaceId id, FloorId floor, SpaceKind kind, SpaceId parent, string name, IEnumerable<Cell> cells, SpaceLabel label = default, SpaceKey? key = null)
         {
             if (!id.IsValid) throw new ArgumentException("A space needs a valid id.", nameof(id));
             if (parent == id) throw new ArgumentException("A space can't be its own parent.", nameof(parent));

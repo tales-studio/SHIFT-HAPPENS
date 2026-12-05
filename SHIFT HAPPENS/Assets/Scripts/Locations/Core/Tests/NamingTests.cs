@@ -30,7 +30,7 @@ namespace ShiftHappens.Locations.Tests
                 #h......#
                 #########");
             LocationMap map = Generate(text).Map;
-            Space kitchen = map.Get(map.SpaceAt(text.Find('M')));
+            LocationSpace kitchen = map.Get(map.SpaceAt(text.Find('M')));
 
             Assert.AreEqual("Kitchen", kitchen.Name);
             Assert.AreEqual(SpaceLabel.Plain("kitchen"), kitchen.Label);

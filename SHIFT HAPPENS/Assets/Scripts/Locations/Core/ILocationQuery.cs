@@ -5,11 +5,11 @@ namespace ShiftHappens.Locations
     public interface ILocationQuery
     {
         CellLayout Layout { get; }
-        IReadOnlyList<Space> Spaces { get; }
+        IReadOnlyList<LocationSpace> Spaces { get; }
         IReadOnlyList<Connection> Connections { get; }
         int FloorCount { get; }
 
-        Space Get(SpaceId id);
+        LocationSpace Get(SpaceId id);
         bool Contains(SpaceId id);
 
         SpaceId SpaceAt(Cell cell);

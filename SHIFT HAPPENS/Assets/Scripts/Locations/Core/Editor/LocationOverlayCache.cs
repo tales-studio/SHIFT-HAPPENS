@@ -60,7 +60,7 @@ namespace ShiftHappens.Locations.Editor
             LocationMap map = bake.Map;
             CellLayout layout = map.Layout;
 
-            foreach (Space space in map.Spaces) cache.Spaces.Add(AreaOf(layout, space.Cells, ColorOf(space.Key), LabelOf(space)));
+            foreach (LocationSpace space in map.Spaces) cache.Spaces.Add(AreaOf(layout, space.Cells, ColorOf(space.Key), LabelOf(space)));
             foreach (var owned in OwnedWalls(map)) cache.WallOwners.Add(AreaOf(layout, owned.Value, ColorOf(map.Get(owned.Key).Key), string.Empty));
             foreach (Connection connection in map.Connections)
             {
@@ -94,7 +94,7 @@ namespace ShiftHappens.Locations.Editor
             return new Area(rects, color, labelPosition, label);
         }
 
-        private static string LabelOf(Space space)
+        private static string LabelOf(LocationSpace space)
         {
             string type = space.Label.HasType ? space.Label.TypeId : "no type";
             return $"{space.Name}\n{type} · {space.Kind} · {space.Key}";

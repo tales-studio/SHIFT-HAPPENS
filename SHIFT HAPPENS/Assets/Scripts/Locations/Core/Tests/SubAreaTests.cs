@@ -38,9 +38,9 @@ namespace ShiftHappens.Locations.Tests
         {
             TextMap text = TextMap.Parse(Suite);
             LocationMap map = Generate(text).Map;
-            Space bedroom = map.Get(map.SpaceAt(text.Find('B')));
-            Space study = map.Get(map.SpaceAt(text.Find('D')));
-            Space corridor = map.Get(map.SpaceAt(text.Find('c')));
+            LocationSpace bedroom = map.Get(map.SpaceAt(text.Find('B')));
+            LocationSpace study = map.Get(map.SpaceAt(text.Find('D')));
+            LocationSpace corridor = map.Get(map.SpaceAt(text.Find('c')));
 
             Assert.AreEqual("Bedroom", bedroom.Name);
             Assert.AreEqual(SpaceKind.Closed, bedroom.Kind);
@@ -95,7 +95,7 @@ namespace ShiftHappens.Locations.Tests
                 .AddHints('B', "Bed")
                 .AddOpenSpace(new CellRect(5, 8, 6, 1), "Hallway", followsParentName: true)
                 .Generate(namer: Namer).Map;
-            Space part = map.Get(map.SpaceAt(new Cell(7, 8)));
+            LocationSpace part = map.Get(map.SpaceAt(new Cell(7, 8)));
 
             Assert.AreEqual("Bedroom Hallway", part.Name);
             Assert.IsTrue(part.IsPart);

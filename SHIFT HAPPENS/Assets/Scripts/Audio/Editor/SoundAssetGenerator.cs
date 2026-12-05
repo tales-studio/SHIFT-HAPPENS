@@ -74,39 +74,6 @@ public static class SoundAssetGenerator
                   "Assign the audio clips to each one.");
     }
 
-    [MenuItem("Shift Happens/Audio/Create Sound Manager In Scene")]
-    public static void CreateManagerInScene()
-    {
-        SoundManager existing = UnityEngine.Object.FindFirstObjectByType<SoundManager>();
-        if (existing != null)
-        {
-            Selection.activeObject = existing;
-            Debug.Log("There is already a SoundManager in the scene.", existing);
-            return;
-        }
-
-        GameObject go = new GameObject("SoundManager");
-        Undo.RegisterCreatedObjectUndo(go, "Create Sound Manager");
-        SoundManager manager = go.AddComponent<SoundManager>();
-        go.AddComponent<GamePhaseAudio>();
-        go.AddComponent<TaskAudio>();
-        go.AddComponent<AnxietyAudio>();
-
-        SoundLibrary library = AssetDatabase.LoadAssetAtPath<SoundLibrary>(LibraryPath);
-        if (library != null)
-        {
-            SerializedObject so = new SerializedObject(manager);
-            so.FindProperty("library").objectReferenceValue = library;
-            so.ApplyModifiedPropertiesWithoutUndo();
-        }
-        else
-        {
-            Debug.LogWarning("No SoundLibrary found. Run Shift Happens > Audio > Generate Sound Library and assign it.");
-        }
-
-        Selection.activeObject = go;
-    }
-
     private static SoundCategory GetCategory(SoundId id)
     {
         int block = (int)id / 100;

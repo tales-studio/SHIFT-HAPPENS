@@ -13,7 +13,7 @@ namespace ShiftHappens.Locations.Unity
         {
             spaces = areas
                 .Where(area => area != null && area.isActiveAndEnabled)
-                .Select(area => new AuthoredSpace(layout.CenteredIn(area.WorldRect), area.SpaceName))
+                .Select(area => new AuthoredSpace(layout.CenteredIn(area.WorldRect), area.SpaceName, area.NameFollowsParent))
                 .ToList();
         }
 

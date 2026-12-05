@@ -80,8 +80,10 @@ public static class LocationBaker
     {
         Tilemap floor = setup.FloorTilemap;
         List<Tilemap> blockers = TilemapColliderCellSource.FindBlockingTilemaps(floor.GetComponentInParent<Grid>());
-        TilemapColliderCellSource cells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles);
-        CellLayout layout = cells.Layout;
+        List<Collider2D> obstacles = setup.IncludePropColliders ? PropHintSource.CollidersInScene(setup.gameObject.scene, setup.PropFolder) : null;
+        TilemapColliderCellSource tilemapCells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles);
+        CellLayout layout = tilemapCells.Layout;
+        var cells = new MaskedCellSource(tilemapCells, ExcludedArea.FromScene(layout));
 
         var hints = new CombinedHintSource(
             TaskHintSource.FromScene(layout),

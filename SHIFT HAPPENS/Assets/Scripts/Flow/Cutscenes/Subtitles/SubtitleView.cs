@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using ShiftHappens.Localization;
@@ -108,15 +107,9 @@ public class SubtitleView : MonoBehaviour
 
     private void Load()
     {
-        TextAsset file = current.SubtitlesFor(LocaleCode());
+        TextAsset file = current.SubtitlesFor(LocalizationServices.Languages.Current);
         cues = file != null ? parser.Parse(file.text) : NoCues;
         Show(-1);
-    }
-
-    private static string LocaleCode()
-    {
-        if (!Translations.IsReady || LocalizationSettings.SelectedLocale == null) return string.Empty;
-        return LocalizationSettings.SelectedLocale.Identifier.Code;
     }
 
     private int CueIndexAt(double time)

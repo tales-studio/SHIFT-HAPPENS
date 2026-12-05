@@ -21,6 +21,7 @@ public class Door : MonoBehaviour
 
     public bool IsOpen { get; private set; }
     public bool IsLocked { get; private set; }
+    public Collider2D Blocker => blocker;
 
     public event Action<bool> OpenStateChanged;
     public event Action Unlocked;

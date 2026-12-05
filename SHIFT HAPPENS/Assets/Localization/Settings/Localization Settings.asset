@@ -15,6 +15,7 @@ MonoBehaviour:
   m_StartupSelectors:
   - rid: 8641702468308172988
   - rid: 8641702468308173012
+  - rid: 8641702468308174002
   - rid: 8641702468308172990
   m_AvailableLocales:
     rid: 8641702468308172991
@@ -206,3 +207,6 @@ MonoBehaviour:
       type: {class: PlayerPrefLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data:
         m_PlayerPreferenceKey: ShiftHappens.Language
+    - rid: 8641702468308174002
+      type: {class: SystemLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
+      data: 

@@ -12,4 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ffedfe7fe909ee49a727c0ead5fccf2, type: 3}
   m_Name: LocationOverrides
   m_EditorClassIdentifier: ShiftHappens.Locations::ShiftHappens.Locations.Unity.LocationOverrides
-  entries: []
+  entries:
+  - key: 15
+    generatedName: Bathroom
+    name: Staff Bathroom
+    typeId: 
+    overrideKind: 0
+    kind: 0

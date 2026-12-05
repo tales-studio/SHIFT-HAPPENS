@@ -18,6 +18,7 @@ namespace ShiftHappens.Locations.Generation
         public ICellSource Cells => Input.Cells;
         public IReadOnlyList<Connector> Connectors => Input.Connectors;
         public IReadOnlyList<AuthoredSpace> AuthoredSpaces => Input.AuthoredSpaces;
+        public IReadOnlyList<Hint> Hints => Input.Hints;
         public GenerationSettings Settings => Input.Settings;
         public SpaceGrid Grid { get; }
         public CellRect Bounds => Grid.Bounds;

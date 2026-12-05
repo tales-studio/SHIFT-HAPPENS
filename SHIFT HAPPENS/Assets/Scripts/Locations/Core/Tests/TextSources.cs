@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations.Generation;
+using ShiftHappens.Locations.Naming;
 
 namespace ShiftHappens.Locations.Tests
 {
-    public sealed class TextSources : ICellSource, IConnectorSource, IAuthoredSpaceSource
+    public sealed class TextSources : ICellSource, IConnectorSource, IAuthoredSpaceSource, IHintSource
     {
         public const char Wall = '#';
         public const char Door = '+';
@@ -13,6 +14,7 @@ namespace ShiftHappens.Locations.Tests
         private readonly TextMap text;
         private readonly List<Connector> connectors = new List<Connector>();
         private readonly List<AuthoredSpace> authoredSpaces = new List<AuthoredSpace>();
+        private readonly List<Hint> hints = new List<Hint>();
 
         public TextSources(TextMap text, CellLayout? layout = null)
         {
@@ -27,19 +29,26 @@ namespace ShiftHappens.Locations.Tests
         public CellRect Bounds => text.Bounds;
         public IReadOnlyList<Connector> Connectors => connectors;
         public IReadOnlyList<AuthoredSpace> AuthoredSpaces => authoredSpaces;
+        public IReadOnlyList<Hint> Hints => hints;
 
         public static GenerationResult Generate(string map, GenerationSettings settings = null) =>
             new TextSources(TextMap.Parse(map)).Generate(settings);
 
-        public GenerationResult Generate(GenerationSettings settings = null) =>
-            Generate(LocationGenerator.CreateDefault(), settings);
+        public GenerationResult Generate(GenerationSettings settings = null, ISpaceNamer namer = null) =>
+            Generate(LocationGenerator.CreateDefault(namer), settings);
 
         public GenerationResult Generate(LocationGenerator generator, GenerationSettings settings = null) =>
-            generator.Generate(new GenerationInput(this, this, this, settings));
+            generator.Generate(new GenerationInput(this, this, this, this, settings));
 
         public TextSources AddOpenSpace(CellRect area, string name)
         {
             authoredSpaces.Add(new AuthoredSpace(area, name));
+            return this;
+        }
+
+        public TextSources AddHints(char symbol, string key)
+        {
+            foreach (Cell cell in text.CellsOf(symbol)) hints.Add(new Hint(cell, key));
             return this;
         }
 

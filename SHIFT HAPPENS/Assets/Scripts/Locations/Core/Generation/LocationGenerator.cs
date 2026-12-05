@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ShiftHappens.Locations.Generation.Passes;
+using ShiftHappens.Locations.Naming;
 
 namespace ShiftHappens.Locations.Generation
 {
@@ -15,13 +16,14 @@ namespace ShiftHappens.Locations.Generation
 
         public IReadOnlyList<IGenerationPass> Passes => passes;
 
-        public static LocationGenerator CreateDefault() =>
+        public static LocationGenerator CreateDefault(ISpaceNamer namer = null) =>
             new LocationGenerator(
                 new SplitFloorsPass(),
                 new SplitSpacesPass(),
                 new FindConnectionsPass(),
                 new AddOpenSpacesPass(),
-                new ClassifyPass(new DefaultSpaceClassifier()));
+                new ClassifyPass(new DefaultSpaceClassifier()),
+                new NamePass(namer ?? new HintScoreNamer()));
 
         public GenerationResult Generate(GenerationInput input)
         {

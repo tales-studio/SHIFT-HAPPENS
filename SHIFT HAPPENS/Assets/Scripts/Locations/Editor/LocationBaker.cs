@@ -61,6 +61,7 @@ public static class LocationBaker
         AssetDatabase.SaveAssetIfDirty(setup.Bake);
 
         Report(setup, result);
+        LocationDirtyWatcher.MarkClean();
         return result;
     }
 

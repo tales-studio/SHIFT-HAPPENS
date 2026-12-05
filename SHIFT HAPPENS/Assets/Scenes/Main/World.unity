@@ -184182,6 +184182,83 @@ MonoBehaviour:
   bake: {fileID: 11400000, guid: 699ab5d671a88974afb52e06edd615ec, type: 2}
   overrides: {fileID: 11400000, guid: b9f9f21339d94af1f144203ee25482fa, type: 2}
   floorTilemap: {fileID: 1498316224}
+  roomTypes:
+  - {fileID: 11400000, guid: d60d47f20f46a5181b5988aa0fcf48c5, type: 2}
+  - {fileID: 11400000, guid: 76f8b95d1e28018e554e066cfecbcd22, type: 2}
+  - {fileID: 11400000, guid: 3618b1ae37a47d552f5560cd43eac893, type: 2}
+  - {fileID: 11400000, guid: 1cf42e706af310d7aa3fb3aae37e63d1, type: 2}
+  - {fileID: 11400000, guid: fda3ea56633c3cb1de7f417f5b8ea563, type: 2}
+  - {fileID: 11400000, guid: 5a920942c0858350bf82869a30d2be3b, type: 2}
+  - {fileID: 11400000, guid: e36c185400922a620e3bc00829f92b1d, type: 2}
+  - {fileID: 11400000, guid: 4eb014af52d8f718845ab1670a4a5479, type: 2}
+  - {fileID: 11400000, guid: 0141d72f4681033b868e3bc4a20f5a00, type: 2}
+  - {fileID: 11400000, guid: 5172de51f32776535b2ad17ea7031c5b, type: 2}
+  - {fileID: 11400000, guid: 357bab6b41fbba8dc1a08f8493a73d22, type: 2}
+  - {fileID: 11400000, guid: cdb328c059db2ad39c7dd1a8ca0f4bdc, type: 2}
+  - {fileID: 11400000, guid: 1ddbb59f5bbff482593456b11095a672, type: 2}
+  floorNames:
+  - m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2001
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2002
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2003
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2004
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  customNames:
+  - name: Lobby
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+      m_TableEntryReference:
+        m_KeyId: 2110
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - name: Staff Bathroom
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+      m_TableEntryReference:
+        m_KeyId: 2114
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  partFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 2308
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   cellSize: 2
   marginTiles: 2
   minFloorSize: 1600

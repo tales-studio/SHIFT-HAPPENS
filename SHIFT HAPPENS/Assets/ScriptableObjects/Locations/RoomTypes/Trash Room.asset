@@ -18,6 +18,33 @@ MonoBehaviour:
   displayName: Trash Room
   leftName: 
   rightName: 
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5dedddd32059f234787fdcd6c77bd74c
+    m_TableEntryReference:
+      m_KeyId: 468371337134080
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedLeftName:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedRightName:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   taskHints: []
   propHints:
   - prefab: {fileID: 3719108636272117175, guid: f664ac5c9a70adb4095308c406149104, type: 3}

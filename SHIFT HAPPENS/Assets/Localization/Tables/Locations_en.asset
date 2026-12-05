@@ -123,6 +123,38 @@ MonoBehaviour:
     m_Localized: "Downstairs: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 2301
+    m_Localized: Bedroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2302
+    m_Localized: Bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2303
+    m_Localized: Men's Bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2304
+    m_Localized: Women's Bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2305
+    m_Localized: Hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306
+    m_Localized: Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2307
+    m_Localized: Study Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2308
+    m_Localized: "{0} {1}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

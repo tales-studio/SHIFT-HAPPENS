@@ -4,8 +4,6 @@ namespace ShiftHappens.Locations
 {
     public sealed class SpaceTracking
     {
-        private const int LandingSearch = 4;
-
         private readonly ILocationQuery map;
         private readonly int jumpCells;
         private Cell lastCell;
@@ -48,32 +46,9 @@ namespace ShiftHappens.Locations
 
         private void Land(Cell cell)
         {
-            SpaceId space = NearestSpace(cell);
+            SpaceId space = map.NearestSpace(cell);
             FloorId floor = space.IsValid ? map.Get(space).Floor : map.FloorAt(cell);
             Set(space, floor, true);
-        }
-
-        private SpaceId NearestSpace(Cell cell)
-        {
-            for (int reach = 0; reach <= LandingSearch; reach++)
-            {
-                SpaceId found = SpaceOnRing(cell, reach);
-                if (found.IsValid) return found;
-            }
-            return SpaceId.None;
-        }
-
-        private SpaceId SpaceOnRing(Cell center, int reach)
-        {
-            for (int dy = -reach; dy <= reach; dy++)
-            {
-                for (int dx = -reach; dx <= reach; dx++)
-                {
-                    SpaceId space = Math.Max(Math.Abs(dx), Math.Abs(dy)) == reach ? map.SpaceAt(new Cell(center.X + dx, center.Y + dy)) : SpaceId.None;
-                    if (space.IsValid) return space;
-                }
-            }
-            return SpaceId.None;
         }
 
         private void Set(SpaceId space, FloorId floor, bool jump)

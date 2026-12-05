@@ -123,6 +123,38 @@ MonoBehaviour:
     m_Localized: "Planta de abajo: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 2301
+    m_Localized: "Habitaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2302
+    m_Localized: "Ba\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2303
+    m_Localized: "Ba\xF1o de hombres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2304
+    m_Localized: "Ba\xF1o de mujeres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2305
+    m_Localized: Pasillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306
+    m_Localized: Sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2307
+    m_Localized: Zona de estudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2308
+    m_Localized: "{1} de {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

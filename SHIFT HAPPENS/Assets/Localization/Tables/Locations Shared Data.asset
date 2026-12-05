@@ -119,6 +119,38 @@ MonoBehaviour:
     m_Key: sign.stairs_down_heading
     m_Metadata:
       m_Items: []
+  - m_Id: 2301
+    m_Key: room.bedroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2302
+    m_Key: room.bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2303
+    m_Key: room.mens_bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2304
+    m_Key: room.womens_bathroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2305
+    m_Key: room.hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306
+    m_Key: room.room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2307
+    m_Key: room.study_area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2308
+    m_Key: location.part_format
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

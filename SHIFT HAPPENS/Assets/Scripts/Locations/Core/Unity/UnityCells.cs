@@ -24,6 +24,10 @@ namespace ShiftHappens.Locations.Unity
             return new CellRect(min.X, min.Y, max.X - min.X + 1, max.Y - min.Y + 1);
         }
 
+        public static SpaceId SpaceNear(this ILocationQuery map, Vector2 point) => map.NearestSpace(map.Layout.CellAt(point.x, point.y));
+
+        public static FloorId FloorNear(this ILocationQuery map, Vector2 point) => map.FloorNear(map.Layout.CellAt(point.x, point.y));
+
         public static Rect WorldRectOf(this CellLayout layout, CellRect rect) =>
             Rect.MinMaxRect(layout.CornerX(rect.XMin), layout.CornerY(rect.YMin), layout.CornerX(rect.XMax + 1), layout.CornerY(rect.YMax + 1));
     }

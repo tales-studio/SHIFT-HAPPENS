@@ -12,14 +12,20 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
     [SerializeField] private GameObject screen;
     [SerializeField] private RawImage display;
     [SerializeField] private AspectRatioFitter fitter;
+    [SerializeField, Min(0.1f)] private float prepareTimeout = 10f;
 
-    private Cutscene current;
+    private CutsceneHandle handle;
+    private Coroutine routine;
     private RenderTexture texture;
+    private bool started;
     private bool finished;
+    private bool quitting;
     private CutsceneResult result;
 
-    public bool IsPlaying { get; private set; }
+    public bool IsPlaying => handle != null;
     public double PlaybackTime => video.time;
+
+    private Cutscene Current => handle != null ? handle.Cutscene : null;
 
     public event Action<Cutscene> Started;
     public event Action<Cutscene, CutsceneResult> Finished;
@@ -34,6 +40,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         video.SetTargetAudioSource(0, audioSource);
 
         screen.SetActive(false);
+        Application.quitting += HandleQuitting;
         CutsceneServices.Register(this);
     }
 
@@ -47,10 +54,13 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
     {
         video.loopPointReached -= HandleVideoEnded;
         video.errorReceived -= HandleVideoError;
+
+        if (IsPlaying) Abort();
     }
 
     private void OnDestroy()
     {
+        Application.quitting -= HandleQuitting;
         CutsceneServices.Unregister(this);
     }
 
@@ -70,15 +80,22 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
             return CutsceneHandle.Failed(cutscene);
         }
 
-        CutsceneHandle handle = new CutsceneHandle(cutscene);
-        IsPlaying = true;
-        StartCoroutine(PlayRoutine(handle));
+        if (!isActiveAndEnabled)
+        {
+            Debug.LogWarning("VideoCutscenePlayer: " + cutscene.name + " was asked to play while the player is disabled.", cutscene);
+            return CutsceneHandle.Failed(cutscene);
+        }
+
+        handle = new CutsceneHandle(cutscene);
+        started = false;
+        finished = false;
+        routine = StartCoroutine(PlayRoutine(cutscene));
         return handle;
     }
 
     public void Skip()
     {
-        if (!IsPlaying || current == null || !current.Skippable) return;
+        if (!IsPlaying || !Current.Skippable) return;
 
         End(CutsceneResult.Skipped);
     }
@@ -91,22 +108,16 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         result = endResult;
     }
 
-    private IEnumerator PlayRoutine(CutsceneHandle handle)
+    private IEnumerator PlayRoutine(Cutscene cutscene)
     {
-        Cutscene cutscene = handle.Cutscene;
-        current = cutscene;
-        finished = false;
-
-        video.source = VideoSource.Url;
-        video.url = cutscene.Url;
-        video.Prepare();
-        while (!video.isPrepared && !finished) yield return null;
+        yield return Prepare(cutscene);
 
         if (!finished)
         {
             CreateTexture((int)video.width, (int)video.height);
             screen.SetActive(true);
             video.Play();
+            started = true;
             Started?.Invoke(cutscene);
 
             yield return SceneServices.Fader.FadeIn();
@@ -116,14 +127,53 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
             yield return SceneServices.Fader.FadeOut();
         }
 
+        routine = null;
+        Finish();
+    }
+
+    private IEnumerator Prepare(Cutscene cutscene)
+    {
+        video.source = VideoSource.Url;
+        video.url = cutscene.Url;
+        video.Prepare();
+
+        float prepareStart = Time.unscaledTime;
+        while (!video.isPrepared && !finished)
+        {
+            if (Time.unscaledTime - prepareStart >= prepareTimeout) TimeOutPrepare(cutscene);
+            yield return null;
+        }
+    }
+
+    private void TimeOutPrepare(Cutscene cutscene)
+    {
+        Debug.LogError("VideoCutscenePlayer: " + cutscene.name + " did not finish preparing within " + prepareTimeout + "s.", cutscene);
+        End(CutsceneResult.Failed);
+    }
+
+    private void Abort()
+    {
+        if (routine != null) StopCoroutine(routine);
+        routine = null;
+
+        End(CutsceneResult.Failed);
+        Finish();
+    }
+
+    private void Finish()
+    {
+        CutsceneHandle finishedHandle = handle;
+        bool announce = started && !quitting;
+
         video.Stop();
         screen.SetActive(false);
         ReleaseTexture();
 
-        current = null;
-        IsPlaying = false;
-        handle.Complete(result);
-        Finished?.Invoke(cutscene, result);
+        handle = null;
+        started = false;
+
+        finishedHandle.Complete(result);
+        if (announce) Finished?.Invoke(finishedHandle.Cutscene, result);
     }
 
     private void CreateTexture(int videoWidth, int videoHeight)
@@ -157,5 +207,10 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
     {
         Debug.LogError("VideoCutscenePlayer: " + message, this);
         End(CutsceneResult.Failed);
+    }
+
+    private void HandleQuitting()
+    {
+        quitting = true;
     }
 }

@@ -32,24 +32,29 @@ public static class RoomNameLinker
             SharedTableData.SharedTableEntry entry = collection.SharedData.GetEntry(key);
             if (entry == null)
             {
-                missing.Add(key);
-                continue;
+                missing.Add("\"" + zone.name + "\" in " + zone.gameObject.scene.name + " needs key " + key);
             }
-
-            SerializedObject serialized = new SerializedObject(zone);
-            serialized.FindProperty("displayName.m_TableReference.m_TableCollectionName").stringValue = tableReference;
-            serialized.FindProperty("displayName.m_TableEntryReference.m_KeyId").longValue = entry.Id;
-            serialized.FindProperty("displayName.m_TableEntryReference.m_Key").stringValue = string.Empty;
-            serialized.ApplyModifiedProperties();
-
-            EditorSceneManager.MarkSceneDirty(zone.gameObject.scene);
-            linked++;
+            else
+            {
+                Link(zone, tableReference, entry.Id);
+                linked++;
+            }
         }
 
-        if (missing.Count == 0)
-            Debug.Log("RoomNameLinker: linked " + linked + " room names to the " + TableName + " table.");
-        else
-            Debug.LogWarning("RoomNameLinker: linked " + linked + " room names. These keys are not in the " + TableName + " table: " + string.Join(", ", missing));
+        string summary = "RoomNameLinker: linked " + linked + " room names to the " + TableName + " table.";
+        if (missing.Count == 0) Debug.Log(summary);
+        else Debug.LogWarning(summary + " " + missing.Count + " rooms have no key yet; add these keys to the " + TableName + " table and run again:\n" + string.Join("\n", missing));
+    }
+
+    private static void Link(Zone zone, string tableReference, long keyId)
+    {
+        SerializedObject serialized = new SerializedObject(zone);
+        serialized.FindProperty("displayName.m_TableReference.m_TableCollectionName").stringValue = tableReference;
+        serialized.FindProperty("displayName.m_TableEntryReference.m_KeyId").longValue = keyId;
+        serialized.FindProperty("displayName.m_TableEntryReference.m_Key").stringValue = string.Empty;
+        serialized.ApplyModifiedProperties();
+
+        EditorSceneManager.MarkSceneDirty(zone.gameObject.scene);
     }
 
     private static string KeyFor(string zoneName)

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations.Naming;
@@ -7,93 +6,53 @@ namespace ShiftHappens.Locations.Generation.Passes
 {
     public sealed class NamePass : IGenerationPass
     {
-        private static readonly Cell[] HintSearch = { new Cell(0, 0), Cell.Down, Cell.Left, Cell.Right, Cell.Up };
-
-        private readonly ISpaceNamer namer;
-
-        public NamePass(ISpaceNamer namer)
-        {
-            this.namer = namer ?? throw new ArgumentNullException(nameof(namer));
-        }
-
         public void Run(GenerationContext context)
         {
-            Dictionary<string, int>[] counts = CountHints(context);
-            ReportUnknownHints(context);
-
-            var chosen = new Dictionary<SpaceId, RoomTypeInfo>();
-            foreach (SpaceId id in AllSpaces(context).Where(id => !context.Draft(id).Authored))
+            foreach (SpaceDraft draft in context.Spaces.Where(draft => draft.HasCustomName))
             {
-                chosen[id] = ChooseType(context, id, counts[id.Value]);
-            }
-
-            foreach (SpaceId id in AllSpaces(context).Where(id => context.Draft(id).HasCustomName))
-            {
-                SpaceDraft draft = context.Draft(id);
                 draft.Name = draft.CustomName;
-                draft.Label = SpaceLabel.Custom(chosen.TryGetValue(id, out RoomTypeInfo type) ? type.Id : string.Empty);
+                draft.Label = SpaceLabel.Custom(draft.Type != null ? draft.Type.Id : string.Empty);
             }
 
-            foreach (var group in chosen.Where(pair => !context.Draft(pair.Key).HasCustomName).GroupBy(pair => (context.Draft(pair.Key).Floor, pair.Value.Id)))
+            var rooms = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && !draft.IsPart);
+            foreach (var group in rooms.GroupBy(draft => (draft.Floor, draft.Type.Id)))
             {
-                LabelGroup(context, group.Select(pair => pair.Key).ToList(), group.First().Value);
+                LabelGroup(group.ToList(), group.First().Type);
+            }
+
+            var parts = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && draft.IsPart);
+            foreach (var group in parts.GroupBy(draft => (draft.Parent, draft.Type.Id)))
+            {
+                LabelParts(context.Draft(group.Key.Parent), group.ToList(), group.First().Type);
+            }
+
+            foreach (SpaceDraft drawn in context.Spaces.Where(draft => draft.Authored && draft.IsPart && !draft.HasCustomName))
+            {
+                drawn.Name = $"{context.Draft(drawn.Parent).Name} {drawn.AuthoredName}";
+                drawn.Label = SpaceLabel.Part(string.Empty);
             }
         }
 
-        private static void LabelGroup(GenerationContext context, List<SpaceId> spaces, RoomTypeInfo type)
+        private static void LabelGroup(List<SpaceDraft> drafts, RoomTypeInfo type)
         {
-            var bounds = spaces.Select(id => context.Draft(id).Bounds).ToList();
-            SpaceLabel[] labels = SpaceNumbering.Label(type, bounds);
-            for (int i = 0; i < spaces.Count; i++)
+            SpaceLabel[] labels = SpaceNumbering.Label(type, drafts.Select(draft => draft.Bounds).ToList());
+            for (int i = 0; i < drafts.Count; i++)
             {
-                SpaceDraft draft = context.Draft(spaces[i]);
-                draft.Label = labels[i];
-                draft.Name = type.NameFor(labels[i]);
+                drafts[i].Label = labels[i];
+                drafts[i].Name = type.NameFor(labels[i]);
             }
         }
 
-        private RoomTypeInfo ChooseType(GenerationContext context, SpaceId id, Dictionary<string, int> counts)
+        private static void LabelParts(SpaceDraft parent, List<SpaceDraft> parts, RoomTypeInfo type)
         {
-            SpaceDraft draft = context.Draft(id);
-            RoomTypeInfo forced = draft.HasForcedType ? namer.Find(draft.ForcedTypeId) : null;
-            if (draft.HasForcedType && forced == null) context.Report($"Override uses unknown room type {draft.ForcedTypeId}", draft.Cells.Count > 0 ? draft.Cells[0] : default);
-
-            return forced ?? namer.Choose(new SpaceNameFacts(draft.Kind, draft.Cells.Count, counts));
-        }
-
-        private static IEnumerable<SpaceId> AllSpaces(GenerationContext context) =>
-            Enumerable.Range(0, context.Spaces.Count).Select(index => new SpaceId(index));
-
-        private static Dictionary<string, int>[] CountHints(GenerationContext context)
-        {
-            var counts = new Dictionary<string, int>[context.Spaces.Count];
-            for (int i = 0; i < counts.Length; i++) counts[i] = new Dictionary<string, int>();
-
-            foreach (Hint hint in context.Hints)
+            List<int> order = SpaceNumbering.ReadingOrder(parts.Select(part => part.Bounds).ToList());
+            for (int i = 0; i < order.Count; i++)
             {
-                SpaceId space = SpaceForHint(context, hint.Cell);
-                if (space.IsValid) counts[space.Value][hint.Key] = counts[space.Value].TryGetValue(hint.Key, out int count) ? count + 1 : 1;
-                else context.Report($"Hint '{hint.Key}' is outside every space", hint.Cell);
+                SpaceDraft part = parts[order[i]];
+                int number = parts.Count > 1 ? i + 1 : 0;
+                part.Label = new SpaceLabel(type.Id, SpaceLabelStyle.Part, number);
+                part.Name = number > 0 ? $"{parent.Name} {type.Name} {number}" : $"{parent.Name} {type.Name}";
             }
-            return counts;
-        }
-
-        private void ReportUnknownHints(GenerationContext context)
-        {
-            foreach (Hint hint in context.Hints.GroupBy(hint => hint.Key).Select(group => group.First()))
-            {
-                if (!namer.UsesHint(hint.Key)) context.Report($"No room type uses hint '{hint.Key}'", hint.Cell);
-            }
-        }
-
-        private static SpaceId SpaceForHint(GenerationContext context, Cell cell)
-        {
-            foreach (Cell offset in HintSearch)
-            {
-                SpaceId space = context.Grid.SpaceAt(cell + offset);
-                if (space.IsValid) return space;
-            }
-            return SpaceId.None;
         }
     }
 }

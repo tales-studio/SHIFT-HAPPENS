@@ -20,6 +20,9 @@ namespace ShiftHappens.Locations.Generation
         public bool KindLocked { get; set; }
         public string ForcedTypeId { get; set; } = string.Empty;
         public string CustomName { get; set; } = string.Empty;
+        public Naming.RoomTypeInfo Type { get; set; }
+        public bool IsPart { get; set; }
+        public string AuthoredName { get; set; } = string.Empty;
         public List<Cell> Cells { get; }
 
         public CellRect Bounds => CellRect.Enclosing(Cells);

@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 0a7f68879e7ba6449960906f041745c6, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 8641702468308174107
   m_TableData:
   - m_Id: 6001
     m_Localized: "{0} BPM"
@@ -220,4 +221,10 @@ MonoBehaviour:
       m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8641702468308174107
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: []
+        m_SharedEntries:
+        - id: 6001

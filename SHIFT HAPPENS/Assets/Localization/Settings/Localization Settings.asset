@@ -100,8 +100,8 @@ MonoBehaviour:
     - rid: 8641702468308172995
       type: {class: SmartSettings, ns: UnityEngine.Localization.SmartFormat.Core.Settings, asm: Unity.Localization}
       data:
-        m_FormatErrorAction: 0
-        m_ParseErrorAction: 0
+        m_FormatErrorAction: 3
+        m_ParseErrorAction: 3
         m_CaseSensitivity: 0
         m_ConvertCharacterStringLiterals: 1
     - rid: 8641702468308172996

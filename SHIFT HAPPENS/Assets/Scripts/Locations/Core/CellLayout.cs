@@ -22,5 +22,8 @@ namespace ShiftHappens.Locations
 
         public float CenterX(Cell cell) => OriginX + (cell.X + 0.5f) * CellSize;
         public float CenterY(Cell cell) => OriginY + (cell.Y + 0.5f) * CellSize;
+
+        public float CornerX(int x) => OriginX + x * CellSize;
+        public float CornerY(int y) => OriginY + y * CellSize;
     }
 }

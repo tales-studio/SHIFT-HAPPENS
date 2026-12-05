@@ -3,18 +3,15 @@ using UnityEngine;
 using ShiftHappens.Localization;
 
 [InitializeOnLoad]
-public static class PlayModeSettingsReset
+public static class LanguagePlayModeReset
 {
-    static PlayModeSettingsReset()
+    static LanguagePlayModeReset()
     {
         EditorApplication.playModeStateChanged += HandlePlayModeChanged;
     }
 
     private static void HandlePlayModeChanged(PlayModeStateChange state)
     {
-        if (state != PlayModeStateChange.ExitingEditMode) return;
-
-        PlayerPrefs.DeleteKey(Translations.LanguagePrefsKey);
-        SubtitleSettings.ResetToDefaults();
+        if (state == PlayModeStateChange.ExitingEditMode) PlayerPrefs.DeleteKey(Translations.LanguagePrefsKey);
     }
 }

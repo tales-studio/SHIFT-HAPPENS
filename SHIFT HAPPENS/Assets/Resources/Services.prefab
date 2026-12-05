@@ -368,6 +368,7 @@ GameObject:
   - component: {fileID: 5527390148261937506}
   - component: {fileID: 5527390148261937507}
   - component: {fileID: 5527390148261937508}
+  - component: {fileID: 5527390148261937509}
   m_Layer: 0
   m_Name: CutscenePlayer
   m_TagString: Untagged
@@ -870,6 +871,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0955174709254da69981ed89a958df06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneMusic
+--- !u!114 &5527390148261937509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5527390148261937500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34bd57f150584c5c864d8046a4e696a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimelineCutscenePlayer
+  prepareTimeout: 10
+  stageParent: {fileID: 0}
 --- !u!1 &5527390148261938000
 GameObject:
   m_ObjectHideFlags: 0

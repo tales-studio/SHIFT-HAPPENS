@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations.Generation;
+using ShiftHappens.Locations.Identity;
 using ShiftHappens.Locations.Naming;
 
 namespace ShiftHappens.Locations.Tests
@@ -34,11 +35,18 @@ namespace ShiftHappens.Locations.Tests
         public static GenerationResult Generate(string map, GenerationSettings settings = null) =>
             new TextSources(TextMap.Parse(map)).Generate(settings);
 
-        public GenerationResult Generate(GenerationSettings settings = null, ISpaceNamer namer = null) =>
-            Generate(LocationGenerator.CreateDefault(namer), settings);
+        public GenerationResult Generate(
+            GenerationSettings settings = null,
+            ISpaceNamer namer = null,
+            IdentitySnapshot previous = null,
+            OverrideData overrides = null) =>
+            LocationGenerator.CreateDefault(namer).Generate(Input(settings, previous, overrides));
 
         public GenerationResult Generate(LocationGenerator generator, GenerationSettings settings = null) =>
-            generator.Generate(new GenerationInput(this, this, this, this, settings));
+            generator.Generate(Input(settings));
+
+        public GenerationInput Input(GenerationSettings settings = null, IdentitySnapshot previous = null, OverrideData overrides = null) =>
+            new GenerationInput(this, this, this, this, settings, previous, overrides);
 
         public TextSources AddOpenSpace(CellRect area, string name)
         {

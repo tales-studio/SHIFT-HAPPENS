@@ -22,6 +22,8 @@ namespace ShiftHappens.Locations.Generation
                 new SplitSpacesPass(),
                 new FindConnectionsPass(),
                 new AddOpenSpacesPass(),
+                new MatchIdentityPass(),
+                new ApplyOverridesPass(),
                 new ClassifyPass(new DefaultSpaceClassifier()),
                 new NamePass(namer ?? new HintScoreNamer()));
 

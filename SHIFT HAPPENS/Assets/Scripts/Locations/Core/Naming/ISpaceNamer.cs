@@ -4,5 +4,6 @@ namespace ShiftHappens.Locations.Naming
     {
         RoomTypeInfo Choose(SpaceNameFacts facts);
         bool UsesHint(string key);
+        RoomTypeInfo Find(string typeId);
     }
 }

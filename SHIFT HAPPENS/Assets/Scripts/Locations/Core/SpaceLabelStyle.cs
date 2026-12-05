@@ -6,6 +6,7 @@ namespace ShiftHappens.Locations
         Plain,
         Left,
         Right,
-        Numbered
+        Numbered,
+        Custom
     }
 }

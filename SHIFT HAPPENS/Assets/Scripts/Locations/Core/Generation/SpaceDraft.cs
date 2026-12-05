@@ -16,11 +16,17 @@ namespace ShiftHappens.Locations.Generation
         public bool Authored { get; set; }
         public string Name { get; set; } = string.Empty;
         public SpaceLabel Label { get; set; }
+        public SpaceKey Key { get; set; } = SpaceKey.None;
+        public bool KindLocked { get; set; }
+        public string ForcedTypeId { get; set; } = string.Empty;
+        public string CustomName { get; set; } = string.Empty;
         public List<Cell> Cells { get; }
 
         public CellRect Bounds => CellRect.Enclosing(Cells);
+        public bool HasCustomName => !string.IsNullOrEmpty(CustomName);
+        public bool HasForcedType => !string.IsNullOrEmpty(ForcedTypeId);
 
         public Space ToSpace(SpaceId id) =>
-            new Space(id, Floor, Kind, Parent, string.IsNullOrEmpty(Name) ? $"Space {id.Value}" : Name, Cells, Label);
+            new Space(id, Floor, Kind, Parent, string.IsNullOrEmpty(Name) ? $"Space {id.Value}" : Name, Cells, Label, Key);
     }
 }

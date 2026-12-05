@@ -22,13 +22,19 @@ namespace ShiftHappens.Locations.Generation.Passes
             ReportUnknownHints(context);
 
             var chosen = new Dictionary<SpaceId, RoomTypeInfo>();
-            foreach (SpaceId id in NamedSpaces(context))
+            foreach (SpaceId id in AllSpaces(context).Where(id => !context.Draft(id).Authored))
             {
-                SpaceDraft draft = context.Draft(id);
-                chosen[id] = namer.Choose(new SpaceNameFacts(draft.Kind, draft.Cells.Count, counts[id.Value]));
+                chosen[id] = ChooseType(context, id, counts[id.Value]);
             }
 
-            foreach (var group in chosen.GroupBy(pair => (context.Draft(pair.Key).Floor, pair.Value.Id)))
+            foreach (SpaceId id in AllSpaces(context).Where(id => context.Draft(id).HasCustomName))
+            {
+                SpaceDraft draft = context.Draft(id);
+                draft.Name = draft.CustomName;
+                draft.Label = SpaceLabel.Custom(chosen.TryGetValue(id, out RoomTypeInfo type) ? type.Id : string.Empty);
+            }
+
+            foreach (var group in chosen.Where(pair => !context.Draft(pair.Key).HasCustomName).GroupBy(pair => (context.Draft(pair.Key).Floor, pair.Value.Id)))
             {
                 LabelGroup(context, group.Select(pair => pair.Key).ToList(), group.First().Value);
             }
@@ -46,10 +52,17 @@ namespace ShiftHappens.Locations.Generation.Passes
             }
         }
 
-        private static IEnumerable<SpaceId> NamedSpaces(GenerationContext context) =>
-            Enumerable.Range(0, context.Spaces.Count)
-                .Select(index => new SpaceId(index))
-                .Where(id => !context.Draft(id).Authored);
+        private RoomTypeInfo ChooseType(GenerationContext context, SpaceId id, Dictionary<string, int> counts)
+        {
+            SpaceDraft draft = context.Draft(id);
+            RoomTypeInfo forced = draft.HasForcedType ? namer.Find(draft.ForcedTypeId) : null;
+            if (draft.HasForcedType && forced == null) context.Report($"Override uses unknown room type {draft.ForcedTypeId}", draft.Cells.Count > 0 ? draft.Cells[0] : default);
+
+            return forced ?? namer.Choose(new SpaceNameFacts(draft.Kind, draft.Cells.Count, counts));
+        }
+
+        private static IEnumerable<SpaceId> AllSpaces(GenerationContext context) =>
+            Enumerable.Range(0, context.Spaces.Count).Select(index => new SpaceId(index));
 
         private static Dictionary<string, int>[] CountHints(GenerationContext context)
         {

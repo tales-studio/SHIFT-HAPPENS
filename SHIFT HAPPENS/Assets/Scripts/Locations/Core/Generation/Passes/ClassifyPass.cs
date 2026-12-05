@@ -47,7 +47,7 @@ namespace ShiftHappens.Locations.Generation.Passes
         private static IEnumerable<SpaceId> ClassifiedSpaces(GenerationContext context) =>
             Enumerable.Range(0, context.Spaces.Count)
                 .Select(index => new SpaceId(index))
-                .Where(id => !context.Draft(id).Authored);
+                .Where(id => !context.Draft(id).Authored && !context.Draft(id).KindLocked);
 
         private static int[] CountConnections(GenerationContext context, ConnectionKind kind)
         {

@@ -42,6 +42,9 @@ namespace ShiftHappens.Locations.Naming
 
         public bool UsesHint(string key) => types.Any(type => type.Uses(key));
 
+        public RoomTypeInfo Find(string typeId) =>
+            types.FirstOrDefault(type => type.Id == typeId) ?? new[] { OpenFallback, ClosedFallback }.FirstOrDefault(type => type.Id == typeId);
+
         private RoomTypeInfo FallbackFor(SpaceKind kind) => kind == SpaceKind.Open ? OpenFallback : ClosedFallback;
 
         private static float ScoreOf(RoomTypeInfo type, SpaceNameFacts facts) =>

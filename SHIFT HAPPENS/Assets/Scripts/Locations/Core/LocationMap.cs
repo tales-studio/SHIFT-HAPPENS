@@ -15,6 +15,7 @@ namespace ShiftHappens.Locations
         private readonly SpaceId[][] children;
         private readonly int[][] connectionsBySpace;
         private readonly SpaceId[] roots;
+        private readonly Dictionary<SpaceKey, SpaceId> byKey;
 
         public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<Space> spaces, IEnumerable<Connection> connections, int floorCount)
         {
@@ -32,6 +33,7 @@ namespace ShiftHappens.Locations
             children = GroupChildren();
             connectionsBySpace = GroupConnections();
             roots = FindRoots();
+            byKey = MapKeys();
         }
 
         public CellLayout Layout { get; }
@@ -60,6 +62,8 @@ namespace ShiftHappens.Locations
         public IReadOnlyList<int> ConnectionsOf(SpaceId id) => Contains(id) ? connectionsBySpace[id.Value] : NoConnections;
 
         public SpaceId RootOf(SpaceId id) => Contains(id) ? roots[id.Value] : SpaceId.None;
+
+        public SpaceId FindByKey(SpaceKey key) => byKey.TryGetValue(key, out SpaceId id) ? id : SpaceId.None;
 
         private void ValidateSpaces()
         {
@@ -107,6 +111,16 @@ namespace ShiftHappens.Locations
                 lists[connections[i].B.Value].Add(i);
             }
             return ToArrays(lists);
+        }
+
+        private Dictionary<SpaceKey, SpaceId> MapKeys()
+        {
+            var map = new Dictionary<SpaceKey, SpaceId>();
+            foreach (Space space in spaces)
+            {
+                if (space.Key.IsValid && !map.TryAdd(space.Key, space.Id)) throw new ArgumentException($"{space} shares {space.Key} with another space.");
+            }
+            return map;
         }
 
         private SpaceId[] FindRoots()

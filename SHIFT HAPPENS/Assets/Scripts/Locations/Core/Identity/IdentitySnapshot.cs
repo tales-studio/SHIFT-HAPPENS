@@ -1,0 +1,25 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace ShiftHappens.Locations.Identity
+{
+    public sealed class IdentitySnapshot
+    {
+        public static readonly IdentitySnapshot Empty = new IdentitySnapshot(Array.Empty<SpaceIdentity>());
+
+        private readonly SpaceIdentity[] spaces;
+
+        public IdentitySnapshot(IEnumerable<SpaceIdentity> spaces)
+        {
+            this.spaces = (spaces ?? Array.Empty<SpaceIdentity>()).Where(space => space.Key.IsValid).ToArray();
+        }
+
+        public IReadOnlyList<SpaceIdentity> Spaces => spaces;
+
+        public int HighestKey => spaces.Length == 0 ? -1 : spaces.Max(space => space.Key.Value);
+
+        public static IdentitySnapshot From(LocationMap map) =>
+            map == null ? Empty : new IdentitySnapshot(map.Spaces.Select(space => new SpaceIdentity(space.Key, space.Cells)));
+    }
+}

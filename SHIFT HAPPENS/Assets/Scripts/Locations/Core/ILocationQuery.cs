@@ -21,5 +21,6 @@ namespace ShiftHappens.Locations
         IReadOnlyList<SpaceId> ChildrenOf(SpaceId id);
         IReadOnlyList<int> ConnectionsOf(SpaceId id);
         SpaceId RootOf(SpaceId id);
+        SpaceId FindByKey(SpaceKey key);
     }
 }

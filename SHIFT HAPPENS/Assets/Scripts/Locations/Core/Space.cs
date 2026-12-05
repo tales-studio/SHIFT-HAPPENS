@@ -7,7 +7,7 @@ namespace ShiftHappens.Locations
     {
         private readonly Cell[] cells;
 
-        public Space(SpaceId id, FloorId floor, SpaceKind kind, SpaceId parent, string name, IEnumerable<Cell> cells, SpaceLabel label = default)
+        public Space(SpaceId id, FloorId floor, SpaceKind kind, SpaceId parent, string name, IEnumerable<Cell> cells, SpaceLabel label = default, SpaceKey? key = null)
         {
             if (!id.IsValid) throw new ArgumentException("A space needs a valid id.", nameof(id));
             if (parent == id) throw new ArgumentException("A space can't be its own parent.", nameof(parent));
@@ -18,6 +18,7 @@ namespace ShiftHappens.Locations
             Parent = parent;
             Name = name ?? string.Empty;
             Label = label;
+            Key = key ?? SpaceKey.None;
             this.cells = new List<Cell>(cells ?? Array.Empty<Cell>()).ToArray();
             Bounds = CellRect.Enclosing(this.cells);
         }
@@ -28,6 +29,7 @@ namespace ShiftHappens.Locations
         public SpaceId Parent { get; }
         public string Name { get; }
         public SpaceLabel Label { get; }
+        public SpaceKey Key { get; }
         public CellRect Bounds { get; }
 
         public IReadOnlyList<Cell> Cells => cells;

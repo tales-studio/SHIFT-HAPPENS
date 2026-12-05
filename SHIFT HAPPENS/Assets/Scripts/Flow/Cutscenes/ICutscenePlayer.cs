@@ -7,6 +7,7 @@ public interface ICutscenePlayer
     event Action<Cutscene> Started;
     event Action<Cutscene, CutsceneResult> Finished;
 
+    bool CanPlay(Cutscene cutscene);
     CutsceneHandle Play(Cutscene cutscene);
     void Skip();
 }

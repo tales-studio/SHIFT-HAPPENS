@@ -2,17 +2,17 @@ using UnityEngine;
 
 public static class CutsceneServices
 {
-    private static ICutscenePlayer player;
+    private static CutscenePlayerRouter players = new CutscenePlayerRouter();
     private static ICutsceneProgress progress;
     private static ICutsceneTransition transition;
 
-    public static ICutscenePlayer Player => player ?? NullCutscenePlayer.Instance;
+    public static ICutscenePlayer Player => players;
     public static ICutsceneProgress Progress => progress ??= new PlayerPrefsCutsceneProgress();
     public static ICutsceneTransition Transition => transition ?? NullCutsceneTransition.Instance;
 
     public static void Register(ICutscenePlayer cutscenePlayer)
     {
-        player = cutscenePlayer;
+        players.Add(cutscenePlayer);
     }
 
     public static void Register(ICutsceneProgress cutsceneProgress)
@@ -27,7 +27,7 @@ public static class CutsceneServices
 
     public static void Unregister(object owner)
     {
-        if (ReferenceEquals(player, owner)) player = null;
+        if (owner is ICutscenePlayer cutscenePlayer) players.Remove(cutscenePlayer);
         if (ReferenceEquals(progress, owner)) progress = null;
         if (ReferenceEquals(transition, owner)) transition = null;
     }
@@ -35,7 +35,7 @@ public static class CutsceneServices
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
-        player = null;
+        players = new CutscenePlayerRouter();
         progress = null;
         transition = null;
     }

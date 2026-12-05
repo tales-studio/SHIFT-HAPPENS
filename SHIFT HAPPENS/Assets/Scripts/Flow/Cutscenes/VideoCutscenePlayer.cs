@@ -54,6 +54,8 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         CutsceneServices.Unregister(this);
     }
 
+    public bool CanPlay(Cutscene cutscene) => cutscene is VideoCutscene;
+
     public CutsceneHandle Play(Cutscene cutscene)
     {
         if (cutscene == null) return CutsceneHandle.Failed(null);
@@ -64,7 +66,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
             return CutsceneHandle.Failed(cutscene);
         }
 
-        if (!cutscene.HasVideo)
+        if (!(cutscene is VideoCutscene videoCutscene) || !videoCutscene.HasVideo)
         {
             Debug.LogWarning("VideoCutscenePlayer: " + cutscene.name + " has no video file.", cutscene);
             return CutsceneHandle.Failed(cutscene);
@@ -79,7 +81,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         handle = new CutsceneHandle(cutscene);
         started = false;
         finished = false;
-        routine = StartCoroutine(PlayRoutine(cutscene));
+        routine = StartCoroutine(PlayRoutine(videoCutscene));
         return handle;
     }
 
@@ -98,7 +100,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         result = endResult;
     }
 
-    private IEnumerator PlayRoutine(Cutscene cutscene)
+    private IEnumerator PlayRoutine(VideoCutscene cutscene)
     {
         ICutsceneTransition transition = CutsceneServices.Transition;
         float prepareStart = Time.unscaledTime;
@@ -125,7 +127,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         Finish();
     }
 
-    private void StartPreparing(Cutscene cutscene)
+    private void StartPreparing(VideoCutscene cutscene)
     {
         video.source = VideoSource.Url;
         video.url = cutscene.Url;

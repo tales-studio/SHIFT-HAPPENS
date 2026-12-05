@@ -13,7 +13,6 @@ public class SubtitleView : MonoBehaviour
 
     private static readonly IReadOnlyList<SubtitleCue> NoCues = new SubtitleCue[0];
 
-    [SerializeField] private MonoBehaviour playerBehaviour;
     [SerializeField] private RectTransform box;
     [SerializeField] private LayoutGroup boxLayout;
     [SerializeField] private TMP_Text text;
@@ -38,18 +37,27 @@ public class SubtitleView : MonoBehaviour
 
     private void Awake()
     {
-        player = playerBehaviour as ICutscenePlayer;
-        clock = playerBehaviour as IPlaybackClock;
         Show(-1);
+    }
+
+    private void Start()
+    {
+        player = CutsceneServices.Player;
+        clock = player as IPlaybackClock;
+        player.Started += HandleStarted;
+        player.Finished += HandleFinished;
+    }
+
+    private void OnDestroy()
+    {
+        if (player == null) return;
+
+        player.Started -= HandleStarted;
+        player.Finished -= HandleFinished;
     }
 
     private void OnEnable()
     {
-        if (player != null)
-        {
-            player.Started += HandleStarted;
-            player.Finished += HandleFinished;
-        }
         Translations.Changed += HandleTranslationsChanged;
         SubtitleSettings.Changed += ApplySettings;
         ApplySettings();
@@ -57,11 +65,6 @@ public class SubtitleView : MonoBehaviour
 
     private void OnDisable()
     {
-        if (player != null)
-        {
-            player.Started -= HandleStarted;
-            player.Finished -= HandleFinished;
-        }
         Translations.Changed -= HandleTranslationsChanged;
         SubtitleSettings.Changed -= ApplySettings;
     }

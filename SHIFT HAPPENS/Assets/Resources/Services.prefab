@@ -419,7 +419,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9004d80edc8c741a12f5c5bca5bd5671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SubtitleView
-  playerBehaviour: {fileID: 5527390148261937502}
   box: {fileID: 5527390148261938001}
   boxLayout: {fileID: 5527390148261938004}
   text: {fileID: 5527390148261938013}

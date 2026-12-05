@@ -7,18 +7,18 @@ namespace ShiftHappens.Locations.Generation
     {
         private readonly int[] connectorAt;
 
-        public GenerationContext(ICellSource cells, IConnectorSource connectors, GenerationSettings settings)
+        public GenerationContext(GenerationInput input)
         {
-            Cells = cells ?? throw new ArgumentNullException(nameof(cells));
-            Connectors = connectors?.Connectors ?? Array.Empty<Connector>();
-            Settings = settings ?? GenerationSettings.Default;
-            Grid = new SpaceGrid(cells.Bounds);
+            Input = input ?? throw new ArgumentNullException(nameof(input));
+            Grid = new SpaceGrid(input.Cells.Bounds);
             connectorAt = MapBlockingConnectors();
         }
 
-        public ICellSource Cells { get; }
-        public IReadOnlyList<Connector> Connectors { get; }
-        public GenerationSettings Settings { get; }
+        public GenerationInput Input { get; }
+        public ICellSource Cells => Input.Cells;
+        public IReadOnlyList<Connector> Connectors => Input.Connectors;
+        public IReadOnlyList<AuthoredSpace> AuthoredSpaces => Input.AuthoredSpaces;
+        public GenerationSettings Settings => Input.Settings;
         public SpaceGrid Grid { get; }
         public CellRect Bounds => Grid.Bounds;
         public int FloorCount { get; set; }
@@ -33,6 +33,16 @@ namespace ShiftHappens.Locations.Generation
         public bool IsBlockedByConnector(Cell cell) => BlockingConnectorAt(cell) >= 0;
 
         public SpaceDraft Draft(SpaceId id) => Spaces[id.Value];
+
+        public SpaceId RootOf(SpaceId id)
+        {
+            SpaceId current = id;
+            for (int steps = 0; current.IsValid && Draft(current).Parent.IsValid && steps < Spaces.Count; steps++)
+            {
+                current = Draft(current).Parent;
+            }
+            return current;
+        }
 
         public void Report(string message, Cell cell) => Issues.Add(new GenerationIssue(message, cell));
 

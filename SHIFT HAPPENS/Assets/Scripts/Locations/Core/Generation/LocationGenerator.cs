@@ -16,11 +16,16 @@ namespace ShiftHappens.Locations.Generation
         public IReadOnlyList<IGenerationPass> Passes => passes;
 
         public static LocationGenerator CreateDefault() =>
-            new LocationGenerator(new SplitFloorsPass(), new SplitSpacesPass(), new FindConnectionsPass());
+            new LocationGenerator(
+                new SplitFloorsPass(),
+                new SplitSpacesPass(),
+                new FindConnectionsPass(),
+                new AddOpenSpacesPass(),
+                new ClassifyPass(new DefaultSpaceClassifier()));
 
-        public GenerationResult Generate(ICellSource cells, IConnectorSource connectors, GenerationSettings settings = null)
+        public GenerationResult Generate(GenerationInput input)
         {
-            var context = new GenerationContext(cells, connectors, settings);
+            var context = new GenerationContext(input);
             foreach (IGenerationPass pass in passes) pass.Run(context);
             return new GenerationResult(BuildMap(context), context.Issues.ToArray());
         }

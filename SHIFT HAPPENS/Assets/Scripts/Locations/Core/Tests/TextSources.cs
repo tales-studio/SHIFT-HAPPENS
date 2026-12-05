@@ -4,30 +4,43 @@ using ShiftHappens.Locations.Generation;
 
 namespace ShiftHappens.Locations.Tests
 {
-    public sealed class TextSources : ICellSource, IConnectorSource
+    public sealed class TextSources : ICellSource, IConnectorSource, IAuthoredSpaceSource
     {
         public const char Wall = '#';
         public const char Door = '+';
+        public const char OpenSpace = '~';
 
         private readonly TextMap text;
         private readonly List<Connector> connectors = new List<Connector>();
+        private readonly List<AuthoredSpace> authoredSpaces = new List<AuthoredSpace>();
 
         public TextSources(TextMap text, CellLayout? layout = null)
         {
             this.text = text;
             Layout = layout ?? new CellLayout(0f, 0f, 1f);
-            AddDoors();
+            foreach (List<Cell> group in Groups(Door)) connectors.Add(Connector.Door(CellRect.Enclosing(group)));
             AddStairs();
+            foreach (List<Cell> group in Groups(OpenSpace)) AddOpenSpace(CellRect.Enclosing(group), $"Open {authoredSpaces.Count}");
         }
 
         public CellLayout Layout { get; }
         public CellRect Bounds => text.Bounds;
         public IReadOnlyList<Connector> Connectors => connectors;
+        public IReadOnlyList<AuthoredSpace> AuthoredSpaces => authoredSpaces;
 
-        public static GenerationResult Generate(string map, GenerationSettings settings = null)
+        public static GenerationResult Generate(string map, GenerationSettings settings = null) =>
+            new TextSources(TextMap.Parse(map)).Generate(settings);
+
+        public GenerationResult Generate(GenerationSettings settings = null) =>
+            Generate(LocationGenerator.CreateDefault(), settings);
+
+        public GenerationResult Generate(LocationGenerator generator, GenerationSettings settings = null) =>
+            generator.Generate(new GenerationInput(this, this, this, settings));
+
+        public TextSources AddOpenSpace(CellRect area, string name)
         {
-            var sources = new TextSources(TextMap.Parse(map));
-            return LocationGenerator.CreateDefault().Generate(sources, sources, settings);
+            authoredSpaces.Add(new AuthoredSpace(area, name));
+            return this;
         }
 
         public bool IsWalkable(Cell cell)
@@ -36,16 +49,12 @@ namespace ShiftHappens.Locations.Tests
             return symbol != Wall && symbol != ' ';
         }
 
-        private void AddDoors()
+        private IEnumerable<List<Cell>> Groups(char symbol)
         {
             bool[] visited = new bool[Bounds.Area];
-            foreach (Cell cell in text.CellsOf(Door))
+            foreach (Cell cell in text.CellsOf(symbol).ToList())
             {
-                if (!visited[Bounds.IndexOf(cell)])
-                {
-                    List<Cell> group = FloodFill.From(cell, Bounds, visited, next => text.At(next) == Door);
-                    connectors.Add(Connector.Door(CellRect.Enclosing(group)));
-                }
+                if (!visited[Bounds.IndexOf(cell)]) yield return FloodFill.From(cell, Bounds, visited, next => text.At(next) == symbol);
             }
         }
 

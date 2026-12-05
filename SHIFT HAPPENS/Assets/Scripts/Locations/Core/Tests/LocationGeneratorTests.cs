@@ -147,9 +147,7 @@ namespace ShiftHappens.Locations.Tests
         {
             var order = new List<string>();
             var generator = new LocationGenerator(new RecordingPass("first", order), new RecordingPass("second", order));
-            var sources = new TextSources(TextMap.Parse("#"));
-
-            GenerationResult result = generator.Generate(sources, sources);
+            GenerationResult result = new TextSources(TextMap.Parse("#")).Generate(generator);
 
             CollectionAssert.AreEqual(new[] { "first", "second" }, order);
             Assert.AreEqual(0, result.Map.Spaces.Count);
@@ -157,8 +155,7 @@ namespace ShiftHappens.Locations.Tests
 
         private static GenerationResult Generate(TextMap text, GenerationSettings settings = null)
         {
-            var sources = new TextSources(text);
-            return LocationGenerator.CreateDefault().Generate(sources, sources, settings);
+            return new TextSources(text).Generate(settings);
         }
 
         private static SpaceId At(LocationMap map, TextMap text, char marker) => map.SpaceAt(text.Find(marker));

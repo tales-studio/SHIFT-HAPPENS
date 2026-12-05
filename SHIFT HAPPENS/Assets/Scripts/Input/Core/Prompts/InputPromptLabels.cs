@@ -1,8 +1,8 @@
 using System;
+using ShiftHappens.Localization;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
 
 namespace ShiftHappens.Input
 {
@@ -27,7 +27,7 @@ namespace ShiftHappens.Input
             if (IsRebound(action, device)) return FromBindings(action, device);
 
             Entry entry = Find(action);
-            string label = entry != null ? Localize(Pick(entry, device)) : null;
+            string label = entry != null ? Translations.Get(Pick(entry, device)) : null;
 
             return string.IsNullOrEmpty(label) ? FromBindings(action, device) : label;
         }
@@ -63,12 +63,6 @@ namespace ShiftHappens.Input
             if (entry.webKeyboardLabel != null && !entry.webKeyboardLabel.IsEmpty) return entry.webKeyboardLabel;
 #endif
             return entry.keyboardLabel;
-        }
-
-        private static string Localize(LocalizedString text)
-        {
-            if (text == null || text.IsEmpty || !LocalizationSettings.InitializationOperation.IsDone) return string.Empty;
-            return text.GetLocalizedString();
         }
 
         private string FromBindings(InputAction action, InputDeviceKind device)

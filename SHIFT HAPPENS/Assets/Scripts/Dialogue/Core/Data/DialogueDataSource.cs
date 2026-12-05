@@ -1,6 +1,5 @@
+using ShiftHappens.Localization;
 using UnityEngine;
-using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
 
 namespace ShiftHappens.Dialogue
 {
@@ -15,24 +14,18 @@ namespace ShiftHappens.Dialogue
 
         public int LineCount => data.Lines != null ? data.Lines.Length : 0;
 
-        public string LineAt(int index) => Localize(data.Lines[index].text);
+        public string LineAt(int index) => Translations.Get(data.Lines[index].text);
 
         public string SpeakerAt(int index)
         {
             DialogueSpeaker speaker = data.Lines[index].speaker;
-            return Localize(speaker != null ? speaker.displayName : data.speakerName);
+            return Translations.Get(speaker != null ? speaker.displayName : data.speakerName);
         }
 
         public Sprite PortraitAt(int index)
         {
             DialogueSpeaker speaker = data.Lines[index].speaker;
             return speaker != null ? speaker.portrait : data.portrait;
-        }
-
-        private static string Localize(LocalizedString text)
-        {
-            if (text == null || text.IsEmpty || !LocalizationSettings.InitializationOperation.IsDone) return string.Empty;
-            return text.GetLocalizedString();
         }
     }
 }

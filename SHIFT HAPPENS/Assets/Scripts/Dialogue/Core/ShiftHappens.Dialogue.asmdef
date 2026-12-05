@@ -6,6 +6,7 @@
         "Unity.InputSystem",
         "Unity.TextMeshPro",
         "UnityEngine.UI",
+        "ShiftHappens.Localization",
         "Unity.Localization",
         "Unity.ResourceManager"
     ],

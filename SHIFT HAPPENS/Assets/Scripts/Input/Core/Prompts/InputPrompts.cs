@@ -1,9 +1,7 @@
 using System;
+using ShiftHappens.Localization;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace ShiftHappens.Input
 {
@@ -29,15 +27,15 @@ namespace ShiftHappens.Input
         private void OnEnable()
         {
             tracker.Changed += HandleDeviceChanged;
-            LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+            Translations.Changed += HandleTranslationsChanged;
             InputSystem.onActionChange += HandleActionChange;
-            RaiseWhenLocalizationReady();
+            if (Translations.IsReady) Changed?.Invoke();
         }
 
         private void OnDisable()
         {
             tracker.Changed -= HandleDeviceChanged;
-            LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+            Translations.Changed -= HandleTranslationsChanged;
             InputSystem.onActionChange -= HandleActionChange;
         }
 
@@ -79,19 +77,7 @@ namespace ShiftHappens.Input
             if (change == InputActionChange.BoundControlsChanged) Changed?.Invoke();
         }
 
-        private void HandleLocaleChanged(Locale locale)
-        {
-            RaiseWhenLocalizationReady();
-        }
-
-        private void RaiseWhenLocalizationReady()
-        {
-            AsyncOperationHandle<LocalizationSettings> operation = LocalizationSettings.InitializationOperation;
-            if (operation.IsDone) Changed?.Invoke();
-            else operation.Completed += HandleLocalizationReady;
-        }
-
-        private void HandleLocalizationReady(AsyncOperationHandle<LocalizationSettings> operation)
+        private void HandleTranslationsChanged()
         {
             Changed?.Invoke();
         }

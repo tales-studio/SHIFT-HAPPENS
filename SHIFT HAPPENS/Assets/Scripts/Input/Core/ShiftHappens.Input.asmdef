@@ -4,6 +4,7 @@
     "references": [
         "Unity.InputSystem",
         "UnityEngine.UI",
+        "ShiftHappens.Localization",
         "Unity.Localization",
         "Unity.ResourceManager"
     ],

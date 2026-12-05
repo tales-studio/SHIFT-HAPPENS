@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 using ShiftHappens.Input;
+using ShiftHappens.Localization;
 
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(100)]

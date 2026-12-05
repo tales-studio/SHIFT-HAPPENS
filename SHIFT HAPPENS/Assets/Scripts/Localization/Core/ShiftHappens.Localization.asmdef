@@ -1,0 +1,17 @@
+{
+    "name": "ShiftHappens.Localization",
+    "rootNamespace": "ShiftHappens.Localization",
+    "references": [
+        "Unity.Localization",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

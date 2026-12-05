@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using ShiftHappens.Dialogue;
 using UnityEngine;
 using UnityEngine.Localization;
+using ShiftHappens.Localization;
 
 [RequireComponent(typeof(InteractableObject))]
 public class StairSign : MonoBehaviour

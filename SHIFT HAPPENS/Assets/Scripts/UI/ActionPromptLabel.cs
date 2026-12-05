@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using ShiftHappens.Input;
+using ShiftHappens.Localization;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(TMP_Text))]

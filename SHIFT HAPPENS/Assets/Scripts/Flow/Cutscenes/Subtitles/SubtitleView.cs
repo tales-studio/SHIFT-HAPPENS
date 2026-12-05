@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using ShiftHappens.Localization;
 
 [DisallowMultipleComponent]
 public class SubtitleView : MonoBehaviour

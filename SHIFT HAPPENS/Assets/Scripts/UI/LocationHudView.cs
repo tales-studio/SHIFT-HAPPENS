@@ -1,6 +1,7 @@
 using System.Globalization;
 using TMPro;
 using UnityEngine;
+using ShiftHappens.Localization;
 
 public class LocationHudView : MonoBehaviour
 {

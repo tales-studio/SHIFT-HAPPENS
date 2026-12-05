@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using ShiftHappens.Localization;
 
 [RequireComponent(typeof(Button))]
 public abstract class CycleSetting : MonoBehaviour, IMoveHandler

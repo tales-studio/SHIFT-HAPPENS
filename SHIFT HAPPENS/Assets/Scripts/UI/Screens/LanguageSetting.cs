@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using ShiftHappens.Localization;
 
 public class LanguageSetting : CycleSetting
 {

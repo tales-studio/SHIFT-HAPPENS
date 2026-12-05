@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
+using ShiftHappens.Localization;
 
 public class SubtitleSetting : CycleSetting
 {

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Localization;
+using ShiftHappens.Localization;
 
 [DisallowMultipleComponent]
 public class TaskListView : MonoBehaviour

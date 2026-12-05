@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
+using ShiftHappens.Localization;
 
 [DisallowMultipleComponent]
 public class Zone : MonoBehaviour

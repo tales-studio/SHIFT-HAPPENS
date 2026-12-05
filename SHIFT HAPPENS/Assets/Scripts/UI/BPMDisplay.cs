@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
+using ShiftHappens.Localization;
 
 public class BPMDisplay : MonoBehaviour
 {

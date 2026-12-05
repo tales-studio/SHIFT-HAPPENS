@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using ShiftHappens.Localization;
 
 [InitializeOnLoad]
 public static class PlayModeSettingsReset

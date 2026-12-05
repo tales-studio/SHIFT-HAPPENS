@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 [DisallowMultipleComponent]
-public class LocationSetup : MonoBehaviour
+public class LocationSetup : MonoBehaviour, ILocationBakeHolder
 {
     [Header("Assets")]
     [SerializeField] private LocationBake bake;

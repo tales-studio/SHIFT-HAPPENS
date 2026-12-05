@@ -20,15 +20,15 @@ namespace ShiftHappens.Locations.Baking
         public int[] floorRuns = Array.Empty<int>();
         public BakedSpace[] spaces = Array.Empty<BakedSpace>();
         public BakedConnection[] connections = Array.Empty<BakedConnection>();
-        public string[] issues = Array.Empty<string>();
+        public BakedIssue[] issues = Array.Empty<BakedIssue>();
 
         public bool IsEmpty => width <= 0 || height <= 0;
         public CellRect Bounds => new CellRect(boundsX, boundsY, width, height);
         public CellLayout Layout => new CellLayout(originX, originY, cellSize > 0f ? cellSize : 1f);
 
-        public static BakedMap From(GenerationResult result) => From(result.Map, result.Issues.Select(issue => issue.ToString()));
+        public static BakedMap From(GenerationResult result) => From(result.Map, result.Issues);
 
-        public static BakedMap From(LocationMap map, IEnumerable<string> issues = null)
+        public static BakedMap From(LocationMap map, IEnumerable<GenerationIssue> issues = null)
         {
             CellRect bounds = map.Bounds;
             var spaceValues = new int[bounds.Area];
@@ -54,7 +54,7 @@ namespace ShiftHappens.Locations.Baking
                 floorRuns = RunLength.Encode(floorValues),
                 spaces = map.Spaces.Select(ToRecord).ToArray(),
                 connections = map.Connections.Select(ToRecord).ToArray(),
-                issues = (issues ?? Enumerable.Empty<string>()).ToArray()
+                issues = (issues ?? Enumerable.Empty<GenerationIssue>()).Select(BakedIssue.From).ToArray()
             };
         }
 

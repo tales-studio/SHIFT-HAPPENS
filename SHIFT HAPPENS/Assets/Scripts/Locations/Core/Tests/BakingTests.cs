@@ -72,7 +72,8 @@ namespace ShiftHappens.Locations.Tests
             BakedMap baked = BakedMap.From(result);
 
             Assert.AreEqual(1, baked.issues.Length);
-            StringAssert.Contains("Stair", baked.issues[0]);
+            StringAssert.Contains("Stair", baked.issues[0].message);
+            Assert.AreEqual(result.Issues[0].Cell, baked.issues[0].Cell);
         }
 
         [Test]

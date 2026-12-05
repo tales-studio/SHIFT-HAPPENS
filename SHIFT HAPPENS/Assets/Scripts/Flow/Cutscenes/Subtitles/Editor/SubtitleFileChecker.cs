@@ -15,7 +15,7 @@ public static class SubtitleFileChecker
     private static void Check()
     {
         TextAsset file = (TextAsset)Selection.activeObject;
-        IReadOnlyList<SubtitleCue> cues = new SrtParser().Parse(file.text);
+        IReadOnlyList<SubtitleCue> cues = SubtitleParsers.Parse(file.text);
 
         StringBuilder list = new StringBuilder();
         List<string> warnings = new List<string>();

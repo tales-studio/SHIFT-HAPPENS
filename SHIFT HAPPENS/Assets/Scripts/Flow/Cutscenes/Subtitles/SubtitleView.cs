@@ -10,6 +10,7 @@ public class SubtitleView : MonoBehaviour
 {
     private const string UnlinkedWarning = "SubtitleView: cutscene '{0}' has no subtitle table entry. Run Shift Happens/Localization/Build Subtitle Table.";
     private const string MissingWarning = "SubtitleView: no subtitle file found for cutscene '{0}' in '{1}'.";
+    private const string UnknownFormatWarning = "SubtitleView: the subtitle file for cutscene '{0}' is in a format no parser can read.";
 
     private static readonly IReadOnlyList<SubtitleCue> NoCues = new SubtitleCue[0];
 
@@ -22,12 +23,12 @@ public class SubtitleView : MonoBehaviour
     [SerializeField, Min(1f), FormerlySerializedAs("fontSize")] private float mediumFontSize = 30f;
     [SerializeField, Min(1f)] private float largeFontSize = 40f;
 
-    private readonly ISubtitleParser parser = new SrtParser();
     private ICutscenePlayer player;
     private IPlaybackClock clock;
     private IReadOnlyList<SubtitleCue> cues = NoCues;
     private Cutscene current;
     private int shownIndex = -1;
+    private int cursor;
     private int loadRequest;
     private float fittedAreaWidth = -1f;
 
@@ -131,23 +132,26 @@ public class SubtitleView : MonoBehaviour
         if (request != loadRequest || current == null) return;
         if (file == null) Debug.LogWarning(string.Format(MissingWarning, current.Id, LocalizationServices.Languages.Current), current);
 
-        ShowCues(file != null ? parser.Parse(file.text) : NoCues);
+        ISubtitleParser parser = file != null ? SubtitleParsers.For(file.text) : null;
+        if (file != null && parser == null) Debug.LogWarning(string.Format(UnknownFormatWarning, current.Id), current);
+
+        ShowCues(parser != null ? parser.Parse(file.text) : NoCues);
     }
 
     private void ShowCues(IReadOnlyList<SubtitleCue> loaded)
     {
         loadRequest++;
         cues = loaded;
+        cursor = 0;
         Show(-1);
     }
 
     private int CueIndexAt(double time)
     {
-        for (int i = 0; i < cues.Count; i++)
-        {
-            if (cues[i].IsShownAt(time)) return i;
-        }
-        return -1;
+        if (time < cues[cursor].Start) cursor = 0;
+        while (cursor < cues.Count - 1 && time >= cues[cursor + 1].Start) cursor++;
+
+        return cues[cursor].IsShownAt(time) ? cursor : -1;
     }
 
     private void Show(int index)

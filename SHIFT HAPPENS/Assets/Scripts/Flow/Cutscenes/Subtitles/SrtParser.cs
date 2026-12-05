@@ -9,6 +9,9 @@ public class SrtParser : ISubtitleParser
     private static readonly Regex TimingPattern = new Regex(@"^\s*(\d+):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d+):(\d{2}):(\d{2})[,.](\d{1,3})");
     private static readonly Regex BlankLinePattern = new Regex(@"\n[ \t]*\n");
     private static readonly Regex OverrideTagPattern = new Regex(@"\{\\[^}]*\}");
+    private static readonly Regex DetectPattern = new Regex(@"^\s*\d+:\d{2}:\d{2}[,.]\d{1,3}\s*-->", RegexOptions.Multiline);
+
+    public bool CanParse(string text) => !string.IsNullOrEmpty(text) && DetectPattern.IsMatch(text);
 
     public IReadOnlyList<SubtitleCue> Parse(string text)
     {

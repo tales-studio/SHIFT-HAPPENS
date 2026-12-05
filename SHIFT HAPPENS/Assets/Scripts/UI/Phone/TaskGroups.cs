@@ -1,15 +1,16 @@
 using System.Collections.Generic;
+using ShiftHappens.Locations;
 
 public class TaskFloorGroup
 {
-    public Floor Floor;
+    public FloorId Floor = FloorId.None;
     public TaskFloorHeader Header;
     public readonly List<TaskRoomGroup> Rooms = new List<TaskRoomGroup>();
 }
 
 public class TaskRoomGroup
 {
-    public Zone Room;
+    public SpaceId Room = SpaceId.None;
     public TaskRoomHeader Header;
     public readonly List<TaskEntryView> Entries = new List<TaskEntryView>();
 }
@@ -21,10 +22,10 @@ public class TaskGroups
     public IReadOnlyList<TaskFloorGroup> Floors => floors;
     public int Count => floors.Count;
 
-    public TaskRoomGroup GetOrCreate(Floor floor, Zone zone, out TaskFloorGroup floorGroup)
+    public TaskRoomGroup GetOrCreate(FloorId floor, SpaceId room, out TaskFloorGroup floorGroup)
     {
         floorGroup = GetOrCreateFloor(floor);
-        return GetOrCreateRoom(floorGroup, zone);
+        return GetOrCreateRoom(floorGroup, room);
     }
 
     public void Remove(TaskEntryView entry, out TaskRoomGroup emptiedRoom, out TaskFloorGroup emptiedFloor)
@@ -32,24 +33,21 @@ public class TaskGroups
         emptiedRoom = null;
         emptiedFloor = null;
 
-        foreach (TaskFloorGroup floor in floors)
+        TaskFloorGroup floor = floors.Find(group => group.Rooms.Exists(room => room.Entries.Contains(entry)));
+        if (floor == null) return;
+
+        TaskRoomGroup owner = floor.Rooms.Find(room => room.Entries.Contains(entry));
+        owner.Entries.Remove(entry);
+        if (owner.Entries.Count == 0)
         {
-            TaskRoomGroup room = floor.Rooms.Find(r => r.Entries.Contains(entry));
-            if (room == null) continue;
+            emptiedRoom = owner;
+            floor.Rooms.Remove(owner);
+        }
 
-            room.Entries.Remove(entry);
-            if (room.Entries.Count == 0)
-            {
-                emptiedRoom = room;
-                floor.Rooms.Remove(room);
-            }
-
-            if (floor.Rooms.Count == 0)
-            {
-                emptiedFloor = floor;
-                floors.Remove(floor);
-            }
-            return;
+        if (floor.Rooms.Count == 0)
+        {
+            emptiedFloor = floor;
+            floors.Remove(floor);
         }
     }
 
@@ -65,7 +63,7 @@ public class TaskGroups
         }
     }
 
-    private TaskFloorGroup GetOrCreateFloor(Floor floor)
+    private TaskFloorGroup GetOrCreateFloor(FloorId floor)
     {
         TaskFloorGroup group = floors.Find(f => f.Floor == floor);
         if (group != null) return group;
@@ -79,22 +77,22 @@ public class TaskGroups
         return group;
     }
 
-    private static bool ComesAfter(Floor existing, Floor added)
+    private static bool ComesAfter(FloorId existing, FloorId added)
     {
-        if (existing == null) return true;
-        return added != null && existing.Value > added.Value;
+        if (!existing.IsValid) return true;
+        return added.IsValid && existing.Value > added.Value;
     }
 
-    private static TaskRoomGroup GetOrCreateRoom(TaskFloorGroup floor, Zone zone)
+    private static TaskRoomGroup GetOrCreateRoom(TaskFloorGroup floor, SpaceId room)
     {
-        TaskRoomGroup room = floor.Rooms.Find(r => r.Room == zone);
-        if (room != null) return room;
+        TaskRoomGroup group = floor.Rooms.Find(r => r.Room == room);
+        if (group != null) return group;
 
-        room = new TaskRoomGroup { Room = zone };
+        group = new TaskRoomGroup { Room = room };
 
-        if (zone == null) floor.Rooms.Insert(0, room);
-        else floor.Rooms.Add(room);
+        if (!room.IsValid) floor.Rooms.Insert(0, group);
+        else floor.Rooms.Add(group);
 
-        return room;
+        return group;
     }
 }

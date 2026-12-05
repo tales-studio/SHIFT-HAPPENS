@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using ShiftHappens.Locations.Unity;
 using ShiftHappens.Sequences;
 using UnityEngine;
 
@@ -14,6 +14,7 @@ public class Player : MonoBehaviour, ISnapshotSource
     public FlashlightLogic Flashlight { get; private set; }
     public PlayerInteract Interaction { get; private set; }
     public PlayerLocation Location { get; private set; }
+    public SpaceTracker Tracker { get; private set; }
 
     // Percepciones del jugador
     public Vector3 Position => transform.position;
@@ -53,6 +54,7 @@ public class Player : MonoBehaviour, ISnapshotSource
         Flashlight = GetComponentInChildren<FlashlightLogic>(true);
         Interaction = GetComponentInChildren<PlayerInteract>(true);
         Location = GetComponent<PlayerLocation>();
+        Tracker = GetComponent<SpaceTracker>();
         UIServices.Register(Flashlight != null ? Flashlight.GetComponent<FlashlightBattery>() : null);
     }
 
@@ -67,16 +69,12 @@ public class Player : MonoBehaviour, ISnapshotSource
         private readonly Player player;
         private readonly Vector2 position;
         private readonly Vector2 facing;
-        private readonly Floor floor;
-        private readonly List<Zone> rooms;
 
         public Snapshot(Player player)
         {
             this.player = player;
             position = player.Position;
             facing = player.Movement.Facing;
-            floor = player.Location != null ? player.Location.Floor : null;
-            rooms = player.Location != null ? new List<Zone>(player.Location.Rooms) : new List<Zone>();
         }
 
         public void Restore()
@@ -85,7 +83,6 @@ public class Player : MonoBehaviour, ISnapshotSource
 
             player.Teleporter.PlaceAt(position);
             player.Movement.Face(facing);
-            if (player.Location != null) player.Location.RestoreTo(floor, rooms);
         }
     }
 }

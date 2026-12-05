@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using ShiftHappens.Dialogue;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -37,13 +40,13 @@ public class StairSign : MonoBehaviour
 
     private void Start()
     {
-        interactable.SetCanInteract(TargetFloor() != null);
+        interactable.SetCanInteract(TargetFloor().IsValid);
     }
 
     public void Read()
     {
-        Floor target = TargetFloor();
-        if (target == null || IsReading) return;
+        FloorId target = TargetFloor();
+        if (!target.IsValid || IsReading) return;
 
         SetLocked(true);
         IDialogueSource sign = new TextDialogueSource(() => Heading(target), () => RoomList(target));
@@ -71,40 +74,38 @@ public class StairSign : MonoBehaviour
         LockStep.Apply(LockTarget.Interaction, locked, this);
     }
 
-    private Floor TargetFloor()
+    private FloorId TargetFloor()
     {
-        Floor current = Locations.FloorAt(transform.position);
-        if (current == null) return null;
+        if (!LocationServices.IsAvailable) return FloorId.None;
 
-        BuildingFloor wanted = current.Value + Step;
-        foreach (Floor floor in Locations.Floors)
-        {
-            if (floor.Value == wanted) return floor;
-        }
+        ILocationQuery map = LocationServices.Map;
+        FloorId current = map.FloorNear(transform.position);
+        if (!current.IsValid) return FloorId.None;
 
-        return null;
+        int wanted = current.Value + Step;
+        return wanted >= 0 && wanted < map.FloorCount ? new FloorId(wanted) : FloorId.None;
     }
 
-    private string Heading(Floor target)
+    private string Heading(FloorId target)
     {
-        return Translations.FormatOr(headingFormat, target.DisplayName, target.DisplayName);
+        string floorName = SpaceNames.Floor(target);
+        return Translations.FormatOr(headingFormat, floorName, floorName);
     }
 
-    private static string RoomList(Floor target)
+    private static string RoomList(FloorId target)
     {
         return string.Join(RoomSeparator, RoomNames(target));
     }
 
-    private static List<string> RoomNames(Floor target)
+    private static List<string> RoomNames(FloorId target)
     {
-        List<string> names = new List<string>();
-        foreach (Zone zone in Locations.Zones)
-        {
-            if (zone.Floor != target || names.Contains(zone.DisplayName)) continue;
-            names.Add(zone.DisplayName);
-        }
-
-        names.Sort();
-        return names;
+        ILocationQuery map = LocationServices.Map;
+        return map.SpacesOn(target)
+            .Select(map.Get)
+            .Where(space => !map.IsHallway(space.Id) && !space.IsPart)
+            .Select(space => SpaceNames.Of(space))
+            .Distinct()
+            .OrderBy(name => name)
+            .ToList();
     }
 }

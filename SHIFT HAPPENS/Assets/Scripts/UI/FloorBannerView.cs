@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
@@ -38,10 +40,12 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
     {
         if (!isActiveAndEnabled) yield break;
 
-        Floor origin = Locations.FloorAt(from);
-        Floor destination = Locations.FloorAt(to);
+        if (!LocationServices.IsAvailable) yield break;
 
-        if (origin == null || destination == null || origin == destination) yield break;
+        FloorId origin = LocationServices.Map.FloorNear(from);
+        FloorId destination = LocationServices.Map.FloorNear(to);
+
+        if (!origin.IsValid || !destination.IsValid || origin == destination) yield break;
 
         if (playRoutine != null) StopCoroutine(playRoutine);
         readyToReveal = false;
@@ -53,11 +57,11 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
         }
     }
 
-    private IEnumerator PlayRoutine(Floor floor)
+    private IEnumerator PlayRoutine(FloorId floor)
     {
         if (titleText != null)
         {
-            titleText.text = floor.DisplayName;
+            titleText.text = SpaceNames.Floor(floor);
         }
 
         yield return UITween.Fade(group, 1f, fadeInDuration);

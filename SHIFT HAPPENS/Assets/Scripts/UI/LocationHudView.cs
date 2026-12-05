@@ -2,6 +2,8 @@ using System.Globalization;
 using TMPro;
 using UnityEngine;
 using ShiftHappens.Localization;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 
 public class LocationHudView : MonoBehaviour
 {
@@ -11,14 +13,14 @@ public class LocationHudView : MonoBehaviour
     [SerializeField, Min(1f)] private float roomSizePercent = 85f;
     [SerializeField, Min(0f)] private float changeFadeDuration = 0.25f;
 
-    private PlayerLocation location;
+    private SpaceTracker tracker;
     private float baseAlpha = 1f;
     private float fadeElapsed = float.MaxValue;
 
-    private Floor ShownFloor => LocationPreview.IsActive ? LocationPreview.Floor : PlayerFloor;
-    private Zone ShownRoom => LocationPreview.IsActive ? LocationPreview.Room : PlayerRoom;
-    private Floor PlayerFloor => location != null ? location.Floor : null;
-    private Zone PlayerRoom => location != null ? location.Room : null;
+    private FloorId ShownFloor => LocationPreview.IsActive ? LocationPreview.Floor : PlayerFloor;
+    private SpaceId ShownSpace => LocationPreview.IsActive ? LocationPreview.Space : PlayerSpace;
+    private FloorId PlayerFloor => tracker != null ? tracker.Floor : FloorId.None;
+    private SpaceId PlayerSpace => tracker != null ? tracker.Space : SpaceId.None;
 
     private void Start()
     {
@@ -26,15 +28,15 @@ public class LocationHudView : MonoBehaviour
         Translations.Changed += HandleTranslationsChanged;
         LocationPreview.Changed += HandleLocationChanged;
 
-        if (Player.Instance != null) location = Player.Instance.Location;
-        if (location != null) location.Changed += HandleLocationChanged;
+        if (Player.Instance != null) tracker = Player.Instance.Tracker;
+        if (tracker != null) tracker.Changed += HandleSpaceChanged;
 
         Show(false);
     }
 
     private void OnDestroy()
     {
-        if (location != null) location.Changed -= HandleLocationChanged;
+        if (tracker != null) tracker.Changed -= HandleSpaceChanged;
         Translations.Changed -= HandleTranslationsChanged;
         LocationPreview.Changed -= HandleLocationChanged;
     }
@@ -42,6 +44,8 @@ public class LocationHudView : MonoBehaviour
     private void HandleTranslationsChanged() => Show(false);
 
     private void HandleLocationChanged() => Show(true);
+
+    private void HandleSpaceChanged(SpaceChange change) => Show(true);
 
     private void Update()
     {
@@ -72,14 +76,14 @@ public class LocationHudView : MonoBehaviour
 
     private string Format()
     {
-        Floor floor = ShownFloor;
-        if (floor == null) return string.Empty;
+        FloorId floor = ShownFloor;
+        if (!floor.IsValid) return string.Empty;
 
-        string floorLine = Sized(floor.DisplayName, floorSizePercent);
-        Zone room = ShownRoom;
-        if (room == null) return floorLine;
+        string floorLine = Sized(SpaceNames.Floor(floor), floorSizePercent);
+        SpaceId space = ShownSpace;
+        if (!space.IsValid || !LocationServices.IsAvailable || LocationServices.Map.IsHallway(space)) return floorLine;
 
-        return floorLine + "\n" + Sized($"- {room.DisplayName} -", roomSizePercent);
+        return floorLine + "\n" + Sized($"- {SpaceNames.Of(space)} -", roomSizePercent);
     }
 
     private static string Sized(string text, float percent)

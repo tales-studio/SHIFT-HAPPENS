@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using ShiftHappens.Localization;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 
 [DisallowMultipleComponent]
 public class TaskListView : MonoBehaviour
@@ -97,10 +99,9 @@ public class TaskListView : MonoBehaviour
     private TaskEntryView AddEntry(TaskLogic task)
     {
         Vector2 position = task.transform.position;
-        Zone zone = Locations.ZoneAt(position);
-        Floor floor = zone != null ? zone.Floor : Locations.FloorAt(position);
+        FloorId floor = LocationServices.IsAvailable ? LocationServices.Map.FloorNear(position) : FloorId.None;
 
-        TaskRoomGroup room = groups.GetOrCreate(floor, zone, out TaskFloorGroup floorGroup);
+        TaskRoomGroup room = groups.GetOrCreate(floor, RoomAt(position), out TaskFloorGroup floorGroup);
         if (floorGroup.Header == null) floorGroup.Header = headers.CreateFloorHeader();
 
         TaskEntryView entry = CreateEntry(task);
@@ -128,9 +129,18 @@ public class TaskListView : MonoBehaviour
         Rebuild();
     }
 
+    private static SpaceId RoomAt(Vector2 position)
+    {
+        if (!LocationServices.IsAvailable) return SpaceId.None;
+
+        ILocationQuery map = LocationServices.Map;
+        SpaceId root = map.RootOf(map.SpaceNear(position));
+        return map.IsHallway(root) ? SpaceId.None : root;
+    }
+
     private string FloorTitle(TaskFloorGroup floor)
     {
-        return floor.Floor != null ? floor.Floor.DisplayName : Translations.Get(unknownLocation);
+        return floor.Floor.IsValid ? SpaceNames.Floor(floor.Floor) : Translations.Get(unknownLocation);
     }
 
     private void Rebuild()
@@ -147,13 +157,16 @@ public class TaskListView : MonoBehaviour
 
             foreach (TaskRoomGroup room in floor.Rooms)
             {
-                if (room.Room == null) continue;
-
-                if (room.Header == null) room.Header = headers.CreateRoomHeader();
-                room.Header.SetTitle(room.Room.DisplayName);
-                room.Header.SetCount(room.Entries.Count);
+                if (room.Room.IsValid) ApplyRoomTexts(room);
             }
         }
+    }
+
+    private void ApplyRoomTexts(TaskRoomGroup room)
+    {
+        if (room.Header == null) room.Header = headers.CreateRoomHeader();
+        room.Header.SetTitle(SpaceNames.Of(room.Room));
+        room.Header.SetCount(room.Entries.Count);
     }
 
     private void Refresh()

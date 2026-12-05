@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+
+namespace ShiftHappens.Locations
+{
+    public sealed class Space
+    {
+        private readonly Cell[] cells;
+
+        public Space(SpaceId id, FloorId floor, SpaceKind kind, SpaceId parent, string name, IEnumerable<Cell> cells)
+        {
+            if (!id.IsValid) throw new ArgumentException("A space needs a valid id.", nameof(id));
+            if (parent == id) throw new ArgumentException("A space can't be its own parent.", nameof(parent));
+
+            Id = id;
+            Floor = floor;
+            Kind = kind;
+            Parent = parent;
+            Name = name ?? string.Empty;
+            this.cells = new List<Cell>(cells ?? Array.Empty<Cell>()).ToArray();
+            Bounds = CellRect.Enclosing(this.cells);
+        }
+
+        public SpaceId Id { get; }
+        public FloorId Floor { get; }
+        public SpaceKind Kind { get; }
+        public SpaceId Parent { get; }
+        public string Name { get; }
+        public CellRect Bounds { get; }
+
+        public IReadOnlyList<Cell> Cells => cells;
+        public int Area => cells.Length;
+        public bool HasParent => Parent.IsValid;
+
+        public override string ToString() => $"{Name} ({Id}, {Kind}, {Floor})";
+    }
+}

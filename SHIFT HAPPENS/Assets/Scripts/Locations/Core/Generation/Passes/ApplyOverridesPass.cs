@@ -5,6 +5,13 @@ namespace ShiftHappens.Locations.Generation.Passes
 {
     public sealed class ApplyOverridesPass : IGenerationPass
     {
+        private readonly bool reportMissing;
+
+        public ApplyOverridesPass(bool reportMissing = true)
+        {
+            this.reportMissing = reportMissing;
+        }
+
         public void Run(GenerationContext context)
         {
             var byKey = new Dictionary<SpaceKey, SpaceDraft>();
@@ -16,7 +23,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             foreach (SpaceOverride entry in context.Overrides.All)
             {
                 if (byKey.TryGetValue(entry.Key, out SpaceDraft draft)) Apply(entry, draft);
-                else context.Report($"Override for {entry.Key} ('{entry.Name}') has no space anymore", default);
+                else if (reportMissing) context.Report($"Override for {entry.Key} ('{entry.Name}') has no space anymore", default);
             }
         }
 

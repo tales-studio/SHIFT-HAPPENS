@@ -20,6 +20,9 @@ namespace ShiftHappens.Locations.Identity
         public int HighestKey => spaces.Length == 0 ? -1 : spaces.Max(space => space.Key.Value);
 
         public static IdentitySnapshot From(LocationMap map) =>
-            map == null ? Empty : new IdentitySnapshot(map.Spaces.Select(space => new SpaceIdentity(space.Key, space.Cells)));
+            map == null ? Empty : new IdentitySnapshot(map.Spaces.Select(space => new SpaceIdentity(space.Key, CellsWithParts(map, space))));
+
+        private static IEnumerable<Cell> CellsWithParts(LocationMap map, Space space) =>
+            space.Cells.Concat(map.ChildrenOf(space.Id).Select(map.Get).Where(child => child.IsPart).SelectMany(child => child.Cells));
     }
 }

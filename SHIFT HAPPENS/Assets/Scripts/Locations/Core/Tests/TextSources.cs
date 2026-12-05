@@ -48,9 +48,9 @@ namespace ShiftHappens.Locations.Tests
         public GenerationInput Input(GenerationSettings settings = null, IdentitySnapshot previous = null, OverrideData overrides = null) =>
             new GenerationInput(this, this, this, this, settings, previous, overrides);
 
-        public TextSources AddOpenSpace(CellRect area, string name)
+        public TextSources AddOpenSpace(CellRect area, string name, bool followsParentName = false)
         {
-            authoredSpaces.Add(new AuthoredSpace(area, name));
+            authoredSpaces.Add(new AuthoredSpace(area, name, followsParentName));
             return this;
         }
 
@@ -65,6 +65,8 @@ namespace ShiftHappens.Locations.Tests
             char symbol = text.At(cell);
             return symbol != Wall && symbol != ' ';
         }
+
+        public bool IsVoid(Cell cell) => text.At(cell) == ' ';
 
         private IEnumerable<List<Cell>> Groups(char symbol)
         {

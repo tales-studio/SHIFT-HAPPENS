@@ -1,0 +1,46 @@
+namespace ShiftHappens.Locations.Generation
+{
+    public static class SpaceLinks
+    {
+        public static void RelinkMovedEnds(GenerationContext context, SpaceId from, SpaceId to)
+        {
+            for (int i = 0; i < context.Connections.Count; i++)
+            {
+                Connection connection = context.Connections[i];
+                if (connection.Touches(from) && context.Grid.SpaceAt(connection.CellOn(from)) == to)
+                {
+                    context.Connections[i] = connection.Relink(from, to);
+                }
+            }
+        }
+
+        public static bool TryAddOpening(GenerationContext context, SpaceId a, SpaceId b)
+        {
+            SpaceDraft draft = context.Draft(b);
+            CellRect bounds = draft.Bounds;
+            bool found = false;
+            Cell bestInside = default;
+            Cell bestOutside = default;
+            int bestDistance = int.MaxValue;
+
+            foreach (Cell inside in draft.Cells)
+            {
+                int distance = bounds.CenterDistance(inside);
+                foreach (Cell step in Cell.Neighbours)
+                {
+                    Cell outside = inside + step;
+                    if (distance < bestDistance && context.Grid.SpaceAt(outside) == a)
+                    {
+                        found = true;
+                        bestInside = inside;
+                        bestOutside = outside;
+                        bestDistance = distance;
+                    }
+                }
+            }
+
+            if (found) context.Connections.Add(Connection.Opening(a, b, bestOutside, bestInside));
+            return found;
+        }
+    }
+}

@@ -35,6 +35,7 @@ namespace ShiftHappens.Locations
         public IReadOnlyList<Cell> Cells => cells;
         public int Area => cells.Length;
         public bool HasParent => Parent.IsValid;
+        public bool IsPart => Label.Style == SpaceLabelStyle.Part;
 
         public override string ToString() => $"{Name} ({Id}, {Kind}, {Floor})";
     }

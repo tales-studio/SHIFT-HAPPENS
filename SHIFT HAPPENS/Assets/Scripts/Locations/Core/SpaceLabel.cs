@@ -24,6 +24,7 @@ namespace ShiftHappens.Locations
         public static SpaceLabel Right(string typeId) => new SpaceLabel(typeId, SpaceLabelStyle.Right);
         public static SpaceLabel Numbered(string typeId, int number) => new SpaceLabel(typeId, SpaceLabelStyle.Numbered, number);
         public static SpaceLabel Custom(string typeId) => new SpaceLabel(typeId, SpaceLabelStyle.Custom);
+        public static SpaceLabel Part(string typeId) => new SpaceLabel(typeId, SpaceLabelStyle.Part);
 
         public bool Equals(SpaceLabel other) =>
             (TypeId ?? string.Empty) == (other.TypeId ?? string.Empty) && Style == other.Style && Number == other.Number;

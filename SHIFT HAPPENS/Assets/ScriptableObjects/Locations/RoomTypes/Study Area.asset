@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Study Area
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: study_area
+  role: 0
+  appliesToHallways: 1
+  displayName: Study Area
+  leftName: 
+  rightName: 
+  taskHints:
+  - task: {fileID: 11400000, guid: 8448c8f2aef8bd14a80bf000879eca6d, type: 2}
+    weight: 1
+  propHints:
+  - prefab: {fileID: 6345383055181757606, guid: bfa53a712d2c92c4a95ae1db8015ea3f, type: 3}
+    weight: 1
+  - prefab: {fileID: 4579920374440793142, guid: 9da1af3017a1f034b88e5a9087d0f5dd, type: 3}
+    weight: 1
+  - prefab: {fileID: 4454370373030721644, guid: 2a3c16defa8d9764082000a7b65ea6fa, type: 3}
+    weight: 1
+  - prefab: {fileID: 760120975946848569, guid: fd2352789ab6b814db571daf73804758, type: 3}
+    weight: 1
+  - prefab: {fileID: 4138783469692239234, guid: 324d9276f6faffa4c80a949106dec857, type: 3}
+    weight: 1
+  - prefab: {fileID: 5126593694558651862, guid: 7fcd40ce812d02747b2625c3e0256dad, type: 3}
+    weight: 1

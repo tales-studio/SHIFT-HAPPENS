@@ -34,8 +34,11 @@ namespace ShiftHappens.Locations.Generation.Passes
             }
 
             SpaceId child = Carve(context, authored, parent);
-            RelinkConnections(context, parent, child);
-            AddOpening(context, parent, child);
+            SpaceLinks.RelinkMovedEnds(context, parent, child);
+            if (!SpaceLinks.TryAddOpening(context, parent, child))
+            {
+                context.Report($"Open space '{authored.Name}' doesn't touch its parent", corner);
+            }
         }
 
         private static Dictionary<SpaceId, int> CountOwners(GenerationContext context, CellRect area)
@@ -60,6 +63,8 @@ namespace ShiftHappens.Locations.Generation.Passes
                 Kind = SpaceKind.Open,
                 Parent = parent,
                 Authored = true,
+                IsPart = authored.FollowsParentName,
+                AuthoredName = authored.Name,
                 Name = authored.Name
             });
 
@@ -67,47 +72,6 @@ namespace ShiftHappens.Locations.Generation.Passes
             parentDraft.Cells.RemoveAll(taken.Contains);
             foreach (Cell cell in cells) context.Grid.SetSpace(cell, id);
             return id;
-        }
-
-        private static void RelinkConnections(GenerationContext context, SpaceId parent, SpaceId child)
-        {
-            for (int i = 0; i < context.Connections.Count; i++)
-            {
-                Connection connection = context.Connections[i];
-                if (connection.Touches(parent) && context.Grid.SpaceAt(connection.CellOn(parent)) == child)
-                {
-                    context.Connections[i] = connection.Relink(parent, child);
-                }
-            }
-        }
-
-        private static void AddOpening(GenerationContext context, SpaceId parent, SpaceId child)
-        {
-            SpaceDraft draft = context.Draft(child);
-            CellRect bounds = draft.Bounds;
-            bool found = false;
-            Cell bestInside = default;
-            Cell bestOutside = default;
-            int bestDistance = int.MaxValue;
-
-            foreach (Cell inside in draft.Cells)
-            {
-                foreach (Cell step in Cell.Neighbours)
-                {
-                    Cell outside = inside + step;
-                    int distance = bounds.CenterDistance(inside);
-                    if (context.Grid.SpaceAt(outside) == parent && distance < bestDistance)
-                    {
-                        found = true;
-                        bestInside = inside;
-                        bestOutside = outside;
-                        bestDistance = distance;
-                    }
-                }
-            }
-
-            if (found) context.Connections.Add(Connection.Opening(parent, child, bestOutside, bestInside));
-            else context.Report($"Open space '{draft.Name}' doesn't touch its parent", new Cell(bounds.XMin, bounds.YMin));
         }
 
         private static IEnumerable<Cell> CellsIn(CellRect area)

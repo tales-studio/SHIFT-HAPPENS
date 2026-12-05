@@ -19,7 +19,7 @@ namespace ShiftHappens.Locations.Identity
             new InputFingerprint()
                 .AddCells(input.Cells)
                 .AddUnordered(input.Connectors, AddConnector)
-                .AddUnordered(input.AuthoredSpaces, (f, space) => f.Add(space.Area).Add(space.Name))
+                .AddUnordered(input.AuthoredSpaces, (f, space) => f.Add(space.Area).Add(space.Name).Add(space.FollowsParentName))
                 .AddUnordered(input.Hints, (f, hint) => f.Add(hint.Cell).Add(hint.Key))
                 .AddSettings(input.Settings)
                 .AddUnordered(input.Overrides.All, AddOverride)
@@ -71,12 +71,14 @@ namespace ShiftHappens.Locations.Identity
         private InputFingerprint AddCells(ICellSource cells)
         {
             Add(cells.Layout.OriginX).Add(cells.Layout.OriginY).Add(cells.Layout.CellSize).Add(cells.Bounds);
-            for (int index = 0; index < cells.Bounds.Area; index++) Add(cells.IsWalkable(cells.Bounds.CellAt(index)));
+            for (int index = 0; index < cells.Bounds.Area; index++) AddCell(cells, cells.Bounds.CellAt(index));
             return this;
         }
 
+        private void AddCell(ICellSource cells, Cell cell) => Add(cells.IsWalkable(cell)).Add(cells.IsVoid(cell));
+
         private InputFingerprint AddSettings(GenerationSettings settings) =>
-            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea);
+            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea).Add(settings.DropOutsideFloors).Add(settings.SubAreaErosion).Add(settings.MinSubAreaCore);
 
         private static void AddConnector(InputFingerprint f, Connector connector) =>
             f.Add((int)connector.Kind).Add(connector.Area).Add(connector.CellA).Add(connector.CellB);

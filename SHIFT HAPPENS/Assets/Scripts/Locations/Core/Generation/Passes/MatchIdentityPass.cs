@@ -10,8 +10,9 @@ namespace ShiftHappens.Locations.Generation.Passes
         public void Run(GenerationContext context)
         {
             IReadOnlyList<SpaceIdentity> previous = context.Previous.Spaces;
-            var matchedNew = new bool[context.Spaces.Count];
-            var matchedOld = new bool[previous.Count];
+            var usedKeys = new HashSet<SpaceKey>(context.Spaces.Where(draft => draft.Key.IsValid).Select(draft => draft.Key));
+            var matchedNew = context.Spaces.Select(draft => draft.Key.IsValid).ToArray();
+            var matchedOld = previous.Select(identity => usedKeys.Contains(identity.Key)).ToArray();
 
             foreach (Candidate candidate in FindCandidates(context, previous))
             {
@@ -23,7 +24,8 @@ namespace ShiftHappens.Locations.Generation.Passes
                 }
             }
 
-            int next = Math.Max(context.Previous.HighestKey, context.Overrides.HighestKey) + 1;
+            int highestUsed = usedKeys.Count == 0 ? -1 : usedKeys.Max(key => key.Value);
+            int next = Math.Max(Math.Max(context.Previous.HighestKey, context.Overrides.HighestKey), highestUsed) + 1;
             for (int i = 0; i < context.Spaces.Count; i++)
             {
                 if (!matchedNew[i]) context.Spaces[i].Key = new SpaceKey(next++);

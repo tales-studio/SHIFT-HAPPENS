@@ -16,17 +16,25 @@ namespace ShiftHappens.Locations.Generation
 
         public IReadOnlyList<IGenerationPass> Passes => passes;
 
-        public static LocationGenerator CreateDefault(ISpaceNamer namer = null) =>
-            new LocationGenerator(
+        public static LocationGenerator CreateDefault(ISpaceNamer namer = null)
+        {
+            ISpaceNamer chosen = namer ?? new HintScoreNamer();
+            return new LocationGenerator(
                 new SplitFloorsPass(),
                 new SplitSpacesPass(),
                 new FindConnectionsPass(),
                 new MergeSmallSpacesPass(),
                 new AddOpenSpacesPass(),
                 new MatchIdentityPass(),
-                new ApplyOverridesPass(),
+                new ApplyOverridesPass(reportMissing: false),
                 new ClassifyPass(new DefaultSpaceClassifier()),
-                new NamePass(namer ?? new HintScoreNamer()));
+                new ChooseTypesPass(chosen),
+                new MergeSameTypePass(),
+                new SplitSubAreasPass(chosen),
+                new MatchIdentityPass(),
+                new ApplyOverridesPass(),
+                    new NamePass());
+        }
 
         public GenerationResult Generate(GenerationInput input)
         {

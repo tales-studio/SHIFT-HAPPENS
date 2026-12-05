@@ -1,0 +1,20 @@
+{
+    "name": "ShiftHappens.Cutscenes",
+    "rootNamespace": "ShiftHappens.Cutscenes",
+    "references": [
+        "ShiftHappens.UI.Core",
+        "ShiftHappens.Localization",
+        "Unity.Localization",
+        "Unity.ResourceManager",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

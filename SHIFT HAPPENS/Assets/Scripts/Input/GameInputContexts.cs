@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using ShiftHappens.Input;
+using ShiftHappens.Cutscenes;
 
 [DisallowMultipleComponent]
 public class GameInputContexts : MonoBehaviour

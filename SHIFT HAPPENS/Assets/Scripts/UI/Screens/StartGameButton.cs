@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using ShiftHappens.Cutscenes;
 
 [RequireComponent(typeof(Button))]
 public class StartGameButton : MonoBehaviour

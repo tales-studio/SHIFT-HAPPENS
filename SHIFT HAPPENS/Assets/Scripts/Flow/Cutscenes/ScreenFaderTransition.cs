@@ -1,4 +1,5 @@
 using System.Collections;
+using ShiftHappens.Cutscenes;
 
 public sealed class ScreenFaderTransition : ICutsceneTransition
 {

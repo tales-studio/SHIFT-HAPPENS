@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine;
 using UnityEngine.Localization.Tables;
+using ShiftHappens.Cutscenes;
 
 public static class SubtitleTableBuilder
 {

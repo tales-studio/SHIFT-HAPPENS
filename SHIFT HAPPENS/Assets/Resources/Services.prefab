@@ -403,7 +403,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3eaf39649907485bbe66a0942dc07e91, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VideoCutscenePlayer
+  m_EditorClassIdentifier: ShiftHappens.Cutscenes::ShiftHappens.Cutscenes.VideoCutscenePlayer
   video: {fileID: 5527390148261937503}
   audioSource: {fileID: 5527390148261937504}
   surface:
@@ -807,7 +807,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fea182e599a848489d6bc0603fd7cc39, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkipCutsceneHold
+  m_EditorClassIdentifier: ShiftHappens.Cutscenes::ShiftHappens.Cutscenes.SkipCutsceneHold
   hold: {fileID: 5527390148261937802}
 --- !u!1001 &5527390148261937800
 PrefabInstance:
@@ -882,7 +882,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34bd57f150584c5c864d8046a4e696a5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimelineCutscenePlayer
+  m_EditorClassIdentifier: ShiftHappens.Cutscenes::ShiftHappens.Cutscenes.TimelineCutscenePlayer
   prepareTimeout: 10
   stageParent: {fileID: 0}
 --- !u!1 &5527390148261938000

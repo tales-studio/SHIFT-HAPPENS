@@ -1,4 +1,5 @@
 using UnityEngine;
+using ShiftHappens.Cutscenes;
 
 public static class ServicesBootstrapper
 {

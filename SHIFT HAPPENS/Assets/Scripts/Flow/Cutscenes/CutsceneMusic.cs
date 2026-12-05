@@ -1,4 +1,5 @@
 using UnityEngine;
+using ShiftHappens.Cutscenes;
 
 [DisallowMultipleComponent]
 public class CutsceneMusic : MonoBehaviour

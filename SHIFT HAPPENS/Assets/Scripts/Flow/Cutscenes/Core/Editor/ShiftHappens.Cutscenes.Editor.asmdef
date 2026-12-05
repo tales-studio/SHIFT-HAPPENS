@@ -1,0 +1,18 @@
+{
+    "name": "ShiftHappens.Cutscenes.Editor",
+    "rootNamespace": "ShiftHappens.Cutscenes.Editor",
+    "references": [
+        "ShiftHappens.Cutscenes"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

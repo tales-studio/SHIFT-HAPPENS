@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03ab2bfdd1744c3eaedac8d15ce9926e, type: 3}
   m_Name: IntroCutscene
-  m_EditorClassIdentifier: Assembly-CSharp::VideoCutscene
+  m_EditorClassIdentifier: ShiftHappens.Cutscenes::ShiftHappens.Cutscenes.VideoCutscene
   id: intro
   streamingFile: Cutscenes/IntroCutscene.mp4
   skippable: 1

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using ShiftHappens.Localization;
+using ShiftHappens.Cutscenes;
 
 [DisallowMultipleComponent]
 public class SubtitleView : MonoBehaviour

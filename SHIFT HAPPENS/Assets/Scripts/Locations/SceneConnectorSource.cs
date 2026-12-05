@@ -29,12 +29,13 @@ public sealed class SceneConnectorSource : IConnectorSource
     public IReadOnlyList<Connector> Connectors => connectors;
     public IReadOnlyList<Component> Objects => objects;
 
-    public static SceneConnectorSource FromScene(CellLayout layout, ICellSource cells) =>
+    public static SceneConnectorSource FromScene(CellLayout layout, ICellSource cells, int maxDoorGrow = 4) =>
         new SceneConnectorSource(
             Object.FindObjectsByType<Door>(FindObjectsInactive.Include, FindObjectsSortMode.None),
             Object.FindObjectsByType<Stair>(FindObjectsInactive.Include, FindObjectsSortMode.None),
             layout,
-            cells);
+            cells,
+            maxDoorGrow);
 
     private static Bounds BlockerBounds(Door door)
     {

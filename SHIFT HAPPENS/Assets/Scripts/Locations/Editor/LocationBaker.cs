@@ -1,0 +1,119 @@
+using System.Collections.Generic;
+using System.Linq;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Generation;
+using ShiftHappens.Locations.Identity;
+using ShiftHappens.Locations.Naming;
+using ShiftHappens.Locations.Unity;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+public static class LocationBaker
+{
+    private const string MenuPath = "Tools/Shift Happens/Bake Locations";
+
+    private readonly struct Job
+    {
+        public readonly GenerationInput Input;
+        public readonly LocationGenerator Generator;
+        public readonly ulong Fingerprint;
+
+        public Job(GenerationInput input, LocationGenerator generator, ulong fingerprint)
+        {
+            Input = input;
+            Generator = generator;
+            Fingerprint = fingerprint;
+        }
+    }
+
+    [MenuItem(MenuPath)]
+    private static void BakeFromMenu()
+    {
+        LocationSetup setup = FindSetup();
+        if (setup == null)
+        {
+            Debug.LogError("Bake Locations: no LocationSetup in the open scenes.");
+            return;
+        }
+        Bake(setup);
+    }
+
+    public static LocationSetup FindSetup() => Object.FindFirstObjectByType<LocationSetup>(FindObjectsInactive.Include);
+
+    public static bool IsOutOfDate(LocationSetup setup) =>
+        CanBake(setup) && (!setup.Bake.HasMap || Prepare(setup).Fingerprint != setup.Bake.Fingerprint);
+
+    public static GenerationResult Bake(LocationSetup setup)
+    {
+        if (!CanBake(setup))
+        {
+            Debug.LogError("Bake Locations: the LocationSetup needs a Location Bake asset and a floor tilemap.", setup);
+            return null;
+        }
+
+        Job job = Prepare(setup);
+        GenerationResult result = job.Generator.Generate(job.Input);
+
+        Undo.RecordObject(setup.Bake, "Bake Locations");
+        setup.Bake.Store(result, job.Fingerprint);
+        EditorUtility.SetDirty(setup.Bake);
+        AssetDatabase.SaveAssetIfDirty(setup.Bake);
+
+        Report(setup, result);
+        return result;
+    }
+
+    public static List<RoomType> FindRoomTypes() =>
+        AssetDatabase.FindAssets("t:RoomType")
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .OrderBy(path => path)
+            .Select(AssetDatabase.LoadAssetAtPath<RoomType>)
+            .Where(type => type != null)
+            .ToList();
+
+    private static bool CanBake(LocationSetup setup) =>
+        setup != null && setup.Bake != null && setup.FloorTilemap != null;
+
+    private static Job Prepare(LocationSetup setup)
+    {
+        Tilemap floor = setup.FloorTilemap;
+        List<Tilemap> blockers = TilemapColliderCellSource.FindBlockingTilemaps(floor.GetComponentInParent<Grid>());
+        TilemapColliderCellSource cells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles);
+        CellLayout layout = cells.Layout;
+
+        var hints = new CombinedHintSource(
+            TaskHintSource.FromScene(layout),
+            PropHintSource.FromScene(setup.gameObject.scene, layout, setup.PropFolder));
+
+        var input = new GenerationInput(
+            cells,
+            SceneConnectorSource.FromScene(layout, cells, setup.MaxDoorGrow),
+            OpenSpaceAreaSource.FromScene(layout),
+            hints,
+            setup.Settings,
+            setup.Bake.Snapshot(),
+            setup.Overrides != null ? setup.Overrides.ToData() : OverrideData.Empty);
+
+        List<RoomType> types = FindRoomTypes();
+        List<RoomTypeInfo> infos = types.Select(type => type.ToInfo()).ToList();
+        return new Job(input, LocationGenerator.CreateDefault(CreateNamer(types)), InputFingerprint.Of(input, infos));
+    }
+
+    private static HintScoreNamer CreateNamer(List<RoomType> types) =>
+        new HintScoreNamer(
+            types.Where(type => type.Role == RoomTypeRole.Normal).Select(type => type.ToInfo()),
+            types.FirstOrDefault(type => type.Role == RoomTypeRole.HallwayFallback)?.ToInfo(),
+            types.FirstOrDefault(type => type.Role == RoomTypeRole.RoomFallback)?.ToInfo());
+
+    private static void Report(LocationSetup setup, GenerationResult result)
+    {
+        LocationMap map = result.Map;
+        Debug.Log($"Bake Locations: {map.FloorCount} floors, {map.Spaces.Count} spaces, {map.Connections.Count} connections, {result.Issues.Count} issues.", setup.Bake);
+        foreach (GenerationIssue issue in result.Issues)
+        {
+            Vector2 at = map.Layout.CenterOf(issue.Cell);
+            Debug.LogWarning($"Bake Locations: {issue.Message} at ({at.x:0.#}, {at.y:0.#}).", setup.Bake);
+        }
+    }
+}

@@ -1,0 +1,58 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using ShiftHappens.Locations.Naming;
+using UnityEngine;
+using UnityEngine.Localization;
+
+[CreateAssetMenu(fileName = "NewRoomType", menuName = "Shift Happens/Locations/Room Type")]
+public class RoomType : ScriptableObject
+{
+    [Serializable]
+    public struct TaskHint
+    {
+        public TaskData task;
+        public float weight;
+    }
+
+    [Serializable]
+    public struct PropHint
+    {
+        public GameObject prefab;
+        public float weight;
+    }
+
+    [SerializeField] private string id;
+    [SerializeField] private RoomTypeRole role;
+
+    [Header("Names")]
+    [SerializeField] private string displayName;
+    [SerializeField] private string leftName;
+    [SerializeField] private string rightName;
+    [SerializeField] private LocalizedString localizedName;
+    [SerializeField] private LocalizedString localizedLeftName;
+    [SerializeField] private LocalizedString localizedRightName;
+
+    [Header("Hints")]
+    [SerializeField] private List<TaskHint> taskHints = new List<TaskHint>();
+    [SerializeField] private List<PropHint> propHints = new List<PropHint>();
+
+    public string Id => string.IsNullOrEmpty(id) ? name : id;
+    public RoomTypeRole Role => role;
+    public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
+    public LocalizedString LocalizedName => localizedName;
+    public LocalizedString LocalizedLeftName => localizedLeftName;
+    public LocalizedString LocalizedRightName => localizedRightName;
+    public IReadOnlyList<TaskHint> TaskHints => taskHints;
+    public IReadOnlyList<PropHint> PropHints => propHints;
+
+    public RoomTypeInfo ToInfo() => new RoomTypeInfo(Id, DisplayName, HintWeights(), leftName, rightName);
+
+    private Dictionary<string, float> HintWeights()
+    {
+        var weights = new Dictionary<string, float>();
+        foreach (TaskHint hint in taskHints.Where(hint => hint.task != null)) weights[hint.task.name] = hint.weight;
+        foreach (PropHint hint in propHints.Where(hint => hint.prefab != null)) weights[hint.prefab.name] = hint.weight;
+        return weights;
+    }
+}

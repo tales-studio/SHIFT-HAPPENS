@@ -21,6 +21,7 @@ namespace ShiftHappens.Locations.Generation
                 new SplitFloorsPass(),
                 new SplitSpacesPass(),
                 new FindConnectionsPass(),
+                new MergeSmallSpacesPass(),
                 new AddOpenSpacesPass(),
                 new MatchIdentityPass(),
                 new ApplyOverridesPass(),

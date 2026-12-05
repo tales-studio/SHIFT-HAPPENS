@@ -28,7 +28,7 @@ namespace ShiftHappens.Locations.Naming
         {
             RoomTypeInfo best = null;
             float bestScore = MinScore;
-            foreach (RoomTypeInfo type in types)
+            foreach (RoomTypeInfo type in types.Where(type => type.AppliesTo(facts.Kind)))
             {
                 float score = ScoreOf(type, facts);
                 if (score > bestScore)

@@ -76,7 +76,7 @@ namespace ShiftHappens.Locations.Identity
         }
 
         private InputFingerprint AddSettings(GenerationSettings settings) =>
-            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap);
+            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea);
 
         private static void AddConnector(InputFingerprint f, Connector connector) =>
             f.Add((int)connector.Kind).Add(connector.Area).Add(connector.CellA).Add(connector.CellB);
@@ -86,6 +86,7 @@ namespace ShiftHappens.Locations.Identity
 
         private static void AddRoomType(InputFingerprint f, RoomTypeInfo type) =>
             f.Add(type.Id).Add(type.Name).Add(type.LeftName).Add(type.RightName)
+                .Add(type.AppliesToOpen)
                 .AddUnordered(type.HintWeights.OrderBy(pair => pair.Key, StringComparer.Ordinal), (g, pair) => g.Add(pair.Key).Add(pair.Value));
     }
 }

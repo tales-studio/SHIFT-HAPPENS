@@ -24,6 +24,7 @@ public class RoomType : ScriptableObject
 
     [SerializeField] private string id;
     [SerializeField] private RoomTypeRole role;
+    [SerializeField] private bool appliesToHallways;
 
     [Header("Names")]
     [SerializeField] private string displayName;
@@ -46,7 +47,7 @@ public class RoomType : ScriptableObject
     public IReadOnlyList<TaskHint> TaskHints => taskHints;
     public IReadOnlyList<PropHint> PropHints => propHints;
 
-    public RoomTypeInfo ToInfo() => new RoomTypeInfo(Id, DisplayName, HintWeights(), leftName, rightName);
+    public RoomTypeInfo ToInfo() => new RoomTypeInfo(Id, DisplayName, HintWeights(), leftName, rightName, appliesToHallways);
 
     private Dictionary<string, float> HintWeights()
     {

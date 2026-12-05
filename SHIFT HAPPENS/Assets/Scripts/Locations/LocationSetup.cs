@@ -18,6 +18,7 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
     [SerializeField, Min(0)] private int marginTiles = 2;
     [SerializeField, Min(1)] private int minFloorArea = 16;
     [SerializeField, Min(1)] private int minSpaceArea = 4;
+    [SerializeField, Min(0f)] private float minRoomSize = 256f;
     [SerializeField, Range(0.05f, 1f)] private float minIdentityOverlap = 0.5f;
     [SerializeField, Min(0)] private int maxDoorGrow = 4;
     [SerializeField] private string propFolder = "Assets/Prefabs/Objects/WorldDecor";
@@ -30,5 +31,5 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
     public int MaxDoorGrow => maxDoorGrow;
     public string PropFolder => propFolder;
 
-    public GenerationSettings Settings => new GenerationSettings(minFloorArea, minSpaceArea, minIdentityOverlap);
+    public GenerationSettings Settings => new GenerationSettings(minFloorArea, minSpaceArea, minIdentityOverlap, Mathf.CeilToInt(minRoomSize / (cellSize * cellSize)));
 }

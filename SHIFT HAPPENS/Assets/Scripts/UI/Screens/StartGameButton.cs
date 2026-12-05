@@ -27,7 +27,6 @@ public class StartGameButton : MonoBehaviour
     {
         if (intro != null && !CutsceneServices.Progress.HasSeen(intro))
         {
-            yield return SceneServices.Fader.FadeOut();
             AudioServices.Music.StopMusic();
 
             CutsceneHandle playback = CutsceneServices.Player.Play(intro);

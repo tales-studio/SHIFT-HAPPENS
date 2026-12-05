@@ -7,6 +7,8 @@ public static class ServicesBootstrapper
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void CreateServices()
     {
+        CutsceneServices.Register(new ScreenFaderTransition());
+
         GameObject prefab = Resources.Load<GameObject>(PrefabPath);
         if (prefab == null)
         {

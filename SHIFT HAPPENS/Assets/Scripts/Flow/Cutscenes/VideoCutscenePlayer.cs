@@ -110,7 +110,12 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
 
     private IEnumerator PlayRoutine(Cutscene cutscene)
     {
-        yield return Prepare(cutscene);
+        ICutsceneTransition transition = CutsceneServices.Transition;
+        float prepareStart = Time.unscaledTime;
+
+        StartPreparing(cutscene);
+        yield return transition.FadeOut();
+        yield return WaitUntilPrepared(cutscene, prepareStart);
 
         if (!finished)
         {
@@ -120,24 +125,26 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
             started = true;
             Started?.Invoke(cutscene);
 
-            yield return SceneServices.Fader.FadeIn();
+            yield return transition.FadeIn();
 
             while (!finished) yield return null;
 
-            yield return SceneServices.Fader.FadeOut();
+            yield return transition.FadeOut();
         }
 
         routine = null;
         Finish();
     }
 
-    private IEnumerator Prepare(Cutscene cutscene)
+    private void StartPreparing(Cutscene cutscene)
     {
         video.source = VideoSource.Url;
         video.url = cutscene.Url;
         video.Prepare();
+    }
 
-        float prepareStart = Time.unscaledTime;
+    private IEnumerator WaitUntilPrepared(Cutscene cutscene, float prepareStart)
+    {
         while (!video.isPrepared && !finished)
         {
             if (Time.unscaledTime - prepareStart >= prepareTimeout) TimeOutPrepare(cutscene);

@@ -36,6 +36,16 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
     public string PropFolder => propFolder;
     public bool IncludePropColliders => includePropColliders;
 
+    private void Awake()
+    {
+        if (bake != null && bake.HasMap) LocationServices.Register(bake.Map);
+    }
+
+    private void OnDestroy()
+    {
+        if (bake != null && bake.HasMap) LocationServices.Unregister(bake.Map);
+    }
+
     public GenerationSettings Settings => new GenerationSettings(CellsIn(minFloorSize), minSpaceArea, minIdentityOverlap, CellsIn(minRoomSize), ignoreOutside, Mathf.CeilToInt(subAreaOpeningWidth / cellSize / 2f), CellsIn(minSubAreaSize));
 
     private int CellsIn(float worldArea) => Mathf.CeilToInt(worldArea / (cellSize * cellSize));

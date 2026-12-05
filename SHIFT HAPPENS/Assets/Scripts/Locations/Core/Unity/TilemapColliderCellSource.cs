@@ -11,9 +11,11 @@ namespace ShiftHappens.Locations.Unity
     public sealed class TilemapColliderCellSource : ICellSource
     {
         private readonly bool[] walkable;
+        private readonly bool[] empty;
 
-        private TilemapColliderCellSource(CellLayout layout, CellRect bounds, bool[] walkable)
+        private TilemapColliderCellSource(CellLayout layout, CellRect bounds, bool[] walkable, bool[] empty)
         {
+            this.empty = empty;
             Layout = layout;
             Bounds = bounds;
             this.walkable = walkable;
@@ -24,7 +26,9 @@ namespace ShiftHappens.Locations.Unity
 
         public bool IsWalkable(Cell cell) => Bounds.Contains(cell) && walkable[Bounds.IndexOf(cell)];
 
-        public static TilemapColliderCellSource Build(Tilemap floor, IEnumerable<Tilemap> blockers, float cellSize, int marginTiles = 2)
+        public bool IsVoid(Cell cell) => !Bounds.Contains(cell) || empty[Bounds.IndexOf(cell)];
+
+        public static TilemapColliderCellSource Build(Tilemap floor, IEnumerable<Tilemap> blockers, float cellSize, int marginTiles = 2, IEnumerable<Collider2D> obstacles = null)
         {
             if (floor == null) throw new ArgumentNullException(nameof(floor));
 
@@ -37,20 +41,33 @@ namespace ShiftHappens.Locations.Unity
             var bounds = new CellRect(0, 0, Mathf.CeilToInt((max.x - min.x) / cellSize), Mathf.CeilToInt((max.y - min.y) / cellSize));
             bool[] blocked = new bool[bounds.Area];
             foreach (Tilemap blocker in blockers ?? Enumerable.Empty<Tilemap>()) MarkTilemap(blocker, layout, bounds, blocked);
+            foreach (Collider2D obstacle in obstacles ?? Enumerable.Empty<Collider2D>()) MarkCollider(obstacle, layout, bounds, blocked);
 
             bool[] walkable = new bool[bounds.Area];
+            bool[] empty = new bool[bounds.Area];
             for (int index = 0; index < bounds.Area; index++)
             {
                 Vector2 center = layout.CenterOf(bounds.CellAt(index));
-                walkable[index] = !blocked[index] && floor.HasTile(floor.WorldToCell(center));
+                empty[index] = !floor.HasTile(floor.WorldToCell(center));
+                walkable[index] = !blocked[index] && !empty[index];
             }
-            return new TilemapColliderCellSource(layout, bounds, walkable);
+            return new TilemapColliderCellSource(layout, bounds, walkable, empty);
         }
 
         public static List<Tilemap> FindBlockingTilemaps(Grid grid) =>
             grid.GetComponentsInChildren<Tilemap>(true)
                 .Where(tilemap => tilemap.TryGetComponent(out TilemapCollider2D collider) && collider.enabled && !collider.isTrigger)
                 .ToList();
+
+        private static void MarkCollider(Collider2D collider, CellLayout layout, CellRect bounds, bool[] blocked)
+        {
+            if (collider == null || collider.isTrigger) return;
+
+            foreach (List<Vector2> shape in ColliderShapes.WorldPolygons(collider))
+            {
+                PolygonRaster.Mark(shape.Select(point => new System.Numerics.Vector2(point.x, point.y)).ToList(), layout, bounds, blocked);
+            }
+        }
 
         private static void MarkTilemap(Tilemap tilemap, CellLayout layout, CellRect bounds, bool[] blocked)
         {

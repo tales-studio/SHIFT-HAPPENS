@@ -6,5 +6,6 @@ namespace ShiftHappens.Locations.Generation
         CellRect Bounds { get; }
 
         bool IsWalkable(Cell cell);
+        bool IsVoid(Cell cell);
     }
 }

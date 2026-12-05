@@ -30,7 +30,7 @@ namespace ShiftHappens.Locations.Generation
         public List<Connection> Connections { get; } = new List<Connection>();
         public List<GenerationIssue> Issues { get; } = new List<GenerationIssue>();
 
-        public bool IsWalkable(Cell cell) => Bounds.Contains(cell) && Cells.IsWalkable(cell);
+        public bool IsWalkable(Cell cell) => Bounds.Contains(cell) && (Cells.IsWalkable(cell) || IsBlockedByConnector(cell));
 
         public int BlockingConnectorAt(Cell cell) => Bounds.Contains(cell) ? connectorAt[Bounds.IndexOf(cell)] : -1;
 

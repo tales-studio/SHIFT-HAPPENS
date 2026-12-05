@@ -7,10 +7,14 @@ namespace ShiftHappens.Localization
     {
         private static ITextLocalizer text;
         private static UnityTextLocalizer fallback;
+        private static ILanguages languages;
+        private static readonly UnityLanguages FallbackLanguages = new UnityLanguages();
 
         public static event Action Changed;
 
         public static ITextLocalizer Text => text ?? Fallback();
+
+        public static ILanguages Languages => languages ?? FallbackLanguages;
 
         public static void RegisterText(ITextLocalizer service)
         {
@@ -20,9 +24,15 @@ namespace ShiftHappens.Localization
             if (Text.IsReady) RaiseChanged();
         }
 
+        public static void RegisterLanguages(ILanguages service)
+        {
+            languages = service;
+        }
+
         public static void Unregister(object owner)
         {
             if (ReferenceEquals(text, owner)) RegisterText(null);
+            if (ReferenceEquals(languages, owner)) languages = null;
         }
 
         private static ITextLocalizer Fallback()
@@ -62,6 +72,7 @@ namespace ShiftHappens.Localization
             fallback?.Dispose();
             text = null;
             fallback = null;
+            languages = null;
             Changed = null;
         }
     }

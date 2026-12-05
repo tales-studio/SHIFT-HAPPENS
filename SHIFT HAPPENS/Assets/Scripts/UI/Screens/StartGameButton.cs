@@ -25,16 +25,7 @@ public class StartGameButton : MonoBehaviour
 
     private IEnumerator StartRoutine()
     {
-        if (intro != null && !CutsceneServices.Progress.HasSeen(intro))
-        {
-            AudioServices.Music.StopMusic();
-
-            CutsceneHandle playback = CutsceneServices.Player.Play(intro);
-            yield return playback;
-
-            if (playback.Result != CutsceneResult.Failed) CutsceneServices.Progress.MarkSeen(intro);
-        }
-
+        yield return CutsceneRunner.PlayOnce(intro);
         SceneServices.Loader.Load(scene);
     }
 }

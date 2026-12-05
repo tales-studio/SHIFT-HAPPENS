@@ -293,8 +293,8 @@ public class CreditsRoll : MonoBehaviour
 
     private static string Formatted(LocalizedString format, string value)
     {
-        string pattern = Translations.Get(format);
-        return string.IsNullOrEmpty(pattern) ? value.Trim() : string.Format(pattern, value.Trim());
+        string trimmed = value.Trim();
+        return Translations.FormatOr(format, trimmed, trimmed);
     }
 
     private string JoinTasks(List<LocalizedString> tasks)

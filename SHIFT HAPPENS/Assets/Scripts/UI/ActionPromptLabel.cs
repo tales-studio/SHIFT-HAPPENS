@@ -39,9 +39,5 @@ public class ActionPromptLabel : MonoBehaviour
         label.text = UsesKeyboardMouseFormat ? Translations.Get(keyboardMouseFormat) : Formatted(prompts.GetLabel(action));
     }
 
-    private string Formatted(string key)
-    {
-        string pattern = Translations.Get(format);
-        return string.IsNullOrEmpty(pattern) ? key : string.Format(pattern, key);
-    }
+    private string Formatted(string key) => Translations.FormatOr(format, key, key);
 }

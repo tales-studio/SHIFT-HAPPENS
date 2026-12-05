@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 
 public class BPMDisplay : MonoBehaviour
 {
-    private const string DefaultFormat = "{0} BPM";
+    private const string FallbackSuffix = " BPM";
 
     [SerializeField] private TMP_Text bpmText;
     [SerializeField] private LocalizedString bpmFormat;
@@ -20,26 +20,23 @@ public class BPMDisplay : MonoBehaviour
 
     private float displayedBpm;
     private float beatPhase;
-    private string format = DefaultFormat;
     private int shownBpm = -1;
 
     public event Action Beat;
 
     private void OnEnable()
     {
-        Translations.Changed += CacheFormat;
-        CacheFormat();
+        Translations.Changed += ForgetShownBpm;
+        ForgetShownBpm();
     }
 
     private void OnDisable()
     {
-        Translations.Changed -= CacheFormat;
+        Translations.Changed -= ForgetShownBpm;
     }
 
-    private void CacheFormat()
+    private void ForgetShownBpm()
     {
-        string text = Translations.Get(bpmFormat);
-        format = string.IsNullOrEmpty(text) ? DefaultFormat : text;
         shownBpm = -1;
     }
 
@@ -66,7 +63,7 @@ public class BPMDisplay : MonoBehaviour
         if (bpm == shownBpm) return;
 
         shownBpm = bpm;
-        bpmText.text = string.Format(format, bpm);
+        bpmText.text = Translations.FormatOr(bpmFormat, bpm + FallbackSuffix, bpm);
     }
 
     private void HeartbeatAnim()

@@ -18,8 +18,6 @@ public class StairSign : MonoBehaviour
 
     private int Step =>direction == StairDirection.Up ? 1 : -1;
 
-    private string HeadingFormat => Translations.GetOr(headingFormat, "{0}");
-
     private void Awake()
     {
         interactable = GetComponent<InteractableObject>();
@@ -88,7 +86,7 @@ public class StairSign : MonoBehaviour
 
     private string Heading(Floor target)
     {
-        return string.Format(HeadingFormat, target.DisplayName);
+        return Translations.FormatOr(headingFormat, target.DisplayName, target.DisplayName);
     }
 
     private static string RoomList(Floor target)

@@ -28,7 +28,7 @@ public class SkipCutsceneHold : MonoBehaviour
         if (cutscene.Skippable) hold.Show(cutscene.SkipHoldDuration, player.Skip);
     }
 
-    private void HandleFinished(Cutscene cutscene)
+    private void HandleFinished(Cutscene cutscene, CutsceneResult result)
     {
         hold.Hide();
     }

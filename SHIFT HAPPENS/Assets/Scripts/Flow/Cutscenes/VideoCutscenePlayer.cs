@@ -16,12 +16,13 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
     private Cutscene current;
     private RenderTexture texture;
     private bool finished;
+    private CutsceneResult result;
 
     public bool IsPlaying { get; private set; }
     public double PlaybackTime => video.time;
 
     public event Action<Cutscene> Started;
-    public event Action<Cutscene> Finished;
+    public event Action<Cutscene, CutsceneResult> Finished;
 
     private void Awake()
     {
@@ -53,31 +54,46 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         CutsceneServices.Unregister(this);
     }
 
-    public IEnumerator Play(Cutscene cutscene)
+    public CutsceneHandle Play(Cutscene cutscene)
     {
-        if (IsPlaying || cutscene == null) yield break;
+        if (cutscene == null) return CutsceneHandle.Failed(null);
+
+        if (IsPlaying)
+        {
+            Debug.LogWarning("VideoCutscenePlayer: " + cutscene.name + " was asked to play while another cutscene is playing.", cutscene);
+            return CutsceneHandle.Failed(cutscene);
+        }
 
         if (!cutscene.HasVideo)
         {
             Debug.LogWarning("VideoCutscenePlayer: " + cutscene.name + " has no video file.", cutscene);
-            yield break;
+            return CutsceneHandle.Failed(cutscene);
         }
 
+        CutsceneHandle handle = new CutsceneHandle(cutscene);
         IsPlaying = true;
-        StartCoroutine(PlayRoutine(cutscene));
-
-        while (IsPlaying) yield return null;
+        StartCoroutine(PlayRoutine(handle));
+        return handle;
     }
 
     public void Skip()
     {
         if (!IsPlaying || current == null || !current.Skippable) return;
 
-        finished = true;
+        End(CutsceneResult.Skipped);
     }
 
-    private IEnumerator PlayRoutine(Cutscene cutscene)
+    private void End(CutsceneResult endResult)
     {
+        if (finished) return;
+
+        finished = true;
+        result = endResult;
+    }
+
+    private IEnumerator PlayRoutine(CutsceneHandle handle)
+    {
+        Cutscene cutscene = handle.Cutscene;
         current = cutscene;
         finished = false;
 
@@ -106,7 +122,8 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
 
         current = null;
         IsPlaying = false;
-        Finished?.Invoke(cutscene);
+        handle.Complete(result);
+        Finished?.Invoke(cutscene, result);
     }
 
     private void CreateTexture(int videoWidth, int videoHeight)
@@ -133,12 +150,12 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
 
     private void HandleVideoEnded(VideoPlayer source)
     {
-        finished = true;
+        End(CutsceneResult.Completed);
     }
 
     private void HandleVideoError(VideoPlayer source, string message)
     {
         Debug.LogError("VideoCutscenePlayer: " + message, this);
-        finished = true;
+        End(CutsceneResult.Failed);
     }
 }

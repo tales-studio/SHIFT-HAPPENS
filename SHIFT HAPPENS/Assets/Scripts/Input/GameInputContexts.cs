@@ -105,7 +105,7 @@ public class GameInputContexts : MonoBehaviour
         Refresh();
     }
 
-    private void HandleCutsceneFinished(Cutscene cutscene)
+    private void HandleCutsceneFinished(Cutscene cutscene, CutsceneResult result)
     {
         cutscenePlaying = false;
         Refresh();

@@ -1,13 +1,12 @@
 using System;
-using System.Collections;
 
 public interface ICutscenePlayer
 {
     bool IsPlaying { get; }
 
     event Action<Cutscene> Started;
-    event Action<Cutscene> Finished;
+    event Action<Cutscene, CutsceneResult> Finished;
 
-    IEnumerator Play(Cutscene cutscene);
+    CutsceneHandle Play(Cutscene cutscene);
     void Skip();
 }

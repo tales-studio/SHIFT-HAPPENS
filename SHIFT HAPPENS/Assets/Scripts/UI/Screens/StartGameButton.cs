@@ -32,8 +32,10 @@ public class StartGameButton : MonoBehaviour
             yield return SceneServices.Fader.FadeOut();
             AudioServices.Music.StopMusic();
 
-            yield return CutsceneServices.Player.Play(intro);
-            progress.MarkSeen(intro);
+            CutsceneHandle playback = CutsceneServices.Player.Play(intro);
+            yield return playback;
+
+            if (playback.Result != CutsceneResult.Failed) progress.MarkSeen(intro);
         }
 
         SceneServices.Loader.Load(scene);

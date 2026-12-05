@@ -97,7 +97,7 @@ public class SubtitleView : MonoBehaviour
         Load();
     }
 
-    private void HandleFinished(Cutscene cutscene)
+    private void HandleFinished(Cutscene cutscene, CutsceneResult result)
     {
         current = null;
         ShowCues(NoCues);

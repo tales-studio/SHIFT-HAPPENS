@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Video;
 
 [DisallowMultipleComponent]
@@ -9,14 +8,11 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
 {
     [SerializeField] private VideoPlayer video;
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private GameObject screen;
-    [SerializeField] private RawImage display;
-    [SerializeField] private AspectRatioFitter fitter;
+    [SerializeField] private VideoSurface surface = new VideoSurface();
     [SerializeField, Min(0.1f)] private float prepareTimeout = 10f;
 
     private CutsceneHandle handle;
     private Coroutine routine;
-    private RenderTexture texture;
     private bool started;
     private bool finished;
     private bool quitting;
@@ -32,14 +28,8 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
 
     private void Awake()
     {
-        video.playOnAwake = false;
-        video.isLooping = false;
-        video.renderMode = VideoRenderMode.RenderTexture;
-        video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
-        video.audioOutputMode = VideoAudioOutputMode.AudioSource;
-        video.SetTargetAudioSource(0, audioSource);
-
-        screen.SetActive(false);
+        ConfigureVideo();
+        surface.Hide();
         Application.quitting += HandleQuitting;
         CutsceneServices.Register(this);
     }
@@ -119,8 +109,7 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
 
         if (!finished)
         {
-            CreateTexture((int)video.width, (int)video.height);
-            screen.SetActive(true);
+            video.targetTexture = surface.Show((int)video.width, (int)video.height);
             video.Play();
             started = true;
             Started?.Invoke(cutscene);
@@ -173,8 +162,8 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         bool announce = started && !quitting;
 
         video.Stop();
-        screen.SetActive(false);
-        ReleaseTexture();
+        video.targetTexture = null;
+        surface.Hide();
 
         handle = null;
         started = false;
@@ -183,26 +172,14 @@ public class VideoCutscenePlayer : MonoBehaviour, ICutscenePlayer, IPlaybackCloc
         if (announce) Finished?.Invoke(finishedHandle.Cutscene, result);
     }
 
-    private void CreateTexture(int videoWidth, int videoHeight)
+    private void ConfigureVideo()
     {
-        int width = Mathf.Max(1, videoWidth);
-        int height = Mathf.Max(1, videoHeight);
-
-        texture = new RenderTexture(width, height, 0);
-        video.targetTexture = texture;
-        display.texture = texture;
-        fitter.aspectRatio = (float)width / height;
-    }
-
-    private void ReleaseTexture()
-    {
-        video.targetTexture = null;
-        display.texture = null;
-
-        if (texture == null) return;
-        texture.Release();
-        Destroy(texture);
-        texture = null;
+        video.playOnAwake = false;
+        video.isLooping = false;
+        video.renderMode = VideoRenderMode.RenderTexture;
+        video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+        video.audioOutputMode = VideoAudioOutputMode.AudioSource;
+        video.SetTargetAudioSource(0, audioSource);
     }
 
     private void HandleVideoEnded(VideoPlayer source)

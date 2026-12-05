@@ -405,9 +405,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VideoCutscenePlayer
   video: {fileID: 5527390148261937503}
   audioSource: {fileID: 5527390148261937504}
-  screen: {fileID: 5527390148261937600}
-  display: {fileID: 5527390148261937703}
-  fitter: {fileID: 5527390148261937704}
+  surface:
+    screen: {fileID: 5527390148261937600}
+    display: {fileID: 5527390148261937703}
+    fitter: {fileID: 5527390148261937704}
 --- !u!114 &5527390148261937507
 MonoBehaviour:
   m_ObjectHideFlags: 0

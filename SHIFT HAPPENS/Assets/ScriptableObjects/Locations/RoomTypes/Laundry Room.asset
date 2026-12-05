@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Laundry Room
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: laundry_room
+  role: 0
+  appliesToHallways: 0
+  displayName: Laundry Room
+  leftName: 
+  rightName: 
+  taskHints:
+  - task: {fileID: 11400000, guid: 7a9c1d3f5b4e48902a4c6e8f0b2d3e57, type: 2}
+    weight: 3
+  propHints:
+  - prefab: {fileID: 4637977421558566727, guid: 7755d8d5414dcad4e8a8fbfc4fac7bec, type: 3}
+    weight: 3
+  - prefab: {fileID: 5923498010476755918, guid: e1b0ac671dfb5fc48b4e75eaf0119539, type: 3}
+    weight: 3
+  - prefab: {fileID: 3395164786243173290, guid: 3a5158b1a0ad96a4a862df3cf1403896, type: 3}
+    weight: 1

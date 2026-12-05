@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Janitor's Office
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: janitors_office
+  role: 0
+  appliesToHallways: 0
+  displayName: Janitor's Office
+  leftName: 
+  rightName: 
+  taskHints:
+  - task: {fileID: 11400000, guid: d1090c768c364b468f84d56225bf8b26, type: 2}
+    weight: 5
+  - task: {fileID: 11400000, guid: 3feef99f2b6af8e498f30fb519f01170, type: 2}
+    weight: 2
+  propHints:
+  - prefab: {fileID: 6345383055181757606, guid: bfa53a712d2c92c4a95ae1db8015ea3f, type: 3}
+    weight: 1

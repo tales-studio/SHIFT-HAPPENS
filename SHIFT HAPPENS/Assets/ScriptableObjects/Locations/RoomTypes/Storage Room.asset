@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Storage Room
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: storage_room
+  role: 0
+  appliesToHallways: 0
+  displayName: Storage Room
+  leftName: 
+  rightName: 
+  taskHints: []
+  propHints:
+  - prefab: {fileID: 192651121756562809, guid: 03872c95d2c264141a53ac23d257f8a5, type: 3}
+    weight: 1
+  - prefab: {fileID: 8598015495200112378, guid: 6ba085fddd9a7e543a209a662f093dc0, type: 3}
+    weight: 1
+  - prefab: {fileID: 5240282953471017411, guid: 17e33a16cb0d6ff4f80783af80784e4e, type: 3}
+    weight: 1
+  - prefab: {fileID: 2655082975514940417, guid: ddefb41d90190f144ada36eb7a963b8c, type: 3}
+    weight: 1
+  - prefab: {fileID: 251741371743900730, guid: d87dbd82e84e06b4b8ac5828dfc92282, type: 3}
+    weight: 1
+  - prefab: {fileID: 1355102742323923075, guid: be5a3a8514db4ef45a0c1848efb029d8, type: 3}
+    weight: 1
+  - prefab: {fileID: 8123943241350567379, guid: 7b0be819d33c00c44b03a8568e09e569, type: 3}
+    weight: 1

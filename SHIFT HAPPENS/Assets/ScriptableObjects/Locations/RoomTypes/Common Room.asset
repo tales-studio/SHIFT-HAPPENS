@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Common Room
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: common_room
+  role: 0
+  appliesToHallways: 0
+  displayName: Common Room
+  leftName: 
+  rightName: 
+  taskHints:
+  - task: {fileID: 11400000, guid: dfd6545c4f4058f46812926c7f35fa7f, type: 2}
+    weight: 3
+  - task: {fileID: 11400000, guid: 647ef7988eaf7414da6cc341b21a1eed, type: 2}
+    weight: 2
+  propHints:
+  - prefab: {fileID: 6908055840188431988, guid: 089b7091c88eaf74db56e67958dc5833, type: 3}
+    weight: 3
+  - prefab: {fileID: 930771563888509508, guid: 01f25ddc92fa1584ab6148eae79ec8e8, type: 3}
+    weight: 3
+  - prefab: {fileID: 4095990762027780721, guid: dd40e6feb7f127a4cb317d54c14d5874, type: 3}
+    weight: 2
+  - prefab: {fileID: 4562544114214292218, guid: c3ae8cbdeeae8ff419eb7e21df85cdbe, type: 3}
+    weight: 3
+  - prefab: {fileID: 5381089599152416908, guid: 47610f610f8eb0d45a67a8297d5b9dc1, type: 3}
+    weight: 1
+  - prefab: {fileID: 4862749044613822971, guid: 2c24eea7db9ce434490bc821bb6702e9, type: 3}
+    weight: 1

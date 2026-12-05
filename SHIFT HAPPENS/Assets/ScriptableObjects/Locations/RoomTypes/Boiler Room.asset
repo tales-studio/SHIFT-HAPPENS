@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Boiler Room
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: boiler_room
+  role: 0
+  appliesToHallways: 0
+  displayName: Boiler Room
+  leftName: 
+  rightName: 
+  taskHints: []
+  propHints:
+  - prefab: {fileID: 6372223567498302665, guid: b0924c99d3b099b488c666003ab9b5e6, type: 3}
+    weight: 5
+  - prefab: {fileID: 5858495013361880079, guid: a862a27cb8e946b49888c5bdb18e2338, type: 3}
+    weight: 3

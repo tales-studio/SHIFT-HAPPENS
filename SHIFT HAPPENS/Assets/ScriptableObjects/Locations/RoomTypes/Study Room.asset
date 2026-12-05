@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce30726f1b85dd24ebe2bf8cd274a704, type: 3}
+  m_Name: Study Room
+  m_EditorClassIdentifier: Assembly-CSharp::RoomType
+  id: study_room
+  role: 0
+  appliesToHallways: 0
+  displayName: Study Room
+  leftName: 
+  rightName: 
+  taskHints:
+  - task: {fileID: 11400000, guid: 6f8b0c2e4a3d47891f3b5d7e9a1c2d46, type: 2}
+    weight: 3
+  propHints:
+  - prefab: {fileID: 228702261144702702, guid: 6922ee70f284463489654dadb321fcf3, type: 3}
+    weight: 2
+  - prefab: {fileID: 7542200616511768568, guid: 498657460ae4ed247beb52fe606a9706, type: 3}
+    weight: 2
+  - prefab: {fileID: 4769928400116717403, guid: bad909a141884a947a241dfb78c58d9f, type: 3}
+    weight: 1
+  - prefab: {fileID: 4138783469692239234, guid: 324d9276f6faffa4c80a949106dec857, type: 3}
+    weight: 1

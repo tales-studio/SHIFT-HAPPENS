@@ -52,17 +52,10 @@ namespace ShiftHappens.Locations.Generation.Passes
             SpaceId space = context.Grid.SpaceAt(cell);
             if (!space.IsValid) return;
 
-            if (!sides.TryGetValue(space, out Cell best) || DistanceToCenter(area, cell) < DistanceToCenter(area, best))
+            if (!sides.TryGetValue(space, out Cell best) || area.CenterDistance(cell) < area.CenterDistance(best))
             {
                 sides[space] = cell;
             }
-        }
-
-        private static int DistanceToCenter(CellRect area, Cell cell)
-        {
-            int dx = cell.X * 2 - (area.XMin * 2 + area.Width - 1);
-            int dy = cell.Y * 2 - (area.YMin * 2 + area.Height - 1);
-            return dx * dx + dy * dy;
         }
 
         private static void Absorb(GenerationContext context, SpaceId space, CellRect area)

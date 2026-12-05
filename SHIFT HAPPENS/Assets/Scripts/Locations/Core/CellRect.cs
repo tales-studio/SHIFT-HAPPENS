@@ -32,6 +32,13 @@ namespace ShiftHappens.Locations
 
         public Cell CellAt(int index) => new Cell(XMin + index % Width, YMin + index / Width);
 
+        public int CenterDistance(Cell cell)
+        {
+            int dx = cell.X * 2 - (XMin * 2 + Width - 1);
+            int dy = cell.Y * 2 - (YMin * 2 + Height - 1);
+            return dx * dx + dy * dy;
+        }
+
         public CellRect Encapsulate(Cell cell)
         {
             if (IsEmpty) return new CellRect(cell.X, cell.Y, 1, 1);

@@ -13,8 +13,11 @@ namespace ShiftHappens.Locations.Generation
         public FloorId Floor { get; set; }
         public SpaceKind Kind { get; set; } = SpaceKind.Closed;
         public SpaceId Parent { get; set; } = SpaceId.None;
+        public bool Authored { get; set; }
         public string Name { get; set; } = string.Empty;
         public List<Cell> Cells { get; }
+
+        public CellRect Bounds => CellRect.Enclosing(Cells);
 
         public Space ToSpace(SpaceId id) =>
             new Space(id, Floor, Kind, Parent, string.IsNullOrEmpty(Name) ? $"Space {id.Value}" : Name, Cells);

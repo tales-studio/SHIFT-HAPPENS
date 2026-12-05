@@ -30,6 +30,12 @@ namespace ShiftHappens.Locations
         public static Connection Stair(SpaceId a, SpaceId b, Cell cellA, Cell cellB, int source) =>
             new Connection(ConnectionKind.Stair, a, b, cellA, cellB, source);
 
+        public static Connection Opening(SpaceId a, SpaceId b, Cell cellA, Cell cellB) =>
+            new Connection(ConnectionKind.Opening, a, b, cellA, cellB, -1);
+
+        public Connection Relink(SpaceId from, SpaceId to) =>
+            new Connection(Kind, A == from ? to : A, B == from ? to : B, CellA, CellB, Source);
+
         public bool Touches(SpaceId space) => A == space || B == space;
 
         public SpaceId Other(SpaceId space) => space == A ? B : space == B ? A : SpaceId.None;

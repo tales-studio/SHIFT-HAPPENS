@@ -1,3 +1,5 @@
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -7,9 +9,8 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
 
     private readonly LockSet locks = new LockSet();
 
-    private ZoneLayout<IRoomShade> shades;
-    private PlayerLocation location;
-    private PlayerTeleporter teleporter;
+    private SpaceUnitMap<IRoomShade> shades;
+    private SpaceTracker tracker;
 
     public LockTarget LockTarget => LockTarget.RoomShading;
     public bool IsLocked => locks.IsLocked;
@@ -44,32 +45,32 @@ public class RoomShadingDirector : MonoBehaviour, ILockable
             return;
         }
 
-        shades = new RoomShadeBuilder(transform, settings).BuildAll();
+        if (!LocationServices.IsAvailable)
+        {
+            Debug.LogWarning("RoomShadingDirector: no baked locations, rooms will not be shaded.", this);
+            return;
+        }
 
-        location = Player.Instance != null ? Player.Instance.Location : null;
-        teleporter = Player.Instance != null ? Player.Instance.Teleporter : null;
+        shades = new RoomShadeBuilder(transform, settings).BuildAll(LocationServices.Map);
 
-        if (location != null) location.Changed += HandleLocationChanged;
-        if (teleporter != null) teleporter.OnTeleported += HandleTeleported;
+        tracker = Player.Instance != null ? Player.Instance.Tracker : null;
+        if (tracker != null) tracker.Changed += HandleSpaceChanged;
 
         Apply(true);
     }
 
     private void OnDestroy()
     {
-        if (location != null) location.Changed -= HandleLocationChanged;
-        if (teleporter != null) teleporter.OnTeleported -= HandleTeleported;
+        if (tracker != null) tracker.Changed -= HandleSpaceChanged;
     }
 
-    private void HandleLocationChanged() => Apply(false);
-
-    private void HandleTeleported() => Apply(true);
+    private void HandleSpaceChanged(SpaceChange change) => Apply(change.IsJump);
 
     private void Apply(bool instant)
     {
         if (shades == null) return;
 
-        IRoomShade litShade = location != null ? shades.For(location.Floor, location.Room) : null;
+        IRoomShade litShade = tracker != null ? shades.For(tracker.Space) : null;
 
         foreach (IRoomShade shade in shades.Units)
         {

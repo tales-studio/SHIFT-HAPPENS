@@ -1,4 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Shapes;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 
 public class RoomShadeBuilder
@@ -12,19 +16,17 @@ public class RoomShadeBuilder
         this.settings = settings;
     }
 
-    public ZoneLayout<IRoomShade> BuildAll() => new ZoneLayout<IRoomShade>(Build);
+    public SpaceUnitMap<IRoomShade> BuildAll(ILocationQuery map) =>
+        new SpaceUnitMap<IRoomShade>(map, (owner, cells) => Build(map, owner, cells), true, new SouthWallOwnership());
 
-    private IRoomShade Build(string name, Floor floor, List<Rect> shapes)
+    private IRoomShade Build(ILocationQuery map, SpaceId owner, IReadOnlyList<Cell> cells)
     {
-        if (shapes.Count == 1) return BuildRect(shapes[0], $"Shade - {name}");
+        string name = $"Shade - {map.Get(owner).Name}";
+        List<IRoomShade> pieces = RectMerger.Merge(cells)
+            .Select(rect => (IRoomShade)BuildRect(map.Layout.WorldRectOf(rect), name))
+            .ToList();
 
-        List<IRoomShade> pieces = new List<IRoomShade>();
-        foreach (Rect shape in shapes)
-        {
-            pieces.Add(BuildRect(shape, $"Shade - {name}"));
-        }
-
-        return new ShadeGroup(pieces);
+        return pieces.Count == 1 ? pieces[0] : new ShadeGroup(pieces);
     }
 
     private RoomShade BuildRect(Rect bounds, string name)

@@ -1,0 +1,22 @@
+using System.Collections.Generic;
+
+namespace ShiftHappens.Locations.Generation
+{
+    public sealed class SpaceDraft
+    {
+        public SpaceDraft(FloorId floor, IEnumerable<Cell> cells)
+        {
+            Floor = floor;
+            Cells = new List<Cell>(cells);
+        }
+
+        public FloorId Floor { get; set; }
+        public SpaceKind Kind { get; set; } = SpaceKind.Closed;
+        public SpaceId Parent { get; set; } = SpaceId.None;
+        public string Name { get; set; } = string.Empty;
+        public List<Cell> Cells { get; }
+
+        public Space ToSpace(SpaceId id) =>
+            new Space(id, Floor, Kind, Parent, string.IsNullOrEmpty(Name) ? $"Space {id.Value}" : Name, Cells);
+    }
+}

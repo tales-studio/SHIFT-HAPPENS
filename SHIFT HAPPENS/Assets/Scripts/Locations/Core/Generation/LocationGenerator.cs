@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using ShiftHappens.Locations.Generation.Passes;
 using ShiftHappens.Locations.Naming;
+using ShiftHappens.Locations.Shapes;
 
 namespace ShiftHappens.Locations.Generation
 {
@@ -89,12 +90,15 @@ namespace ShiftHappens.Locations.Generation
             new GenerationStage(nameof(Name),
                 new NamePass());
 
-        public GenerationResult Generate(GenerationInput input)
+        public GenerationResult Generate(GenerationInput input, RoomOutlines outlines = null)
         {
             var context = new GenerationContext(input);
             foreach (IGenerationPass pass in passes) pass.Run(context);
-            return new GenerationResult(BuildMap(context), context.Issues.ToArray());
+            return new GenerationResult(AddOutlines(BuildMap(context), outlines), context.Issues.ToArray());
         }
+
+        private static LocationMap AddOutlines(LocationMap map, RoomOutlines outlines) =>
+            outlines == null ? map : map.WithOutlines(outlines.Measure(map));
 
         private static LocationMap BuildMap(GenerationContext context)
         {

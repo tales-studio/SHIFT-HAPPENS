@@ -71,6 +71,9 @@ namespace ShiftHappens.Locations
 
         public IReadOnlyDictionary<SpaceId, WorldRect> Outlines => outlines;
 
+        public LocationMap WithOutlines(IReadOnlyDictionary<SpaceId, WorldRect> measured) =>
+            new LocationMap(Layout, grid, spaces, connections, FloorCount, measured);
+
         private void ValidateSpaces()
         {
             for (int i = 0; i < spaces.Length; i++)

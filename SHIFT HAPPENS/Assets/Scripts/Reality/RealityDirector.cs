@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -12,7 +13,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     private readonly List<RealityRegion> allRegions = new List<RealityRegion>();
     private readonly LockSet locks = new LockSet();
 
-    private ZoneRegions regions;
+    private SpaceRegions regions;
     private RealityCamera realityCamera;
     private GameManager game;
     private float nextCheckTime;
@@ -109,11 +110,12 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (game != null) game.OnPhaseChanged -= HandlePhaseChanged;
     }
 
-    private ZoneRegions Layout()
+    private SpaceRegions Layout()
     {
         if (regions != null) return regions;
+        if (!LocationServices.IsAvailable) return new SpaceRegions(null);
 
-        regions = new ZoneRegions();
+        regions = new SpaceRegions(LocationServices.Map);
         allRegions.AddRange(regions.All);
         return regions;
     }

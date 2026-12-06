@@ -45,7 +45,7 @@ public class SquizoTilemaps : MonoBehaviour
             Tile tile = tilemap.GetTile<Tile>(cell);
             if (tile == null) continue;
 
-            RealityRegion area = director.RegionAt(tilemap.GetCellCenterWorld(cell));
+            RealityRegion area = director.RegionAt(VisualCenter(tilemap, cell));
             if (area == null) continue;
 
             Tile squizo = SquizoTileFor(tile);
@@ -65,6 +65,13 @@ public class SquizoTilemaps : MonoBehaviour
             views.Add(view);
             RealityViews.Register(view);
         }
+    }
+
+    private static Vector2 VisualCenter(Tilemap tilemap, Vector3Int cell)
+    {
+        Vector3 center = tilemap.GetCellCenterWorld(cell);
+        Sprite sprite = tilemap.GetSprite(cell);
+        return sprite != null ? (Vector2)(center + sprite.bounds.center) : (Vector2)center;
     }
 
     private Tile SquizoTileFor(Tile tile)

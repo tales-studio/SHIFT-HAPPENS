@@ -25,6 +25,12 @@ namespace ShiftHappens.Locations
             return space.IsValid ? map.Get(space).Floor : FloorId.None;
         }
 
+        public static void ResolveLocation(this ILocationQuery map, Cell cell, out SpaceId space, out FloorId floor, int reach = DefaultReach)
+        {
+            space = map.NearestSpace(cell, reach);
+            floor = space.IsValid ? map.Get(space).Floor : map.FloorAt(cell);
+        }
+
         public static bool IsHallway(this ILocationQuery map, SpaceId id)
         {
             LocationSpace space = map.Get(id);

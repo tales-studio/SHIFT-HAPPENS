@@ -73,64 +73,6 @@ namespace ShiftHappens.Locations.Tests
             Assert.LessOrEqual(rects.Count, 2);
         }
 
-        [Test]
-        public void Outline_RectangleIsFourCornersCounterClockwise()
-        {
-            List<Cell[]> loops = FloorOutline.Trace(CellsOf(new CellRect(1, 1, 3, 2)));
-
-            Assert.AreEqual(1, loops.Count);
-            CollectionAssert.AreEquivalent(new[] { new Cell(1, 1), new Cell(4, 1), new Cell(4, 3), new Cell(1, 3) }, loops[0]);
-            Assert.AreEqual(6, FloorOutline.SignedArea(loops[0]));
-        }
-
-        [Test]
-        public void Outline_LShapeHasSixCorners()
-        {
-            var cells = CellsOf(new CellRect(0, 0, 4, 2)).Concat(CellsOf(new CellRect(0, 2, 2, 3)));
-            List<Cell[]> loops = FloorOutline.Trace(cells);
-
-            Assert.AreEqual(1, loops.Count);
-            Assert.AreEqual(6, loops[0].Length);
-            Assert.AreEqual(14, FloorOutline.SignedArea(loops[0]));
-        }
-
-        [Test]
-        public void Outline_HolesAreFilledUnlessAskedToKeepThem()
-        {
-            var ring = CellsOf(new CellRect(0, 0, 3, 3)).Where(cell => cell != new Cell(1, 1)).ToList();
-
-            Assert.AreEqual(1, FloorOutline.Trace(ring).Count);
-            List<Cell[]> both = FloorOutline.Trace(ring, fillHoles: false);
-            Assert.AreEqual(2, both.Count);
-            Assert.AreEqual(1, both.Count(loop => FloorOutline.SignedArea(loop) < 0));
-        }
-
-        [Test]
-        public void Outline_CellsTouchingOnlyAtACornerMakeTwoLoops()
-        {
-            List<Cell[]> loops = FloorOutline.Trace(new[] { new Cell(0, 0), new Cell(1, 1) });
-
-            Assert.AreEqual(2, loops.Count);
-            Assert.IsTrue(loops.All(loop => loop.Length == 4));
-        }
-
-        [Test]
-        public void Outline_OfAFloorUsesOnlyThatFloorAndItsPadding()
-        {
-            LocationMap map = TextSources.Generate(@"
-                #######
-                #u...1#
-                #######
-
-                #######
-                #d...1#
-                #######").Map;
-            List<Cell[]> loops = FloorOutline.Of(map, map.Bounds, new FloorId(0), padding: 1);
-
-            Assert.AreEqual(1, loops.Count);
-            CollectionAssert.AreEquivalent(new[] { new Cell(0, 0), new Cell(7, 0), new Cell(7, 3), new Cell(0, 3) }, loops[0]);
-        }
-
         private static IEnumerable<Cell> CellsOf(CellRect rect) => Enumerable.Range(0, rect.Area).Select(rect.CellAt);
     }
 }

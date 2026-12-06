@@ -31,15 +31,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             foreach (SpaceId id in spaces)
             {
                 SpaceDraft draft = context.Draft(id);
-                CellRect bounds = draft.Bounds;
-                var facts = new SpaceFacts(
-                    draft.Cells.Count,
-                    doors[id.Value],
-                    stairs[id.Value],
-                    byArea.IndexOf(id),
-                    byDoors.IndexOf(id),
-                    AspectOf(bounds),
-                    bounds.IsEmpty ? 0f : (float)draft.Cells.Count / bounds.Area);
+                var facts = new SpaceFacts(draft.Cells.Count, doors[id.Value], stairs[id.Value], byDoors.IndexOf(id));
                 draft.Kind = classifier.Classify(facts);
             }
         }
@@ -59,8 +51,5 @@ namespace ShiftHappens.Locations.Generation.Passes
             }
             return counts;
         }
-
-        private static float AspectOf(CellRect bounds) =>
-            bounds.IsEmpty ? 0f : (float)Math.Max(bounds.Width, bounds.Height) / Math.Min(bounds.Width, bounds.Height);
     }
 }

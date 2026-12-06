@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations;
 using ShiftHappens.Locations.Unity;
@@ -5,8 +6,6 @@ using UnityEngine;
 
 public static class LocationConnections
 {
-    private const float DoorMatchMargin = 1f;
-
     private static ILocationQuery builtFor;
     private static Component[] objects = System.Array.Empty<Component>();
 
@@ -53,53 +52,21 @@ public static class LocationConnections
         if (ReferenceEquals(builtFor, map)) return;
 
         builtFor = map;
-        Door[] doors = Object.FindObjectsByType<Door>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        Stair[] stairs = Object.FindObjectsByType<Stair>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        objects = map.Connections.Select(connection => Match(map, connection, doors, stairs)).ToArray();
+        List<Component> inBakeOrder = SceneConnectorSource.ObjectsInScene();
+        objects = map.Connections.Select(connection => ObjectFor(connection, inBakeOrder)).ToArray();
     }
 
-    private static Component Match(ILocationQuery map, Connection connection, Door[] doors, Stair[] stairs)
+    private static Component ObjectFor(Connection connection, List<Component> inBakeOrder)
     {
-        switch (connection.Kind)
-        {
-            case ConnectionKind.Stair:
-                return stairs.FirstOrDefault(stair => Connects(map, stair, connection));
-            case ConnectionKind.Door:
-                return NearestDoor(map, connection, doors);
-            default:
-                return null;
-        }
+        if (connection.Source < 0) return null;
+
+        Component found = connection.Source < inBakeOrder.Count ? inBakeOrder[connection.Source] : null;
+        if (!Matches(connection.Kind, found)) Debug.LogWarning($"Locations: {connection} has no matching door or stair in the scene. Bake the locations again.");
+        return Matches(connection.Kind, found) ? found : null;
     }
 
-    private static bool Connects(ILocationQuery map, Stair stair, Connection connection)
-    {
-        if (stair == null || !stair.IsValid) return false;
-
-        Cell a = map.Layout.CellAt(stair.LandingA.position);
-        Cell b = map.Layout.CellAt(stair.LandingB.position);
-        return (a == connection.CellA && b == connection.CellB) || (a == connection.CellB && b == connection.CellA);
-    }
-
-    private static Door NearestDoor(ILocationQuery map, Connection connection, Door[] doors)
-    {
-        Vector2 middle = (map.Layout.CenterOf(connection.CellA) + map.Layout.CenterOf(connection.CellB)) * 0.5f;
-        return doors
-            .Where(door => door != null && Covers(door, middle))
-            .OrderBy(door => (DoorCenter(door) - middle).sqrMagnitude)
-            .FirstOrDefault();
-    }
-
-    private static bool Covers(Door door, Vector2 point)
-    {
-        if (door.Blocker == null) return false;
-
-        Bounds bounds = UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position);
-        bounds.Expand(DoorMatchMargin * 2f);
-        return bounds.Contains(new Vector3(point.x, point.y, bounds.center.z));
-    }
-
-    private static Vector2 DoorCenter(Door door) =>
-        door.Blocker != null ? (Vector2)UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position).center : (Vector2)door.transform.position;
+    private static bool Matches(ConnectionKind kind, Component found) =>
+        kind == ConnectionKind.Door ? found is Door : kind == ConnectionKind.Stair && found is Stair;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => Invalidate();

@@ -26,15 +26,32 @@ namespace ShiftHappens.Locations.Shapes
         public float MaxNorthWall { get; }
         public float Step { get; }
 
-        public Dictionary<SpaceId, WorldRect> Measure(ILocationQuery map) =>
-            map.Spaces
-                .Where(space => space.Kind == SpaceKind.Closed && !space.HasParent)
-                .ToDictionary(space => space.Id, space => Measure(map, space.Id));
-
-        public WorldRect Measure(ILocationQuery map, SpaceId room)
+        public Dictionary<SpaceId, WorldRect> Measure(ILocationQuery map)
         {
-            CellRect cells = CoreOf(map.Spaces.Where(space => map.RootOf(space.Id) == room).SelectMany(space => space.Cells).ToList());
-            CellLayout layout = map.Layout;
+            Dictionary<SpaceId, List<Cell>> cellsByRoot = CellsByRoot(map);
+            return map.Spaces
+                .Where(space => space.Kind == SpaceKind.Closed && !space.HasParent)
+                .ToDictionary(space => space.Id, space => MeasureCells(map.Layout, cellsByRoot[space.Id]));
+        }
+
+        public WorldRect Measure(ILocationQuery map, SpaceId room) =>
+            MeasureCells(map.Layout, map.Spaces.Where(space => map.RootOf(space.Id) == room).SelectMany(space => space.Cells).ToList());
+
+        private static Dictionary<SpaceId, List<Cell>> CellsByRoot(ILocationQuery map)
+        {
+            var cellsByRoot = new Dictionary<SpaceId, List<Cell>>();
+            foreach (LocationSpace space in map.Spaces)
+            {
+                SpaceId root = map.RootOf(space.Id);
+                if (!cellsByRoot.TryGetValue(root, out List<Cell> cells)) cellsByRoot[root] = cells = new List<Cell>();
+                cells.AddRange(space.Cells);
+            }
+            return cellsByRoot;
+        }
+
+        private WorldRect MeasureCells(CellLayout layout, List<Cell> roomCells)
+        {
+            CellRect cells = CoreOf(roomCells);
             var interior = new WorldRect(layout.CornerX(cells.XMin), layout.CornerY(cells.YMin), layout.CornerX(cells.XMax + 1), layout.CornerY(cells.YMax + 1));
 
             var leftHits = SamplesAlong(interior.YMin, interior.YMax).Select(y => (y, x: Reach(interior.XMin, y, -1f, 0f))).ToList();

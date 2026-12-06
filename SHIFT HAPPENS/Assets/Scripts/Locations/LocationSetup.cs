@@ -75,7 +75,13 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
 
     public LocalizedString FloorName(int floor) => floor >= 0 && floor < floorNames.Length ? floorNames[floor] : null;
 
-    public LocalizedString CustomName(string name) => customNames.Find(entry => entry.name == name).text;
+    public LocalizedString CustomName(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return null;
+
+        int index = customNames.FindIndex(entry => entry.name == name);
+        return index >= 0 ? customNames[index].text : null;
+    }
 
     private int CellsIn(float worldArea) => Mathf.CeilToInt(worldArea / (cellSize * cellSize));
 }

@@ -18,6 +18,7 @@ public class FloorCamera : MonoBehaviour
     private CinemachineConfiner2D confiner;
     private CinemachineCamera cinemachineCamera;
     private SpaceTracker tracker;
+    private bool initialized;
 
     private void Awake()
     {
@@ -27,15 +28,27 @@ public class FloorCamera : MonoBehaviour
 
     private void Start()
     {
-        if (!LocationServices.IsAvailable)
+        if (initialized) return;
+
+        ILocationQuery map = LocationServices.IsAvailable ? LocationServices.Map : null;
+        SpaceTracker defaultTracker = Player.Instance != null ? Player.Instance.Tracker : null;
+        Initialize(map, defaultTracker);
+    }
+
+    public void Initialize(ILocationQuery map, SpaceTracker spaceTracker)
+    {
+        if (map == null)
         {
             Debug.LogWarning("FloorCamera: no baked locations, the camera keeps its current bounds.", this);
             return;
         }
 
-        BuildShapes(LocationServices.Map);
+        if (tracker != null) tracker.Changed -= HandleSpaceChanged;
 
-        tracker = Player.Instance != null ? Player.Instance.Tracker : null;
+        BuildShapes(map);
+        tracker = spaceTracker;
+        initialized = true;
+
         if (tracker == null) return;
 
         tracker.Changed += HandleSpaceChanged;

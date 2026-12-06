@@ -18,8 +18,8 @@ public class NPCFloorNavigator : MonoBehaviour
         public float ArrivalRadius;
     }
 
-    [Header("Available Connections")]
-    [SerializeField] private NPCFloorConnection[] connections;
+    [Header("Stairs")]
+    [SerializeField, Min(0.1f)] private float stairArrivalRadius = 0.65f;
 
     private NPCNavigation navigation;
 
@@ -88,18 +88,11 @@ public class NPCFloorNavigator : MonoBehaviour
         if (destination == null || followingFloorRoute)
             return false;
 
-        if (destination.Floor == CurrentFloor)
-        {
-            return navigation.CanReach(destination.Position);
-        }
-
-        if (!TryBuildFloorRoute(
-            CurrentFloor,
-            destination.Floor,
-            out List<FloorRouteStep> route))
-        {
+        if (!TryBuildRoute(destination.Position, out List<FloorRouteStep> route))
             return false;
-        }
+
+        if (route.Count == 0)
+            return navigation.CanReach(destination.Position);
 
         return CanTraverseRoute(route, destination.Position);
     }
@@ -133,21 +126,18 @@ public class NPCFloorNavigator : MonoBehaviour
         // La posición objetivo es el slot, no el centro del destino.
         Vector3 targetPosition = reservedSlot.position;
 
-        List<FloorRouteStep> route = null;
+        if (!TryBuildRoute(targetPosition, out List<FloorRouteStep> route))
+        {
+            destination.Release(gameObject);
+            OnMovementFailed?.Invoke(destination);
+            return false;
+        }
+
+        bool sameFloor = route.Count == 0;
 
         // Comprobamos si necesitamos cambiar de planta.
-        if (destination.Floor != CurrentFloor)
+        if (!sameFloor)
         {
-            if (!TryBuildFloorRoute(
-                CurrentFloor,
-                destination.Floor,
-                out route))
-            {
-                destination.Release(gameObject);
-                OnMovementFailed?.Invoke(destination);
-                return false;
-            }
-
             if (!CanTraverseRoute(route, targetPosition))
             {
                 destination.Release(gameObject);
@@ -165,7 +155,7 @@ public class NPCFloorNavigator : MonoBehaviour
         bool movementStarted;
 
         // Destino en la misma planta.
-        if (destination.Floor == CurrentFloor)
+        if (sameFloor)
         {
             movementStarted = navigation.MoveTo(targetPosition);
         }
@@ -207,111 +197,36 @@ public class NPCFloorNavigator : MonoBehaviour
 
 
 
-    // BFS: busca una secuencia de conexiones entre las plantas.
-    private bool TryBuildFloorRoute(
-        FloorId startFloor,
-        FloorId targetFloor,
-        out List<FloorRouteStep> route)
+    private bool TryBuildRoute(Vector3 targetPosition, out List<FloorRouteStep> route)
     {
         route = new List<FloorRouteStep>();
+        if (!LocationServices.IsAvailable) return false;
 
-        if (startFloor == targetFloor)
-            return true;
+        ILocationQuery map = LocationServices.Map;
+        SpaceId start = map.SpaceNear(transform.position);
+        SpaceId target = map.SpaceNear(targetPosition);
+        var router = new SpaceRouter(map);
+        if (!router.TryFindRoute(start, target, LocationConnections.CanPass, out List<int> connections)) return false;
 
-        Queue<FloorId> queue =
-            new Queue<FloorId>();
-
-        HashSet<FloorId> visited =
-            new HashSet<FloorId>();
-
-        Dictionary<FloorId, FloorId> previousFloor =
-            new Dictionary<FloorId, FloorId>();
-
-        Dictionary<FloorId, NPCFloorConnection> previousConnection =
-            new Dictionary<FloorId, NPCFloorConnection>();
-
-        queue.Enqueue(startFloor);
-        visited.Add(startFloor);
-
-        bool found = false;
-
-        while (queue.Count > 0)
+        for (int i = 0; i < connections.Count; i++)
         {
-            FloorId current = queue.Dequeue();
-
-            foreach (NPCFloorConnection connection in connections)
-            {
-                if (connection == null)
-                    continue;
-
-                if (!connection.TryGetNextFloor(
-                    current,
-                    out FloorId next,
-                    out Transform entry,
-                    out Transform exit))
-                {
-                    continue;
-                }
-
-                if (visited.Contains(next))
-                    continue;
-
-                visited.Add(next);
-
-                previousFloor[next] = current;
-                previousConnection[next] = connection;
-
-                if (next == targetFloor)
-                {
-                    found = true;
-                    break;
-                }
-
-                queue.Enqueue(next);
-            }
-
-            if (found)
-                break;
+            Connection connection = map.Connections[connections[i]];
+            if (connection.Kind == ConnectionKind.Stair) route.Add(StairStep(map, router.SideBefore(start, connections, i), connections[i], connection));
         }
+        return route.TrueForAll(step => step.EntryPoint != null && step.ExitPoint != null);
+    }
 
-        if (!found)
-            return false;
-
-        // Reconstruimos la ruta desde el destino hasta el origen.
-        FloorId cursor = targetFloor;
-
-        while (cursor != startFloor)
+    private FloorRouteStep StairStep(ILocationQuery map, SpaceId side, int index, Connection connection)
+    {
+        SpaceId other = connection.Other(side);
+        return new FloorRouteStep
         {
-            FloorId previous = previousFloor[cursor];
-
-            NPCFloorConnection connection =
-                previousConnection[cursor];
-
-            if (!connection.TryGetPoints(
-                previous,
-                cursor,
-                out Transform entry,
-                out Transform exit))
-            {
-                route.Clear();
-                return false;
-            }
-
-            FloorRouteStep step = new FloorRouteStep
-            {
-                FromFloor = previous,
-                ToFloor = cursor,
-                EntryPoint = entry,
-                ExitPoint = exit,
-                ArrivalRadius = connection.ArrivalRadius
-            };
-
-            route.Insert(0, step);
-
-            cursor = previous;
-        }
-
-        return true;
+            FromFloor = map.Get(side).Floor,
+            ToFloor = map.Get(other).Floor,
+            EntryPoint = LocationConnections.LandingOn(index, side),
+            ExitPoint = LocationConnections.LandingOn(index, other),
+            ArrivalRadius = stairArrivalRadius
+        };
     }
 
     // Comprueba que todos los tramos de la ruta sean transitables.

@@ -87,21 +87,13 @@ public static class LocationConnections
     {
         if (door.Blocker == null) return false;
 
-        Bounds bounds = BlockerBounds(door.Blocker);
+        Bounds bounds = UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position);
         bounds.Expand(DoorMatchMargin * 2f);
         return bounds.Contains(new Vector3(point.x, point.y, bounds.center.z));
     }
 
-    private static Vector2 DoorCenter(Door door) => door.Blocker != null ? (Vector2)BlockerBounds(door.Blocker).center : (Vector2)door.transform.position;
-
-    private static Bounds BlockerBounds(Collider2D blocker)
-    {
-        if (!(blocker is BoxCollider2D box)) return blocker.bounds;
-
-        Vector3 center = box.transform.TransformPoint(box.offset);
-        Vector3 scale = box.transform.lossyScale;
-        return new Bounds(center, new Vector3(Mathf.Abs(box.size.x * scale.x), Mathf.Abs(box.size.y * scale.y), 0f));
-    }
+    private static Vector2 DoorCenter(Door door) =>
+        door.Blocker != null ? (Vector2)UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position).center : (Vector2)door.transform.position;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()

@@ -19,8 +19,10 @@ public class Stair : MonoBehaviour
 
     public void Enter(StairEntry entry, Collider2D other)
     {
+        if (!IsPlayer(other)) return;
+
         Transform destination = DestinationFrom(entry);
-        if (destination == null || !IsPlayer(other)) return;
+        if (destination == null) return;
 
         PlayerTeleporter teleporter = other.GetComponentInParent<PlayerTeleporter>();
         if (teleporter == null)
@@ -38,7 +40,8 @@ public class Stair : MonoBehaviour
         return entry == entryB ? landingA : null;
     }
 
-    private bool IsPlayer(Collider2D other) => playerStairCollider != null ? other == playerStairCollider : other.GetComponentInParent<Player>() != null;
+    private bool IsPlayer(Collider2D other) =>
+        playerStairCollider != null ? other == playerStairCollider : other.GetComponentInParent<Player>() != null;
 
     private void OnDrawGizmos()
     {

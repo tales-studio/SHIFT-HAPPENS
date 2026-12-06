@@ -85,7 +85,14 @@ namespace ShiftHappens.Locations.Generation
 
         public bool IsVoid(Cell cell) => inner.IsVoid(cell);
 
-        private bool IsExcluded(Cell cell) => excluded.Any(rect => rect.Contains(cell));
+        private bool IsExcluded(Cell cell)
+        {
+            foreach (CellRect rect in excluded)
+            {
+                if (rect.Contains(cell)) return true;
+            }
+            return false;
+        }
     }
 
     public readonly struct Connector

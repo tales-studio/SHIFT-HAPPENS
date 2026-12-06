@@ -43,8 +43,9 @@ namespace ShiftHappens.Locations
 
             for (SpaceId cursor = to; cursor != from; cursor = map.Connections[cameThrough[cursor]].Other(cursor))
             {
-                route.Insert(0, cameThrough[cursor]);
+                route.Add(cameThrough[cursor]);
             }
+            route.Reverse();
             return true;
         }
 

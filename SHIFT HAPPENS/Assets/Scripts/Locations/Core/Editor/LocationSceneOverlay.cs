@@ -46,6 +46,7 @@ namespace ShiftHappens.Locations.Editor
             if (LocationOverlaySettings.IsOn(LocationOverlayLayer.Names)) DrawAreas(cache.Spaces, 0f, true);
             if (LocationOverlaySettings.IsOn(LocationOverlayLayer.Connections)) DrawLinks(cache);
             if (LocationOverlaySettings.IsOn(LocationOverlayLayer.Issues)) DrawIssues(cache);
+            if (LocationOverlaySettings.IsOn(LocationOverlayLayer.Outlines)) DrawOutlines(cache);
         }
 
         private static void DrawAreas(System.Collections.Generic.List<LocationOverlayCache.Area> areas, float fill, bool labels)
@@ -71,6 +72,11 @@ namespace ShiftHappens.Locations.Editor
                 Handles.DrawSolidDisc(link.From, Vector3.forward, 0.6f);
                 Handles.DrawSolidDisc(link.To, Vector3.forward, 0.6f);
             }
+        }
+
+        private static void DrawOutlines(LocationOverlayCache data)
+        {
+            foreach (Rect outline in data.Outlines) Handles.DrawSolidRectangleWithOutline(outline, new Color(1f, 1f, 1f, 0.08f), Color.white);
         }
 
         private static void DrawIssues(LocationOverlayCache data)

@@ -6,6 +6,7 @@ namespace ShiftHappens.Locations.Editor
         Names,
         Connections,
         WallOwners,
-        Issues
+        Issues,
+        Outlines
     }
 }

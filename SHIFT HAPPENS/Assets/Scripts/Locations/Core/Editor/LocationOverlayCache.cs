@@ -51,6 +51,7 @@ namespace ShiftHappens.Locations.Editor
         public List<Area> WallOwners { get; } = new List<Area>();
         public List<Link> Links { get; } = new List<Link>();
         public List<(Vector2 position, string message)> Issues { get; } = new List<(Vector2, string)>();
+        public List<Rect> Outlines { get; } = new List<Rect>();
 
         public bool IsFor(LocationBake bake) => bake == Bake && bake.BakedAt == BakedAt;
 
@@ -67,6 +68,7 @@ namespace ShiftHappens.Locations.Editor
                 cache.Links.Add(new Link(layout.CenterOf(connection.CellA), layout.CenterOf(connection.CellB), connection.Kind));
             }
             foreach (BakedIssue issue in bake.Data.issues) cache.Issues.Add((layout.CenterOf(issue.Cell), issue.message));
+            foreach (WorldRect outline in map.Outlines.Values) cache.Outlines.Add(Rect.MinMaxRect(outline.XMin, outline.YMin, outline.XMax, outline.YMax));
             return cache;
         }
 

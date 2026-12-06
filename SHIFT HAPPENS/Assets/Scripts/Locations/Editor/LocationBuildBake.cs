@@ -28,11 +28,7 @@ public sealed class LocationBuildBake : IPreprocessBuildWithReport
             .SelectMany(root => root.GetComponentsInChildren<LocationSetup>(true))
             .FirstOrDefault();
 
-        if (setup != null && LocationBaker.IsOutOfDate(setup))
-        {
-            Debug.Log($"Bake Locations: {scene.name} was out of date, baking before the build.", setup);
-            LocationBaker.Bake(setup);
-        }
+        if (setup != null) LocationBaker.BakeIfOutOfDate(setup, $"Bake Locations: {scene.name} was out of date, baking before the build.");
 
         if (openedHere) EditorSceneManager.CloseScene(scene, true);
     }

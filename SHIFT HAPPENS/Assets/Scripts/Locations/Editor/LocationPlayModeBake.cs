@@ -31,11 +31,7 @@ public static class LocationPlayModeBake
         LocationSetup setup = LocationBaker.FindSetup();
         if (setup == null) return;
 
-        if (LocationBaker.IsOutOfDate(setup))
-        {
-            Debug.Log("Bake Locations: the scene changed, baking before Play.", setup);
-            LocationBaker.Bake(setup);
-        }
+        LocationBaker.BakeIfOutOfDate(setup, "Bake Locations: the scene changed, baking before Play.");
         LocationDirtyWatcher.MarkClean();
     }
 }

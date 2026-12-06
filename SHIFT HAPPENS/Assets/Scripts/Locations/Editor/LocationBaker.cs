@@ -44,7 +44,18 @@ public static class LocationBaker
     public static LocationSetup FindSetup() => Object.FindFirstObjectByType<LocationSetup>(FindObjectsInactive.Include);
 
     public static bool IsOutOfDate(LocationSetup setup) =>
-        CanBake(setup) && (!setup.Bake.HasMap || Prepare(setup).Fingerprint != setup.Bake.Fingerprint);
+        CanBake(setup) && IsOutOfDate(setup, Prepare(setup));
+
+    public static void BakeIfOutOfDate(LocationSetup setup, string reason)
+    {
+        if (!CanBake(setup)) return;
+
+        Job job = Prepare(setup);
+        if (!IsOutOfDate(setup, job)) return;
+
+        Debug.Log(reason, setup);
+        Run(setup, job);
+    }
 
     public static GenerationResult Bake(LocationSetup setup)
     {
@@ -53,8 +64,14 @@ public static class LocationBaker
             Debug.LogError("Bake Locations: the LocationSetup needs a Location Bake asset and a floor tilemap.", setup);
             return null;
         }
+        return Run(setup, Prepare(setup));
+    }
 
-        Job job = Prepare(setup);
+    private static bool IsOutOfDate(LocationSetup setup, Job job) =>
+        !setup.Bake.HasMap || job.Fingerprint != setup.Bake.Fingerprint;
+
+    private static GenerationResult Run(LocationSetup setup, Job job)
+    {
         GenerationResult result = job.Generator.Generate(job.Input, CreateOutlines(setup));
 
         Undo.RecordObject(setup.Bake, "Bake Locations");

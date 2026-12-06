@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using BehaviourAPI.Core;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 
 public enum StudentGender
@@ -194,13 +196,13 @@ public class StudentBrain : MonoBehaviour
     // no está disponible (lo comprueba NPCDestination).
     private bool HasFreeDestination(ActivityData data)
     {
-        if (data.destinationType == NPCDestinationType.Bedroom && ownBedroom != null)
+        if (GoesToOwnBedroom(data))
             return ownBedroom.CanReserve(gameObject);
 
         if (NPCDestinationManager.Instance == null) return false;
 
-        foreach (BuildingFloor floor in GetFloorsToSearch())
-            if (NPCDestinationManager.Instance.HasAvailableDestination(data.destinationType, floor, gameObject))
+        foreach (FloorId floor in GetFloorsToSearch())
+            if (NPCDestinationManager.Instance.HasAvailableDestination(data.Target, floor, gameObject))
                 return true;
 
         return false;
@@ -239,19 +241,19 @@ public class StudentBrain : MonoBehaviour
     {
         ActivityData data = CurrentActivity;
 
-        if (data.destinationType == NPCDestinationType.Bedroom && ownBedroom != null)
+        if (GoesToOwnBedroom(data))
         {
             if (navigator.MoveToDestination(ownBedroom)) destination = ownBedroom;
         }
         else if (NPCDestinationManager.Instance != null)
         {
-            foreach (BuildingFloor floor in GetFloorsToSearch())
+            foreach (FloorId floor in GetFloorsToSearch())
             {
-                if (!NPCDestinationManager.Instance.HasAvailableDestination(data.destinationType, floor, gameObject))
+                if (!NPCDestinationManager.Instance.HasAvailableDestination(data.Target, floor, gameObject))
                     continue;
 
                 if (NPCDestinationManager.Instance.TryRequestRandomDestination(
-                        data.destinationType, floor, navigator, out NPCDestination found))
+                        data.Target, floor, navigator, out NPCDestination found))
                 {
                     destination = found;
                     break;
@@ -399,13 +401,20 @@ public class StudentBrain : MonoBehaviour
     // ==================================================================
 
     // Primero la planta actual, luego las demás en orden aleatorio
-    private List<BuildingFloor> GetFloorsToSearch()
-    {
-        List<BuildingFloor> floors = new List<BuildingFloor> { navigator.CurrentFloor };
-        List<BuildingFloor> rest = new List<BuildingFloor>();
+    private bool GoesToOwnBedroom(ActivityData data) =>
+        ownBedroom != null &&
+        data.spot == NPCSpotKind.Room &&
+        data.roomType != null &&
+        data.roomType.Id == ownBedroom.RoomTypeId;
 
-        foreach (BuildingFloor f in Enum.GetValues(typeof(BuildingFloor)))
-            if (f != navigator.CurrentFloor) rest.Add(f);
+    private List<FloorId> GetFloorsToSearch()
+    {
+        List<FloorId> floors = new List<FloorId> { navigator.CurrentFloor };
+        List<FloorId> rest = new List<FloorId>();
+        int floorCount = LocationServices.IsAvailable ? LocationServices.Map.FloorCount : 0;
+
+        for (int f = 0; f < floorCount; f++)
+            if (new FloorId(f) != navigator.CurrentFloor) rest.Add(new FloorId(f));
 
         while (rest.Count > 0)
         {

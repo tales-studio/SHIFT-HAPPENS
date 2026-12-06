@@ -12,8 +12,8 @@ public enum ActivityInteractionMode
 public class ActivityData : ScriptableObject
 {
     [Header("Destino")]
-    [Tooltip("Tipo de destino al que va. Si es Bedroom y el estudiante tiene habitación propia, va a la suya.")]
-    public NPCDestinationType destinationType = NPCDestinationType.Generic;
+    public NPCSpotKind spot = NPCSpotKind.Generic;
+    public RoomType roomType;
 
     [Header("Duración base (segundos)")]
     [Tooltip("Se multiplica por el durationMultiplier del perfil del estudiante.")]
@@ -46,6 +46,8 @@ public class ActivityData : ScriptableObject
 
     [Tooltip("Mientras la realiza, su entidad no puede aparecer (Cry).")]
     public bool blocksEntity = false;
+
+    public NPCDestinationTarget Target => spot == NPCSpotKind.Room ? NPCDestinationTarget.Room(roomType) : NPCDestinationTarget.At(spot);
 
     public float RandomDuration(float multiplier)
     {

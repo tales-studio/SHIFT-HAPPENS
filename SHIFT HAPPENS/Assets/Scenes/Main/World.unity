@@ -6878,8 +6878,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: Cocina
-  destinationType: 3
-  floor: 1
+  spotKind: 0
+  roomTypeOverride: {fileID: 11400000, guid: e36c185400922a620e3bc00829f92b1d, type: 2}
   slots:
   - {fileID: 1085187587}
   - {fileID: 2027395618}
@@ -11970,8 +11970,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: "Sala com\xFAn"
-  destinationType: 5
-  floor: 1
+  spotKind: 0
+  roomTypeOverride: {fileID: 11400000, guid: 1cf42e706af310d7aa3fb3aae37e63d1, type: 2}
   slots:
   - {fileID: 1070599877}
   - {fileID: 4734288}
@@ -41128,8 +41128,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: "Sala com\xFAn"
-  destinationType: 4
-  floor: 1
+  spotKind: 0
+  roomTypeOverride: {fileID: 11400000, guid: cdb328c059db2ad39c7dd1a8ca0f4bdc, type: 2}
   slots:
   - {fileID: 1864212604}
   - {fileID: 1009404451}
@@ -44317,8 +44317,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: "Ba\xF1o segunda planta"
-  destinationType: 2
-  floor: 3
+  spotKind: 0
+  roomTypeOverride: {fileID: 11400000, guid: d60d47f20f46a5181b5988aa0fcf48c5, type: 2}
   slots:
   - {fileID: 1515895079}
   - {fileID: 133207153}
@@ -74251,8 +74251,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: Deambulando segunda planta
-  destinationType: 0
-  floor: 3
+  spotKind: 1
+  roomTypeOverride: {fileID: 0}
   slots:
   - {fileID: 231606730}
   - {fileID: 1651528529}
@@ -152652,8 +152652,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: Bedroom
-  destinationType: 1
-  floor: 1
+  spotKind: 0
+  roomTypeOverride: {fileID: 11400000, guid: 76f8b95d1e28018e554e066cfecbcd22, type: 2}
   slots:
   - {fileID: 0}
   - {fileID: 0}
@@ -155881,8 +155881,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: Deambulando planta baja
-  destinationType: 0
-  floor: 1
+  spotKind: 1
+  roomTypeOverride: {fileID: 0}
   slots:
   - {fileID: 498541744}
   - {fileID: 1317759143}
@@ -174221,8 +174221,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: "Ba\xF1o primera planta"
-  destinationType: 2
-  floor: 2
+  spotKind: 0
+  roomTypeOverride: {fileID: 11400000, guid: d60d47f20f46a5181b5988aa0fcf48c5, type: 2}
   slots:
   - {fileID: 388823253}
   - {fileID: 1264539690}
@@ -182701,8 +182701,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDestination
   displayName: Deambulando primera planta
-  destinationType: 0
-  floor: 2
+  spotKind: 1
+  roomTypeOverride: {fileID: 0}
   slots:
   - {fileID: 35457091}
   - {fileID: 1868730173}

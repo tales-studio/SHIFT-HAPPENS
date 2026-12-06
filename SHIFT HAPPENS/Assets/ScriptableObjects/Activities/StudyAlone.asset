@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77c7a036ea4ee5489b085d6f8df7e29, type: 3}
   m_Name: StudyAlone
   m_EditorClassIdentifier: Assembly-CSharp::ActivityData
-  destinationType: 4
+  spot: 0
+  roomType: {fileID: 11400000, guid: cdb328c059db2ad39c7dd1a8ca0f4bdc, type: 2}
   minDuration: 60
   maxDuration: 120
   timeToFullNeed: 400

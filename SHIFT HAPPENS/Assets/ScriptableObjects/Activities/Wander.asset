@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77c7a036ea4ee5489b085d6f8df7e29, type: 3}
   m_Name: Wander
   m_EditorClassIdentifier: Assembly-CSharp::ActivityData
-  destinationType: 0
+  spot: 1
+  roomType: {fileID: 0}
   minDuration: 0
   maxDuration: 0
   timeToFullNeed: 400

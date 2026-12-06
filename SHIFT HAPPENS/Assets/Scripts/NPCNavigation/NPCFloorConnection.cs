@@ -1,22 +1,22 @@
 
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 
 public class NPCFloorConnection : MonoBehaviour
 {
     [Header("First Floor")]
-    [SerializeField] private BuildingFloor floorA;
     [SerializeField] private Transform pointA;
 
     [Header("Second Floor")]
-    [SerializeField] private BuildingFloor floorB;
     [SerializeField] private Transform pointB;
 
     [Header("Settings")]
     [SerializeField] private bool bidirectional = true;
     [SerializeField, Min(0.1f)] private float arrivalRadius = 0.65f;
 
-    public BuildingFloor FloorA => floorA;
-    public BuildingFloor FloorB => floorB;
+    public FloorId FloorA => FloorOf(pointA);
+    public FloorId FloorB => FloorOf(pointB);
 
     public Transform PointA => pointA;
     public Transform PointB => pointB;
@@ -24,11 +24,14 @@ public class NPCFloorConnection : MonoBehaviour
     public bool Bidirectional => bidirectional;
     public float ArrivalRadius => arrivalRadius;
 
+    private static FloorId FloorOf(Transform point) =>
+        point != null && LocationServices.IsAvailable ? LocationServices.Map.FloorNear(point.position) : FloorId.None;
+
     // Obtiene los puntos de entrada y salida
     // según la planta de origen y destino.
     public bool TryGetPoints(
-        BuildingFloor currentFloor,
-        BuildingFloor targetFloor,
+        FloorId currentFloor,
+        FloorId targetFloor,
         out Transform entryPoint,
         out Transform exitPoint)
     {
@@ -36,7 +39,7 @@ public class NPCFloorConnection : MonoBehaviour
         exitPoint = null;
 
         // Trayecto A -> B.
-        if (currentFloor == floorA && targetFloor == floorB)
+        if (currentFloor == FloorA && targetFloor == FloorB)
         {
             entryPoint = pointA;
             exitPoint = pointB;
@@ -46,8 +49,8 @@ public class NPCFloorConnection : MonoBehaviour
 
         // Trayecto B -> A.
         if (bidirectional &&
-            currentFloor == floorB &&
-            targetFloor == floorA)
+            currentFloor == FloorB &&
+            targetFloor == FloorA)
         {
             entryPoint = pointB;
             exitPoint = pointA;
@@ -71,8 +74,8 @@ public class NPCFloorConnection : MonoBehaviour
         Gizmos.DrawLine(pointA.position, pointB.position);
     }
     public bool TryGetNextFloor(
-        BuildingFloor fromFloor,
-        out BuildingFloor nextFloor,
+        FloorId fromFloor,
+        out FloorId nextFloor,
         out Transform entryPoint,
         out Transform exitPoint)
     {
@@ -81,9 +84,9 @@ public class NPCFloorConnection : MonoBehaviour
         exitPoint = null;
 
         // Dirección A -> B.
-        if (fromFloor == floorA)
+        if (fromFloor == FloorA)
         {
-            nextFloor = floorB;
+            nextFloor = FloorB;
             entryPoint = pointA;
             exitPoint = pointB;
 
@@ -91,9 +94,9 @@ public class NPCFloorConnection : MonoBehaviour
         }
 
         // Dirección B -> A.
-        if (bidirectional && fromFloor == floorB)
+        if (bidirectional && fromFloor == FloorB)
         {
-            nextFloor = floorA;
+            nextFloor = FloorA;
             entryPoint = pointB;
             exitPoint = pointA;
 

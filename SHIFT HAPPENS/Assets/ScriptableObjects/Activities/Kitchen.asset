@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77c7a036ea4ee5489b085d6f8df7e29, type: 3}
   m_Name: Kitchen
   m_EditorClassIdentifier: Assembly-CSharp::ActivityData
-  destinationType: 3
+  spot: 0
+  roomType: {fileID: 11400000, guid: e36c185400922a620e3bc00829f92b1d, type: 2}
   minDuration: 10
   maxDuration: 20
   timeToFullNeed: 300

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77c7a036ea4ee5489b085d6f8df7e29, type: 3}
   m_Name: Vomit
   m_EditorClassIdentifier: Assembly-CSharp::ActivityData
-  destinationType: 5
+  spot: 0
+  roomType: {fileID: 11400000, guid: 1cf42e706af310d7aa3fb3aae37e63d1, type: 2}
   minDuration: 10
   maxDuration: 20
   timeToFullNeed: 400

@@ -1,6 +1,8 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 
 [RequireComponent(typeof(NPCNavigation))]
@@ -8,18 +10,13 @@ public class NPCFloorNavigator : MonoBehaviour
 {
     private class FloorRouteStep
     {
-        public BuildingFloor FromFloor;
-        public BuildingFloor ToFloor;
+        public FloorId FromFloor;
+        public FloorId ToFloor;
 
         public Transform EntryPoint;
         public Transform ExitPoint;
         public float ArrivalRadius;
     }
-
-    [Header("Current Floor")]
-    [SerializeField]
-    private BuildingFloor currentFloor =
-        BuildingFloor.GroundFloor;
 
     [Header("Available Connections")]
     [SerializeField] private NPCFloorConnection[] connections;
@@ -38,7 +35,7 @@ public class NPCFloorNavigator : MonoBehaviour
     private bool followingFloorRoute;
 
 
-    public BuildingFloor CurrentFloor => currentFloor;
+    public FloorId CurrentFloor => LocationServices.IsAvailable ? LocationServices.Map.FloorNear(transform.position) : FloorId.None;
 
     public NPCDestination CurrentDestination => currentDestination;
 
@@ -55,7 +52,7 @@ public class NPCFloorNavigator : MonoBehaviour
     public event Action<NPCDestination> OnMovementCancelled;
 
     // Evento que informa del cambio de planta.
-    public event Action<BuildingFloor, BuildingFloor> OnFloorChanged;
+    public event Action<FloorId, FloorId> OnFloorChanged;
 
 
 
@@ -91,13 +88,13 @@ public class NPCFloorNavigator : MonoBehaviour
         if (destination == null || followingFloorRoute)
             return false;
 
-        if (destination.Floor == currentFloor)
+        if (destination.Floor == CurrentFloor)
         {
             return navigation.CanReach(destination.Position);
         }
 
         if (!TryBuildFloorRoute(
-            currentFloor,
+            CurrentFloor,
             destination.Floor,
             out List<FloorRouteStep> route))
         {
@@ -139,10 +136,10 @@ public class NPCFloorNavigator : MonoBehaviour
         List<FloorRouteStep> route = null;
 
         // Comprobamos si necesitamos cambiar de planta.
-        if (destination.Floor != currentFloor)
+        if (destination.Floor != CurrentFloor)
         {
             if (!TryBuildFloorRoute(
-                currentFloor,
+                CurrentFloor,
                 destination.Floor,
                 out route))
             {
@@ -168,7 +165,7 @@ public class NPCFloorNavigator : MonoBehaviour
         bool movementStarted;
 
         // Destino en la misma planta.
-        if (destination.Floor == currentFloor)
+        if (destination.Floor == CurrentFloor)
         {
             movementStarted = navigation.MoveTo(targetPosition);
         }
@@ -212,8 +209,8 @@ public class NPCFloorNavigator : MonoBehaviour
 
     // BFS: busca una secuencia de conexiones entre las plantas.
     private bool TryBuildFloorRoute(
-        BuildingFloor startFloor,
-        BuildingFloor targetFloor,
+        FloorId startFloor,
+        FloorId targetFloor,
         out List<FloorRouteStep> route)
     {
         route = new List<FloorRouteStep>();
@@ -221,17 +218,17 @@ public class NPCFloorNavigator : MonoBehaviour
         if (startFloor == targetFloor)
             return true;
 
-        Queue<BuildingFloor> queue =
-            new Queue<BuildingFloor>();
+        Queue<FloorId> queue =
+            new Queue<FloorId>();
 
-        HashSet<BuildingFloor> visited =
-            new HashSet<BuildingFloor>();
+        HashSet<FloorId> visited =
+            new HashSet<FloorId>();
 
-        Dictionary<BuildingFloor, BuildingFloor> previousFloor =
-            new Dictionary<BuildingFloor, BuildingFloor>();
+        Dictionary<FloorId, FloorId> previousFloor =
+            new Dictionary<FloorId, FloorId>();
 
-        Dictionary<BuildingFloor, NPCFloorConnection> previousConnection =
-            new Dictionary<BuildingFloor, NPCFloorConnection>();
+        Dictionary<FloorId, NPCFloorConnection> previousConnection =
+            new Dictionary<FloorId, NPCFloorConnection>();
 
         queue.Enqueue(startFloor);
         visited.Add(startFloor);
@@ -240,7 +237,7 @@ public class NPCFloorNavigator : MonoBehaviour
 
         while (queue.Count > 0)
         {
-            BuildingFloor current = queue.Dequeue();
+            FloorId current = queue.Dequeue();
 
             foreach (NPCFloorConnection connection in connections)
             {
@@ -249,7 +246,7 @@ public class NPCFloorNavigator : MonoBehaviour
 
                 if (!connection.TryGetNextFloor(
                     current,
-                    out BuildingFloor next,
+                    out FloorId next,
                     out Transform entry,
                     out Transform exit))
                 {
@@ -281,11 +278,11 @@ public class NPCFloorNavigator : MonoBehaviour
             return false;
 
         // Reconstruimos la ruta desde el destino hasta el origen.
-        BuildingFloor cursor = targetFloor;
+        FloorId cursor = targetFloor;
 
         while (cursor != startFloor)
         {
-            BuildingFloor previous = previousFloor[cursor];
+            FloorId previous = previousFloor[cursor];
 
             NPCFloorConnection connection =
                 previousConnection[cursor];
@@ -391,16 +388,14 @@ public class NPCFloorNavigator : MonoBehaviour
             return;
         }
 
-        BuildingFloor previousFloor = currentFloor;
-
-        currentFloor = step.ToFloor;
+        FloorId previousFloor = step.FromFloor;
 
         Debug.Log(
             name + ": Ha cambiado de " +
-            previousFloor + " a " + currentFloor
+            previousFloor + " a " + CurrentFloor
         );
 
-        OnFloorChanged?.Invoke(previousFloor, currentFloor);
+        OnFloorChanged?.Invoke(previousFloor, CurrentFloor);
 
         activeStepIndex++;
 

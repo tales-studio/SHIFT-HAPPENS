@@ -1,26 +1,15 @@
 
 using System.Collections.Generic;
+using ShiftHappens.Locations;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
-
-public enum NPCDestinationType
-{
-    Generic,
-    Bedroom,
-    Bathroom,
-    Kitchen,
-    StudyRoom,
-    CommonRoom,
-    Reception,
-    Laundry,
-    GraffitiSpot
-}
 
 public class NPCDestination : MonoBehaviour
 {
     [Header("Destination Information")]
     [SerializeField] private string displayName;
-    [SerializeField] private NPCDestinationType destinationType;
-    [SerializeField] private BuildingFloor floor;
+    [SerializeField] private NPCSpotKind spotKind;
+    [SerializeField] private RoomType roomTypeOverride;
 
     [Header("Destination Slots")]
     [SerializeField] private Transform[] slots;
@@ -74,8 +63,24 @@ public class NPCDestination : MonoBehaviour
     }
 
     public string DisplayName => displayName;
-    public NPCDestinationType Type => destinationType;
-    public BuildingFloor Floor => floor;
+    public NPCSpotKind SpotKind => spotKind;
+    public FloorId Floor => LocationServices.IsAvailable ? LocationServices.Map.FloorNear(Position) : FloorId.None;
+    public string RoomTypeId => roomTypeOverride != null ? roomTypeOverride.Id : RoomTypeFromMap();
+
+    public bool Matches(NPCDestinationTarget target)
+    {
+        if (target.Spot != spotKind) return false;
+        return target.Spot != NPCSpotKind.Room || target.RoomTypeId == RoomTypeId;
+    }
+
+    private string RoomTypeFromMap()
+    {
+        if (!LocationServices.IsAvailable) return string.Empty;
+
+        ILocationQuery map = LocationServices.Map;
+        LocationSpace room = map.Get(map.RootOf(map.SpaceNear(Position)));
+        return room != null ? room.Label.TypeId : string.Empty;
+    }
 
     // Posición central del destino.
     public Vector3 Position => transform.position;

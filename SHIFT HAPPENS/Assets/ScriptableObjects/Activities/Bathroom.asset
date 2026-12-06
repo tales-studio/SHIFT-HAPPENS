@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77c7a036ea4ee5489b085d6f8df7e29, type: 3}
   m_Name: Bathroom
   m_EditorClassIdentifier: Assembly-CSharp::ActivityData
-  destinationType: 2
+  spot: 0
+  roomType: {fileID: 11400000, guid: d60d47f20f46a5181b5988aa0fcf48c5, type: 2}
   minDuration: 10
   maxDuration: 20
   timeToFullNeed: 240

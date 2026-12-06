@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using ShiftHappens.Locations;
 using UnityEngine;
 
 public class NPCDestinationManager : MonoBehaviour
@@ -24,12 +25,12 @@ public class NPCDestinationManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    public bool HasAvailableDestination(NPCDestinationType type, BuildingFloor targetFloor, GameObject requester)
+    public bool HasAvailableDestination(NPCDestinationTarget target, FloorId targetFloor, GameObject requester)
     {
         foreach (NPCDestination destination in destinations)
         {
             if (destination != null &&
-                destination.Type == type &&
+                destination.Matches(target) &&
                 destination.Floor == targetFloor &&
                 destination.CanReserve(requester))
             {
@@ -41,8 +42,8 @@ public class NPCDestinationManager : MonoBehaviour
     }
 
     public bool TryRequestRandomDestination(
-        NPCDestinationType type,
-        BuildingFloor targetFloor,
+        NPCDestinationTarget target,
+        FloorId targetFloor,
         NPCFloorNavigator navigator,
         out NPCDestination selectedDestination)
     {
@@ -59,7 +60,7 @@ public class NPCDestinationManager : MonoBehaviour
             if (destination == null)
                 continue;
 
-            if (destination.Type != type ||
+            if (!destination.Matches(target) ||
                 destination.Floor != targetFloor)
             {
                 continue;
@@ -91,7 +92,7 @@ public class NPCDestinationManager : MonoBehaviour
 
         Debug.LogWarning(
             "No hay destinos accesibles y disponibles de tipo " +
-            type + " en " + targetFloor
+            target + " en " + targetFloor
         );
 
         return false;

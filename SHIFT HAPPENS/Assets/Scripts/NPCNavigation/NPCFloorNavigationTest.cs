@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using ShiftHappens.Locations;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class NPCFloorNavigationTest : MonoBehaviour
@@ -46,35 +47,35 @@ public class NPCFloorNavigationTest : MonoBehaviour
         }
 
         if (key1)
-            Request(NPCDestinationType.Bathroom, BuildingFloor.GroundFloor);
+            Request("bathroom", 1);
 
         if (key2)
-            Request(NPCDestinationType.StudyRoom, BuildingFloor.GroundFloor);
+            Request("study_room", 1);
 
         if (key3)
-            Request(NPCDestinationType.Kitchen, BuildingFloor.GroundFloor);
+            Request("kitchen", 1);
 
         if (key4)
-            Request(NPCDestinationType.Bathroom, BuildingFloor.FirstFloor);
+            Request("bathroom", 2);
 
         if (key5)
-            Request(NPCDestinationType.Laundry, BuildingFloor.Basement);
+            Request("laundry_room", 0);
 
         if (key6)
-            Request(NPCDestinationType.Bathroom, BuildingFloor.SecondFloor);
+            Request("bathroom", 3);
     }
 #endif
 
     private void Request(
-        NPCDestinationType type,
-        BuildingFloor floor)
+        string roomTypeId,
+        int floor)
     {
         if (floorNavigator == null || destinationManager == null)
             return;
 
         destinationManager.TryRequestRandomDestination(
-            type,
-            floor,
+            NPCDestinationTarget.Room(roomTypeId),
+            new FloorId(floor),
             floorNavigator,
             out NPCDestination destination
         );

@@ -41,7 +41,7 @@ namespace ShiftHappens.Locations
 
         private void AddBoundaries(IBoundaryOwnership boundaries, Dictionary<SpaceId, List<Cell>> cells)
         {
-            CellRect bounds = BoundsOf(map);
+            CellRect bounds = map.Bounds;
             for (int index = 0; index < bounds.Area; index++)
             {
                 Cell cell = bounds.CellAt(index);
@@ -50,7 +50,5 @@ namespace ShiftHappens.Locations
             }
         }
 
-        private static CellRect BoundsOf(ILocationQuery map) =>
-            map is LocationMap concrete ? concrete.Bounds : CellRect.Enclosing(map.Spaces.SelectMany(space => space.Cells));
-    }
+        }
 }

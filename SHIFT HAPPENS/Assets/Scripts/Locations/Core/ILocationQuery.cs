@@ -5,6 +5,7 @@ namespace ShiftHappens.Locations
     public interface ILocationQuery
     {
         CellLayout Layout { get; }
+        CellRect Bounds { get; }
         IReadOnlyList<LocationSpace> Spaces { get; }
         IReadOnlyList<Connection> Connections { get; }
         int FloorCount { get; }

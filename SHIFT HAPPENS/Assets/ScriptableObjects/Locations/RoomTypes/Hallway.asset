@@ -45,5 +45,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  taskHints: []
-  propHints: []
+  hints:
+    tasks: []
+    props: []

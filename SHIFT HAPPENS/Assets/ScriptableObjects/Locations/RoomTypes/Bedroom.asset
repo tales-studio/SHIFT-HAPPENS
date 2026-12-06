@@ -45,19 +45,20 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  taskHints:
-  - task: {fileID: 11400000, guid: 70ccd08a70786794bb6e23220505f28d, type: 2}
-    weight: 1
-  propHints:
-  - prefab: {fileID: 573528703899772437, guid: d6eb677bee9486442be0aceec5c81370, type: 3}
-    weight: 3
-  - prefab: {fileID: 2479180878778890660, guid: 8f8b3434d12007d41a492d566a62af4c, type: 3}
-    weight: 3
-  - prefab: {fileID: 9023388868758118687, guid: 4baa0be4401635d4fb237696d7293c6a, type: 3}
-    weight: 1
-  - prefab: {fileID: 2644171031215837084, guid: 1a387a7b0d0f6e344ad170f0102574f8, type: 3}
-    weight: 1
-  - prefab: {fileID: 5808909343893006287, guid: 47130d50f1d86a44888b277123ef7fa4, type: 3}
-    weight: 1
-  - prefab: {fileID: 6893652866902114712, guid: d0baa2c3cf0b5054a98e0b9ceb951243, type: 3}
-    weight: 1
+  hints:
+    tasks:
+    - task: {fileID: 11400000, guid: 70ccd08a70786794bb6e23220505f28d, type: 2}
+      weight: 1
+    props:
+    - prefab: {fileID: 573528703899772437, guid: d6eb677bee9486442be0aceec5c81370, type: 3}
+      weight: 3
+    - prefab: {fileID: 2479180878778890660, guid: 8f8b3434d12007d41a492d566a62af4c, type: 3}
+      weight: 3
+    - prefab: {fileID: 9023388868758118687, guid: 4baa0be4401635d4fb237696d7293c6a, type: 3}
+      weight: 1
+    - prefab: {fileID: 2644171031215837084, guid: 1a387a7b0d0f6e344ad170f0102574f8, type: 3}
+      weight: 1
+    - prefab: {fileID: 5808909343893006287, guid: 47130d50f1d86a44888b277123ef7fa4, type: 3}
+      weight: 1
+    - prefab: {fileID: 6893652866902114712, guid: d0baa2c3cf0b5054a98e0b9ceb951243, type: 3}
+      weight: 1

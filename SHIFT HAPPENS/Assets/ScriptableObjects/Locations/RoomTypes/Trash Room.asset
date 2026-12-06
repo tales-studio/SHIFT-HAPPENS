@@ -45,23 +45,24 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  taskHints: []
-  propHints:
-  - prefab: {fileID: 3719108636272117175, guid: f664ac5c9a70adb4095308c406149104, type: 3}
-    weight: 3
-  - prefab: {fileID: 7012294720190303120, guid: 2fc242fdceeeed2488195c778e36e1f8, type: 3}
-    weight: 2
-  - prefab: {fileID: 8321751680647794877, guid: 17ec77f8d018b9f4c9dc3d265d1b9a33, type: 3}
-    weight: 2
-  - prefab: {fileID: 5430116563044925214, guid: 8aaebd09fda330d4d89188c299ed0658, type: 3}
-    weight: 2
-  - prefab: {fileID: 8713535494474454633, guid: 8aec659c37f30454cab2b77f36d5bbad, type: 3}
-    weight: 2
-  - prefab: {fileID: 4378965370221301194, guid: 73cd7625379329a4fa078fed270ff71e, type: 3}
-    weight: 2
-  - prefab: {fileID: 7907841178213587754, guid: eb0b76a4f0ac6cb428f757bbb57f4df2, type: 3}
-    weight: 2
-  - prefab: {fileID: 592365082401237363, guid: 796b2ae416bd2734e99b34c5d1ee9ff4, type: 3}
-    weight: 2
-  - prefab: {fileID: 9029928902030683519, guid: e3cda34f3c83757408166aa9ccbf9525, type: 3}
-    weight: 2
+  hints:
+    tasks: []
+    props:
+    - prefab: {fileID: 3719108636272117175, guid: f664ac5c9a70adb4095308c406149104, type: 3}
+      weight: 3
+    - prefab: {fileID: 7012294720190303120, guid: 2fc242fdceeeed2488195c778e36e1f8, type: 3}
+      weight: 2
+    - prefab: {fileID: 8321751680647794877, guid: 17ec77f8d018b9f4c9dc3d265d1b9a33, type: 3}
+      weight: 2
+    - prefab: {fileID: 5430116563044925214, guid: 8aaebd09fda330d4d89188c299ed0658, type: 3}
+      weight: 2
+    - prefab: {fileID: 8713535494474454633, guid: 8aec659c37f30454cab2b77f36d5bbad, type: 3}
+      weight: 2
+    - prefab: {fileID: 4378965370221301194, guid: 73cd7625379329a4fa078fed270ff71e, type: 3}
+      weight: 2
+    - prefab: {fileID: 7907841178213587754, guid: eb0b76a4f0ac6cb428f757bbb57f4df2, type: 3}
+      weight: 2
+    - prefab: {fileID: 592365082401237363, guid: 796b2ae416bd2734e99b34c5d1ee9ff4, type: 3}
+      weight: 2
+    - prefab: {fileID: 9029928902030683519, guid: e3cda34f3c83757408166aa9ccbf9525, type: 3}
+      weight: 2

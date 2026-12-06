@@ -45,21 +45,22 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  taskHints:
-  - task: {fileID: 11400000, guid: 29edded0e42c1a647922a7a83b2fb3ca, type: 2}
-    weight: 3
-  - task: {fileID: 11400000, guid: 031e4692a81fcd640856cfcaa431cd21, type: 2}
-    weight: 3
-  - task: {fileID: 11400000, guid: 2a03dab9960b0974790827334e98acbf, type: 2}
-    weight: 2
-  propHints:
-  - prefab: {fileID: 1169097082584353614, guid: c35b5f7a26c353941885655f6ab4b7d2, type: 3}
-    weight: 1
-  - prefab: {fileID: 5268034328373354254, guid: 0644a2d3b58219e4e971a1ede069f2c4, type: 3}
-    weight: 3
-  - prefab: {fileID: 1847190840864096196, guid: 9ef0bc89895797445ae5c3fc0c10b50c, type: 3}
-    weight: 2
-  - prefab: {fileID: 7690544344713708753, guid: a64bec03854c55a498b8aa1fadc03b10, type: 3}
-    weight: 3
-  - prefab: {fileID: 572298266178780109, guid: 5ad58f437aeabd046a33cebb3bb68d2b, type: 3}
-    weight: 3
+  hints:
+    tasks:
+    - task: {fileID: 11400000, guid: 29edded0e42c1a647922a7a83b2fb3ca, type: 2}
+      weight: 3
+    - task: {fileID: 11400000, guid: 031e4692a81fcd640856cfcaa431cd21, type: 2}
+      weight: 3
+    - task: {fileID: 11400000, guid: 2a03dab9960b0974790827334e98acbf, type: 2}
+      weight: 2
+    props:
+    - prefab: {fileID: 1169097082584353614, guid: c35b5f7a26c353941885655f6ab4b7d2, type: 3}
+      weight: 1
+    - prefab: {fileID: 5268034328373354254, guid: 0644a2d3b58219e4e971a1ede069f2c4, type: 3}
+      weight: 3
+    - prefab: {fileID: 1847190840864096196, guid: 9ef0bc89895797445ae5c3fc0c10b50c, type: 3}
+      weight: 2
+    - prefab: {fileID: 7690544344713708753, guid: a64bec03854c55a498b8aa1fadc03b10, type: 3}
+      weight: 3
+    - prefab: {fileID: 572298266178780109, guid: 5ad58f437aeabd046a33cebb3bb68d2b, type: 3}
+      weight: 3

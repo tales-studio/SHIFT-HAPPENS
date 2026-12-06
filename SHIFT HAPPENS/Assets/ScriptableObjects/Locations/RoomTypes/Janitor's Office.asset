@@ -45,11 +45,12 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  taskHints:
-  - task: {fileID: 11400000, guid: d1090c768c364b468f84d56225bf8b26, type: 2}
-    weight: 5
-  - task: {fileID: 11400000, guid: 3feef99f2b6af8e498f30fb519f01170, type: 2}
-    weight: 2
-  propHints:
-  - prefab: {fileID: 6345383055181757606, guid: bfa53a712d2c92c4a95ae1db8015ea3f, type: 3}
-    weight: 1
+  hints:
+    tasks:
+    - task: {fileID: 11400000, guid: d1090c768c364b468f84d56225bf8b26, type: 2}
+      weight: 5
+    - task: {fileID: 11400000, guid: 3feef99f2b6af8e498f30fb519f01170, type: 2}
+      weight: 2
+    props:
+    - prefab: {fileID: 6345383055181757606, guid: bfa53a712d2c92c4a95ae1db8015ea3f, type: 3}
+      weight: 1

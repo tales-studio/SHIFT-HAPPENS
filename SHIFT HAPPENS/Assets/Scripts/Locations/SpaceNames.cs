@@ -5,37 +5,46 @@ using UnityEngine.Localization;
 
 public static class SpaceNames
 {
-    private static LocationSetup Setup => LocationSetup.Active;
+    public static string Floor(FloorId floor) => Floor(floor, LocationSetup.Active);
 
-    public static string Floor(FloorId floor)
+    public static string Floor(FloorId floor, LocationSetup setup)
     {
-        LocalizedString text = Setup != null ? Setup.FloorName(floor.Value) : null;
+        LocalizedString text = setup != null ? setup.FloorName(floor.Value) : null;
         return Translations.GetOr(text, floor.IsValid ? $"Floor {floor.Value}" : string.Empty);
     }
 
-    public static string Of(SpaceId id) => LocationServices.IsAvailable ? Of(LocationServices.Map.Get(id)) : string.Empty;
+    public static string Of(SpaceId id) =>
+        Of(id, LocationServices.IsAvailable ? LocationServices.Map : null, LocationSetup.Active);
 
-    public static string Of(LocationSpace space)
+    public static string Of(SpaceId id, ILocationQuery map, LocationSetup setup = null) =>
+        map != null ? Of(map.Get(id), map, setup ?? LocationSetup.Active) : string.Empty;
+
+    public static string Of(LocationSpace space) =>
+        Of(space, LocationServices.IsAvailable ? LocationServices.Map : null, LocationSetup.Active);
+
+    public static string Of(LocationSpace space, ILocationQuery map, LocationSetup setup)
     {
         if (space == null) return string.Empty;
 
+        LocationSetup activeSetup = setup ?? LocationSetup.Active;
         switch (space.Label.Style)
         {
             case SpaceLabelStyle.None:
             case SpaceLabelStyle.Custom:
-                return Custom(space.Name);
+                return Custom(space.Name, activeSetup);
             case SpaceLabelStyle.Part:
-                return PartName(space);
+                return PartName(space, map, activeSetup);
             default:
-                return TypeName(space.Label, space.Name);
+                return TypeName(space.Label, space.Name, activeSetup);
         }
     }
 
-    private static string Custom(string name) => Translations.GetOr(Setup != null ? Setup.CustomName(name) : null, name);
+    private static string Custom(string name, LocationSetup setup) =>
+        Translations.GetOr(setup != null ? setup.CustomName(name) : null, name);
 
-    private static string TypeName(SpaceLabel label, string fallback)
+    private static string TypeName(SpaceLabel label, string fallback, LocationSetup setup)
     {
-        RoomType type = FindType(label.TypeId);
+        RoomType type = FindType(label.TypeId, setup);
         if (type == null) return fallback;
 
         switch (label.Style)
@@ -51,18 +60,19 @@ public static class SpaceNames
         }
     }
 
-    private static string PartName(LocationSpace part)
+    private static string PartName(LocationSpace part, ILocationQuery map, LocationSetup setup)
     {
-        RoomType type = FindType(part.Label.TypeId);
-        if (type == null || !LocationServices.IsAvailable) return part.Name;
+        RoomType type = FindType(part.Label.TypeId, setup);
+        if (type == null || map == null) return part.Name;
 
-        string room = Of(LocationServices.Map.Get(part.Parent));
+        string room = Of(map.Get(part.Parent), map, setup);
         string area = part.Label.Number > 0 ? $"{BaseName(type)} {part.Label.Number}" : BaseName(type);
-        LocalizedString format = Setup != null ? Setup.PartFormat : null;
+        LocalizedString format = setup != null ? setup.PartFormat : null;
         return Translations.FormatOr(format, $"{room} {area}", room, area);
     }
 
     private static string BaseName(RoomType type) => Translations.GetOr(type.LocalizedName, type.DisplayName);
 
-    private static RoomType FindType(string id) => Setup != null && !string.IsNullOrEmpty(id) ? Setup.FindType(id) : null;
+    private static RoomType FindType(string id, LocationSetup setup) =>
+        setup != null && !string.IsNullOrEmpty(id) ? setup.FindType(id) : null;
 }

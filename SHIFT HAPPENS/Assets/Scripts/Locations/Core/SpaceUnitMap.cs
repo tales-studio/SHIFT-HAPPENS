@@ -59,8 +59,13 @@ namespace ShiftHappens.Locations
             for (int index = 0; index < bounds.Area; index++)
             {
                 Cell cell = bounds.CellAt(index);
-                SpaceId owner = map.SpaceAt(cell).IsValid ? SpaceId.None : boundaries.OwnerOf(map, cell);
-                if (owner.IsValid) cells[OwnerOf(owner)].Add(cell);
+                if (map.SpaceAt(cell).IsValid) continue;
+
+                SpaceId rawOwner = boundaries.OwnerOf(map, cell);
+                if (!rawOwner.IsValid) continue;
+
+                SpaceId owner = OwnerOf(rawOwner);
+                if (cells.TryGetValue(owner, out List<Cell> ownerCells)) ownerCells.Add(cell);
             }
         }
     }

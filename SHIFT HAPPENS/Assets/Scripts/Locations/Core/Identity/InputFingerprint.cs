@@ -17,6 +17,7 @@ namespace ShiftHappens.Locations.Identity
 
         public static ulong Of(GenerationInput input, IEnumerable<RoomTypeInfo> roomTypes = null) =>
             new InputFingerprint()
+                .Add(LocationGenerator.Version)
                 .AddCells(input.Cells)
                 .AddUnordered(input.Connectors, AddConnector)
                 .AddUnordered(input.AuthoredSpaces, (f, space) => f.Add(space.Area).Add(space.Name).Add(space.FollowsParentName))

@@ -41,7 +41,7 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(hallway, door.Other(room));
             Assert.AreEqual(room, map.SpaceAt(door.CellOn(room)));
             Assert.AreEqual(hallway, map.SpaceAt(door.CellOn(hallway)));
-            Assert.AreEqual(SpaceId.None, map.SpaceAt(text.Find('+')));
+            CollectionAssert.Contains(new[] { room, hallway }, map.SpaceAt(text.Find('+')));
             Assert.AreEqual(new FloorId(0), map.FloorAt(text.Find('+')));
         }
 
@@ -59,6 +59,23 @@ namespace ShiftHappens.Locations.Tests
             Assert.IsEmpty(result.Map.Connections);
             Assert.IsFalse(result.HasIssues);
             Assert.AreEqual(At(result.Map, text, 'a'), result.Map.SpaceAt(text.Find('+')));
+        }
+
+        [Test]
+        public void Generate_DoorCellsAreSplitBetweenBothSides()
+        {
+            TextMap text = TextMap.Parse(@"
+                #######
+                #a....#
+                ##+####
+                ##+####
+                #h....#
+                #######");
+            LocationMap map = Generate(text).Map;
+
+            Assert.AreEqual(map.SpaceAt(text.Find('a')), map.SpaceAt(new Cell(2, 3)));
+            Assert.AreEqual(map.SpaceAt(text.Find('h')), map.SpaceAt(new Cell(2, 2)));
+            Assert.AreEqual(1, map.Connections.Count);
         }
 
         [Test]

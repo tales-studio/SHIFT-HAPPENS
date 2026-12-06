@@ -7,6 +7,8 @@ namespace ShiftHappens.Locations.Generation
 {
     public sealed class LocationGenerator
     {
+        public const int Version = 9;
+
         private readonly IGenerationPass[] passes;
 
         public LocationGenerator(params IGenerationPass[] passes)
@@ -25,6 +27,7 @@ namespace ShiftHappens.Locations.Generation
                 new FindConnectionsPass(),
                 new MergeSmallSpacesPass(),
                 new AddOpenSpacesPass(),
+                new SplitDoorCellsPass(),
                 new MatchIdentityPass(),
                 new ApplyOverridesPass(reportMissing: false),
                 new ClassifyPass(new DefaultSpaceClassifier()),
@@ -33,7 +36,7 @@ namespace ShiftHappens.Locations.Generation
                 new SplitSubAreasPass(chosen),
                 new MatchIdentityPass(),
                 new ApplyOverridesPass(),
-                    new NamePass());
+                new NamePass());
         }
 
         public GenerationResult Generate(GenerationInput input)

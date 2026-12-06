@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations.Generation;
+using ShiftHappens.Locations.Identity;
 
 namespace ShiftHappens.Locations.Baking
 {
@@ -124,5 +125,77 @@ namespace ShiftHappens.Locations.Baking
                 new Cell(record.cellAX, record.cellAY),
                 new Cell(record.cellBX, record.cellBY),
                 record.source);
+    }
+
+    [Serializable]
+    public sealed class BakedSpace
+    {
+        public int floor;
+        public SpaceKind kind;
+        public int parent = -1;
+        public string name;
+        public int key = -1;
+        public string typeId;
+        public SpaceLabelStyle labelStyle;
+        public int labelNumber;
+    }
+
+    [Serializable]
+    public sealed class BakedConnection
+    {
+        public ConnectionKind kind;
+        public int a;
+        public int b;
+        public int cellAX;
+        public int cellAY;
+        public int cellBX;
+        public int cellBY;
+        public int source = -1;
+    }
+
+    [Serializable]
+    public sealed class BakedOutline
+    {
+        public int space;
+        public float xMin;
+        public float yMin;
+        public float xMax;
+        public float yMax;
+
+        public WorldRect Rect => new WorldRect(xMin, yMin, xMax, yMax);
+
+        public static BakedOutline From(SpaceId space, WorldRect rect) =>
+            new BakedOutline { space = space.Value, xMin = rect.XMin, yMin = rect.YMin, xMax = rect.XMax, yMax = rect.YMax };
+    }
+
+    [Serializable]
+    public sealed class BakedIssue
+    {
+        public string message;
+        public int cellX;
+        public int cellY;
+
+        public Cell Cell => new Cell(cellX, cellY);
+
+        public static BakedIssue From(GenerationIssue issue) =>
+            new BakedIssue { message = issue.Message, cellX = issue.Cell.X, cellY = issue.Cell.Y };
+
+        public override string ToString() => $"{message} at {Cell}";
+    }
+
+    [Serializable]
+    public sealed class BakedOverride
+    {
+        public int key = -1;
+        public string generatedName;
+        public string name;
+        public string typeId;
+        public bool overrideKind;
+        public SpaceKind kind;
+
+        public SpaceOverride ToOverride() =>
+            new SpaceOverride(new SpaceKey(key), name, typeId, overrideKind ? kind : (SpaceKind?)null);
+
+        public bool IsEmpty => string.IsNullOrEmpty(name) && string.IsNullOrEmpty(typeId) && !overrideKind;
     }
 }

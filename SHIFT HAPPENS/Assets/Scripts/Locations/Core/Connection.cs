@@ -2,6 +2,13 @@ using System;
 
 namespace ShiftHappens.Locations
 {
+    public enum ConnectionKind
+    {
+        Door,
+        Stair,
+        Opening
+    }
+
     public readonly struct Connection : IEquatable<Connection>
     {
         public readonly ConnectionKind Kind;

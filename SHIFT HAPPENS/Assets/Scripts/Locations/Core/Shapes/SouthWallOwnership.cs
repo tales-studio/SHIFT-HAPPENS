@@ -2,6 +2,11 @@ using System;
 
 namespace ShiftHappens.Locations.Shapes
 {
+    public interface IBoundaryOwnership
+    {
+        SpaceId OwnerOf(ILocationQuery map, Cell cell);
+    }
+
     public sealed class SouthWallOwnership : IBoundaryOwnership
     {
         private static readonly Cell[] SearchOrder = { Cell.Down, Cell.Up, Cell.Right, Cell.Left };

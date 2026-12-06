@@ -2,6 +2,17 @@ using System;
 
 namespace ShiftHappens.Locations
 {
+    public enum SpaceLabelStyle
+    {
+        None,
+        Plain,
+        Left,
+        Right,
+        Numbered,
+        Custom,
+        Part
+    }
+
     public readonly struct SpaceLabel : IEquatable<SpaceLabel>
     {
         public static readonly SpaceLabel None = default;

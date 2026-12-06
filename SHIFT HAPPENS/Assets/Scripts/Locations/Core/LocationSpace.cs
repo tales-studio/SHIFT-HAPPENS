@@ -3,6 +3,12 @@ using System.Collections.Generic;
 
 namespace ShiftHappens.Locations
 {
+    public enum SpaceKind
+    {
+        Closed,
+        Open
+    }
+
     public sealed class LocationSpace
     {
         private readonly Cell[] cells;

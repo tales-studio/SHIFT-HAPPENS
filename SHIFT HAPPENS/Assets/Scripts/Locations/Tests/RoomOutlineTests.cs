@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using ShiftHappens.Locations.Baking;
+using ShiftHappens.Locations.Generation;
 using ShiftHappens.Locations.Shapes;
 
 namespace ShiftHappens.Locations.Tests
@@ -27,6 +29,20 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(8f, outline.XMax, 0.1f);
             Assert.AreEqual(1f, outline.YMin, 0.1f);
             Assert.AreEqual(4f, outline.YMax, 0.15f);
+        }
+
+        [Test]
+        public void Generator_StoresOutlinesWhenGivenAMeasurer()
+        {
+            TextMap text = TextMap.Parse(Room);
+            var sources = new TextSources(text);
+            var outlines = new RoomOutlines((x, y) => IsWall(text, x, y));
+
+            LocationMap map = LocationGenerator.CreateDefault().Generate(sources.Input(), outlines).Map;
+
+            Assert.IsTrue(map.TryGetOutline(map.SpaceAt(text.Find('a')), out WorldRect outline));
+            Assert.AreEqual(1f, outline.XMin, 0.1f);
+            Assert.AreEqual(1, BakedMap.From(map).ToMap().Outlines.Count);
         }
 
         [Test]

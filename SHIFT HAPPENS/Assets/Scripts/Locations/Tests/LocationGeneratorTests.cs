@@ -170,6 +170,25 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(0, result.Map.Spaces.Count);
         }
 
+        [Test]
+        public void Stage_RunsItsPassesInOrderInsideThePipeline()
+        {
+            var order = new List<string>();
+            var stage = new GenerationStage("stage", new RecordingPass("a", order), new RecordingPass("b", order));
+            var generator = new LocationGenerator(stage, new RecordingPass("after", order));
+            new TextSources(TextMap.Parse("#")).Generate(generator);
+
+            CollectionAssert.AreEqual(new[] { "a", "b", "after" }, order);
+        }
+
+        [Test]
+        public void CreateDefault_IsBuiltFromNamedStages()
+        {
+            string[] names = LocationGenerator.CreateDefault().Passes.Select(pass => pass.ToString()).ToArray();
+
+            CollectionAssert.AreEqual(new[] { "FindSpaces", "Connect", "PreviewIdentity", "Classify", "Identify", "Name" }, names);
+        }
+
         private static GenerationResult Generate(TextMap text, GenerationSettings settings = null)
         {
             return new TextSources(text).Generate(settings);

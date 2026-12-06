@@ -22,22 +22,46 @@ namespace ShiftHappens.Locations.Generation
         {
             ISpaceNamer chosen = namer ?? new HintScoreNamer();
             return new LocationGenerator(
+                FindSpaces(),
+                Connect(),
+                PreviewIdentity(),
+                Classify(chosen),
+                Identify(),
+                Name());
+        }
+
+        public static GenerationStage FindSpaces() =>
+            new GenerationStage(nameof(FindSpaces),
                 new SplitFloorsPass(),
-                new SplitSpacesPass(),
+                new SplitSpacesPass());
+
+        public static GenerationStage Connect() =>
+            new GenerationStage(nameof(Connect),
                 new FindConnectionsPass(),
                 new MergeSmallSpacesPass(),
                 new AddOpenSpacesPass(),
-                new SplitDoorCellsPass(),
+                new SplitDoorCellsPass());
+
+        public static GenerationStage PreviewIdentity() =>
+            new GenerationStage(nameof(PreviewIdentity),
                 new MatchIdentityPass(),
-                new ApplyOverridesPass(reportMissing: false),
+                new ApplyOverridesPass(reportMissing: false));
+
+        public static GenerationStage Classify(ISpaceNamer namer) =>
+            new GenerationStage(nameof(Classify),
                 new ClassifyPass(new DefaultSpaceClassifier()),
-                new ChooseTypesPass(chosen),
+                new ChooseTypesPass(namer),
                 new MergeSameTypePass(),
-                new SplitSubAreasPass(chosen),
+                new SplitSubAreasPass(namer));
+
+        public static GenerationStage Identify() =>
+            new GenerationStage(nameof(Identify),
                 new MatchIdentityPass(),
-                new ApplyOverridesPass(),
+                new ApplyOverridesPass());
+
+        public static GenerationStage Name() =>
+            new GenerationStage(nameof(Name),
                 new NamePass());
-        }
 
         public GenerationResult Generate(GenerationInput input)
         {

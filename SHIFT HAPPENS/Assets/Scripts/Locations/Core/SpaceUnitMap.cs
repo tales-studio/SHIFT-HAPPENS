@@ -9,23 +9,37 @@ namespace ShiftHappens.Locations
     {
         private readonly ILocationQuery map;
         private readonly bool followParent;
-        private readonly Dictionary<SpaceId, T> byOwner = new Dictionary<SpaceId, T>();
+        private readonly Dictionary<SpaceId, T> byOwner;
+
+        private SpaceUnitMap(ILocationQuery map, bool followParent, Dictionary<SpaceId, T> units)
+        {
+            this.map = map;
+            this.followParent = followParent;
+            byOwner = units;
+        }
 
         public SpaceUnitMap(ILocationQuery map, Func<SpaceId, IReadOnlyList<Cell>, T> create, bool followParent = true, IBoundaryOwnership boundaries = null)
         {
             this.map = map ?? throw new ArgumentNullException(nameof(map));
             this.followParent = followParent;
             if (create == null) throw new ArgumentNullException(nameof(create));
+            byOwner = new Dictionary<SpaceId, T>();
 
             Dictionary<SpaceId, List<Cell>> cells = CollectCells(boundaries);
             foreach (KeyValuePair<SpaceId, List<Cell>> pair in cells) byOwner[pair.Key] = create(pair.Key, pair.Value);
         }
 
         public IReadOnlyCollection<T> Units => byOwner.Values;
+        public IReadOnlyCollection<SpaceId> Owners => byOwner.Keys;
 
         public SpaceId OwnerOf(SpaceId space) => followParent ? map.RootOf(space) : space;
 
         public T For(SpaceId space) => space.IsValid && byOwner.TryGetValue(OwnerOf(space), out T unit) ? unit : null;
+
+        public T OfOwner(SpaceId owner) => byOwner.TryGetValue(owner, out T unit) ? unit : null;
+
+        public SpaceUnitMap<TOut> Select<TOut>(Func<SpaceId, T, TOut> convert) where TOut : class =>
+            new SpaceUnitMap<TOut>(map, followParent, byOwner.ToDictionary(pair => pair.Key, pair => convert(pair.Key, pair.Value)));
 
         private Dictionary<SpaceId, List<Cell>> CollectCells(IBoundaryOwnership boundaries)
         {
@@ -49,6 +63,5 @@ namespace ShiftHappens.Locations
                 if (owner.IsValid) cells[OwnerOf(owner)].Add(cell);
             }
         }
-
-        }
+    }
 }

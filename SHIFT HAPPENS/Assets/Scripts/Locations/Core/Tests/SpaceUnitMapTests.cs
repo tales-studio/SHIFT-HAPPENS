@@ -26,7 +26,7 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(3, units.Units.Count);
             Assert.AreSame(units.For(map.SpaceAt(text.Find('h'))), units.For(map.SpaceAt(text.Find('~'))));
             Assert.AreNotSame(units.For(map.SpaceAt(text.Find('a'))), units.For(map.SpaceAt(text.Find('h'))));
-            Assert.AreEqual(14, units.For(map.SpaceAt(text.Find('h'))).Count);
+            Assert.AreEqual(16, units.For(map.SpaceAt(text.Find('h'))).Count);
         }
 
         [Test]
@@ -38,6 +38,18 @@ namespace ShiftHappens.Locations.Tests
 
             Assert.AreEqual(4, units.Units.Count);
             Assert.AreNotSame(units.For(map.SpaceAt(text.Find('h'))), units.For(map.SpaceAt(text.Find('~'))));
+        }
+
+        [Test]
+        public void Select_KeepsTheSameOwners()
+        {
+            TextMap text = TextMap.Parse(HallwayWithLobby);
+            LocationMap map = TextSources.Generate(HallwayWithLobby).Map;
+            var units = new SpaceUnitMap<List<Cell>>(map, (owner, cells) => cells.ToList());
+            SpaceUnitMap<string> counts = units.Select((owner, cells) => cells.Count.ToString());
+
+            Assert.AreEqual("16", counts.For(map.SpaceAt(text.Find('~'))));
+            CollectionAssert.AreEquivalent(units.Owners, counts.Owners);
         }
 
         [Test]

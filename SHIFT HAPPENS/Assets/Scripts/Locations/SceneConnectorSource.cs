@@ -14,7 +14,8 @@ public sealed class SceneConnectorSource : IConnectorSource
     {
         foreach (Door door in doors.Where(door => door != null).OrderBy(door => door.transform.position.x).ThenBy(door => door.transform.position.y))
         {
-            CellRect area = layout.Covering(BlockerBounds(door));
+            Bounds bounds = UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position);
+            CellRect area = layout.Covering(bounds);
             connectors.Add(Connector.Door(DoorSealing.Seal(area, cells.IsWalkable, maxDoorGrow)));
             objects.Add(door);
         }
@@ -36,20 +37,4 @@ public sealed class SceneConnectorSource : IConnectorSource
             layout,
             cells,
             maxDoorGrow);
-
-    private static Bounds BlockerBounds(Door door)
-    {
-        Collider2D blocker = door.Blocker;
-        if (blocker is BoxCollider2D box) return BoxBounds(box);
-        if (blocker != null) return blocker.bounds;
-        return new Bounds(door.transform.position, Vector3.zero);
-    }
-
-    private static Bounds BoxBounds(BoxCollider2D box)
-    {
-        Vector3 center = box.transform.TransformPoint(box.offset);
-        Vector3 scale = box.transform.lossyScale;
-        var size = new Vector3(Mathf.Abs(box.size.x * scale.x), Mathf.Abs(box.size.y * scale.y), 0f);
-        return new Bounds(center, size);
-    }
 }

@@ -41,7 +41,14 @@ namespace ShiftHappens.Locations
         private void Step(Cell cell)
         {
             SpaceId space = map.SpaceAt(cell);
-            if (space.IsValid) Set(space, map.Get(space).Floor, false);
+            if (space.IsValid)
+            {
+                Set(space, map.Get(space).Floor, false);
+                return;
+            }
+
+            FloorId floor = map.FloorAt(cell);
+            if (floor.IsValid) Set(SpaceId.None, floor, false);
         }
 
         private void Land(Cell cell)

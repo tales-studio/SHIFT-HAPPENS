@@ -7342,11 +7342,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 152925274}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cd73f63e8491f48bb51fc83b0c9a14, type: 3}
+  m_Script: {fileID: 11500000, guid: 212b8d3dc68dfec48e2f4f9ef5468b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StairTransition
-  playerStairCollider: {fileID: 2131039497}
-  destination: {fileID: 60126612}
+  m_EditorClassIdentifier: Assembly-CSharp::StairEntry
+  stair: {fileID: 772015}
 --- !u!61 &152925277
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -35313,11 +35312,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 494940632}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cd73f63e8491f48bb51fc83b0c9a14, type: 3}
+  m_Script: {fileID: 11500000, guid: 212b8d3dc68dfec48e2f4f9ef5468b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StairTransition
-  playerStairCollider: {fileID: 2131039497}
-  destination: {fileID: 2067878733}
+  m_EditorClassIdentifier: Assembly-CSharp::StairEntry
+  stair: {fileID: 772015}
 --- !u!61 &494940635
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -50717,11 +50715,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 796759775}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cd73f63e8491f48bb51fc83b0c9a14, type: 3}
+  m_Script: {fileID: 11500000, guid: 212b8d3dc68dfec48e2f4f9ef5468b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StairTransition
-  playerStairCollider: {fileID: 2131039497}
-  destination: {fileID: 95565678}
+  m_EditorClassIdentifier: Assembly-CSharp::StairEntry
+  stair: {fileID: 772012}
 --- !u!61 &796759778
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -54481,11 +54478,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 871332889}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cd73f63e8491f48bb51fc83b0c9a14, type: 3}
+  m_Script: {fileID: 11500000, guid: 212b8d3dc68dfec48e2f4f9ef5468b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StairTransition
-  playerStairCollider: {fileID: 2131039497}
-  destination: {fileID: 1544095066}
+  m_EditorClassIdentifier: Assembly-CSharp::StairEntry
+  stair: {fileID: 772009}
 --- !u!61 &871332892
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -63698,11 +63694,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 994733858}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cd73f63e8491f48bb51fc83b0c9a14, type: 3}
+  m_Script: {fileID: 11500000, guid: 212b8d3dc68dfec48e2f4f9ef5468b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StairTransition
-  playerStairCollider: {fileID: 2131039497}
-  destination: {fileID: 1597230968}
+  m_EditorClassIdentifier: Assembly-CSharp::StairEntry
+  stair: {fileID: 772012}
 --- !u!61 &994733861
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -80004,11 +79999,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1370644890}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cd73f63e8491f48bb51fc83b0c9a14, type: 3}
+  m_Script: {fileID: 11500000, guid: 212b8d3dc68dfec48e2f4f9ef5468b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StairTransition
-  playerStairCollider: {fileID: 2131039497}
-  destination: {fileID: 1947787173}
+  m_EditorClassIdentifier: Assembly-CSharp::StairEntry
+  stair: {fileID: 772009}
 --- !u!61 &1370644893
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -184362,6 +184356,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stair
   landingA: {fileID: 1544095066}
   landingB: {fileID: 1947787173}
+  entryA: {fileID: 1370644892}
+  entryB: {fileID: 871332891}
+  playerStairCollider: {fileID: 2131039497}
 --- !u!1 &772010
 GameObject:
   m_ObjectHideFlags: 0
@@ -184408,6 +184405,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stair
   landingA: {fileID: 1597230968}
   landingB: {fileID: 95565678}
+  entryA: {fileID: 796759777}
+  entryB: {fileID: 994733860}
+  playerStairCollider: {fileID: 2131039497}
 --- !u!1 &772013
 GameObject:
   m_ObjectHideFlags: 0
@@ -184454,6 +184454,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stair
   landingA: {fileID: 2067878733}
   landingB: {fileID: 60126612}
+  entryA: {fileID: 152925276}
+  entryB: {fileID: 494940634}
+  playerStairCollider: {fileID: 2131039497}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

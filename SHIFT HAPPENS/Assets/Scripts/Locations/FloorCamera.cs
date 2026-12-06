@@ -65,17 +65,30 @@ public class FloorCamera : MonoBehaviour
     {
         var root = new GameObject("Floor Camera Bounds");
         root.layer = IgnoreRaycastLayer;
-        int paddingCells = Mathf.CeilToInt(padding / map.Layout.CellSize);
 
         for (int floor = 0; floor < map.FloorCount; floor++)
         {
             var id = new FloorId(floor);
-            List<Cell[]> loops = FloorOutline.Of(map, map.Bounds, id, paddingCells);
-            if (loops.Count > 0) shapes[id] = BuildShape(root.transform, map.Layout, id, loops);
+            CellRect cells = FloorCells(map, id);
+            if (!cells.IsEmpty) shapes[id] = BuildShape(root.transform, id, PaddedRect(map.Layout, cells));
         }
     }
 
-    private static PolygonCollider2D BuildShape(Transform parent, CellLayout layout, FloorId floor, List<Cell[]> loops)
+    private static CellRect FloorCells(ILocationQuery map, FloorId floor)
+    {
+        var cells = new List<Cell>();
+        for (int index = 0; index < map.Bounds.Area; index++)
+        {
+            Cell cell = map.Bounds.CellAt(index);
+            if (map.FloorAt(cell) == floor) cells.Add(cell);
+        }
+        return CellRect.Enclosing(cells);
+    }
+
+    private Rect PaddedRect(CellLayout layout, CellRect cells) =>
+        Rect.MinMaxRect(layout.CornerX(cells.XMin) - padding, layout.CornerY(cells.YMin) - padding, layout.CornerX(cells.XMax + 1) + padding, layout.CornerY(cells.YMax + 1) + padding);
+
+    private static PolygonCollider2D BuildShape(Transform parent, FloorId floor, Rect rect)
     {
         var shapeObject = new GameObject($"Floor {floor.Value} Bounds");
         shapeObject.layer = IgnoreRaycastLayer;
@@ -83,15 +96,7 @@ public class FloorCamera : MonoBehaviour
 
         var shape = shapeObject.AddComponent<PolygonCollider2D>();
         shape.isTrigger = true;
-        shape.pathCount = loops.Count;
-        for (int i = 0; i < loops.Count; i++) shape.SetPath(i, Corners(layout, loops[i]));
+        shape.SetPath(0, new[] { new Vector2(rect.xMin, rect.yMin), new Vector2(rect.xMax, rect.yMin), new Vector2(rect.xMax, rect.yMax), new Vector2(rect.xMin, rect.yMax) });
         return shape;
-    }
-
-    private static Vector2[] Corners(CellLayout layout, Cell[] loop)
-    {
-        var points = new Vector2[loop.Length];
-        for (int i = 0; i < loop.Length; i++) points[i] = layout.CornerOf(loop[i]);
-        return points;
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public static class LocationConnections
 {
-    private const float DoorMatchDistance = 8f;
+    private const float DoorMatchMargin = 1f;
 
     private static ILocationQuery builtFor;
     private static Component[] objects = new Component[0];
@@ -77,14 +77,31 @@ public static class LocationConnections
     private static Door NearestDoor(ILocationQuery map, Connection connection, Door[] doors)
     {
         Vector2 middle = (map.Layout.CenterOf(connection.CellA) + map.Layout.CenterOf(connection.CellB)) * 0.5f;
-        Door best = doors
-            .Where(door => door != null)
+        return doors
+            .Where(door => door != null && Covers(door, middle))
             .OrderBy(door => (DoorCenter(door) - middle).sqrMagnitude)
             .FirstOrDefault();
-        return best != null && (DoorCenter(best) - middle).magnitude <= DoorMatchDistance ? best : null;
     }
 
-    private static Vector2 DoorCenter(Door door) => door.Blocker != null ? (Vector2)door.Blocker.bounds.center : (Vector2)door.transform.position;
+    private static bool Covers(Door door, Vector2 point)
+    {
+        if (door.Blocker == null) return false;
+
+        Bounds bounds = BlockerBounds(door.Blocker);
+        bounds.Expand(DoorMatchMargin * 2f);
+        return bounds.Contains(new Vector3(point.x, point.y, bounds.center.z));
+    }
+
+    private static Vector2 DoorCenter(Door door) => door.Blocker != null ? (Vector2)BlockerBounds(door.Blocker).center : (Vector2)door.transform.position;
+
+    private static Bounds BlockerBounds(Collider2D blocker)
+    {
+        if (!(blocker is BoxCollider2D box)) return blocker.bounds;
+
+        Vector3 center = box.transform.TransformPoint(box.offset);
+        Vector3 scale = box.transform.lossyScale;
+        return new Bounds(center, new Vector3(Mathf.Abs(box.size.x * scale.x), Mathf.Abs(box.size.y * scale.y), 0f));
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()

@@ -20,6 +20,7 @@ public class NPCFloorNavigator : MonoBehaviour
 
     [Header("Stairs")]
     [SerializeField, Min(0.1f)] private float stairArrivalRadius = 0.65f;
+    [SerializeField] private bool respectLockedDoors;
 
     private NPCNavigation navigation;
 
@@ -205,8 +206,15 @@ public class NPCFloorNavigator : MonoBehaviour
         ILocationQuery map = LocationServices.Map;
         SpaceId start = map.SpaceNear(transform.position);
         SpaceId target = map.SpaceNear(targetPosition);
+        if (!start.IsValid || !target.IsValid)
+            return map.FloorNear(transform.position) == map.FloorNear(targetPosition);
+
         var router = new SpaceRouter(map);
-        if (!router.TryFindRoute(start, target, LocationConnections.CanPass, out List<int> connections)) return false;
+        if (!router.TryFindRoute(start, target, CanUse, out List<int> connections))
+        {
+            Debug.LogWarning(name + ": No hay ruta de " + map.Get(start).Name + " a " + map.Get(target).Name + ".");
+            return false;
+        }
 
         for (int i = 0; i < connections.Count; i++)
         {
@@ -215,6 +223,8 @@ public class NPCFloorNavigator : MonoBehaviour
         }
         return route.TrueForAll(step => step.EntryPoint != null && step.ExitPoint != null);
     }
+
+    private bool CanUse(int index, Connection connection) => !respectLockedDoors || LocationConnections.CanPass(index, connection);
 
     private FloorRouteStep StairStep(ILocationQuery map, SpaceId side, int index, Connection connection)
     {

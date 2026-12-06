@@ -14,8 +14,19 @@ public static class LocationPreview
     public static void Show(Vector2 point)
     {
         IsActive = true;
-        Space = LocationServices.IsAvailable ? LocationServices.Map.SpaceNear(point) : SpaceId.None;
-        Floor = LocationServices.IsAvailable ? LocationServices.Map.FloorNear(point) : FloorId.None;
+        if (!LocationServices.IsAvailable)
+        {
+            Space = SpaceId.None;
+            Floor = FloorId.None;
+        }
+        else
+        {
+            ILocationQuery map = LocationServices.Map;
+            Cell cell = map.Layout.CellAt(point);
+            map.ResolveLocation(cell, out SpaceId space, out FloorId floor);
+            Space = space;
+            Floor = floor;
+        }
         Changed?.Invoke();
     }
 

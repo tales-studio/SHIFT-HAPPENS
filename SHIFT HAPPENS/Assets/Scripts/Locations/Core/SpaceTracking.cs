@@ -46,8 +46,7 @@ namespace ShiftHappens.Locations
 
         private void Land(Cell cell)
         {
-            SpaceId space = map.NearestSpace(cell);
-            FloorId floor = space.IsValid ? map.Get(space).Floor : map.FloorAt(cell);
+            map.ResolveLocation(cell, out SpaceId space, out FloorId floor);
             Set(space, floor, true);
         }
 

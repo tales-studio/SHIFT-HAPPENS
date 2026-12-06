@@ -18,28 +18,29 @@ namespace ShiftHappens.Locations.Generation.Passes
         {
             if (context.Settings.SubAreaErosion <= 0) return;
 
+            List<Hint> hints = HintCounter.PlaceAll(context);
             int count = context.Spaces.Count;
             for (int i = 0; i < count; i++)
             {
-                if (CanSplit(context.Spaces[i])) Split(context, new SpaceId(i));
+                if (CanSplit(context.Spaces[i])) Split(context, new SpaceId(i), hints);
             }
         }
 
         private static bool CanSplit(SpaceDraft draft) =>
             draft.Kind == SpaceKind.Closed && !draft.Authored && !draft.IsPart;
 
-        private void Split(GenerationContext context, SpaceId room)
+        private void Split(GenerationContext context, SpaceId room, List<Hint> hints)
         {
             SpaceDraft draft = context.Draft(room);
             List<List<Cell>> cores = FindCores(context, room, draft.Cells);
             if (cores.Count < 2) return;
 
             List<HashSet<Cell>> parts = GrowParts(draft.Cells, cores);
-            int main = ChooseMain(context, draft.Type, parts);
+            int main = ChooseMain(hints, draft.Type, parts);
             var created = new List<SpaceId>();
             for (int i = 0; i < parts.Count; i++)
             {
-                if (i != main) created.Add(CreatePart(context, room, parts[i]));
+                if (i != main) created.Add(CreatePart(context, room, parts[i], hints));
             }
             LinkParts(context, room, created);
         }
@@ -106,13 +107,13 @@ namespace ShiftHappens.Locations.Generation.Passes
             return parts;
         }
 
-        private static int ChooseMain(GenerationContext context, RoomTypeInfo type, List<HashSet<Cell>> parts)
+        private static int ChooseMain(List<Hint> hints, RoomTypeInfo type, List<HashSet<Cell>> parts)
         {
             int best = 0;
             float bestScore = float.MinValue;
             for (int i = 0; i < parts.Count; i++)
             {
-                float score = type == null ? 0f : HintCounter.CountIn(context, parts[i]).Sum(pair => pair.Value * type.WeightOf(pair.Key));
+                float score = type == null ? 0f : HintCounter.CountIn(hints, parts[i]).Sum(pair => pair.Value * type.WeightOf(pair.Key));
                 bool better = score > bestScore || (Math.Abs(score - bestScore) < 0.0001f && parts[i].Count > parts[best].Count);
                 if (better)
                 {
@@ -123,11 +124,11 @@ namespace ShiftHappens.Locations.Generation.Passes
             return best;
         }
 
-        private SpaceId CreatePart(GenerationContext context, SpaceId room, HashSet<Cell> cells)
+        private SpaceId CreatePart(GenerationContext context, SpaceId room, HashSet<Cell> cells, List<Hint> hints)
         {
             SpaceDraft parent = context.Draft(room);
             var id = new SpaceId(context.Spaces.Count);
-            Dictionary<string, int> counts = HintCounter.CountIn(context, cells);
+            Dictionary<string, int> counts = HintCounter.CountIn(hints, cells);
 
             context.Spaces.Add(new SpaceDraft(parent.Floor, cells)
             {

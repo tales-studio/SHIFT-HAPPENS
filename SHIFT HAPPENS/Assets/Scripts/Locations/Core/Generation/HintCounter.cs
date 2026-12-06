@@ -9,12 +9,22 @@ namespace ShiftHappens.Locations.Generation
         public static bool TryPlace(GenerationContext context, Hint hint, out Cell cell) =>
             CellRings.TryFindNearest(hint.Cell, MaxReach, candidate => context.Grid.SpaceAt(candidate).IsValid, out cell, belowFirst: true);
 
-        public static Dictionary<string, int> CountIn(GenerationContext context, ICollection<Cell> cells)
+        public static List<Hint> PlaceAll(GenerationContext context)
         {
-            var counts = new Dictionary<string, int>();
+            var placed = new List<Hint>();
             foreach (Hint hint in context.Hints)
             {
-                if (TryPlace(context, hint, out Cell cell) && cells.Contains(cell)) Add(counts, hint.Key);
+                if (TryPlace(context, hint, out Cell cell)) placed.Add(new Hint(cell, hint.Key));
+            }
+            return placed;
+        }
+
+        public static Dictionary<string, int> CountIn(IEnumerable<Hint> placed, ICollection<Cell> cells)
+        {
+            var counts = new Dictionary<string, int>();
+            foreach (Hint hint in placed)
+            {
+                if (cells.Contains(hint.Cell)) Add(counts, hint.Key);
             }
             return counts;
         }

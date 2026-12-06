@@ -2,7 +2,8 @@
     "name": "ShiftHappens.Locations.Editor",
     "rootNamespace": "ShiftHappens.Locations.Editor",
     "references": [
-        "ShiftHappens.Locations"
+        "ShiftHappens.Locations",
+        "ShiftHappens.Locations.Unity"
     ],
     "includePlatforms": [
         "Editor"

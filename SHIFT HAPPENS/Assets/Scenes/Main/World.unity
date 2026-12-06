@@ -309,7 +309,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a80b209d69208be4cbbf8794a96a744a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.Locations::ShiftHappens.Locations.Unity.OpenSpaceArea
+  m_EditorClassIdentifier: ShiftHappens.Locations.Unity::ShiftHappens.Locations.Unity.OpenSpaceArea
   spaceName: Lobby
   nameFollowsParent: 0
   size: {x: 86, y: 57}
@@ -504,7 +504,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a31af90cb23f5ef564d917fd5018953, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.Locations::ShiftHappens.Locations.Unity.ExcludedArea
+  m_EditorClassIdentifier: ShiftHappens.Locations.Unity::ShiftHappens.Locations.Unity.ExcludedArea
   size: {x: 38, y: 12}
   gizmoColor: {r: 1, g: 0.3, b: 0.3, a: 0.6}
 --- !u!114 &772019

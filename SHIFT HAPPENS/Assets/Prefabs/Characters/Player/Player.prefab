@@ -577,7 +577,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34328eedc5d6e8f006e1782d7a7a28d7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.Locations::ShiftHappens.Locations.Unity.SpaceTracker
+  m_EditorClassIdentifier: ShiftHappens.Locations.Unity::ShiftHappens.Locations.Unity.SpaceTracker
   jumpDistance: 6
 --- !u!1 &8812345678901234201
 GameObject:

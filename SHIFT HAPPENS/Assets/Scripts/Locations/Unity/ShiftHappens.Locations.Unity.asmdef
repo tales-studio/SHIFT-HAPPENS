@@ -1,0 +1,16 @@
+{
+    "name": "ShiftHappens.Locations.Unity",
+    "rootNamespace": "ShiftHappens.Locations.Unity",
+    "references": [
+        "ShiftHappens.Locations"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

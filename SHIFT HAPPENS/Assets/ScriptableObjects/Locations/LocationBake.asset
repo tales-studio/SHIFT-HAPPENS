@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f7100e377ceda98458a16b0638c5d092, type: 3}
   m_Name: LocationBake
-  m_EditorClassIdentifier: ShiftHappens.Locations::ShiftHappens.Locations.Unity.LocationBake
+  m_EditorClassIdentifier: ShiftHappens.Locations.Unity::ShiftHappens.Locations.Unity.LocationBake
   map:
     originX: -312
     originY: -272

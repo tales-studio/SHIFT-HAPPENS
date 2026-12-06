@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ffedfe7fe909ee49a727c0ead5fccf2, type: 3}
   m_Name: LocationOverrides
-  m_EditorClassIdentifier: ShiftHappens.Locations::ShiftHappens.Locations.Unity.LocationOverrides
+  m_EditorClassIdentifier: ShiftHappens.Locations.Unity::ShiftHappens.Locations.Unity.LocationOverrides
   entries:
   - key: 15
     generatedName: Bathroom

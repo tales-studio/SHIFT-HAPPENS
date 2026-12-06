@@ -6,6 +6,8 @@ namespace ShiftHappens.Locations.Unity
     {
         public static Cell CellAt(this CellLayout layout, Vector2 point) => layout.CellAt(point.x, point.y);
 
+        public static Cell CellAt(this CellLayout layout, Vector3 point) => layout.CellAt(point.x, point.y);
+
         public static Vector2 CenterOf(this CellLayout layout, Cell cell) => new Vector2(layout.CenterX(cell), layout.CenterY(cell));
 
         public static Vector2 CornerOf(this CellLayout layout, Cell corner) => new Vector2(layout.CornerX(corner.X), layout.CornerY(corner.Y));

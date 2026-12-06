@@ -6,7 +6,7 @@ using ShiftHappens.Locations.Naming;
 
 namespace ShiftHappens.Locations.Tests
 {
-    public sealed class TextSources : ICellSource, IConnectorSource, IAuthoredSpaceSource, IHintSource
+    public sealed class TextSources : ICellSource
     {
         public const char Wall = '#';
         public const char Door = '+';
@@ -46,7 +46,7 @@ namespace ShiftHappens.Locations.Tests
             generator.Generate(Input(settings));
 
         public GenerationInput Input(GenerationSettings settings = null, IdentitySnapshot previous = null, OverrideData overrides = null) =>
-            new GenerationInput(this, this, this, this, settings, previous, overrides);
+            new GenerationInput(this, connectors, authoredSpaces, hints, settings, previous, overrides);
 
         public TextSources AddOpenSpace(CellRect area, string name, bool followsParentName = false)
         {

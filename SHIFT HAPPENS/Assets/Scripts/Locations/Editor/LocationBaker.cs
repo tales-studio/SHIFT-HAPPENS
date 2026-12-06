@@ -89,9 +89,8 @@ public static class LocationBaker
         CellLayout layout = tilemapCells.Layout;
         var cells = new MaskedCellSource(tilemapCells, ExcludedArea.FromScene(layout));
 
-        var hints = new CombinedHintSource(
-            TaskHintSource.FromScene(layout),
-            PropHintSource.FromScene(setup.gameObject.scene, layout, setup.PropFolder));
+        List<Hint> hints = TaskHintSource.FromScene(layout);
+        hints.AddRange(PropHintSource.FromScene(setup.gameObject.scene, layout, setup.PropFolder));
 
         var input = new GenerationInput(
             cells,

@@ -75,7 +75,7 @@ namespace ShiftHappens.Locations.Tests
                 #h....#
                 #######"));
             var closedGap = new ClosedDoorGap(sources);
-            GenerationResult result = LocationGenerator.CreateDefault().Generate(new GenerationInput(closedGap, sources));
+            GenerationResult result = LocationGenerator.CreateDefault().Generate(new GenerationInput(closedGap, sources.Connectors));
 
             Assert.AreEqual(1, result.Map.FloorCount);
             Assert.AreEqual(1, result.Map.Connections.Count);
@@ -148,7 +148,7 @@ namespace ShiftHappens.Locations.Tests
                 #a......#
                 #########"));
             var masked = new MaskedCellSource(sources, new[] { new CellRect(4, 1, 4, 1) });
-            LocationMap map = LocationGenerator.CreateDefault().Generate(new GenerationInput(masked, sources)).Map;
+            LocationMap map = LocationGenerator.CreateDefault().Generate(new GenerationInput(masked, sources.Connectors)).Map;
 
             Assert.AreEqual(3, map.Spaces.Single().Area);
             Assert.AreEqual(SpaceId.None, map.SpaceAt(new Cell(6, 1)));

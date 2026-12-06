@@ -7,23 +7,17 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public sealed class PropHintSource : IHintSource
+public static class PropHintSource
 {
     public const string DefaultFolder = "Assets/Prefabs/Objects/WorldDecor";
 
-    private readonly List<Hint> hints;
+    public static List<Hint> FromScene(Scene scene, CellLayout layout, string folder = DefaultFolder) =>
+        From(AllObjects(scene), layout, folder);
 
-    public PropHintSource(IEnumerable<GameObject> objects, CellLayout layout, string folder = DefaultFolder)
-    {
-        hints = PropsIn(objects, folder)
+    public static List<Hint> From(IEnumerable<GameObject> objects, CellLayout layout, string folder = DefaultFolder) =>
+        PropsIn(objects, folder)
             .Select(pair => new Hint(layout.CellAt(pair.prop.transform.position), pair.source.name))
             .ToList();
-    }
-
-    public IReadOnlyList<Hint> Hints => hints;
-
-    public static PropHintSource FromScene(Scene scene, CellLayout layout, string folder = DefaultFolder) =>
-        new PropHintSource(AllObjects(scene), layout, folder);
 
     public static List<Collider2D> CollidersInScene(Scene scene, string folder = DefaultFolder) =>
         PropsIn(AllObjects(scene), folder)

@@ -5,21 +5,15 @@ using UnityEngine;
 
 namespace ShiftHappens.Locations.Unity
 {
-    public sealed class OpenSpaceAreaSource : IAuthoredSpaceSource
+    public static class OpenSpaceAreaSource
     {
-        private readonly List<AuthoredSpace> spaces;
+        public static List<AuthoredSpace> FromScene(CellLayout layout) =>
+            From(Object.FindObjectsByType<OpenSpaceArea>(FindObjectsInactive.Exclude, FindObjectsSortMode.None), layout);
 
-        public OpenSpaceAreaSource(IEnumerable<OpenSpaceArea> areas, CellLayout layout)
-        {
-            spaces = areas
+        public static List<AuthoredSpace> From(IEnumerable<OpenSpaceArea> areas, CellLayout layout) =>
+            areas
                 .Where(area => area != null && area.isActiveAndEnabled)
                 .Select(area => new AuthoredSpace(layout.CenteredIn(area.WorldRect), area.SpaceName, area.NameFollowsParent))
                 .ToList();
-        }
-
-        public IReadOnlyList<AuthoredSpace> AuthoredSpaces => spaces;
-
-        public static OpenSpaceAreaSource FromScene(CellLayout layout) =>
-            new OpenSpaceAreaSource(Object.FindObjectsByType<OpenSpaceArea>(FindObjectsInactive.Exclude, FindObjectsSortMode.None), layout);
     }
 }

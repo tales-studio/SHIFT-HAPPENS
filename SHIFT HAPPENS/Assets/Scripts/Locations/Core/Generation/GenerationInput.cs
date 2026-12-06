@@ -8,17 +8,17 @@ namespace ShiftHappens.Locations.Generation
     {
         public GenerationInput(
             ICellSource cells,
-            IConnectorSource connectors = null,
-            IAuthoredSpaceSource authoredSpaces = null,
-            IHintSource hints = null,
+            IReadOnlyList<Connector> connectors = null,
+            IReadOnlyList<AuthoredSpace> authoredSpaces = null,
+            IReadOnlyList<Hint> hints = null,
             GenerationSettings settings = null,
             IdentitySnapshot previous = null,
             OverrideData overrides = null)
         {
             Cells = cells ?? throw new ArgumentNullException(nameof(cells));
-            Connectors = connectors?.Connectors ?? Array.Empty<Connector>();
-            AuthoredSpaces = authoredSpaces?.AuthoredSpaces ?? Array.Empty<AuthoredSpace>();
-            Hints = hints?.Hints ?? Array.Empty<Hint>();
+            Connectors = connectors ?? Array.Empty<Connector>();
+            AuthoredSpaces = authoredSpaces ?? Array.Empty<AuthoredSpace>();
+            Hints = hints ?? Array.Empty<Hint>();
             Settings = settings ?? GenerationSettings.Default;
             Previous = previous ?? IdentitySnapshot.Empty;
             Overrides = overrides ?? OverrideData.Empty;

@@ -16,33 +16,64 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
         public LocalizedString text;
     }
 
-    [Header("Assets")]
+    [Serializable]
+    public struct GenerationConfig
+    {
+        [Min(0.25f)] public float cellSize;
+        [Min(0)] public int marginTiles;
+        [Min(0f)] public float minFloorSize;
+        public bool ignoreOutside;
+        [Min(1)] public int minSpaceArea;
+        [Min(0f)] public float minRoomSize;
+        [Min(0f)] public float subAreaOpeningWidth;
+        [Min(0f)] public float minSubAreaSize;
+        [Range(0.05f, 1f)] public float minIdentityOverlap;
+        [Min(0)] public int maxDoorGrow;
+        public string propFolder;
+        public bool includePropColliders;
+
+        public static GenerationConfig Default => new GenerationConfig
+        {
+            cellSize = 2f,
+            marginTiles = 2,
+            minFloorSize = 1600f,
+            ignoreOutside = true,
+            minSpaceArea = 4,
+            minRoomSize = 128f,
+            subAreaOpeningWidth = 8f,
+            minSubAreaSize = 128f,
+            minIdentityOverlap = 0.5f,
+            maxDoorGrow = 4,
+            propFolder = "Assets/Prefabs/Objects/WorldDecor",
+            includePropColliders = false
+        };
+
+        public GenerationSettings ToSettings() => new GenerationSettings(
+            CellsIn(minFloorSize),
+            minSpaceArea,
+            minIdentityOverlap,
+            CellsIn(minRoomSize),
+            ignoreOutside,
+            Mathf.CeilToInt(subAreaOpeningWidth / cellSize / 2f),
+            CellsIn(minSubAreaSize));
+
+        private int CellsIn(float worldArea) => Mathf.CeilToInt(worldArea / (cellSize * cellSize));
+    }
+
+    [Header("Runtime Assets & Scene")]
     [SerializeField] private LocationBake bake;
     [SerializeField] private LocationOverrides overrides;
-
-    [Header("Scene")]
     [SerializeField] private Tilemap floorTilemap;
     [SerializeField] private List<Tilemap> wallTilemaps = new List<Tilemap>();
 
-    [Header("Names")]
+    [Header("Runtime Names")]
     [SerializeField] private List<RoomType> roomTypes = new List<RoomType>();
-    [SerializeField] private LocalizedString[] floorNames = new LocalizedString[0];
+    [SerializeField] private LocalizedString[] floorNames = Array.Empty<LocalizedString>();
     [SerializeField] private List<NamedText> customNames = new List<NamedText>();
     [SerializeField] private LocalizedString partFormat;
 
-    [Header("Generation")]
-    [SerializeField, Min(0.25f)] private float cellSize = 2f;
-    [SerializeField, Min(0)] private int marginTiles = 2;
-    [SerializeField, Min(0f)] private float minFloorSize = 1600f;
-    [SerializeField] private bool ignoreOutside = true;
-    [SerializeField, Min(1)] private int minSpaceArea = 4;
-    [SerializeField, Min(0f)] private float minRoomSize = 128f;
-    [SerializeField, Min(0f)] private float subAreaOpeningWidth = 8f;
-    [SerializeField, Min(0f)] private float minSubAreaSize = 128f;
-    [SerializeField, Range(0.05f, 1f)] private float minIdentityOverlap = 0.5f;
-    [SerializeField, Min(0)] private int maxDoorGrow = 4;
-    [SerializeField] private string propFolder = "Assets/Prefabs/Objects/WorldDecor";
-    [SerializeField] private bool includePropColliders;
+    [Header("Generation / Bake")]
+    [SerializeField] private GenerationConfig generation = GenerationConfig.Default;
 
     public static LocationSetup Active { get; private set; }
 
@@ -50,14 +81,14 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
     public LocationOverrides Overrides => overrides;
     public Tilemap FloorTilemap => floorTilemap;
     public IReadOnlyList<Tilemap> WallTilemaps => wallTilemaps;
-    public float CellSize => cellSize;
-    public int MarginTiles => marginTiles;
-    public int MaxDoorGrow => maxDoorGrow;
-    public string PropFolder => propFolder;
-    public bool IncludePropColliders => includePropColliders;
+    public GenerationConfig Generation => generation;
+    public float CellSize => generation.cellSize;
+    public int MarginTiles => generation.marginTiles;
+    public int MaxDoorGrow => generation.maxDoorGrow;
+    public string PropFolder => generation.propFolder;
+    public bool IncludePropColliders => generation.includePropColliders;
     public LocalizedString PartFormat => partFormat;
-
-    public GenerationSettings Settings => new GenerationSettings(CellsIn(minFloorSize), minSpaceArea, minIdentityOverlap, CellsIn(minRoomSize), ignoreOutside, Mathf.CeilToInt(subAreaOpeningWidth / cellSize / 2f), CellsIn(minSubAreaSize));
+    public GenerationSettings Settings => generation.ToSettings();
 
     private void Awake()
     {
@@ -82,6 +113,4 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
         int index = customNames.FindIndex(entry => entry.name == name);
         return index >= 0 ? customNames[index].text : null;
     }
-
-    private int CellsIn(float worldArea) => Mathf.CeilToInt(worldArea / (cellSize * cellSize));
 }

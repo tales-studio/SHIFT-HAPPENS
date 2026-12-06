@@ -21,7 +21,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             Cell corner = new Cell(door.Area.XMin, door.Area.YMin);
 
             if (sides.Count == 2) AddDoor(context, sides, source);
-            else if (sides.Count == 1) Absorb(context, sides.Keys.First(), door.Area);
+            else if (sides.Count == 1) context.ClaimFreeCells(door.Area, sides.Keys.First());
             else if (sides.Count == 0) context.Report("Door touches no space", corner);
             else context.Report($"Door touches {sides.Count} spaces", corner);
         }
@@ -55,20 +55,6 @@ namespace ShiftHappens.Locations.Generation.Passes
             if (!sides.TryGetValue(space, out Cell best) || area.CenterDistance(cell) < area.CenterDistance(best))
             {
                 sides[space] = cell;
-            }
-        }
-
-        private static void Absorb(GenerationContext context, SpaceId space, CellRect area)
-        {
-            SpaceDraft draft = context.Draft(space);
-            for (int index = 0; index < area.Area; index++)
-            {
-                Cell cell = area.CellAt(index);
-                if (context.IsWalkable(cell) && context.Grid.SpaceAt(cell) == SpaceId.None)
-                {
-                    context.Grid.SetSpace(cell, space);
-                    draft.Cells.Add(cell);
-                }
             }
         }
 

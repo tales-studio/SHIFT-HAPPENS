@@ -17,17 +17,11 @@ namespace ShiftHappens.Locations.Generation.Passes
 
         private static void Split(GenerationContext context, Connection door, CellRect area)
         {
-            for (int index = 0; index < area.Area; index++)
-            {
-                Cell cell = area.CellAt(index);
-                if (context.IsWalkable(cell) && !context.Grid.SpaceAt(cell).IsValid)
-                {
-                    SpaceId side = Distance(cell, door.CellA) <= Distance(cell, door.CellB) ? door.A : door.B;
-                    context.Grid.SetSpace(cell, side);
-                    context.Draft(side).Cells.Add(cell);
-                }
-            }
+            foreach (Cell cell in context.FreeWalkableCellsIn(area)) context.Claim(cell, NearerSide(door, cell));
         }
+
+        private static SpaceId NearerSide(Connection door, Cell cell) =>
+            Distance(cell, door.CellA) <= Distance(cell, door.CellB) ? door.A : door.B;
 
         private static int Distance(Cell a, Cell b) => Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y);
     }

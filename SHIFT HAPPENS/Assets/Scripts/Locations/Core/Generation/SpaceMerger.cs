@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -5,6 +6,25 @@ namespace ShiftHappens.Locations.Generation
 {
     public static class SpaceMerger
     {
+        public static void MergeUntilStable(GenerationContext context, Func<SpaceId, SpaceId> targetOf)
+        {
+            var removed = new bool[context.Spaces.Count];
+            bool merged = true;
+            while (merged)
+            {
+                merged = false;
+                for (int i = 0; i < context.Spaces.Count; i++)
+                {
+                    if (!removed[i] && TryMergeAway(context, new SpaceId(i), targetOf))
+                    {
+                        removed[i] = true;
+                        merged = true;
+                    }
+                }
+            }
+            Compact(context, removed);
+        }
+
         public static void Merge(GenerationContext context, SpaceId from, SpaceId into)
         {
             SpaceDraft source = context.Draft(from);
@@ -15,7 +35,7 @@ namespace ShiftHappens.Locations.Generation
                 context.Connections.Remove(link);
                 if (link.Other(from) == into && link.Source >= 0 && link.Source < context.Connectors.Count)
                 {
-                    TakeConnectorCells(context, context.Connectors[link.Source].Area, into, target);
+                    context.ClaimFreeCells(context.Connectors[link.Source].Area, into);
                 }
                 else if (link.Other(from) != into)
                 {
@@ -61,17 +81,13 @@ namespace ShiftHappens.Locations.Generation
             }
         }
 
-        private static void TakeConnectorCells(GenerationContext context, CellRect area, SpaceId into, SpaceDraft target)
+        private static bool TryMergeAway(GenerationContext context, SpaceId space, Func<SpaceId, SpaceId> targetOf)
         {
-            for (int index = 0; index < area.Area; index++)
-            {
-                Cell cell = area.CellAt(index);
-                if (context.IsWalkable(cell) && context.Grid.SpaceAt(cell) == SpaceId.None)
-                {
-                    context.Grid.SetSpace(cell, into);
-                    target.Cells.Add(cell);
-                }
-            }
+            SpaceId target = targetOf(space);
+            if (!target.IsValid) return false;
+
+            Merge(context, space, target);
+            return true;
         }
     }
 }

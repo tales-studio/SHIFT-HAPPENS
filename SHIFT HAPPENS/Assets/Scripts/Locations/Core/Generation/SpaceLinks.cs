@@ -1,7 +1,18 @@
+using System.Linq;
+
 namespace ShiftHappens.Locations.Generation
 {
     public static class SpaceLinks
     {
+        public static SpaceId OnlyDoorNeighbour(GenerationContext context, SpaceId space)
+        {
+            var links = context.Connections.Where(connection => connection.Touches(space)).ToList();
+            if (links.Count == 0 || links.Any(connection => connection.Kind != ConnectionKind.Door)) return SpaceId.None;
+
+            var neighbours = links.Select(connection => connection.Other(space)).Distinct().ToList();
+            return neighbours.Count == 1 ? neighbours[0] : SpaceId.None;
+        }
+
         public static void RelinkMovedEnds(GenerationContext context, SpaceId from, SpaceId to)
         {
             for (int i = 0; i < context.Connections.Count; i++)

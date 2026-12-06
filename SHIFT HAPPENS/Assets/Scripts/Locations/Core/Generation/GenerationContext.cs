@@ -48,6 +48,26 @@ namespace ShiftHappens.Locations.Generation
             return current;
         }
 
+        public IEnumerable<Cell> FreeWalkableCellsIn(CellRect area)
+        {
+            for (int index = 0; index < area.Area; index++)
+            {
+                Cell cell = area.CellAt(index);
+                if (IsWalkable(cell) && !Grid.SpaceAt(cell).IsValid) yield return cell;
+            }
+        }
+
+        public void Claim(Cell cell, SpaceId space)
+        {
+            Grid.SetSpace(cell, space);
+            Draft(space).Cells.Add(cell);
+        }
+
+        public void ClaimFreeCells(CellRect area, SpaceId space)
+        {
+            foreach (Cell cell in FreeWalkableCellsIn(area)) Claim(cell, space);
+        }
+
         public void Report(string message, Cell cell) => Issues.Add(new GenerationIssue(message, cell));
 
         public bool[] NewMask() => new bool[Bounds.Area];

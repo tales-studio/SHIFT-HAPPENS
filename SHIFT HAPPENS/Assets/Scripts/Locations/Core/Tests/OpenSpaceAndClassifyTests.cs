@@ -41,8 +41,8 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(hallway, lobbySpace.Parent);
             Assert.AreEqual(hallway, map.RootOf(lobby));
             Assert.AreEqual("Open 0", lobbySpace.Name);
-            Assert.AreEqual(6, lobbySpace.Area);
-            Assert.AreEqual(8, map.Get(hallway).Area);
+            Assert.AreEqual(7, lobbySpace.Area);
+            Assert.AreEqual(9, map.Get(hallway).Area);
         }
 
         [Test]
@@ -58,6 +58,7 @@ namespace ShiftHappens.Locations.Tests
             Connection opening = map.Connections.Single(connection => connection.Kind == ConnectionKind.Opening);
 
             Assert.AreEqual(lobby, door.Other(roomB));
+            CollectionAssert.Contains(new[] { roomB, lobby }, map.SpaceAt(new Cell(6, 3)));
             Assert.AreEqual(hallway, opening.Other(lobby));
             Assert.AreEqual(lobby, map.SpaceAt(opening.CellOn(lobby)));
             Assert.AreEqual(hallway, map.SpaceAt(opening.CellOn(hallway)));

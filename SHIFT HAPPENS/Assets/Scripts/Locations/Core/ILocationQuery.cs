@@ -23,5 +23,6 @@ namespace ShiftHappens.Locations
         IReadOnlyList<int> ConnectionsOf(SpaceId id);
         SpaceId RootOf(SpaceId id);
         SpaceId FindByKey(SpaceKey key);
+        bool TryGetOutline(SpaceId id, out WorldRect outline);
     }
 }

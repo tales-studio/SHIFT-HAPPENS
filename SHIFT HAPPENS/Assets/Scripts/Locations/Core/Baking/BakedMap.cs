@@ -21,14 +21,15 @@ namespace ShiftHappens.Locations.Baking
         public BakedSpace[] spaces = Array.Empty<BakedSpace>();
         public BakedConnection[] connections = Array.Empty<BakedConnection>();
         public BakedIssue[] issues = Array.Empty<BakedIssue>();
+        public BakedOutline[] outlines = Array.Empty<BakedOutline>();
 
         public bool IsEmpty => width <= 0 || height <= 0;
         public CellRect Bounds => new CellRect(boundsX, boundsY, width, height);
         public CellLayout Layout => new CellLayout(originX, originY, cellSize > 0f ? cellSize : 1f);
 
-        public static BakedMap From(GenerationResult result) => From(result.Map, result.Issues);
+        public static BakedMap From(GenerationResult result, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null) => From(result.Map, result.Issues, outlines);
 
-        public static BakedMap From(LocationMap map, IEnumerable<GenerationIssue> issues = null)
+        public static BakedMap From(LocationMap map, IEnumerable<GenerationIssue> issues = null, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null)
         {
             CellRect bounds = map.Bounds;
             var spaceValues = new int[bounds.Area];
@@ -54,7 +55,8 @@ namespace ShiftHappens.Locations.Baking
                 floorRuns = RunLength.Encode(floorValues),
                 spaces = map.Spaces.Select(ToRecord).ToArray(),
                 connections = map.Connections.Select(ToRecord).ToArray(),
-                issues = (issues ?? Enumerable.Empty<GenerationIssue>()).Select(BakedIssue.From).ToArray()
+                issues = (issues ?? Enumerable.Empty<GenerationIssue>()).Select(BakedIssue.From).ToArray(),
+                outlines = (outlines ?? map.Outlines).Select(pair => BakedOutline.From(pair.Key, pair.Value)).ToArray()
             };
         }
 
@@ -75,7 +77,8 @@ namespace ShiftHappens.Locations.Baking
             }
 
             var built = spaces.Select((record, i) => ToSpace(record, i, cells[i]));
-            return new LocationMap(Layout, grid, built, connections.Select(ToConnection), floorCount);
+            var outlineMap = (outlines ?? Array.Empty<BakedOutline>()).ToDictionary(outline => new SpaceId(outline.space), outline => outline.Rect);
+            return new LocationMap(Layout, grid, built, connections.Select(ToConnection), floorCount, outlineMap);
         }
 
         private static BakedSpace ToRecord(LocationSpace space) => new BakedSpace

@@ -28,7 +28,7 @@ namespace ShiftHappens.Locations.Unity
 
         public bool IsVoid(Cell cell) => !Bounds.Contains(cell) || empty[Bounds.IndexOf(cell)];
 
-        public static TilemapColliderCellSource Build(Tilemap floor, IEnumerable<Tilemap> blockers, float cellSize, int marginTiles = 2, IEnumerable<Collider2D> obstacles = null)
+        public static TilemapColliderCellSource Build(Tilemap floor, IEnumerable<Tilemap> blockers, float cellSize, int marginTiles = 2, IEnumerable<Collider2D> obstacles = null, IEnumerable<Collider2D> blockingTriggers = null)
         {
             if (floor == null) throw new ArgumentNullException(nameof(floor));
 
@@ -42,6 +42,7 @@ namespace ShiftHappens.Locations.Unity
             bool[] blocked = new bool[bounds.Area];
             foreach (Tilemap blocker in blockers ?? Enumerable.Empty<Tilemap>()) MarkTilemap(blocker, layout, bounds, blocked);
             foreach (Collider2D obstacle in obstacles ?? Enumerable.Empty<Collider2D>()) MarkCollider(obstacle, layout, bounds, blocked);
+            foreach (Collider2D trigger in blockingTriggers ?? Enumerable.Empty<Collider2D>()) MarkShape(trigger, layout, bounds, blocked);
 
             bool[] walkable = new bool[bounds.Area];
             bool[] empty = new bool[bounds.Area];
@@ -63,6 +64,13 @@ namespace ShiftHappens.Locations.Unity
         {
             if (collider == null || collider.isTrigger) return;
 
+            MarkShape(collider, layout, bounds, blocked);
+        }
+
+        private static void MarkShape(Collider2D collider, CellLayout layout, CellRect bounds, bool[] blocked)
+        {
+            if (collider == null) return;
+
             foreach (List<Vector2> shape in ColliderShapes.WorldPolygons(collider))
             {
                 PolygonRaster.Mark(shape.Select(point => new System.Numerics.Vector2(point.x, point.y)).ToList(), layout, bounds, blocked);
@@ -71,31 +79,7 @@ namespace ShiftHappens.Locations.Unity
 
         private static void MarkTilemap(Tilemap tilemap, CellLayout layout, CellRect bounds, bool[] blocked)
         {
-            var points = new List<Vector2>();
-            var polygon = new List<System.Numerics.Vector2>();
-            foreach (Vector3Int position in tilemap.cellBounds.allPositionsWithin)
-            {
-                Sprite sprite = tilemap.GetSprite(position);
-                if (sprite != null) MarkTile(tilemap, position, sprite, points, polygon, layout, bounds, blocked);
-            }
-        }
-
-        private static void MarkTile(Tilemap tilemap, Vector3Int position, Sprite sprite, List<Vector2> points,
-            List<System.Numerics.Vector2> polygon, CellLayout layout, CellRect bounds, bool[] blocked)
-        {
-            Vector3 anchor = tilemap.CellToLocalInterpolated(position + tilemap.tileAnchor);
-            Matrix4x4 shape = tilemap.orientationMatrix * tilemap.GetTransformMatrix(position);
-            for (int i = 0; i < sprite.GetPhysicsShapeCount(); i++)
-            {
-                sprite.GetPhysicsShape(i, points);
-                polygon.Clear();
-                foreach (Vector2 point in points)
-                {
-                    Vector3 world = tilemap.transform.TransformPoint(anchor + shape.MultiplyPoint3x4(point));
-                    polygon.Add(new System.Numerics.Vector2(world.x, world.y));
-                }
-                PolygonRaster.Mark(polygon, layout, bounds, blocked);
-            }
+            foreach (List<System.Numerics.Vector2> polygon in WallGeometry.PolygonsOf(tilemap)) PolygonRaster.Mark(polygon, layout, bounds, blocked);
         }
     }
 }

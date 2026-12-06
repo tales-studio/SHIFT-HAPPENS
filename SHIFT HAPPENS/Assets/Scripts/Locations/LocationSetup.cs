@@ -22,6 +22,7 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
 
     [Header("Scene")]
     [SerializeField] private Tilemap floorTilemap;
+    [SerializeField] private List<Tilemap> wallTilemaps = new List<Tilemap>();
 
     [Header("Names")]
     [SerializeField] private List<RoomType> roomTypes = new List<RoomType>();
@@ -48,6 +49,7 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
     public LocationBake Bake => bake;
     public LocationOverrides Overrides => overrides;
     public Tilemap FloorTilemap => floorTilemap;
+    public IReadOnlyList<Tilemap> WallTilemaps => wallTilemaps;
     public float CellSize => cellSize;
     public int MarginTiles => marginTiles;
     public int MaxDoorGrow => maxDoorGrow;

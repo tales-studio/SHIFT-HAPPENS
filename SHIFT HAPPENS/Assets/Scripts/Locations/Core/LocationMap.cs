@@ -16,8 +16,9 @@ namespace ShiftHappens.Locations
         private readonly int[][] connectionsBySpace;
         private readonly SpaceId[] roots;
         private readonly Dictionary<SpaceKey, SpaceId> byKey;
+        private readonly Dictionary<SpaceId, WorldRect> outlines;
 
-        public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<LocationSpace> spaces, IEnumerable<Connection> connections, int floorCount)
+        public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<LocationSpace> spaces, IEnumerable<Connection> connections, int floorCount, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null)
         {
             if (floorCount < 0) throw new ArgumentOutOfRangeException(nameof(floorCount));
 
@@ -34,6 +35,7 @@ namespace ShiftHappens.Locations
             connectionsBySpace = GroupConnections();
             roots = FindRoots();
             byKey = MapKeys();
+            this.outlines = outlines != null ? new Dictionary<SpaceId, WorldRect>(outlines) : new Dictionary<SpaceId, WorldRect>();
         }
 
         public CellLayout Layout { get; }
@@ -64,6 +66,10 @@ namespace ShiftHappens.Locations
         public SpaceId RootOf(SpaceId id) => Contains(id) ? roots[id.Value] : SpaceId.None;
 
         public SpaceId FindByKey(SpaceKey key) => byKey.TryGetValue(key, out SpaceId id) ? id : SpaceId.None;
+
+        public bool TryGetOutline(SpaceId id, out WorldRect outline) => outlines.TryGetValue(id, out outline);
+
+        public IReadOnlyDictionary<SpaceId, WorldRect> Outlines => outlines;
 
         private void ValidateSpaces()
         {

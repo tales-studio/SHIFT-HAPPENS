@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using ShiftHappens.Locations;
 using ShiftHappens.Locations.Generation;
 using ShiftHappens.Locations.Identity;
 using ShiftHappens.Locations.Naming;
+using ShiftHappens.Locations.Shapes;
 using ShiftHappens.Locations.Unity;
 using UnityEditor;
 using UnityEngine;
@@ -56,7 +58,9 @@ public static class LocationBaker
         GenerationResult result = job.Generator.Generate(job.Input);
 
         Undo.RecordObject(setup.Bake, "Bake Locations");
-        setup.Bake.Store(result, job.Fingerprint);
+        var walls = new WallGeometry(WallTilemaps(setup), ReadPixels);
+        Dictionary<SpaceId, WorldRect> outlines = new RoomOutlines(walls.IsWall, walls.IsWallArt).Measure(result.Map);
+        setup.Bake.Store(result, job.Fingerprint, outlines);
         EditorUtility.SetDirty(setup.Bake);
         AssetDatabase.SaveAssetIfDirty(setup.Bake);
 
@@ -81,7 +85,7 @@ public static class LocationBaker
         Tilemap floor = setup.FloorTilemap;
         List<Tilemap> blockers = TilemapColliderCellSource.FindBlockingTilemaps(floor.GetComponentInParent<Grid>());
         List<Collider2D> obstacles = setup.IncludePropColliders ? PropHintSource.CollidersInScene(setup.gameObject.scene, setup.PropFolder) : null;
-        TilemapColliderCellSource tilemapCells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles);
+        TilemapColliderCellSource tilemapCells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles, StairTriggers());
         CellLayout layout = tilemapCells.Layout;
         var cells = new MaskedCellSource(tilemapCells, ExcludedArea.FromScene(layout));
 
@@ -102,6 +106,29 @@ public static class LocationBaker
         List<RoomTypeInfo> infos = types.Select(type => type.ToInfo()).ToList();
         return new Job(input, LocationGenerator.CreateDefault(CreateNamer(types)), InputFingerprint.Of(input, infos));
     }
+
+    private static TexturePixels ReadPixels(Texture2D texture)
+    {
+        string path = AssetDatabase.GetAssetPath(texture);
+        if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+
+        var copy = new Texture2D(2, 2);
+        copy.LoadImage(File.ReadAllBytes(path));
+        var image = new TexturePixels(copy.GetPixels32(), copy.width, copy.height);
+        Object.DestroyImmediate(copy);
+        return image;
+    }
+
+    private static IEnumerable<Tilemap> WallTilemaps(LocationSetup setup) =>
+        setup.WallTilemaps.Count > 0
+            ? setup.WallTilemaps
+            : TilemapColliderCellSource.FindBlockingTilemaps(setup.FloorTilemap.GetComponentInParent<Grid>());
+
+    private static List<Collider2D> StairTriggers() =>
+        Object.FindObjectsByType<StairEntry>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .SelectMany(entry => entry.GetComponents<Collider2D>())
+            .Where(collider => collider.isTrigger)
+            .ToList();
 
     private static HintScoreNamer CreateNamer(List<RoomType> types) =>
         new HintScoreNamer(

@@ -13,7 +13,6 @@ public class Player : MonoBehaviour, ISnapshotSource
     public PlayerTeleporter Teleporter { get; private set; }
     public FlashlightLogic Flashlight { get; private set; }
     public PlayerInteract Interaction { get; private set; }
-    public PlayerLocation Location { get; private set; }
     public SpaceTracker Tracker { get; private set; }
 
     // Percepciones del jugador
@@ -53,7 +52,6 @@ public class Player : MonoBehaviour, ISnapshotSource
         Teleporter = GetComponent<PlayerTeleporter>();
         Flashlight = GetComponentInChildren<FlashlightLogic>(true);
         Interaction = GetComponentInChildren<PlayerInteract>(true);
-        Location = GetComponent<PlayerLocation>();
         Tracker = GetComponent<SpaceTracker>();
         UIServices.Register(Flashlight != null ? Flashlight.GetComponent<FlashlightBattery>() : null);
     }

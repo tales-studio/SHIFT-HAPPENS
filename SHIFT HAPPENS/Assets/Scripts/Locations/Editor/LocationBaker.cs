@@ -55,12 +55,10 @@ public static class LocationBaker
         }
 
         Job job = Prepare(setup);
-        GenerationResult result = job.Generator.Generate(job.Input);
+        GenerationResult result = job.Generator.Generate(job.Input, CreateOutlines(setup));
 
         Undo.RecordObject(setup.Bake, "Bake Locations");
-        var walls = new WallGeometry(WallTilemaps(setup), ReadPixels);
-        Dictionary<SpaceId, WorldRect> outlines = new RoomOutlines(walls.IsWall, walls.IsWallArt).Measure(result.Map);
-        setup.Bake.Store(result, job.Fingerprint, outlines);
+        setup.Bake.Store(result, job.Fingerprint);
         EditorUtility.SetDirty(setup.Bake);
         AssetDatabase.SaveAssetIfDirty(setup.Bake);
 
@@ -104,6 +102,12 @@ public static class LocationBaker
         List<RoomType> types = FindRoomTypes();
         List<RoomTypeInfo> infos = types.Select(type => type.ToInfo()).ToList();
         return new Job(input, LocationGenerator.CreateDefault(CreateNamer(types)), InputFingerprint.Of(input, infos));
+    }
+
+    private static RoomOutlines CreateOutlines(LocationSetup setup)
+    {
+        var walls = new WallGeometry(WallTilemaps(setup), ReadPixels);
+        return new RoomOutlines(walls.IsWall, walls.IsWallArt);
     }
 
     private static TexturePixels ReadPixels(Texture2D texture)

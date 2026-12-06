@@ -28,9 +28,9 @@ namespace ShiftHappens.Locations.Baking
         public CellRect Bounds => new CellRect(boundsX, boundsY, width, height);
         public CellLayout Layout => new CellLayout(originX, originY, cellSize > 0f ? cellSize : 1f);
 
-        public static BakedMap From(GenerationResult result, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null) => From(result.Map, result.Issues, outlines);
+        public static BakedMap From(GenerationResult result) => From(result.Map, result.Issues);
 
-        public static BakedMap From(LocationMap map, IEnumerable<GenerationIssue> issues = null, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null)
+        public static BakedMap From(LocationMap map, IEnumerable<GenerationIssue> issues = null)
         {
             CellRect bounds = map.Bounds;
             var spaceValues = new int[bounds.Area];
@@ -57,7 +57,7 @@ namespace ShiftHappens.Locations.Baking
                 spaces = map.Spaces.Select(ToRecord).ToArray(),
                 connections = map.Connections.Select(ToRecord).ToArray(),
                 issues = (issues ?? Enumerable.Empty<GenerationIssue>()).Select(BakedIssue.From).ToArray(),
-                outlines = (outlines ?? map.Outlines).Select(pair => BakedOutline.From(pair.Key, pair.Value)).ToArray()
+                outlines = map.Outlines.Select(pair => BakedOutline.From(pair.Key, pair.Value)).ToArray()
             };
         }
 

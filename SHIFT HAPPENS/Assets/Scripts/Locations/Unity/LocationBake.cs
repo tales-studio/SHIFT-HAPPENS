@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using ShiftHappens.Locations.Baking;
 using ShiftHappens.Locations.Generation;
 using ShiftHappens.Locations.Identity;
@@ -25,9 +24,9 @@ namespace ShiftHappens.Locations.Unity
 
         public IdentitySnapshot Snapshot() => HasMap ? IdentitySnapshot.From(Map) : IdentitySnapshot.Empty;
 
-        public void Store(GenerationResult result, ulong inputFingerprint, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null)
+        public void Store(GenerationResult result, ulong inputFingerprint)
         {
-            map = BakedMap.From(result, outlines);
+            map = BakedMap.From(result);
             fingerprint = unchecked((long)inputFingerprint);
             bakedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             cached = null;

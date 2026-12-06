@@ -8,7 +8,13 @@ public static class LocationConnections
     private const float DoorMatchMargin = 1f;
 
     private static ILocationQuery builtFor;
-    private static Component[] objects = new Component[0];
+    private static Component[] objects = System.Array.Empty<Component>();
+
+    public static void Invalidate()
+    {
+        builtFor = null;
+        objects = System.Array.Empty<Component>();
+    }
 
     public static Door DoorOf(int connection) => ObjectOf(connection) as Door;
 
@@ -96,9 +102,5 @@ public static class LocationConnections
         door.Blocker != null ? (Vector2)UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position).center : (Vector2)door.transform.position;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics()
-    {
-        builtFor = null;
-        objects = new Component[0];
-    }
+    private static void ResetStatics() => Invalidate();
 }

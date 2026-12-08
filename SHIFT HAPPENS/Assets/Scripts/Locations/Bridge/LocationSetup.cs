@@ -7,7 +7,7 @@ using UnityEngine.Localization;
 using UnityEngine.Tilemaps;
 
 [DisallowMultipleComponent]
-public class LocationSetup : MonoBehaviour, ILocationBakeHolder
+public class LocationSetup : MonoBehaviour, ILocationSetupTarget
 {
     [Serializable]
     public struct NamedText
@@ -71,6 +71,7 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
 
     public static LocationSetup Active { get; private set; }
 
+    public GameObject GameObject => gameObject;
     public LocationBake Bake => bake;
     public LocationOverrides Overrides => overrides;
     public Tilemap FloorTilemap => floorTilemap;

@@ -38,13 +38,14 @@ namespace ShiftHappens.Locations.Generation
     {
         public static readonly GenerationSettings Default = new GenerationSettings();
 
-        public GenerationSettings(int minFloorArea = 1, int minSpaceArea = 1, float minIdentityOverlap = 0.5f, int minRoomArea = 0, bool dropOutsideFloors = false)
+        public GenerationSettings(int minFloorArea = 1, int minSpaceArea = 1, float minIdentityOverlap = 0.5f, int minRoomArea = 0, bool dropOutsideFloors = false, int subAreaOpeningWidth = 0)
         {
             MinFloorArea = Math.Max(1, minFloorArea);
             MinSpaceArea = Math.Max(1, minSpaceArea);
             MinIdentityOverlap = Math.Clamp(minIdentityOverlap, 0.01f, 1f);
             MinRoomArea = Math.Max(0, minRoomArea);
             DropOutsideFloors = dropOutsideFloors;
+            SubAreaOpeningWidth = Math.Max(0, subAreaOpeningWidth);
         }
 
         public int MinFloorArea { get; }
@@ -52,6 +53,7 @@ namespace ShiftHappens.Locations.Generation
         public float MinIdentityOverlap { get; }
         public int MinRoomArea { get; }
         public bool DropOutsideFloors { get; }
+        public int SubAreaOpeningWidth { get; }
     }
 
     public interface ICellSource
@@ -61,34 +63,6 @@ namespace ShiftHappens.Locations.Generation
 
         bool IsWalkable(Cell cell);
         bool IsVoid(Cell cell);
-    }
-
-    public sealed class MaskedCellSource : ICellSource
-    {
-        private readonly ICellSource inner;
-        private readonly CellRect[] excluded;
-
-        public MaskedCellSource(ICellSource inner, IEnumerable<CellRect> excluded)
-        {
-            this.inner = inner ?? throw new ArgumentNullException(nameof(inner));
-            this.excluded = (excluded ?? Enumerable.Empty<CellRect>()).ToArray();
-        }
-
-        public CellLayout Layout => inner.Layout;
-        public CellRect Bounds => inner.Bounds;
-
-        public bool IsWalkable(Cell cell) => inner.IsWalkable(cell) && !IsExcluded(cell);
-
-        public bool IsVoid(Cell cell) => inner.IsVoid(cell);
-
-        private bool IsExcluded(Cell cell)
-        {
-            foreach (CellRect rect in excluded)
-            {
-                if (rect.Contains(cell)) return true;
-            }
-            return false;
-        }
     }
 
     public readonly struct Connector

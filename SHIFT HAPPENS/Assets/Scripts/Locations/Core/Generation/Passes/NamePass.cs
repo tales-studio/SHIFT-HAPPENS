@@ -10,6 +10,7 @@ namespace ShiftHappens.Locations.Generation.Passes
         {
             ApplyCustomNames(context);
             LabelRoomGroups(context);
+            LabelGeneratedParts(context);
             LabelAuthoredParts(context);
         }
 
@@ -31,6 +32,15 @@ namespace ShiftHappens.Locations.Generation.Passes
             }
         }
 
+        private static void LabelGeneratedParts(GenerationContext context)
+        {
+            IEnumerable<SpaceDraft> parts = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && draft.IsPart);
+            foreach (var group in parts.GroupBy(draft => (draft.Parent, draft.Type.Id)))
+            {
+                LabelParts(context.Draft(group.Key.Parent), group.ToList(), group.First().Type);
+            }
+        }
+
         private static void LabelAuthoredParts(GenerationContext context)
         {
             foreach (SpaceDraft drawn in context.Spaces.Where(draft => draft.Authored && draft.IsPart && !draft.HasCustomName))
@@ -47,6 +57,18 @@ namespace ShiftHappens.Locations.Generation.Passes
             {
                 drafts[i].Label = labels[i];
                 drafts[i].Name = type.NameFor(labels[i]);
+            }
+        }
+
+        private static void LabelParts(SpaceDraft parent, List<SpaceDraft> parts, RoomTypeInfo type)
+        {
+            List<int> order = SpaceNumbering.ReadingOrder(parts.Select(part => part.Bounds).ToList());
+            for (int i = 0; i < order.Count; i++)
+            {
+                SpaceDraft part = parts[order[i]];
+                int number = parts.Count > 1 ? i + 1 : 0;
+                part.Label = new SpaceLabel(type.Id, SpaceLabelStyle.Part, number);
+                part.Name = number > 0 ? $"{parent.Name} {type.Name} {number}" : $"{parent.Name} {type.Name}";
             }
         }
     }

@@ -51,8 +51,9 @@ namespace ShiftHappens.Locations.Generation
             return new LocationGenerator(
                 FindSpaces(),
                 Connect(),
-                Identify(),
+                PreviewIdentity(),
                 Classify(chosen),
+                Identify(),
                 Name());
         }
 
@@ -68,11 +69,17 @@ namespace ShiftHappens.Locations.Generation
                 new AddOpenSpacesPass(),
                 new SplitDoorCellsPass());
 
+        public static GenerationStage PreviewIdentity() =>
+            new GenerationStage(nameof(PreviewIdentity),
+                new MatchIdentityPass(),
+                new ApplyOverridesPass(reportMissing: false));
+
         public static GenerationStage Classify(ISpaceNamer namer) =>
             new GenerationStage(nameof(Classify),
                 new ClassifyPass(new DefaultSpaceClassifier()),
                 new ChooseTypesPass(namer),
-                new MergeSameTypePass());
+                new MergeSameTypePass(),
+                new SplitSubAreasPass(namer));
 
         public static GenerationStage Identify() =>
             new GenerationStage(nameof(Identify),

@@ -152,7 +152,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             });
 
             var taken = new HashSet<Cell>(cells);
-            parentDraft.Cells.RemoveAll(taken.Contains);
+            parentDraft.RemoveCells(taken.Contains);
             foreach (Cell cell in cells) context.Grid.SetSpace(cell, id);
             return id;
         }

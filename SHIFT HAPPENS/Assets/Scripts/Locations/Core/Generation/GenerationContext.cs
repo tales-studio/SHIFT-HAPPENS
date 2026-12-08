@@ -60,7 +60,7 @@ namespace ShiftHappens.Locations.Generation
         public void Claim(Cell cell, SpaceId space)
         {
             Grid.SetSpace(cell, space);
-            Draft(space).Cells.Add(cell);
+            Draft(space).AddCell(cell);
         }
 
         public void ClaimFreeCells(CellRect area, SpaceId space)

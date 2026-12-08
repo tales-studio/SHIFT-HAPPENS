@@ -44,8 +44,8 @@ namespace ShiftHappens.Locations.Generation
             }
 
             foreach (Cell cell in source.Cells) context.Grid.SetSpace(cell, into);
-            target.Cells.AddRange(source.Cells);
-            source.Cells.Clear();
+            target.AddCells(source.Cells);
+            source.ClearCells();
         }
 
         public static void Compact(GenerationContext context, bool[] removed)

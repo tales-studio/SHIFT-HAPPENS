@@ -76,16 +76,12 @@ namespace ShiftHappens.Locations.Editor
         {
             var rule = new SouthWallOwnership();
             var owned = new Dictionary<SpaceId, List<Cell>>();
-            for (int index = 0; index < map.Bounds.Area; index++)
+            rule.CollectOwners(map, (cell, owner) =>
             {
-                Cell cell = map.Bounds.CellAt(index);
-                SpaceId owner = map.FloorAt(cell).IsValid ? SpaceId.None : rule.OwnerOf(map, cell);
-                if (owner.IsValid)
-                {
-                    if (!owned.TryGetValue(owner, out List<Cell> cells)) owned[owner] = cells = new List<Cell>();
-                    cells.Add(cell);
-                }
-            }
+                if (map.FloorAt(cell).IsValid) return;
+                if (!owned.TryGetValue(owner, out List<Cell> cells)) owned[owner] = cells = new List<Cell>();
+                cells.Add(cell);
+            });
             return owned;
         }
 

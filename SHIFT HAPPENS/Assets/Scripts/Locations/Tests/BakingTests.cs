@@ -100,5 +100,23 @@ namespace ShiftHappens.Locations.Tests
 
             CollectionAssert.AreEqual(first.Map.Spaces.Select(space => space.Key), second.Spaces.Select(space => space.Key));
         }
+
+        [Test]
+        public void BakedMap_PreservesConnectionSourceIds()
+        {
+            var sources = new TextSources(TextMap.Parse(@"
+                #######
+                #a....#
+                ###+###
+                #h....#
+                #######"));
+            Connector original = sources.Connectors[0];
+            var connectors = new[] { Connector.Door(original.Area, "door-guid-1") };
+            GenerationResult result = LocationGenerator.CreateDefault().Generate(new GenerationInput(sources, connectors));
+
+            LocationMap rebuilt = BakedMap.From(result).ToMap();
+
+            Assert.AreEqual("door-guid-1", rebuilt.Connections[0].SourceId);
+        }
     }
 }

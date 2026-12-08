@@ -103,7 +103,8 @@ namespace ShiftHappens.Locations.Baking
             cellAY = connection.CellA.Y,
             cellBX = connection.CellB.X,
             cellBY = connection.CellB.Y,
-            source = connection.Source
+            source = connection.Source,
+            sourceId = connection.SourceId
         };
 
         private static LocationSpace ToSpace(BakedSpace record, int index, List<Cell> cells) =>
@@ -124,7 +125,8 @@ namespace ShiftHappens.Locations.Baking
                 new SpaceId(record.b),
                 new Cell(record.cellAX, record.cellAY),
                 new Cell(record.cellBX, record.cellBY),
-                record.source);
+                record.source,
+                record.sourceId);
     }
 
     [Serializable]
@@ -151,6 +153,7 @@ namespace ShiftHappens.Locations.Baking
         public int cellBX;
         public int cellBY;
         public int source = -1;
+        public string sourceId = string.Empty;
     }
 
     [Serializable]

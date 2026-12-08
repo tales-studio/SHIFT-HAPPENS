@@ -108,8 +108,7 @@ namespace ShiftHappens.Locations.Editor
             List<Tilemap> blockers = TilemapColliderCellSource.FindBlockingTilemaps(floor.GetComponentInParent<Grid>());
             List<Collider2D> obstacles = CollectObstacles(hintSources, setup);
             List<Collider2D> triggers = CollectBlockingTriggers(connectorSources, setup);
-            List<Rect> excluded = ExcludedArea.WorldRectsInScene();
-            TilemapColliderCellSource cells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles, triggers, excluded);
+            TilemapColliderCellSource cells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles, triggers, setup.IgnoredFloorTiles, setup.WallTiles);
             CellLayout layout = cells.Layout;
 
             var input = new GenerationInput(
@@ -153,8 +152,14 @@ namespace ShiftHappens.Locations.Editor
 
         private static RoomOutlines CreateOutlines(ILocationSetupTarget setup)
         {
-            var walls = new WallGeometry(WallTilemaps(setup), ReadPixels);
+            var walls = new WallGeometry(WallTilemaps(setup), ReadPixels, extraTilemaps: GridTilemaps(setup), wallTiles: setup.WallTiles);
             return new RoomOutlines(walls.IsWall, walls.IsWallArt);
+        }
+
+        private static IEnumerable<Tilemap> GridTilemaps(ILocationSetupTarget setup)
+        {
+            Grid grid = setup.FloorTilemap.GetComponentInParent<Grid>();
+            return grid != null ? grid.GetComponentsInChildren<Tilemap>(true) : Enumerable.Empty<Tilemap>();
         }
 
         private static TexturePixels ReadPixels(Texture2D texture)

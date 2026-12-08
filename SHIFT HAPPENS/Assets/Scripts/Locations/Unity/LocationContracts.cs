@@ -33,6 +33,8 @@ namespace ShiftHappens.Locations.Unity
         LocationOverrides Overrides { get; }
         Tilemap FloorTilemap { get; }
         IReadOnlyList<Tilemap> WallTilemaps { get; }
+        IReadOnlyList<TileBase> WallTiles { get; }
+        IReadOnlyList<TileBase> IgnoredFloorTiles { get; }
         float CellSize { get; }
         int MarginTiles { get; }
         int MaxDoorGrow { get; }

@@ -157,7 +157,7 @@ namespace ShiftHappens.Locations.Editor
         {
             if (go == null) return false;
             if (go.GetComponent<ILocationSetupTarget>() != null) return true;
-            if (go.GetComponent<OpenSpaceArea>() != null || go.GetComponent<ExcludedArea>() != null) return true;
+            if (go.GetComponent<OpenSpaceArea>() != null) return true;
             if (go.GetComponent<LocationConnectorId>() != null) return true;
             if (go.GetComponent<Tilemap>() != null || go.GetComponent<Grid>() != null) return true;
             return IsCustomLocationObject(go);
@@ -166,7 +166,6 @@ namespace ShiftHappens.Locations.Editor
         private static bool IsRelevantComponent(Component component) =>
             component is ILocationSetupTarget ||
             component is OpenSpaceArea ||
-            component is ExcludedArea ||
             component is LocationConnectorId ||
             component is Tilemap ||
             component is TilemapCollider2D ||
@@ -183,6 +182,7 @@ namespace ShiftHappens.Locations.Editor
 
             Grid setupGrid = setup.FloorTilemap.GetComponentInParent<Grid>();
             if (setupGrid == null || tilemap.GetComponentInParent<Grid>() != setupGrid) return false;
+            if (setup.WallTiles.Count > 0) return true;
             return tilemap.TryGetComponent(out TilemapCollider2D collider) && collider.enabled && !collider.isTrigger;
         }
 

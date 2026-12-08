@@ -35,7 +35,8 @@ namespace ShiftHappens.Locations.Unity
             int marginTiles = 2,
             IEnumerable<Collider2D> obstacles = null,
             IEnumerable<Collider2D> blockingTriggers = null,
-            IEnumerable<Rect> excludedWorldRects = null)
+            IEnumerable<TileBase> ignoredFloorTiles = null,
+            IEnumerable<TileBase> wallTiles = null)
         {
             if (floor == null) throw new ArgumentNullException(nameof(floor));
 
@@ -48,19 +49,39 @@ namespace ShiftHappens.Locations.Unity
             var bounds = new CellRect(0, 0, Mathf.CeilToInt((max.x - min.x) / cellSize), Mathf.CeilToInt((max.y - min.y) / cellSize));
             bool[] blocked = new bool[bounds.Area];
             foreach (Tilemap blocker in blockers ?? Enumerable.Empty<Tilemap>()) MarkTilemap(blocker, layout, bounds, blocked);
+            MarkWallTiles(floor.layoutGrid, blockers, wallTiles, layout, bounds, blocked);
             foreach (Collider2D obstacle in obstacles ?? Enumerable.Empty<Collider2D>()) MarkCollider(obstacle, layout, bounds, blocked);
             foreach (Collider2D trigger in blockingTriggers ?? Enumerable.Empty<Collider2D>()) MarkShape(trigger, layout, bounds, blocked);
-            foreach (Rect excluded in excludedWorldRects ?? Enumerable.Empty<Rect>()) MarkExcluded(excluded, layout, bounds, blocked);
 
+            HashSet<TileBase> ignored = WallGeometry.ToTileSet(ignoredFloorTiles);
             bool[] walkable = new bool[bounds.Area];
             bool[] empty = new bool[bounds.Area];
             for (int index = 0; index < bounds.Area; index++)
             {
                 Vector2 center = layout.CenterOf(bounds.CellAt(index));
-                empty[index] = !floor.HasTile(floor.WorldToCell(center));
-                walkable[index] = !blocked[index] && !empty[index];
+                TileBase tile = floor.GetTile(floor.WorldToCell(center));
+                empty[index] = tile == null;
+                walkable[index] = !blocked[index] && tile != null && (ignored == null || !ignored.Contains(tile));
             }
             return new TilemapColliderCellSource(layout, bounds, walkable, empty);
+        }
+
+        private static void MarkWallTiles(
+            Grid grid,
+            IEnumerable<Tilemap> blockers,
+            IEnumerable<TileBase> wallTiles,
+            CellLayout layout,
+            CellRect bounds,
+            bool[] blocked)
+        {
+            HashSet<TileBase> filter = WallGeometry.ToTileSet(wallTiles);
+            if (grid == null || filter == null) return;
+
+            var skipped = blockers != null ? new HashSet<Tilemap>(blockers) : new HashSet<Tilemap>();
+            foreach (Tilemap tilemap in grid.GetComponentsInChildren<Tilemap>(true))
+            {
+                if (!skipped.Contains(tilemap)) MarkTilemap(tilemap, layout, bounds, blocked, filter);
+            }
         }
 
         public static List<Tilemap> FindBlockingTilemaps(Grid grid) =>
@@ -85,23 +106,9 @@ namespace ShiftHappens.Locations.Unity
             }
         }
 
-        private static void MarkTilemap(Tilemap tilemap, CellLayout layout, CellRect bounds, bool[] blocked)
+        private static void MarkTilemap(Tilemap tilemap, CellLayout layout, CellRect bounds, bool[] blocked, HashSet<TileBase> filter = null)
         {
-            foreach (List<System.Numerics.Vector2> polygon in WallGeometry.PolygonsOf(tilemap)) PolygonRaster.Mark(polygon, layout, bounds, blocked);
-        }
-
-        private static void MarkExcluded(Rect worldRect, CellLayout layout, CellRect bounds, bool[] blocked)
-        {
-            CellRect area = layout.CenteredIn(worldRect);
-            int xMin = Math.Max(area.XMin, bounds.XMin);
-            int xMax = Math.Min(area.XMax, bounds.XMax);
-            int yMin = Math.Max(area.YMin, bounds.YMin);
-            int yMax = Math.Min(area.YMax, bounds.YMax);
-
-            for (int y = yMin; y <= yMax; y++)
-            {
-                for (int x = xMin; x <= xMax; x++) blocked[bounds.IndexOf(new Cell(x, y))] = true;
-            }
+            foreach (List<System.Numerics.Vector2> polygon in WallGeometry.PolygonsOf(tilemap, filter)) PolygonRaster.Mark(polygon, layout, bounds, blocked);
         }
     }
 }

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using ShiftHappens.Locations;
 using ShiftHappens.Locations.Unity;
 using UnityEngine;
@@ -52,17 +51,89 @@ public static class LocationConnections
         if (ReferenceEquals(builtFor, map)) return;
 
         builtFor = map;
-        List<Component> inBakeOrder = SceneConnectorSource.ObjectsInScene();
-        objects = map.Connections.Select(connection => ObjectFor(connection, inBakeOrder)).ToArray();
+        List<Component> sceneObjects = SceneConnectorSource.ObjectsInScene();
+        Dictionary<string, Component> byId = MapById(sceneObjects);
+        var resolved = new Component[map.Connections.Count];
+
+        for (int i = 0; i < map.Connections.Count; i++)
+        {
+            resolved[i] = Resolve(map, map.Connections[i], sceneObjects, byId);
+        }
+        objects = resolved;
     }
 
-    private static Component ObjectFor(Connection connection, List<Component> inBakeOrder)
+    private static Dictionary<string, Component> MapById(List<Component> sceneObjects)
     {
-        if (connection.Source < 0) return null;
+        var byId = new Dictionary<string, Component>();
+        foreach (Component item in sceneObjects)
+        {
+            if (!item.TryGetComponent(out LocationConnectorId connectorId) || string.IsNullOrEmpty(connectorId.Id)) continue;
+            if (!byId.TryAdd(connectorId.Id, item))
+            {
+                Debug.LogWarning($"Locations: duplicate LocationConnectorId '{connectorId.Id}' on '{item.name}'.", item);
+            }
+        }
+        return byId;
+    }
 
-        Component found = connection.Source < inBakeOrder.Count ? inBakeOrder[connection.Source] : null;
-        if (!Matches(connection.Kind, found)) Debug.LogWarning($"Locations: {connection} has no matching door or stair in the scene. Bake the locations again.");
+    private static Component Resolve(ILocationQuery map, Connection connection, List<Component> sceneObjects, Dictionary<string, Component> byId)
+    {
+        if (connection.Kind == ConnectionKind.Opening) return null;
+
+        Component found = ResolveById(connection, byId) ?? ResolveByPosition(map, connection, sceneObjects);
+        if (found == null) Debug.LogWarning($"Locations: {connection} has no matching door or stair in the scene. Bake the locations again.");
+        return found;
+    }
+
+    private static Component ResolveById(Connection connection, Dictionary<string, Component> byId)
+    {
+        if (string.IsNullOrEmpty(connection.SourceId)) return null;
+        if (!byId.TryGetValue(connection.SourceId, out Component found)) return null;
         return Matches(connection.Kind, found) ? found : null;
+    }
+
+    private static Component ResolveByPosition(ILocationQuery map, Connection connection, List<Component> sceneObjects)
+    {
+        if (!string.IsNullOrEmpty(connection.SourceId)) return null;
+
+        return connection.Kind == ConnectionKind.Door
+            ? FindNearestDoor(map, connection, sceneObjects)
+            : FindMatchingStair(map, connection, sceneObjects);
+    }
+
+    private static Door FindNearestDoor(ILocationQuery map, Connection connection, List<Component> sceneObjects)
+    {
+        Vector2 target = (map.Layout.CenterOf(connection.CellA) + map.Layout.CenterOf(connection.CellB)) * 0.5f;
+        float maxDistanceSq = Mathf.Pow(map.Layout.CellSize * 2.5f, 2f);
+        Door best = null;
+        float bestDistanceSq = maxDistanceSq;
+
+        foreach (Component item in sceneObjects)
+        {
+            if (!(item is Door door)) continue;
+
+            Bounds bounds = UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position);
+            float distanceSq = ((Vector2)bounds.center - target).sqrMagnitude;
+            if (distanceSq <= bestDistanceSq)
+            {
+                bestDistanceSq = distanceSq;
+                best = door;
+            }
+        }
+        return best;
+    }
+
+    private static Stair FindMatchingStair(ILocationQuery map, Connection connection, List<Component> sceneObjects)
+    {
+        foreach (Component item in sceneObjects)
+        {
+            if (!(item is Stair stair)) continue;
+
+            Cell a = map.Layout.CellAt(stair.LandingA.position);
+            Cell b = map.Layout.CellAt(stair.LandingB.position);
+            if ((a == connection.CellA && b == connection.CellB) || (a == connection.CellB && b == connection.CellA)) return stair;
+        }
+        return null;
     }
 
     private static bool Matches(ConnectionKind kind, Component found) =>

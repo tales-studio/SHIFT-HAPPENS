@@ -25,6 +25,14 @@ public static class PropHintSource
             .Where(collider => collider.enabled && !collider.isTrigger)
             .ToList();
 
+    public static bool IsPropObject(GameObject candidate, string folder = DefaultFolder)
+    {
+        if (candidate == null || !IsProp(candidate)) return false;
+
+        GameObject source = PrefabUtility.GetCorrespondingObjectFromOriginalSource(candidate);
+        return source != null && AssetDatabase.GetAssetPath(source).StartsWith(folder);
+    }
+
     private static IEnumerable<(GameObject prop, GameObject source)> PropsIn(IEnumerable<GameObject> objects, string folder) =>
         objects
             .Where(IsProp)

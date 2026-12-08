@@ -1,3 +1,4 @@
+using ShiftHappens.Locations.Unity;
 using Unity.Cinemachine;
 using UnityEngine;
 

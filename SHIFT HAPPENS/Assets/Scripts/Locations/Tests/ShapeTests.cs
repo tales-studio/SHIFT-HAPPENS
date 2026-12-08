@@ -39,6 +39,36 @@ namespace ShiftHappens.Locations.Tests
         }
 
         [Test]
+        public void SouthWall_BatchCollectMatchesPerCellOwnerOf()
+        {
+            LocationMap map = TextSources.Generate(@"
+                #############
+                #a..#b..#c..#
+                #...#...#...#
+                ##+###+###+##
+                #h....~~~...#
+                #.....~~~...#
+                #############").Map;
+            var rule = new SouthWallOwnership(maxDepth: 4);
+            var batchOwned = new Dictionary<Cell, SpaceId>();
+            rule.CollectOwners(map, (cell, owner) => batchOwned[cell] = owner);
+
+            for (int index = 0; index < map.Bounds.Area; index++)
+            {
+                Cell cell = map.Bounds.CellAt(index);
+                if (map.SpaceAt(cell).IsValid)
+                {
+                    Assert.IsFalse(batchOwned.ContainsKey(cell), cell.ToString());
+                    continue;
+                }
+
+                SpaceId expected = rule.OwnerOf(map, cell);
+                SpaceId actual = batchOwned.TryGetValue(cell, out SpaceId found) ? found : SpaceId.None;
+                Assert.AreEqual(expected, actual, cell.ToString());
+            }
+        }
+
+        [Test]
         public void RectMerger_RectangleBecomesOneRect()
         {
             List<CellRect> rects = RectMerger.Merge(CellsOf(new CellRect(2, 3, 4, 5)));

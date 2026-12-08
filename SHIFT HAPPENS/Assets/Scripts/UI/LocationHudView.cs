@@ -81,7 +81,7 @@ public class LocationHudView : MonoBehaviour
 
         string floorLine = Sized(SpaceNames.Floor(floor), floorSizePercent);
         SpaceId space = ShownSpace;
-        if (!space.IsValid || !LocationServices.IsAvailable || LocationServices.Map.IsHallway(space)) return floorLine;
+        if (!space.IsValid || !LocationServices.IsAvailable) return floorLine;
 
         return floorLine + "\n" + Sized($"- {SpaceNames.Of(space)} -", roomSizePercent);
     }

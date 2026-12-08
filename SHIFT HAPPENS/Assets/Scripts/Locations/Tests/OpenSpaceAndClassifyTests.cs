@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using ShiftHappens.Locations.Generation;
 using ShiftHappens.Locations.Generation.Passes;
+using ShiftHappens.Locations.Naming;
 
 namespace ShiftHappens.Locations.Tests
 {
@@ -163,6 +165,33 @@ namespace ShiftHappens.Locations.Tests
 
             Assert.AreEqual(SpaceKind.Closed, map.Get(At(map, text, 'h')).Kind);
             Assert.AreEqual(SpaceKind.Open, map.Get(At(map, text, '~')).Kind);
+        }
+
+        [Test]
+        public void OpenSpace_FollowsParentNameWhenMarkedAsPart()
+        {
+            var bedroom = new RoomTypeInfo("bedroom", "Bedroom", new Dictionary<string, float> { { "Bed", 1f } });
+            var namer = new HintScoreNamer(new[] { bedroom });
+            TextMap text = TextMap.Parse(@"
+                ############
+                #B.........#
+                ###+########
+                #h.........#
+                #.........1#
+                ############
+
+                ############
+                #u........1#
+                ############");
+            LocationMap map = new TextSources(text)
+                .AddHints('B', "Bed")
+                .AddOpenSpace(new CellRect(5, 8, 6, 1), "Hallway", followsParentName: true)
+                .Generate(namer: namer).Map;
+            LocationSpace part = map.Get(map.SpaceAt(new Cell(7, 8)));
+
+            Assert.AreEqual("Bedroom Hallway", part.Name);
+            Assert.IsTrue(part.IsPart);
+            Assert.AreEqual(map.SpaceAt(text.Find('B')), part.Parent);
         }
 
         private static SpaceId At(LocationMap map, TextMap text, char marker) => map.SpaceAt(text.Find(marker));

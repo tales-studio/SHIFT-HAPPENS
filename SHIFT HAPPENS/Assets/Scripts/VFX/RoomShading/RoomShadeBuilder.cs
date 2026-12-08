@@ -40,7 +40,8 @@ public class RoomShadeBuilder
         var shapes = new Dictionary<SpaceId, List<WorldRect>>();
         foreach (IGrouping<FloorId, SpaceId> floor in cells.Owners.Where(owner => !rooms.ContainsKey(owner)).GroupBy(owner => map.Get(owner).Floor))
         {
-            var holes = rooms.Where(pair => map.Get(pair.Key).Floor == floor.Key).Select(pair => pair.Value).ToList();
+            var roomHoles = rooms.Where(pair => map.Get(pair.Key).Floor == floor.Key).Select(pair => pair.Value).ToList();
+            var holes = new List<WorldRect>(roomHoles);
             SpaceId main = floor.OrderByDescending(owner => cells.OfOwner(owner).Count).First();
             CellRect area = CellRect.Enclosing(cells.Owners.Where(owner => map.Get(owner).Floor == floor.Key).SelectMany(owner => cells.OfOwner(owner)));
 
@@ -52,8 +53,7 @@ public class RoomShadeBuilder
 
             foreach (SpaceId other in floor.Where(owner => owner != main))
             {
-                var otherHoles = rooms.Where(pair => map.Get(pair.Key).Floor == floor.Key).Select(pair => pair.Value).ToList();
-                shapes[other] = RectMerger.Merge(cells.OfOwner(other)).SelectMany(rect => WorldRect.Subtract(WorldOf(map.Layout, rect), otherHoles)).ToList();
+                shapes[other] = RectMerger.Merge(cells.OfOwner(other)).SelectMany(rect => WorldRect.Subtract(WorldOf(map.Layout, rect), roomHoles)).ToList();
             }
         }
         return shapes;

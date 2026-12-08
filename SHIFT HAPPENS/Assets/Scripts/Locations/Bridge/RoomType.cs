@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations.Naming;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 using UnityEngine.Localization;
 

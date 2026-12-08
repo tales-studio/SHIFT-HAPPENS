@@ -8,24 +8,41 @@ namespace ShiftHappens.Locations.Generation.Passes
     {
         public void Run(GenerationContext context)
         {
+            ApplyCustomNames(context);
+            LabelRoomGroups(context);
+            LabelGeneratedParts(context);
+            LabelAuthoredParts(context);
+        }
+
+        private static void ApplyCustomNames(GenerationContext context)
+        {
             foreach (SpaceDraft draft in context.Spaces.Where(draft => draft.HasCustomName))
             {
                 draft.Name = draft.CustomName;
                 draft.Label = SpaceLabel.Custom(draft.Type != null ? draft.Type.Id : string.Empty);
             }
+        }
 
-            var rooms = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && !draft.IsPart);
+        private static void LabelRoomGroups(GenerationContext context)
+        {
+            IEnumerable<SpaceDraft> rooms = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && !draft.IsPart);
             foreach (var group in rooms.GroupBy(draft => (draft.Floor, draft.Type.Id)))
             {
                 LabelGroup(group.ToList(), group.First().Type);
             }
+        }
 
-            var parts = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && draft.IsPart);
+        private static void LabelGeneratedParts(GenerationContext context)
+        {
+            IEnumerable<SpaceDraft> parts = context.Spaces.Where(draft => draft.Type != null && !draft.HasCustomName && draft.IsPart);
             foreach (var group in parts.GroupBy(draft => (draft.Parent, draft.Type.Id)))
             {
                 LabelParts(context.Draft(group.Key.Parent), group.ToList(), group.First().Type);
             }
+        }
 
+        private static void LabelAuthoredParts(GenerationContext context)
+        {
             foreach (SpaceDraft drawn in context.Spaces.Where(draft => draft.Authored && draft.IsPart && !draft.HasCustomName))
             {
                 drawn.Name = $"{context.Draft(drawn.Parent).Name} {drawn.AuthoredName}";

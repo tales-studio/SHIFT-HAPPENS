@@ -79,10 +79,10 @@ namespace ShiftHappens.Locations.Identity
         private void AddCell(ICellSource cells, Cell cell) => Add(cells.IsWalkable(cell)).Add(cells.IsVoid(cell));
 
         private InputFingerprint AddSettings(GenerationSettings settings) =>
-            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea).Add(settings.DropOutsideFloors).Add(settings.SubAreaErosion).Add(settings.MinSubAreaCore);
+            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea).Add(settings.DropOutsideFloors).Add(settings.SubAreaOpeningWidth);
 
         private static void AddConnector(InputFingerprint f, Connector connector) =>
-            f.Add((int)connector.Kind).Add(connector.Area).Add(connector.CellA).Add(connector.CellB);
+            f.Add((int)connector.Kind).Add(connector.Area).Add(connector.CellA).Add(connector.CellB).Add(connector.SourceId);
 
         private static void AddOverride(InputFingerprint f, SpaceOverride entry) =>
             f.Add(entry.Key.Value).Add(entry.Name).Add(entry.TypeId).Add(entry.HasKind ? (int)entry.Kind.Value : -1);

@@ -7,7 +7,7 @@ using UnityEngine.Localization;
 using UnityEngine.Tilemaps;
 
 [DisallowMultipleComponent]
-public class LocationSetup : MonoBehaviour, ILocationBakeHolder
+public class LocationSetup : MonoBehaviour, ILocationSetupTarget
 {
     [Serializable]
     public struct NamedText
@@ -26,7 +26,6 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
         [Min(1)] public int minSpaceArea;
         [Min(0f)] public float minRoomSize;
         [Min(0f)] public float subAreaOpeningWidth;
-        [Min(0f)] public float minSubAreaSize;
         [Range(0.05f, 1f)] public float minIdentityOverlap;
         [Min(0)] public int maxDoorGrow;
         public string propFolder;
@@ -41,7 +40,6 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
             minSpaceArea = 4,
             minRoomSize = 128f,
             subAreaOpeningWidth = 8f,
-            minSubAreaSize = 128f,
             minIdentityOverlap = 0.5f,
             maxDoorGrow = 4,
             propFolder = "Assets/Prefabs/Objects/WorldDecor",
@@ -54,8 +52,7 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
             minIdentityOverlap,
             CellsIn(minRoomSize),
             ignoreOutside,
-            Mathf.CeilToInt(subAreaOpeningWidth / cellSize / 2f),
-            CellsIn(minSubAreaSize));
+            Mathf.CeilToInt(subAreaOpeningWidth / cellSize));
 
         private int CellsIn(float worldArea) => Mathf.CeilToInt(worldArea / (cellSize * cellSize));
     }
@@ -65,6 +62,8 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
     [SerializeField] private LocationOverrides overrides;
     [SerializeField] private Tilemap floorTilemap;
     [SerializeField] private List<Tilemap> wallTilemaps = new List<Tilemap>();
+    [SerializeField] private List<TileBase> wallTiles = new List<TileBase>();
+    [SerializeField] private List<TileBase> ignoredFloorTiles = new List<TileBase>();
 
     [Header("Runtime Names")]
     [SerializeField] private List<RoomType> roomTypes = new List<RoomType>();
@@ -77,10 +76,13 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
 
     public static LocationSetup Active { get; private set; }
 
+    public GameObject GameObject => gameObject;
     public LocationBake Bake => bake;
     public LocationOverrides Overrides => overrides;
     public Tilemap FloorTilemap => floorTilemap;
     public IReadOnlyList<Tilemap> WallTilemaps => wallTilemaps;
+    public IReadOnlyList<TileBase> WallTiles => wallTiles;
+    public IReadOnlyList<TileBase> IgnoredFloorTiles => ignoredFloorTiles;
     public GenerationConfig Generation => generation;
     public float CellSize => generation.cellSize;
     public int MarginTiles => generation.marginTiles;

@@ -32,7 +32,8 @@ namespace ShiftHappens.Locations.Generation.Passes
             SpaceId[] spaces = sides.Keys.OrderBy(id => id.Value).ToArray();
             SpaceId a = spaces[0];
             SpaceId b = spaces[1];
-            context.Connections.Add(new Connection(ConnectionKind.Door, a, b, sides[a], sides[b], source));
+            string sourceId = context.Connectors[source].SourceId;
+            context.Connections.Add(new Connection(ConnectionKind.Door, a, b, sides[a], sides[b], source, sourceId));
         }
 
         private static Dictionary<SpaceId, Cell> FindSides(GenerationContext context, CellRect area)
@@ -67,7 +68,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             if (!a.IsValid) context.Report("Stair end has no space", stair.CellA);
             else if (!b.IsValid) context.Report("Stair end has no space", stair.CellB);
             else if (a == b) context.Report("Stair ends are in the same space", stair.CellA);
-            else context.Connections.Add(Connection.Stair(a, b, stair.CellA, stair.CellB, source));
+            else context.Connections.Add(Connection.Stair(a, b, stair.CellA, stair.CellB, source, stair.SourceId));
         }
     }
 
@@ -152,7 +153,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             });
 
             var taken = new HashSet<Cell>(cells);
-            parentDraft.Cells.RemoveAll(taken.Contains);
+            parentDraft.RemoveCells(taken.Contains);
             foreach (Cell cell in cells) context.Grid.SetSpace(cell, id);
             return id;
         }

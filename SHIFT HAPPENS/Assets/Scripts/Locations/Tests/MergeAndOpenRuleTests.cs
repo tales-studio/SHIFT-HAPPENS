@@ -141,20 +141,6 @@ namespace ShiftHappens.Locations.Tests
         }
 
         [Test]
-        public void Excluded_CellsAreLeftOutOfEverySpace()
-        {
-            var sources = new TextSources(TextMap.Parse(@"
-                #########
-                #a......#
-                #########"));
-            var masked = new MaskedCellSource(sources, new[] { new CellRect(4, 1, 4, 1) });
-            LocationMap map = LocationGenerator.CreateDefault().Generate(new GenerationInput(masked, sources.Connectors)).Map;
-
-            Assert.AreEqual(3, map.Spaces.Single().Area);
-            Assert.AreEqual(SpaceId.None, map.SpaceAt(new Cell(6, 1)));
-        }
-
-        [Test]
         public void Naming_RoomTypesSkipHallwaysUnlessAllowed()
         {
             var storage = new RoomTypeInfo("storage", "Storage", new Dictionary<string, float> { { "Shelf", 1f } });

@@ -55,6 +55,12 @@ namespace ShiftHappens.Locations
 
         private void AddBoundaries(IBoundaryOwnership boundaries, Dictionary<SpaceId, List<Cell>> cells)
         {
+            if (boundaries is IBatchBoundaryOwnership batch)
+            {
+                batch.CollectOwners(map, (cell, rawOwner) => AddBoundaryCell(rawOwner, cell, cells));
+                return;
+            }
+
             CellRect bounds = map.Bounds;
             for (int index = 0; index < bounds.Area; index++)
             {
@@ -62,11 +68,14 @@ namespace ShiftHappens.Locations
                 if (map.SpaceAt(cell).IsValid) continue;
 
                 SpaceId rawOwner = boundaries.OwnerOf(map, cell);
-                if (!rawOwner.IsValid) continue;
-
-                SpaceId owner = OwnerOf(rawOwner);
-                if (cells.TryGetValue(owner, out List<Cell> ownerCells)) ownerCells.Add(cell);
+                if (rawOwner.IsValid) AddBoundaryCell(rawOwner, cell, cells);
             }
+        }
+
+        private void AddBoundaryCell(SpaceId rawOwner, Cell cell, Dictionary<SpaceId, List<Cell>> cells)
+        {
+            SpaceId owner = OwnerOf(rawOwner);
+            if (cells.TryGetValue(owner, out List<Cell> ownerCells)) ownerCells.Add(cell);
         }
     }
 }

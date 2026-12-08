@@ -79,7 +79,7 @@ namespace ShiftHappens.Locations.Identity
         private void AddCell(ICellSource cells, Cell cell) => Add(cells.IsWalkable(cell)).Add(cells.IsVoid(cell));
 
         private InputFingerprint AddSettings(GenerationSettings settings) =>
-            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea).Add(settings.DropOutsideFloors).Add(settings.SubAreaErosion).Add(settings.MinSubAreaCore);
+            Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea).Add(settings.DropOutsideFloors);
 
         private static void AddConnector(InputFingerprint f, Connector connector) =>
             f.Add((int)connector.Kind).Add(connector.Area).Add(connector.CellA).Add(connector.CellB);

@@ -186,7 +186,7 @@ namespace ShiftHappens.Locations.Tests
         {
             string[] names = LocationGenerator.CreateDefault().Passes.Select(pass => pass.ToString()).ToArray();
 
-            CollectionAssert.AreEqual(new[] { "FindSpaces", "Connect", "PreviewIdentity", "Classify", "Identify", "Name" }, names);
+            CollectionAssert.AreEqual(new[] { "FindSpaces", "Connect", "Identify", "Classify", "Name" }, names);
         }
 
         private static GenerationResult Generate(TextMap text, GenerationSettings settings = null)

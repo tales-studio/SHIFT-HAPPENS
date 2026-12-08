@@ -25,8 +25,6 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
         public bool ignoreOutside;
         [Min(1)] public int minSpaceArea;
         [Min(0f)] public float minRoomSize;
-        [Min(0f)] public float subAreaOpeningWidth;
-        [Min(0f)] public float minSubAreaSize;
         [Range(0.05f, 1f)] public float minIdentityOverlap;
         [Min(0)] public int maxDoorGrow;
         public string propFolder;
@@ -40,8 +38,6 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
             ignoreOutside = true,
             minSpaceArea = 4,
             minRoomSize = 128f,
-            subAreaOpeningWidth = 8f,
-            minSubAreaSize = 128f,
             minIdentityOverlap = 0.5f,
             maxDoorGrow = 4,
             propFolder = "Assets/Prefabs/Objects/WorldDecor",
@@ -53,9 +49,7 @@ public class LocationSetup : MonoBehaviour, ILocationBakeHolder
             minSpaceArea,
             minIdentityOverlap,
             CellsIn(minRoomSize),
-            ignoreOutside,
-            Mathf.CeilToInt(subAreaOpeningWidth / cellSize / 2f),
-            CellsIn(minSubAreaSize));
+            ignoreOutside);
 
         private int CellsIn(float worldArea) => Mathf.CeilToInt(worldArea / (cellSize * cellSize));
     }

@@ -28,7 +28,14 @@ namespace ShiftHappens.Locations.Unity
 
         public bool IsVoid(Cell cell) => !Bounds.Contains(cell) || empty[Bounds.IndexOf(cell)];
 
-        public static TilemapColliderCellSource Build(Tilemap floor, IEnumerable<Tilemap> blockers, float cellSize, int marginTiles = 2, IEnumerable<Collider2D> obstacles = null, IEnumerable<Collider2D> blockingTriggers = null)
+        public static TilemapColliderCellSource Build(
+            Tilemap floor,
+            IEnumerable<Tilemap> blockers,
+            float cellSize,
+            int marginTiles = 2,
+            IEnumerable<Collider2D> obstacles = null,
+            IEnumerable<Collider2D> blockingTriggers = null,
+            IEnumerable<Rect> excludedWorldRects = null)
         {
             if (floor == null) throw new ArgumentNullException(nameof(floor));
 
@@ -43,6 +50,7 @@ namespace ShiftHappens.Locations.Unity
             foreach (Tilemap blocker in blockers ?? Enumerable.Empty<Tilemap>()) MarkTilemap(blocker, layout, bounds, blocked);
             foreach (Collider2D obstacle in obstacles ?? Enumerable.Empty<Collider2D>()) MarkCollider(obstacle, layout, bounds, blocked);
             foreach (Collider2D trigger in blockingTriggers ?? Enumerable.Empty<Collider2D>()) MarkShape(trigger, layout, bounds, blocked);
+            foreach (Rect excluded in excludedWorldRects ?? Enumerable.Empty<Rect>()) MarkExcluded(excluded, layout, bounds, blocked);
 
             bool[] walkable = new bool[bounds.Area];
             bool[] empty = new bool[bounds.Area];
@@ -80,6 +88,20 @@ namespace ShiftHappens.Locations.Unity
         private static void MarkTilemap(Tilemap tilemap, CellLayout layout, CellRect bounds, bool[] blocked)
         {
             foreach (List<System.Numerics.Vector2> polygon in WallGeometry.PolygonsOf(tilemap)) PolygonRaster.Mark(polygon, layout, bounds, blocked);
+        }
+
+        private static void MarkExcluded(Rect worldRect, CellLayout layout, CellRect bounds, bool[] blocked)
+        {
+            CellRect area = layout.CenteredIn(worldRect);
+            int xMin = Math.Max(area.XMin, bounds.XMin);
+            int xMax = Math.Min(area.XMax, bounds.XMax);
+            int yMin = Math.Max(area.YMin, bounds.YMin);
+            int yMax = Math.Min(area.YMax, bounds.YMax);
+
+            for (int y = yMin; y <= yMax; y++)
+            {
+                for (int x = xMin; x <= xMax; x++) blocked[bounds.IndexOf(new Cell(x, y))] = true;
+            }
         }
     }
 }

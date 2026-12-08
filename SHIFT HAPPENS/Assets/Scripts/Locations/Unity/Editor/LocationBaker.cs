@@ -108,9 +108,9 @@ namespace ShiftHappens.Locations.Editor
             List<Tilemap> blockers = TilemapColliderCellSource.FindBlockingTilemaps(floor.GetComponentInParent<Grid>());
             List<Collider2D> obstacles = CollectObstacles(hintSources, setup);
             List<Collider2D> triggers = CollectBlockingTriggers(connectorSources, setup);
-            TilemapColliderCellSource tilemapCells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles, triggers);
-            CellLayout layout = tilemapCells.Layout;
-            var cells = new MaskedCellSource(tilemapCells, ExcludedArea.FromScene(layout));
+            List<Rect> excluded = ExcludedArea.WorldRectsInScene();
+            TilemapColliderCellSource cells = TilemapColliderCellSource.Build(floor, blockers, setup.CellSize, setup.MarginTiles, obstacles, triggers, excluded);
+            CellLayout layout = cells.Layout;
 
             var input = new GenerationInput(
                 cells,
@@ -138,7 +138,7 @@ namespace ShiftHappens.Locations.Editor
         private static List<Collider2D> CollectObstacles(List<ILocationHintSource> sources, ILocationSetupTarget setup) =>
             sources.SelectMany(source => source.CollectObstacles(setup) ?? Enumerable.Empty<Collider2D>()).ToList();
 
-        private static List<T> CreateProviders<T>() where T : class
+        internal static List<T> CreateProviders<T>() where T : class
         {
             var providers = new List<T>();
             foreach (Type type in TypeCache.GetTypesDerivedFrom<T>())

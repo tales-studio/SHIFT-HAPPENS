@@ -12,11 +12,14 @@ namespace ShiftHappens.Locations.Unity
 
         public Rect WorldRect => new Rect((Vector2)transform.position - size * 0.5f, size);
 
-        public static List<CellRect> FromScene(CellLayout layout) =>
+        public static List<Rect> WorldRectsInScene() =>
             Object.FindObjectsByType<ExcludedArea>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
                 .Where(area => area.isActiveAndEnabled)
-                .Select(area => layout.CenteredIn(area.WorldRect))
+                .Select(area => area.WorldRect)
                 .ToList();
+
+        public static List<CellRect> FromScene(CellLayout layout) =>
+            WorldRectsInScene().Select(rect => layout.CenteredIn(rect)).ToList();
 
         private void OnDrawGizmos()
         {

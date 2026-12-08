@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using ShiftHappens.Locations;
+using ShiftHappens.Locations.Editor;
 using ShiftHappens.Locations.Generation;
 using ShiftHappens.Locations.Unity;
 using UnityEditor;
 using UnityEngine;
 
-public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILocationHintSource, IRoomTypeSource
+public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILocationHintSource, IRoomTypeSource, ILocationDirtySource
 {
     public List<Connector> CollectConnectors(ILocationSetupTarget setup, CellLayout layout, ICellSource cells) =>
         SceneConnectorSource.FromScene(layout, cells, setup.MaxDoorGrow);
@@ -40,4 +41,34 @@ public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILoc
             .Where(type => type != null)
             .Select(type => new RoomTypeEntry(type.Id, type.Role, type.ToInfo()))
             .ToList();
+
+    public bool IsLocationObject(Object target)
+    {
+        if (target is RoomType) return true;
+        if (target is Component component) return IsLocationComponent(component) || IsLocationGameObject(component.gameObject);
+        return target is GameObject go && IsLocationGameObject(go);
+    }
+
+    private static bool IsLocationComponent(Component component) =>
+        component is Door ||
+        component is Stair ||
+        component is StairEntry ||
+        component is TaskLogic ||
+        (component is Collider2D && IsLocationHierarchyObject(component.gameObject));
+
+    private static bool IsLocationHierarchyObject(GameObject go)
+    {
+        if (go == null) return false;
+        if (go.GetComponentInParent<Door>(true) != null || go.GetComponentInParent<StairEntry>(true) != null) return true;
+        GameObject root = PrefabUtility.GetOutermostPrefabInstanceRoot(go);
+        return PropHintSource.IsPropObject(root);
+    }
+
+    private static bool IsLocationGameObject(GameObject go)
+    {
+        if (go == null) return false;
+        if (go.GetComponent<Door>() != null || go.GetComponent<Stair>() != null) return true;
+        if (go.GetComponent<StairEntry>() != null || go.GetComponent<TaskLogic>() != null) return true;
+        return PropHintSource.IsPropObject(go);
+    }
 }

@@ -38,24 +38,62 @@ public class SquizoTilemaps : MonoBehaviour
 
     private void AddViews(Tilemap tilemap)
     {
+        BoundsInt bounds = tilemap.cellBounds;
+        if (bounds.size.x <= 0 || bounds.size.y <= 0 || bounds.size.z <= 0) return;
+
+        TileBase[] block = tilemap.GetTilesBlock(bounds);
+        bool anySquizo = false;
+        for (int i = 0; i < block.Length; i++)
+        {
+            if (block[i] is Tile candidate && SquizoTileFor(candidate) != null)
+            {
+                anySquizo = true;
+                break;
+            }
+        }
+        if (!anySquizo) return;
+
         Dictionary<RealityRegion, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<RealityRegion, Dictionary<Vector3Int, Tile>>();
         HashSet<RealityRegion> roomsWithSquizo = new HashSet<RealityRegion>();
 
         bool isFloor = IsFloorTilemap(tilemap);
+        Matrix4x4 tilemapToWorld = tilemap.transform.localToWorldMatrix;
+        Matrix4x4 orientation = tilemap.orientationMatrix;
+        bool identityOrientation = orientation == Matrix4x4.identity;
+        Vector3 tileAnchor = tilemap.tileAnchor;
 
-        foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
+        int sizeX = bounds.size.x;
+        int sizeY = bounds.size.y;
+        int sizeZ = bounds.size.z;
+        int minX = bounds.xMin;
+        int minY = bounds.yMin;
+        int minZ = bounds.zMin;
+
+        int index = 0;
+        for (int z = 0; z < sizeZ; z++)
         {
-            Tile tile = tilemap.GetTile<Tile>(cell);
-            if (tile == null) continue;
+            for (int y = 0; y < sizeY; y++)
+            {
+                for (int x = 0; x < sizeX; x++, index++)
+                {
+                    Tile tile = block[index] as Tile;
+                    if (tile == null) continue;
 
-            RealityRegion area = director.RegionAt(TileBounds(tilemap, cell, tile), isFloor);
-            if (area == null) continue;
+                    Vector3Int cell = new Vector3Int(minX + x, minY + y, minZ + z);
+                    RealityRegion area = director.RegionAt(TileBounds(tilemap, cell, tile, tilemapToWorld, orientation, identityOrientation, tileAnchor), isFloor);
+                    if (area == null) continue;
 
-            Tile squizo = SquizoTileFor(tile);
-            if (squizo != null) roomsWithSquizo.Add(area);
+                    Tile squizo = SquizoTileFor(tile);
+                    if (squizo != null) roomsWithSquizo.Add(area);
 
-            if (!rooms.ContainsKey(area)) rooms[area] = new Dictionary<Vector3Int, Tile>();
-            rooms[area][cell] = squizo != null ? squizo : tile;
+                    if (!rooms.TryGetValue(area, out Dictionary<Vector3Int, Tile> roomCells))
+                    {
+                        roomCells = new Dictionary<Vector3Int, Tile>();
+                        rooms[area] = roomCells;
+                    }
+                    roomCells[cell] = squizo != null ? squizo : tile;
+                }
+            }
         }
 
         if (roomsWithSquizo.Count == 0) return;
@@ -73,11 +111,37 @@ public class SquizoTilemaps : MonoBehaviour
     private static bool IsFloorTilemap(Tilemap tilemap) =>
         LocationSetup.Active != null ? tilemap == LocationSetup.Active.FloorTilemap : tilemap.name == "Floor";
 
-    private static Rect TileBounds(Tilemap tilemap, Vector3Int cell, Tile tile)
+    private static Rect TileBounds(
+        Tilemap tilemap,
+        Vector3Int cell,
+        Tile tile,
+        Matrix4x4 tilemapToWorld,
+        Matrix4x4 orientation,
+        bool identityOrientation,
+        Vector3 tileAnchor)
     {
-        Sprite sprite = tilemap.GetSprite(cell) ?? tile.sprite;
-        if (sprite != null) return ArtTile.Create(tilemap, cell, sprite).Bounds;
-        return new Rect((Vector2)tilemap.GetCellCenterWorld(cell), Vector2.zero);
+        Sprite sprite = tile.sprite != null ? tile.sprite : tilemap.GetSprite(cell);
+        if (sprite == null) return new Rect((Vector2)tilemap.GetCellCenterWorld(cell), Vector2.zero);
+
+        Vector3 anchor = tilemap.CellToLocalInterpolated(cell + tileAnchor);
+        Matrix4x4 cellTransform = tilemap.GetTransformMatrix(cell);
+        Bounds spriteBounds = sprite.bounds;
+
+        Vector3 a;
+        Vector3 b;
+        if (identityOrientation && cellTransform == Matrix4x4.identity)
+        {
+            a = tilemapToWorld.MultiplyPoint3x4(anchor + spriteBounds.min);
+            b = tilemapToWorld.MultiplyPoint3x4(anchor + spriteBounds.max);
+        }
+        else
+        {
+            Matrix4x4 localToWorld = tilemapToWorld * Matrix4x4.Translate(anchor) * orientation * cellTransform;
+            a = localToWorld.MultiplyPoint3x4(spriteBounds.min);
+            b = localToWorld.MultiplyPoint3x4(spriteBounds.max);
+        }
+
+        return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
     }
 
     private Tile SquizoTileFor(Tile tile)

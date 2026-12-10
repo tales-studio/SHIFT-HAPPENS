@@ -79,23 +79,47 @@ public class FloorCamera : MonoBehaviour
         var root = new GameObject("Floor Camera Bounds");
         root.layer = IgnoreRaycastLayer;
 
-        for (int floor = 0; floor < map.FloorCount; floor++)
-        {
-            var id = new FloorId(floor);
-            CellRect cells = FloorCells(map, id);
-            if (!cells.IsEmpty) shapes[id] = BuildShape(root.transform, id, PaddedRect(map.Layout, cells));
-        }
-    }
+        int floorCount = map.FloorCount;
+        if (floorCount <= 0) return;
 
-    private static CellRect FloorCells(ILocationQuery map, FloorId floor)
-    {
-        var cells = new List<Cell>();
-        for (int index = 0; index < map.Bounds.Area; index++)
+        var hasCells = new bool[floorCount];
+        var xMin = new int[floorCount];
+        var yMin = new int[floorCount];
+        var xMax = new int[floorCount];
+        var yMax = new int[floorCount];
+
+        CellRect mapBounds = map.Bounds;
+        int area = mapBounds.Area;
+        for (int index = 0; index < area; index++)
         {
-            Cell cell = map.Bounds.CellAt(index);
-            if (map.FloorAt(cell) == floor) cells.Add(cell);
+            Cell cell = mapBounds.CellAt(index);
+            FloorId floor = map.FloorAt(cell);
+            if (!floor.IsValid || floor.Value >= floorCount) continue;
+
+            int f = floor.Value;
+            if (!hasCells[f])
+            {
+                hasCells[f] = true;
+                xMin[f] = xMax[f] = cell.X;
+                yMin[f] = yMax[f] = cell.Y;
+            }
+            else
+            {
+                if (cell.X < xMin[f]) xMin[f] = cell.X;
+                if (cell.Y < yMin[f]) yMin[f] = cell.Y;
+                if (cell.X > xMax[f]) xMax[f] = cell.X;
+                if (cell.Y > yMax[f]) yMax[f] = cell.Y;
+            }
         }
-        return CellRect.Enclosing(cells);
+
+        for (int floor = 0; floor < floorCount; floor++)
+        {
+            if (!hasCells[floor]) continue;
+
+            var id = new FloorId(floor);
+            var cells = new CellRect(xMin[floor], yMin[floor], xMax[floor] - xMin[floor] + 1, yMax[floor] - yMin[floor] + 1);
+            shapes[id] = BuildShape(root.transform, id, PaddedRect(map.Layout, cells));
+        }
     }
 
     private Rect PaddedRect(CellLayout layout, CellRect cells) =>

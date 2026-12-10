@@ -10,12 +10,29 @@ public class SpaceRegions
     private static readonly List<RealityRegion> NoRegions = new List<RealityRegion>();
     private static readonly List<Rect> NoShapes = new List<Rect>();
 
+    private readonly struct OutlineEntry
+    {
+        public readonly RealityRegion Region;
+        public readonly List<Rect> Shapes;
+        public readonly Rect Bounds;
+
+        public OutlineEntry(RealityRegion region, List<Rect> shapes, Rect bounds)
+        {
+            Region = region;
+            Shapes = shapes;
+            Bounds = bounds;
+        }
+    }
+
     private readonly ILocationQuery map;
     private readonly IBoundaryOwnership walls = new SouthWallOwnership();
     private readonly SpaceUnitMap<RealityRegion> units;
     private readonly Dictionary<FloorId, List<RealityRegion>> regionsByFloor = new Dictionary<FloorId, List<RealityRegion>>();
     private readonly Dictionary<RealityRegion, List<Rect>> allOutlines = new Dictionary<RealityRegion, List<Rect>>();
     private readonly Dictionary<RealityRegion, List<Rect>> closedOutlines = new Dictionary<RealityRegion, List<Rect>>();
+    private readonly List<RealityRegion> allRegionsList = new List<RealityRegion>();
+    private readonly List<OutlineEntry> allOutlineEntries = new List<OutlineEntry>();
+    private readonly List<OutlineEntry> closedOutlineEntries = new List<OutlineEntry>();
 
     public SpaceRegions(ILocationQuery map)
     {
@@ -31,7 +48,7 @@ public class SpaceRegions
     {
         if (units == null) return null;
 
-        RealityRegion hit = WalkableAt(point) ?? ContainsPoint(closedOutlines, point);
+        RealityRegion hit = WalkableAt(point) ?? ContainsPoint(closedOutlineEntries, point);
         if (hit != null) return hit;
 
         if (solid)
@@ -40,7 +57,7 @@ public class SpaceRegions
             if (hit != null) return hit;
         }
 
-        hit = ContainsPoint(allOutlines, point);
+        hit = ContainsPoint(allOutlineEntries, point);
         if (hit != null) return hit;
 
         if (!solid)
@@ -60,7 +77,7 @@ public class SpaceRegions
         if (bounds.size == Vector2.zero) return null;
 
         Rect footprint = Rect.MinMaxRect(bounds.xMin, bounds.yMin, bounds.xMax, bounds.center.y);
-        return BestOverlap(footprint, PropArea) ?? BestOverlap(bounds, PropArea);
+        return BestPropOverlap(footprint) ?? BestPropOverlap(bounds);
     }
 
     public RealityRegion At(Rect bounds, bool preferWalkable = false)
@@ -68,8 +85,8 @@ public class SpaceRegions
         if (units == null) return null;
 
         RealityRegion best = preferWalkable
-            ? BestOverlap(bounds, WalkArea) ?? BestOverlap(bounds, ClosedOutlineArea) ?? BestOverlap(bounds, AllOutlineArea)
-            : BestOverlap(bounds, AllOutlineArea) ?? BestOverlap(bounds, WalkArea);
+            ? BestWalkOverlap(bounds) ?? BestOutlineOverlap(closedOutlineEntries, bounds) ?? BestOutlineOverlap(allOutlineEntries, bounds)
+            : BestOutlineOverlap(allOutlineEntries, bounds) ?? BestWalkOverlap(bounds);
         if (best != null) return best;
 
         IReadOnlyList<RealityRegion> floor = OnFloorAt(bounds.center);
@@ -103,6 +120,7 @@ public class SpaceRegions
         List<Rect> outlines = CollectOutlines(owner);
         List<Rect> shapes = walkShapes.Count > 0 ? walkShapes : outlines;
         var region = new RealityRegion(space.Name, shapes);
+        allRegionsList.Add(region);
 
         if (!regionsByFloor.TryGetValue(space.Floor, out List<RealityRegion> onFloor))
         {
@@ -114,9 +132,32 @@ public class SpaceRegions
         if (outlines.Count > 0)
         {
             allOutlines[region] = outlines;
-            if (space.Kind == SpaceKind.Closed) closedOutlines[region] = outlines;
+            var entry = new OutlineEntry(region, outlines, EnclosingOf(outlines));
+            allOutlineEntries.Add(entry);
+            if (space.Kind == SpaceKind.Closed)
+            {
+                closedOutlines[region] = outlines;
+                closedOutlineEntries.Add(entry);
+            }
         }
         return region;
+    }
+
+    private static Rect EnclosingOf(List<Rect> rects)
+    {
+        float xMin = rects[0].xMin;
+        float yMin = rects[0].yMin;
+        float xMax = rects[0].xMax;
+        float yMax = rects[0].yMax;
+        for (int i = 1; i < rects.Count; i++)
+        {
+            Rect r = rects[i];
+            if (r.xMin < xMin) xMin = r.xMin;
+            if (r.yMin < yMin) yMin = r.yMin;
+            if (r.xMax > xMax) xMax = r.xMax;
+            if (r.yMax > yMax) yMax = r.yMax;
+        }
+        return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
     }
 
     private List<Rect> CollectOutlines(SpaceId owner)
@@ -134,42 +175,92 @@ public class SpaceRegions
         return shapes;
     }
 
-    private static RealityRegion ContainsPoint(Dictionary<RealityRegion, List<Rect>> sets, Vector2 point)
+    private static RealityRegion ContainsPoint(List<OutlineEntry> entries, Vector2 point)
     {
-        foreach (KeyValuePair<RealityRegion, List<Rect>> entry in sets)
+        for (int e = 0; e < entries.Count; e++)
         {
-            List<Rect> shapes = entry.Value;
+            OutlineEntry entry = entries[e];
+            if (!entry.Bounds.Contains(point)) continue;
+
+            List<Rect> shapes = entry.Shapes;
             for (int i = 0; i < shapes.Count; i++)
             {
-                if (shapes[i].Contains(point)) return entry.Key;
+                if (shapes[i].Contains(point)) return entry.Region;
             }
         }
         return null;
     }
 
-    private float WalkArea(RealityRegion region, Rect bounds) => OverlapArea(region.Shapes, bounds);
-
-    private float AllOutlineArea(RealityRegion region, Rect bounds) =>
-        allOutlines.TryGetValue(region, out List<Rect> shapes) ? OverlapArea(shapes, bounds) : 0f;
-
-    private float ClosedOutlineArea(RealityRegion region, Rect bounds) =>
-        closedOutlines.TryGetValue(region, out List<Rect> shapes) ? OverlapArea(shapes, bounds) : 0f;
-
-    private float PropArea(RealityRegion region, Rect bounds) =>
-        Mathf.Max(WalkArea(region, bounds), ClosedOutlineArea(region, bounds));
-
-    private RealityRegion BestOverlap(Rect bounds, System.Func<RealityRegion, Rect, float> areaOf)
+    private RealityRegion BestWalkOverlap(Rect bounds)
     {
         RealityRegion best = null;
         float bestArea = 0f;
 
-        foreach (RealityRegion region in All)
+        for (int i = 0; i < allRegionsList.Count; i++)
         {
-            float area = areaOf(region, bounds);
+            RealityRegion region = allRegionsList[i];
+            if (!region.Bounds.Overlaps(bounds)) continue;
+
+            float area = OverlapArea(region.Shapes, bounds);
             if (area > bestArea)
             {
                 bestArea = area;
                 best = region;
+            }
+        }
+
+        return best;
+    }
+
+    private static RealityRegion BestOutlineOverlap(List<OutlineEntry> entries, Rect bounds)
+    {
+        RealityRegion best = null;
+        float bestArea = 0f;
+
+        for (int i = 0; i < entries.Count; i++)
+        {
+            OutlineEntry entry = entries[i];
+            if (!entry.Bounds.Overlaps(bounds)) continue;
+
+            float area = OverlapArea(entry.Shapes, bounds);
+            if (area > bestArea)
+            {
+                bestArea = area;
+                best = entry.Region;
+            }
+        }
+
+        return best;
+    }
+
+    private RealityRegion BestPropOverlap(Rect bounds)
+    {
+        RealityRegion best = null;
+        float bestArea = 0f;
+
+        for (int i = 0; i < allRegionsList.Count; i++)
+        {
+            RealityRegion region = allRegionsList[i];
+            if (!region.Bounds.Overlaps(bounds)) continue;
+
+            float area = OverlapArea(region.Shapes, bounds);
+            if (area > bestArea)
+            {
+                bestArea = area;
+                best = region;
+            }
+        }
+
+        for (int i = 0; i < closedOutlineEntries.Count; i++)
+        {
+            OutlineEntry entry = closedOutlineEntries[i];
+            if (!entry.Bounds.Overlaps(bounds)) continue;
+
+            float area = OverlapArea(entry.Shapes, bounds);
+            if (area > bestArea)
+            {
+                bestArea = area;
+                best = entry.Region;
             }
         }
 

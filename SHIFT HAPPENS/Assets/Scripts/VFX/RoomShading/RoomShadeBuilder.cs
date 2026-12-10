@@ -22,9 +22,13 @@ public class RoomShadeBuilder
         var rooms = new Dictionary<SpaceId, List<WorldRect>>();
         foreach (SpaceId owner in cells.Owners)
         {
-            if (map.Get(owner).Kind == SpaceKind.Closed || (map.TryGetOutlines(owner, out IReadOnlyList<WorldRect> baked) && baked.Count > 0))
+            if (map.TryGetOutlines(owner, out IReadOnlyList<WorldRect> baked) && baked.Count > 0)
             {
-                rooms[owner] = OutlineOf(map, owner);
+                rooms[owner] = new List<WorldRect>(baked);
+            }
+            else if (map.Get(owner).Kind == SpaceKind.Closed)
+            {
+                rooms[owner] = FallbackOutlineOf(map, owner);
             }
         }
         Dictionary<SpaceId, List<WorldRect>> open = OpenShapes(map, cells, rooms);
@@ -32,14 +36,10 @@ public class RoomShadeBuilder
         return cells.Select((owner, unitCells) => Build(map, owner, rooms.TryGetValue(owner, out List<WorldRect> room) ? room : open[owner]));
     }
 
-    private static List<WorldRect> OutlineOf(ILocationQuery map, SpaceId room)
-    {
-        if (map.TryGetOutlines(room, out IReadOnlyList<WorldRect> outlines) && outlines.Count > 0) return new List<WorldRect>(outlines);
-
-        return RectMerger.Merge(map.Spaces.Where(space => space.Id == room || (map.RootOf(space.Id) == room && !space.IsPart)).SelectMany(space => space.Cells))
+    private static List<WorldRect> FallbackOutlineOf(ILocationQuery map, SpaceId room) =>
+        RectMerger.Merge(map.Spaces.Where(space => space.Id == room || (map.RootOf(space.Id) == room && !space.IsPart)).SelectMany(space => space.Cells))
             .Select(rect => WorldOf(map.Layout, rect))
             .ToList();
-    }
 
     private static Dictionary<SpaceId, List<WorldRect>> OpenShapes(ILocationQuery map, SpaceUnitMap<List<Cell>> cells, Dictionary<SpaceId, List<WorldRect>> rooms)
     {

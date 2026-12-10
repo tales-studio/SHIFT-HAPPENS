@@ -34,6 +34,7 @@ public class Door : MonoBehaviour
 
         IsOpen = startsOpen;
         IsLocked = startsLocked;
+        SyncInteractable();
 
         if (blocker != null && blocker.isTrigger)
         {
@@ -86,12 +87,21 @@ public class Door : MonoBehaviour
         if (!IsLocked) return;
 
         IsLocked = false;
+        SyncInteractable();
         Unlocked?.Invoke();
     }
 
     public void Lock()
     {
+        if (IsLocked) return;
+
         IsLocked = true;
+        SyncInteractable();
+    }
+
+    private void SyncInteractable()
+    {
+        if (interactable != null) interactable.SetCanInteract(!IsLocked);
     }
 
     private void SetOpen(bool open)

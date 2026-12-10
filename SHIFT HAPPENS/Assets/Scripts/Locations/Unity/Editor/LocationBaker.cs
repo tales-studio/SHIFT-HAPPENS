@@ -152,9 +152,30 @@ namespace ShiftHappens.Locations.Editor
 
         private static RoomOutlines CreateOutlines(ILocationSetupTarget setup)
         {
-            var walls = new WallGeometry(WallTilemaps(setup), ReadPixels, extraTilemaps: GridTilemaps(setup), wallTiles: setup.WallTiles);
-            return new RoomOutlines(walls.IsWall, walls.IsWallArt);
+            List<SpriteRenderer> wallCovers = CreateProviders<ILocationWallCoverSource>()
+                .SelectMany(source => source.CollectWallCovers(setup) ?? Array.Empty<SpriteRenderer>())
+                .Where(renderer => renderer != null)
+                .ToList();
+            var walls = new WallGeometry(
+                WallTilemaps(setup),
+                ReadPixels,
+                solidAlpha: 0.4f,
+                extraTilemaps: ExtraWallTilemaps(setup),
+                wallTiles: setup.WallTiles,
+                ignoredTiles: setup.IgnoredFloorTiles,
+                wallCoverSprites: wallCovers);
+            return new RoomOutlines(
+                walls.IsWall,
+                walls.IsWallArt,
+                isThinCap: walls.IsThinCap,
+                isVoid: walls.IsIgnored,
+                wallCaps: walls.HorizontalWallCaps(),
+                verticalWallCaps: walls.VerticalWallCaps(),
+                isWallCover: walls.IsWallCover);
         }
+
+        private static IEnumerable<Tilemap> ExtraWallTilemaps(ILocationSetupTarget setup) =>
+            GridTilemaps(setup).Where(tilemap => tilemap != setup.FloorTilemap);
 
         private static IEnumerable<Tilemap> GridTilemaps(ILocationSetupTarget setup)
         {

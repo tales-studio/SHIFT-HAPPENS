@@ -68,7 +68,7 @@ namespace ShiftHappens.Locations.Editor
                 cache.Links.Add(new Link(layout.CenterOf(connection.CellA), layout.CenterOf(connection.CellB), connection.Kind));
             }
             foreach (BakedIssue issue in bake.Data.issues) cache.Issues.Add((layout.CenterOf(issue.Cell), issue.message));
-            foreach (WorldRect outline in map.Outlines.Values) cache.Outlines.Add(Rect.MinMaxRect(outline.XMin, outline.YMin, outline.XMax, outline.YMax));
+            foreach (WorldRect outline in map.Outlines.Values.SelectMany(rects => rects)) cache.Outlines.Add(Rect.MinMaxRect(outline.XMin, outline.YMin, outline.XMax, outline.YMax));
             return cache;
         }
 

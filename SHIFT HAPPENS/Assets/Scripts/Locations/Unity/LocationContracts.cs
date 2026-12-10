@@ -57,4 +57,9 @@ namespace ShiftHappens.Locations.Unity
     {
         List<RoomTypeEntry> CollectRoomTypes();
     }
+
+    public interface ILocationWallCoverSource
+    {
+        IReadOnlyList<SpriteRenderer> CollectWallCovers(ILocationSetupTarget setup);
+    }
 }

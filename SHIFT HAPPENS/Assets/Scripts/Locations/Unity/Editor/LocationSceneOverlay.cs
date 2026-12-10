@@ -74,9 +74,26 @@ namespace ShiftHappens.Locations.Editor
             }
         }
 
+        private static readonly Color OutlineEdge = new Color(1f, 0.15f, 0.9f, 1f);
+        private static readonly Color OutlineFill = new Color(1f, 0.15f, 0.9f, 0.08f);
+
         private static void DrawOutlines(LocationOverlayCache data)
         {
-            foreach (Rect outline in data.Outlines) Handles.DrawSolidRectangleWithOutline(outline, new Color(1f, 1f, 1f, 0.08f), Color.white);
+            foreach (Rect outline in data.Outlines)
+            {
+                Handles.DrawSolidRectangleWithOutline(outline, OutlineFill, OutlineEdge);
+                Handles.color = OutlineEdge;
+                DrawThickRect(outline, 2.5f);
+            }
+        }
+
+        private static void DrawThickRect(Rect rect, float thickness)
+        {
+            var bl = new Vector3(rect.xMin, rect.yMin);
+            var br = new Vector3(rect.xMax, rect.yMin);
+            var tr = new Vector3(rect.xMax, rect.yMax);
+            var tl = new Vector3(rect.xMin, rect.yMax);
+            Handles.DrawAAPolyLine(thickness, bl, br, tr, tl, bl);
         }
 
         private static void DrawIssues(LocationOverlayCache data)

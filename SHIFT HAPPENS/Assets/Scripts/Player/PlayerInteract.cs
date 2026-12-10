@@ -18,6 +18,7 @@ public class PlayerInteract : MonoBehaviour, ILockable
     private IPlayerInput input;
     private PlayerMovement movement;
     private InteractSign sign;
+    private Vector2 lastFacing = new Vector2(float.NaN, float.NaN);
 
     public LockTarget LockTarget => LockTarget.Interaction;
     public bool IsLocked => locks.IsLocked;
@@ -71,7 +72,11 @@ public class PlayerInteract : MonoBehaviour, ILockable
     {
         if (movement == null) return;
 
-        interactionArea.transform.localPosition = movement.Facing * areaDistance;
+        Vector2 facing = movement.Facing;
+        if (facing == lastFacing) return;
+
+        lastFacing = facing;
+        interactionArea.transform.localPosition = facing * areaDistance;
     }
 
     private void HandleInteract()

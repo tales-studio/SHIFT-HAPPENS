@@ -14,7 +14,9 @@ public class FlashlightHand : MonoBehaviour
 
     private FlashlightBattery battery;
     private PlayerMovement movement;
-    private float handAlpha;
+    private float handAlpha = -1f;
+    private Vector3 lastLocalPosition = new Vector3(float.NaN, float.NaN, float.NaN);
+    private int lastSortingOrder = int.MinValue;
 
     private Vector2 AimDirection => transform.localRotation * Vector3.up;
     private Vector2 Facing => movement != null ? movement.Facing : Vector2.down;
@@ -35,16 +37,32 @@ public class FlashlightHand : MonoBehaviour
 
     private void LateUpdate()
     {
-        transform.localPosition = Wrist + AimDirection * lensDistance;
+        Vector2 targetPos2D = Wrist + AimDirection * lensDistance;
+        Vector3 targetPos = new Vector3(targetPos2D.x, targetPos2D.y, 0f);
+        if ((targetPos - lastLocalPosition).sqrMagnitude > 0.000001f || float.IsNaN(lastLocalPosition.x))
+        {
+            lastLocalPosition = targetPos;
+            transform.localPosition = targetPos;
+        }
         if (hand == null) return;
 
         FadeHand(Time.deltaTime);
-        hand.sortingOrder = IsBack ? backSortingOrder : frontSortingOrder;
+        int order = IsBack ? backSortingOrder : frontSortingOrder;
+        if (order != lastSortingOrder)
+        {
+            lastSortingOrder = order;
+            hand.sortingOrder = order;
+        }
     }
 
     private void FadeHand(float seconds)
     {
-        handAlpha = Mathf.MoveTowards(handAlpha, IsShown ? 1f : 0f, seconds / fadeDuration);
+        float current = handAlpha < 0f ? 0f : handAlpha;
+        float target = IsShown ? 1f : 0f;
+        float next = Mathf.MoveTowards(current, target, seconds / fadeDuration);
+        if (Mathf.Approximately(next, handAlpha)) return;
+
+        handAlpha = next;
         Color color = hand.color;
         color.a = handAlpha;
         hand.color = color;

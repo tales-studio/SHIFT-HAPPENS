@@ -76,6 +76,12 @@ public class LocationSetup : MonoBehaviour, ILocationSetupTarget
 
     public static LocationSetup Active { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Active = null;
+    }
+
     public GameObject GameObject => gameObject;
     public LocationBake Bake => bake;
     public LocationOverrides Overrides => overrides;

@@ -24,6 +24,13 @@ namespace ShiftHappens.UI
 
         public static event Action Changed;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            cachedDefault = null;
+            Changed = null;
+        }
+
 #if UNITY_EDITOR
         private void OnValidate()
         {

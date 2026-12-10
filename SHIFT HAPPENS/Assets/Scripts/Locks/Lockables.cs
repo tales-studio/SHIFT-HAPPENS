@@ -1,8 +1,15 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public static class Lockables
 {
     private static readonly Dictionary<LockTarget, ILockable> registered = new Dictionary<LockTarget, ILockable>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        registered.Clear();
+    }
 
     public static void Register(ILockable lockable)
     {

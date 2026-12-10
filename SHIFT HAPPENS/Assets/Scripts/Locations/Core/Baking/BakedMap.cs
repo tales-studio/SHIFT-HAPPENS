@@ -57,7 +57,7 @@ namespace ShiftHappens.Locations.Baking
                 spaces = map.Spaces.Select(ToRecord).ToArray(),
                 connections = map.Connections.Select(ToRecord).ToArray(),
                 issues = (issues ?? Enumerable.Empty<GenerationIssue>()).Select(BakedIssue.From).ToArray(),
-                outlines = map.Outlines.Select(pair => BakedOutline.From(pair.Key, pair.Value)).ToArray()
+                outlines = map.Outlines.SelectMany(pair => pair.Value.Select(rect => BakedOutline.From(pair.Key, rect))).ToArray()
             };
         }
 
@@ -78,7 +78,9 @@ namespace ShiftHappens.Locations.Baking
             }
 
             var built = spaces.Select((record, i) => ToSpace(record, i, cells[i]));
-            var outlineMap = (outlines ?? Array.Empty<BakedOutline>()).ToDictionary(outline => new SpaceId(outline.space), outline => outline.Rect);
+            var outlineMap = (outlines ?? Array.Empty<BakedOutline>())
+                .GroupBy(outline => new SpaceId(outline.space))
+                .ToDictionary(group => group.Key, group => (IReadOnlyList<WorldRect>)group.Select(outline => outline.Rect).ToArray());
             return new LocationMap(Layout, grid, built, connections.Select(ToConnection), floorCount, outlineMap);
         }
 

@@ -13,16 +13,16 @@ namespace ShiftHappens.Locations.Unity
         private const float BucketSize = 8f;
         private const float BoundaryEpsilon = 0.001f;
 
-        private readonly List<OrderedPolygon> polygons = new List<OrderedPolygon>();
+        private readonly List<Ordered<List<NVector2>>> polygons = new List<Ordered<List<NVector2>>>();
         private readonly Dictionary<(int, int), List<int>> buckets = new Dictionary<(int, int), List<int>>();
-        private readonly List<OrderedArt> art = new List<OrderedArt>();
+        private readonly List<Ordered<ArtTile>> art = new List<Ordered<ArtTile>>();
         private readonly Dictionary<(int, int), List<int>> artBuckets = new Dictionary<(int, int), List<int>>();
-        private readonly List<OrderedArt> ignoredArt = new List<OrderedArt>();
+        private readonly List<Ordered<ArtTile>> ignoredArt = new List<Ordered<ArtTile>>();
         private readonly Dictionary<(int, int), List<int>> ignoredBuckets = new Dictionary<(int, int), List<int>>();
         private readonly List<WallCover> wallCovers = new List<WallCover>();
         private readonly Dictionary<(int, int), List<int>> wallCoverBuckets = new Dictionary<(int, int), List<int>>();
-        private readonly List<OrderedRect> horizontalCaps = new List<OrderedRect>();
-        private readonly List<OrderedRect> verticalCaps = new List<OrderedRect>();
+        private readonly List<Ordered<WorldRect>> horizontalCaps = new List<Ordered<WorldRect>>();
+        private readonly List<Ordered<WorldRect>> verticalCaps = new List<Ordered<WorldRect>>();
         private readonly Dictionary<Texture2D, TexturePixels> pixels = new Dictionary<Texture2D, TexturePixels>();
         private readonly Dictionary<Sprite, bool> thinCaps = new Dictionary<Sprite, bool>();
         private readonly Dictionary<Sprite, CapBody?> capBodies = new Dictionary<Sprite, CapBody?>();
@@ -94,30 +94,31 @@ namespace ShiftHappens.Locations.Unity
             if (!buckets.TryGetValue(BucketOf(x, y), out List<int> nearby)) return false;
 
             var point = new NVector2(x, y);
-            return nearby.Any(index => PolygonRaster.Contains(polygons[index].Points, point) && !IsOccluded(x, y, polygons[index].Order));
+            return nearby.Any(index => PolygonRaster.Contains(polygons[index].Value, point) && !IsOccluded(x, y, polygons[index].Order));
         }
 
         public bool IsWallArt(float x, float y) =>
             artBuckets.TryGetValue(BucketOf(x, y), out List<int> nearby) &&
-            nearby.Any(index => IsSolid(art[index].Tile, x, y) && !IsOccluded(x, y, art[index].Order));
+            nearby.Any(index => IsSolid(art[index].Value, x, y) && !IsOccluded(x, y, art[index].Order));
 
         public bool IsIgnored(float x, float y) =>
             ignoredBuckets.TryGetValue(BucketOf(x, y), out List<int> nearby) &&
-            nearby.Any(index => IsSolid(ignoredArt[index].Tile, x, y));
+            nearby.Any(index => IsSolid(ignoredArt[index].Value, x, y));
 
         public IReadOnlyList<WorldRect> HorizontalWallCaps() =>
             horizontalCaps
-                .Where(cap => !IsOccluded((cap.Rect.XMin + cap.Rect.XMax) * 0.5f, (cap.Rect.YMin + cap.Rect.YMax) * 0.5f, cap.Order))
-                .Select(cap => cap.Rect)
+                .Where(cap => !IsOccludedRectCenter(cap))
+                .Select(cap => cap.Value)
                 .ToList();
 
         public IReadOnlyList<WorldRect> VerticalWallCaps() =>
             verticalCaps
-                .Where(cap =>
-                    !IsOccluded((cap.Rect.XMin + cap.Rect.XMax) * 0.5f, (cap.Rect.YMin + cap.Rect.YMax) * 0.5f, cap.Order) &&
-                    !TouchesAdjacentVerticalBorder(cap.Rect))
-                .Select(cap => cap.Rect)
+                .Where(cap => !IsOccludedRectCenter(cap) && !TouchesAdjacentVerticalBorder(cap.Value))
+                .Select(cap => cap.Value)
                 .ToList();
+
+        private bool IsOccludedRectCenter(Ordered<WorldRect> cap) =>
+            IsOccluded((cap.Value.XMin + cap.Value.XMax) * 0.5f, (cap.Value.YMin + cap.Value.YMax) * 0.5f, cap.Order);
 
         private bool TouchesAdjacentVerticalBorder(WorldRect cap)
         {
@@ -133,12 +134,12 @@ namespace ShiftHappens.Locations.Unity
 
             foreach (int index in nearby)
             {
-                OrderedArt entry = art[index];
+                Ordered<ArtTile> entry = art[index];
                 if (IsOccluded(x, y, entry.Order)) continue;
-                if (!TrySampleTile(entry.Tile, x, y, out TexturePixels image, out float tx, out float ty)) continue;
-                if (image == null) continue;
-                if (image.AlphaAt(tx, ty, entry.Tile.Sprite.texture) >= solidAlpha &&
-                    image.BrightnessAt(tx, ty, entry.Tile.Sprite.texture) >= 0.88f)
+                if (!TrySampleTile(entry.Value, x, y, out TexturePixels image, out float tx, out float ty)) continue;
+                if (image != null &&
+                    image.AlphaAt(tx, ty, entry.Value.Sprite.texture) >= solidAlpha &&
+                    image.BrightnessAt(tx, ty, entry.Value.Sprite.texture) >= 0.88f)
                 {
                     return true;
                 }
@@ -153,9 +154,9 @@ namespace ShiftHappens.Locations.Unity
             bool anyThin = false;
             foreach (int index in nearby)
             {
-                OrderedArt entry = art[index];
-                if (!IsSolid(entry.Tile, x, y) || IsOccluded(x, y, entry.Order)) continue;
-                if (!IsThinCapSprite(entry.Tile.Sprite)) return false;
+                Ordered<ArtTile> entry = art[index];
+                if (!IsSolid(entry.Value, x, y) || IsOccluded(x, y, entry.Order)) continue;
+                if (!IsThinCapSprite(entry.Value.Sprite)) return false;
                 anyThin = true;
             }
             return anyThin;
@@ -168,27 +169,9 @@ namespace ShiftHappens.Locations.Unity
             foreach (int index in nearby)
             {
                 WallCover cover = wallCovers[index];
-                if (IsCoverSolid(cover, x, y) && !IsCoveredByHigherArt(x, y, cover.Order)) return true;
-            }
-            return false;
-        }
-
-        private bool IsCoveredByHigherArt(float x, float y, TileOrder order)
-        {
-            if (artBuckets.TryGetValue(BucketOf(x, y), out List<int> nearby))
-            {
-                foreach (int index in nearby)
+                if (IsCoverSolid(cover, x, y) && !HasSolidAbove(art, artBuckets, x, y, cover.Order, false) && !IsOccluded(x, y, cover.Order))
                 {
-                    OrderedArt entry = art[index];
-                    if (entry.Order.CompareTo(order) > 0 && IsSolid(entry.Tile, x, y)) return true;
-                }
-            }
-            if (ignoredBuckets.TryGetValue(BucketOf(x, y), out List<int> ignoredNearby))
-            {
-                foreach (int index in ignoredNearby)
-                {
-                    OrderedArt entry = ignoredArt[index];
-                    if (entry.Order.CompareTo(order) > 0 && ContainsInterior(entry.Tile.Bounds, x, y) && IsSolid(entry.Tile, x, y)) return true;
+                    return true;
                 }
             }
             return false;
@@ -196,49 +179,48 @@ namespace ShiftHappens.Locations.Unity
 
         private bool IsCoverSolid(WallCover cover, float x, float y)
         {
-            if (!ContainsPoint(cover.Bounds, x, y)) return false;
-
-            Vector3 local = cover.WorldToLocal.MultiplyPoint3x4(new Vector3(x, y, 0f));
-            if (cover.FlipX) local.x = -local.x;
-            if (cover.FlipY) local.y = -local.y;
-            Rect rect = cover.Sprite.textureRect;
-            Vector2 offset = cover.Sprite.textureRectOffset;
-            float px = ClampBoundary(local.x * cover.Sprite.pixelsPerUnit + cover.Sprite.pivot.x - offset.x, rect.width);
-            float py = ClampBoundary(local.y * cover.Sprite.pixelsPerUnit + cover.Sprite.pivot.y - offset.y, rect.height);
-            if (px < 0f || py < 0f || px >= rect.width || py >= rect.height) return false;
-
-            TexturePixels image = PixelsOf(cover.Sprite.texture);
-            return image == null || image.AlphaAt(rect.x + px, rect.y + py, cover.Sprite.texture) >= solidAlpha;
+            if (!TrySampleSprite(cover.Sprite, cover.Bounds, cover.WorldToLocal, x, y, out TexturePixels image, out float tx, out float ty, cover.FlipX, cover.FlipY))
+            {
+                return false;
+            }
+            return image == null || image.AlphaAt(tx, ty, cover.Sprite.texture) >= solidAlpha;
         }
 
         private void AddWallCover(SpriteRenderer renderer, TileOrder? minWallOrder)
         {
             if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy || renderer.sprite == null) return;
-            if (minWallOrder.HasValue && OrderOf(renderer).CompareTo(minWallOrder.Value) < 0) return;
+
+            TileOrder coverOrder = OrderOf(renderer);
+            if (minWallOrder.HasValue && coverOrder.CompareTo(minWallOrder.Value) < 0) return;
 
             Bounds b = renderer.bounds;
             if (b.size.x <= 0f || b.size.y <= 0f) return;
 
-            TileOrder coverOrder = OrderOf(renderer);
             Rect bounds = new Rect(b.min.x, b.min.y, b.size.x, b.size.y);
             int index = wallCovers.Count;
             wallCovers.Add(new WallCover(bounds, renderer.transform.worldToLocalMatrix, renderer.sprite, coverOrder, renderer.flipX, renderer.flipY));
-            (int x0, int y0) = BucketOf(bounds.xMin, bounds.yMin);
-            (int x1, int y1) = BucketOf(bounds.xMax, bounds.yMax);
-            for (int by = y0; by <= y1; by++)
-            {
-                for (int bx = x0; bx <= x1; bx++) BucketIn(wallCoverBuckets, bx, by).Add(index);
-            }
+            AddToBuckets(wallCoverBuckets, index, bounds.xMin, bounds.yMin, bounds.xMax, bounds.yMax);
         }
 
-        private bool IsOccluded(float x, float y, TileOrder order)
+        private bool IsOccluded(float x, float y, TileOrder order) =>
+            HasSolidAbove(ignoredArt, ignoredBuckets, x, y, order, interiorOnly: true);
+
+        private bool HasSolidAbove(
+            List<Ordered<ArtTile>> entries,
+            Dictionary<(int, int), List<int>> map,
+            float x,
+            float y,
+            TileOrder order,
+            bool interiorOnly)
         {
-            if (!ignoredBuckets.TryGetValue(BucketOf(x, y), out List<int> nearby)) return false;
+            if (!map.TryGetValue(BucketOf(x, y), out List<int> nearby)) return false;
 
             foreach (int index in nearby)
             {
-                OrderedArt entry = ignoredArt[index];
-                if (entry.Order.CompareTo(order) > 0 && ContainsInterior(entry.Tile.Bounds, x, y) && IsSolid(entry.Tile, x, y)) return true;
+                Ordered<ArtTile> entry = entries[index];
+                if (entry.Order.CompareTo(order) <= 0) continue;
+                if (interiorOnly && !ContainsInterior(entry.Value.Bounds, x, y)) continue;
+                if (IsSolid(entry.Value, x, y)) return true;
             }
             return false;
         }
@@ -282,21 +264,36 @@ namespace ShiftHappens.Locations.Unity
             return true;
         }
 
-        private bool TrySampleTile(ArtTile tile, float x, float y, out TexturePixels image, out float tx, out float ty)
+        private bool TrySampleTile(ArtTile tile, float x, float y, out TexturePixels image, out float tx, out float ty) =>
+            TrySampleSprite(tile.Sprite, tile.Bounds, tile.WorldToLocal, x, y, out image, out tx, out ty);
+
+        private bool TrySampleSprite(
+            Sprite sprite,
+            Rect bounds,
+            Matrix4x4 worldToLocal,
+            float x,
+            float y,
+            out TexturePixels image,
+            out float tx,
+            out float ty,
+            bool flipX = false,
+            bool flipY = false)
         {
             image = null;
             tx = 0f;
             ty = 0f;
-            if (!ContainsPoint(tile.Bounds, x, y)) return false;
+            if (!ContainsPoint(bounds, x, y)) return false;
 
-            Vector3 local = tile.WorldToLocal.MultiplyPoint3x4(new Vector3(x, y, 0f));
-            Rect rect = tile.Sprite.textureRect;
-            Vector2 offset = tile.Sprite.textureRectOffset;
-            float px = ClampBoundary(local.x * tile.Sprite.pixelsPerUnit + tile.Sprite.pivot.x - offset.x, rect.width);
-            float py = ClampBoundary(local.y * tile.Sprite.pixelsPerUnit + tile.Sprite.pivot.y - offset.y, rect.height);
+            Vector3 local = worldToLocal.MultiplyPoint3x4(new Vector3(x, y, 0f));
+            if (flipX) local.x = -local.x;
+            if (flipY) local.y = -local.y;
+            Rect rect = sprite.textureRect;
+            Vector2 offset = sprite.textureRectOffset;
+            float px = ClampBoundary(local.x * sprite.pixelsPerUnit + sprite.pivot.x - offset.x, rect.width);
+            float py = ClampBoundary(local.y * sprite.pixelsPerUnit + sprite.pivot.y - offset.y, rect.height);
             if (px < 0f || py < 0f || px >= rect.width || py >= rect.height) return false;
 
-            image = PixelsOf(tile.Sprite.texture);
+            image = PixelsOf(sprite.texture);
             tx = rect.x + px;
             ty = rect.y + py;
             return true;
@@ -544,9 +541,9 @@ namespace ShiftHappens.Locations.Unity
                 if (sprite == null) continue;
 
                 ArtTile artTile = ArtTile.Create(tilemap, position, sprite);
-                AddArt(new OrderedArt(artTile, order), art, artBuckets);
-                if (TryGetCapBar(sprite, capBars, ComputeCapBar, out CapBand bar)) horizontalCaps.Add(new OrderedRect(artTile.TransformLocalYBand(bar.LocalMin, bar.LocalMax), order));
-                if (TryGetCapBar(sprite, verticalBars, ComputeVerticalBar, out CapBand vbar)) verticalCaps.Add(new OrderedRect(artTile.TransformLocalXBand(vbar.LocalMin, vbar.LocalMax), order));
+                AddArt(new Ordered<ArtTile>(artTile, order), art, artBuckets);
+                if (TryGetCapBar(sprite, capBars, ComputeCapBar, out CapBand bar)) horizontalCaps.Add(new Ordered<WorldRect>(artTile.TransformLocalYBand(bar.LocalMin, bar.LocalMax), order));
+                if (TryGetCapBar(sprite, verticalBars, ComputeVerticalBar, out CapBand vbar)) verticalCaps.Add(new Ordered<WorldRect>(artTile.TransformLocalXBand(vbar.LocalMin, vbar.LocalMax), order));
             }
         }
 
@@ -559,7 +556,7 @@ namespace ShiftHappens.Locations.Unity
                 if (tile == null || !include.Contains(tile)) continue;
 
                 Sprite sprite = tilemap.GetSprite(position);
-                if (sprite != null) AddArt(new OrderedArt(ArtTile.Create(tilemap, position, sprite), order), ignoredArt, ignoredBuckets);
+                if (sprite != null) AddArt(new Ordered<ArtTile>(ArtTile.Create(tilemap, position, sprite), order), ignoredArt, ignoredBuckets);
             }
         }
 
@@ -638,24 +635,28 @@ namespace ShiftHappens.Locations.Unity
             if (polygon.Count < 3) return;
 
             int index = polygons.Count;
-            polygons.Add(new OrderedPolygon(polygon, order));
-            float minX = polygon.Min(p => p.X), maxX = polygon.Max(p => p.X);
-            float minY = polygon.Min(p => p.Y), maxY = polygon.Max(p => p.Y);
-            (int x0, int y0) = BucketOf(minX, minY);
-            (int x1, int y1) = BucketOf(maxX, maxY);
-            for (int by = y0; by <= y1; by++)
-            {
-                for (int bx = x0; bx <= x1; bx++) BucketAt(bx, by).Add(index);
-            }
+            polygons.Add(new Ordered<List<NVector2>>(polygon, order));
+            AddToBuckets(
+                buckets,
+                index,
+                polygon.Min(p => p.X),
+                polygon.Min(p => p.Y),
+                polygon.Max(p => p.X),
+                polygon.Max(p => p.Y));
         }
 
-        private static void AddArt(OrderedArt entry, List<OrderedArt> target, Dictionary<(int, int), List<int>> targetBuckets)
+        private static void AddArt(Ordered<ArtTile> entry, List<Ordered<ArtTile>> target, Dictionary<(int, int), List<int>> targetBuckets)
         {
             int index = target.Count;
             target.Add(entry);
-            Rect bounds = entry.Tile.Bounds;
-            (int x0, int y0) = BucketOf(bounds.xMin, bounds.yMin);
-            (int x1, int y1) = BucketOf(bounds.xMax, bounds.yMax);
+            Rect bounds = entry.Value.Bounds;
+            AddToBuckets(targetBuckets, index, bounds.xMin, bounds.yMin, bounds.xMax, bounds.yMax);
+        }
+
+        private static void AddToBuckets(Dictionary<(int, int), List<int>> targetBuckets, int index, float minX, float minY, float maxX, float maxY)
+        {
+            (int x0, int y0) = BucketOf(minX, minY);
+            (int x1, int y1) = BucketOf(maxX, maxY);
             for (int by = y0; by <= y1; by++)
             {
                 for (int bx = x0; bx <= x1; bx++) BucketIn(targetBuckets, bx, by).Add(index);
@@ -680,38 +681,14 @@ namespace ShiftHappens.Locations.Unity
             }
         }
 
-        private readonly struct OrderedArt
+        private readonly struct Ordered<T>
         {
-            public readonly ArtTile Tile;
+            public readonly T Value;
             public readonly TileOrder Order;
 
-            public OrderedArt(ArtTile tile, TileOrder order)
+            public Ordered(T value, TileOrder order)
             {
-                Tile = tile;
-                Order = order;
-            }
-        }
-
-        private readonly struct OrderedPolygon
-        {
-            public readonly List<NVector2> Points;
-            public readonly TileOrder Order;
-
-            public OrderedPolygon(List<NVector2> points, TileOrder order)
-            {
-                Points = points;
-                Order = order;
-            }
-        }
-
-        private readonly struct OrderedRect
-        {
-            public readonly WorldRect Rect;
-            public readonly TileOrder Order;
-
-            public OrderedRect(WorldRect rect, TileOrder order)
-            {
-                Rect = rect;
+                Value = value;
                 Order = order;
             }
         }
@@ -742,16 +719,6 @@ namespace ShiftHappens.Locations.Unity
             {
                 list = new List<int>();
                 map[(x, y)] = list;
-            }
-            return list;
-        }
-
-        private List<int> BucketAt(int x, int y)
-        {
-            if (!buckets.TryGetValue((x, y), out List<int> list))
-            {
-                list = new List<int>();
-                buckets[(x, y)] = list;
             }
             return list;
         }

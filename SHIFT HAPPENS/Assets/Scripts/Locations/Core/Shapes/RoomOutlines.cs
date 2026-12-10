@@ -172,13 +172,7 @@ namespace ShiftHappens.Locations.Shapes
             float xMax = Math.Min(piece.XMax, cap.XMax);
             float yMin = Math.Max(piece.YMin, cap.YMin);
             float yMax = Math.Min(piece.YMax, cap.YMax);
-            float width = xMax - xMin;
-            if (width <= Step * 2f || yMax - yMin <= Step * 0.5f) return false;
-
-            float inset = Math.Min(Step * 2f, width * 0.1f);
-            float startX = xMin + inset;
-            float endX = xMax - inset;
-            return IsFullWidthCoverAt(startX, endX, yMin + Step * 0.25f) && IsFullWidthCoverAt(startX, endX, yMax - Step * 0.25f);
+            return yMax - yMin > Step * 0.5f && IsCoveredSpan(xMin, xMax, yMin + Step * 0.25f) && IsCoveredSpan(xMin, xMax, yMax - Step * 0.25f);
         }
 
         private bool OverlapsInteriorCap(WorldRect piece, WorldRect cap)
@@ -187,9 +181,6 @@ namespace ShiftHappens.Locations.Shapes
             float overlapY = Math.Min(piece.YMax, cap.YMax) - Math.Max(piece.YMin, cap.YMin);
             return overlapX > Step * 2f && overlapY > MinInteriorCapOverlap;
         }
-
-        public static HashSet<Cell> FillInternalGaps(ILocationQuery map, IEnumerable<Cell> roomCells) =>
-            FillInternalGaps(map, roomCells, null);
 
         private static HashSet<Cell> FillInternalGaps(ILocationQuery map, IEnumerable<Cell> roomCells, Func<float, float, bool> isWall)
         {
@@ -397,27 +388,21 @@ namespace ShiftHappens.Locations.Shapes
         {
             if (isWallCover == null || wallTop <= top + Step * 0.5f) return top;
 
-            float width = xMax - xMin;
-            if (width <= Step * 2f) return top;
-
-            float inset = Math.Min(Step * 2f, width * 0.1f);
-            float startX = xMin + inset;
-            float endX = xMax - inset;
             float y = top + Step * 0.5f;
-            if (y > wallTop || !IsFullWidthCoverAt(startX, endX, y)) return top;
+            if (y > wallTop || !IsCoveredSpan(xMin, xMax, y)) return top;
 
             float maxY = Math.Min(wallTop, top + MaxSingleBorder);
             while (y < maxY)
             {
                 float nextY = Math.Min(maxY, y + Step);
-                if (!IsFullWidthCoverAt(startX, endX, nextY))
+                if (!IsCoveredSpan(xMin, xMax, nextY))
                 {
                     float low = y;
                     float high = nextY;
                     for (int i = 0; i < 4; i++)
                     {
                         float mid = (low + high) * 0.5f;
-                        if (IsFullWidthCoverAt(startX, endX, mid)) low = mid;
+                        if (IsCoveredSpan(xMin, xMax, mid)) low = mid;
                         else high = mid;
                     }
                     return Math.Max(top, low);
@@ -428,8 +413,14 @@ namespace ShiftHappens.Locations.Shapes
             return Math.Max(top, y);
         }
 
-        private bool IsFullWidthCoverAt(float startX, float endX, float y)
+        private bool IsCoveredSpan(float xMin, float xMax, float y)
         {
+            float width = xMax - xMin;
+            if (width <= Step * 2f) return false;
+
+            float inset = Math.Min(Step * 2f, width * 0.1f);
+            float startX = xMin + inset;
+            float endX = xMax - inset;
             for (float x = startX; x <= endX + Epsilon; x += Step)
             {
                 float sampleX = Math.Min(x, endX);
@@ -553,10 +544,10 @@ namespace ShiftHappens.Locations.Shapes
             segments.RemoveAt(from);
         }
 
-        private static float MedianValue(List<float> values)
+        private static float MedianValue(IEnumerable<float> values, float fallback = 0f)
         {
             float[] sorted = values.OrderBy(v => v).ToArray();
-            return sorted[sorted.Length / 2];
+            return sorted.Length == 0 ? fallback : sorted[sorted.Length / 2];
         }
 
         private static void AlignHorizontalEnds(List<VerticalShift> shifts, float edgeY, ref float xMin, ref float xMax)
@@ -674,16 +665,12 @@ namespace ShiftHappens.Locations.Shapes
             return height + Step * 0.5f;
         }
 
-        private float BorderThickness(List<(float y, float? x, int dir)> hits)
-        {
-            float[] thicknesses = hits
-                .Where(hit => hit.x.HasValue)
-                .Select(hit => SingleBorderOf(Through(hit.x.Value, hit.y, hit.dir)))
-                .Where(value => value >= MinBorder && value <= MaxBorder)
-                .OrderBy(value => value)
-                .ToArray();
-            return thicknesses.Length == 0 ? 0f : thicknesses[thicknesses.Length / 2];
-        }
+        private float BorderThickness(List<(float y, float? x, int dir)> hits) =>
+            MedianValue(
+                hits
+                    .Where(hit => hit.x.HasValue)
+                    .Select(hit => SingleBorderOf(Through(hit.x.Value, hit.y, hit.dir)))
+                    .Where(value => value >= MinBorder && value <= MaxBorder));
 
         private static float SingleBorderOf(float measured) =>
             measured > MaxSingleBorder && measured <= MaxBorder ? measured * 0.5f : measured;
@@ -845,11 +832,8 @@ namespace ShiftHappens.Locations.Shapes
             for (int i = 1; i <= Samples; i++) yield return from + (to - from) * i / (Samples + 1);
         }
 
-        private static float Median(IEnumerable<float?> hits, float fallback)
-        {
-            float[] found = hits.Where(hit => hit.HasValue).Select(hit => hit.Value).OrderBy(v => v).ToArray();
-            return found.Length == 0 ? fallback : found[found.Length / 2];
-        }
+        private static float Median(IEnumerable<float?> hits, float fallback) =>
+            MedianValue(hits.Where(hit => hit.HasValue).Select(hit => hit.Value), fallback);
 
         private readonly struct BoundaryRun
         {

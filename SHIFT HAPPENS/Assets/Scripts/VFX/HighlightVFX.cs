@@ -17,7 +17,49 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private static readonly int _UVRectID = Shader.PropertyToID("_SpriteUVRect");
     private static readonly int _BoundsID = Shader.PropertyToID("_SpriteBounds");
 
+    private readonly struct OutlineMaterialKey : System.IEquatable<OutlineMaterialKey>
+    {
+        public readonly Material Source;
+        public readonly Sprite Sprite;
+        public readonly Color32 Color;
+        public readonly int ThicknessKey;
+
+        public OutlineMaterialKey(Material source, Sprite sprite, Color color, float thickness)
+        {
+            Source = source;
+            Sprite = sprite;
+            Color = color;
+            ThicknessKey = Mathf.RoundToInt(thickness * 100f);
+        }
+
+        public bool Equals(OutlineMaterialKey other)
+        {
+            return Source == other.Source
+                && Sprite == other.Sprite
+                && Color.r == other.Color.r
+                && Color.g == other.Color.g
+                && Color.b == other.Color.b
+                && Color.a == other.Color.a
+                && ThicknessKey == other.ThicknessKey;
+        }
+
+        public override bool Equals(object obj) => obj is OutlineMaterialKey other && Equals(other);
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = Source != null ? Source.GetHashCode() : 0;
+                hash = (hash * 397) ^ (Sprite != null ? Sprite.GetHashCode() : 0);
+                hash = (hash * 397) ^ (Color.r | (Color.g << 8) | (Color.b << 16) | (Color.a << 24));
+                hash = (hash * 397) ^ ThicknessKey;
+                return hash;
+            }
+        }
+    }
+
     private static readonly Dictionary<Sprite, Vector4> _uvRectCache = new Dictionary<Sprite, Vector4>();
+    private static readonly Dictionary<OutlineMaterialKey, Material> _outlineMaterialCache = new Dictionary<OutlineMaterialKey, Material>();
     private static readonly List<HighlightVFX> _activeHighlights = new List<HighlightVFX>();
 
     private SpriteRenderer _spriteRenderer;
@@ -109,6 +151,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private static void ResetStatics()
     {
         _uvRectCache.Clear();
+        _outlineMaterialCache.Clear();
         _activeHighlights.Clear();
     }
 
@@ -160,22 +203,30 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
 
     private void UpdateOutlineProperties()
     {
-        if (_propertyBlock == null) _propertyBlock = new MaterialPropertyBlock();
+        Material source = OutlineMaterialSource;
+        Sprite sprite = _outlineRenderer.sprite;
+        if (source == null) return;
 
-        _outlineRenderer.GetPropertyBlock(_propertyBlock);
-        _propertyBlock.SetColor(_ColorID, OutlineColor);
-        _propertyBlock.SetFloat(_ThicknessID, _outlineThickness);
-        _propertyBlock.SetFloat(_EnabledID, 1f);
-        _propertyBlock.SetFloat(_OnlyID, 1f);
-        _propertyBlock.SetVector(_UVRectID, UVRectOf(_outlineRenderer.sprite));
-        _propertyBlock.SetVector(_BoundsID, BoundsOf(_outlineRenderer.sprite));
-        _outlineRenderer.SetPropertyBlock(_propertyBlock);
+        OutlineMaterialKey key = new OutlineMaterialKey(source, sprite, OutlineColor, _outlineThickness);
+        if (!_outlineMaterialCache.TryGetValue(key, out Material cached) || cached == null)
+        {
+            cached = new Material(source) { name = $"{source.name}_Outline_{(sprite != null ? sprite.name : "None")}" };
+            cached.SetColor(_ColorID, OutlineColor);
+            cached.SetFloat(_ThicknessID, _outlineThickness);
+            cached.SetFloat(_EnabledID, 1f);
+            cached.SetFloat(_OnlyID, 1f);
+            cached.SetVector(_UVRectID, UVRectOf(sprite));
+            cached.SetVector(_BoundsID, BoundsOf(sprite));
+            _outlineMaterialCache[key] = cached;
+        }
+
+        if (_outlineRenderer.sharedMaterial != cached) _outlineRenderer.sharedMaterial = cached;
     }
 
     private static Vector4 UVRectOf(Sprite sprite)
     {
         if (sprite == null) return new Vector4(0f, 0f, 1f, 1f);
-        if (_uvRectCache.TryGetValue(sprite, out Vector4 cached)) return cached;
+        if (Application.isPlaying && _uvRectCache.TryGetValue(sprite, out Vector4 cached)) return cached;
 
         Vector2 min = Vector2.positiveInfinity;
         Vector2 max = Vector2.negativeInfinity;
@@ -186,7 +237,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
             max = Vector2.Max(max, uvs[i]);
         }
         Vector4 rect = new Vector4(min.x, min.y, max.x, max.y);
-        _uvRectCache[sprite] = rect;
+        if (Application.isPlaying) _uvRectCache[sprite] = rect;
         return rect;
     }
 

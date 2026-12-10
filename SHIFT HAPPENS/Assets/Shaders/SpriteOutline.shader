@@ -20,6 +20,7 @@ Shader "Custom/SpriteOutline"
             "RenderPipeline" = "UniversalPipeline"
             "IgnoreProjector" = "True"
             "CanUseSpriteAtlas" = "True"
+            "DisableBatching" = "True"
         }
 
         Blend SrcAlpha OneMinusSrcAlpha
@@ -62,7 +63,7 @@ Shader "Custom/SpriteOutline"
             CBUFFER_END
 
             #define DIRECTION_COUNT 12
-            #define RING_COUNT 2
+            #define RING_COUNT 3
 
             static const float2 Directions[DIRECTION_COUNT] =
             {

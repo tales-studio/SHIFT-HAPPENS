@@ -861,8 +861,8 @@ MonoBehaviour:
         VendingMachine1_Front, VendingMachine2_Front, Vomit, WD_Crack1, WD_Crack2,
         WD_Crack3, WD_Crack4, WD_MouseHole, WD_Painting1, WD_Painting2, WD_Painting3,
         WD_Pipe1, WD_Pipe2, WD_Sign1, WD_Sign2, WD_StairsDown, WD_StairsUp'
-      cellX: 129
-      cellY: 79
+      cellX: 141
+      cellY: 161
     - message: Override for Key 15 ('Staff Bathroom') has no space anymore
       cellX: 0
       cellY: 0
@@ -1493,4 +1493,4 @@ MonoBehaviour:
       xMax: 31.225
       yMax: 379.23553
   fingerprint: 8990771854806397108
-  bakedAt: 2026-12-10 18:36:50
+  bakedAt: 2026-12-10 20:13:55

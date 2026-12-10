@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShiftHappens.Locations.Unity;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -40,12 +41,14 @@ public class SquizoTilemaps : MonoBehaviour
         Dictionary<RealityRegion, Dictionary<Vector3Int, Tile>> rooms = new Dictionary<RealityRegion, Dictionary<Vector3Int, Tile>>();
         HashSet<RealityRegion> roomsWithSquizo = new HashSet<RealityRegion>();
 
+        bool isFloor = IsFloorTilemap(tilemap);
+
         foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
         {
             Tile tile = tilemap.GetTile<Tile>(cell);
             if (tile == null) continue;
 
-            RealityRegion area = director.RegionAt(VisualCenter(tilemap, cell));
+            RealityRegion area = director.RegionAt(TileBounds(tilemap, cell, tile), isFloor);
             if (area == null) continue;
 
             Tile squizo = SquizoTileFor(tile);
@@ -61,17 +64,20 @@ public class SquizoTilemaps : MonoBehaviour
 
         foreach (RealityRegion area in roomsWithSquizo)
         {
-            TilemapRoomView view = new TilemapRoomView(tilemap, overlay, rooms[area]);
+            TilemapRoomView view = new TilemapRoomView(tilemap, overlay, rooms[area], area);
             views.Add(view);
             RealityViews.Register(view);
         }
     }
 
-    private static Vector2 VisualCenter(Tilemap tilemap, Vector3Int cell)
+    private static bool IsFloorTilemap(Tilemap tilemap) =>
+        LocationSetup.Active != null ? tilemap == LocationSetup.Active.FloorTilemap : tilemap.name == "Floor";
+
+    private static Rect TileBounds(Tilemap tilemap, Vector3Int cell, Tile tile)
     {
-        Vector3 center = tilemap.GetCellCenterWorld(cell);
-        Sprite sprite = tilemap.GetSprite(cell);
-        return sprite != null ? (Vector2)(center + sprite.bounds.center) : (Vector2)center;
+        Sprite sprite = tilemap.GetSprite(cell) ?? tile.sprite;
+        if (sprite != null) return ArtTile.Create(tilemap, cell, sprite).Bounds;
+        return new Rect((Vector2)tilemap.GetCellCenterWorld(cell), Vector2.zero);
     }
 
     private Tile SquizoTileFor(Tile tile)

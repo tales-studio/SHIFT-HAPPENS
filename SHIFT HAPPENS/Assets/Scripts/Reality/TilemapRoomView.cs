@@ -12,10 +12,12 @@ public class TilemapRoomView : IRealityView
 
     private RealityLayer layer;
 
-    public TilemapRoomView(Tilemap original, Tilemap overlay, Dictionary<Vector3Int, Tile> squizoTiles)
+    public TilemapRoomView(Tilemap original, Tilemap overlay, Dictionary<Vector3Int, Tile> squizoTiles, RealityRegion region)
     {
         this.original = original;
         this.overlay = overlay;
+        Region = region;
+        Position = region != null && region.Shapes.Count > 0 ? region.Shapes[0].center : Vector2.zero;
 
         cells = new Vector3Int[squizoTiles.Count];
         this.squizoTiles = new TileChangeData[squizoTiles.Count];
@@ -27,10 +29,11 @@ public class TilemapRoomView : IRealityView
             cells[index] = cell.Key;
             this.squizoTiles[index] = SquizoChange(cell.Key, cell.Value);
             original.RemoveTileFlags(cell.Key, TileFlags.LockColor);
-            Position = original.GetCellCenterWorld(cell.Key);
             index++;
         }
     }
+
+    public RealityRegion Region { get; }
 
     public Vector2 Position { get; }
 

@@ -15,6 +15,16 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     public RealityLayer Layer => squizoSources.Count > 0 ? RealityLayer.Squizo : RealityLayer.Normal;
     public Vector2 Position => transform.position;
 
+    public bool HasSolidCollider()
+    {
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i].enabled && !colliders[i].isTrigger) return true;
+        }
+        return false;
+    }
+
     public Rect WorldBounds()
     {
         Sprite sprite = spriteRenderer != null ? spriteRenderer.sprite : null;

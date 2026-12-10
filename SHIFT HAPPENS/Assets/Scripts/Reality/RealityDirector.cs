@@ -34,6 +34,8 @@ public class RealityDirector : MonoBehaviour, ILockable
 
     public RealityRegion RegionAt(Vector2 point) => Layout().At(point);
 
+    public RealityRegion RegionAt(Rect bounds, bool preferWalkable = false) => Layout().At(bounds, preferWalkable);
+
     public IReadOnlyList<RealityRegion> RegionsOnFloorAt(Vector2 point) => Layout().OnFloorAt(point);
 
     public void Request(RealityRegion region, RealityLayer layer) => region?.SetTarget(layer);
@@ -158,7 +160,7 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         List<RealityRegion> joined = new List<RealityRegion>();
 
-        RealityRegion room = RegionAt(view.Position);
+        RealityRegion room = ResolveRoom(view);
         if (room != null) joined.Add(room);
         if (extraRegionsOfView.TryGetValue(view, out List<RealityRegion> extra)) joined.AddRange(extra);
         if (joined.Count == 0) return;
@@ -169,6 +171,28 @@ public class RealityDirector : MonoBehaviour, ILockable
         }
 
         regionsOfView[view] = joined;
+    }
+
+    private RealityRegion ResolveRoom(IRealityView view)
+    {
+        if (view is TilemapRoomView tilemapView) return tilemapView.Region;
+
+        SquizoSprite sprite = FindSprite(view);
+        return sprite != null
+            ? Layout().At(sprite.Position, sprite.WorldBounds(), sprite.HasSolidCollider())
+            : RegionAt(view.Position);
+    }
+
+    private static SquizoSprite FindSprite(IRealityView view)
+    {
+        if (view is SquizoSprite spriteView) return spriteView;
+        if (!(view is Component component)) return null;
+
+        SquizoSprite parentSprite = component.GetComponentInParent<SquizoSprite>();
+        if (parentSprite != null) return parentSprite;
+
+        TaskLogic task = component.GetComponentInParent<TaskLogic>();
+        return task != null ? task.GetComponentInChildren<SquizoSprite>(true) : null;
     }
 
     private void Unassign(IRealityView view)

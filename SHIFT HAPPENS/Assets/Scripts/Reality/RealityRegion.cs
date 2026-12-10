@@ -11,10 +11,12 @@ public class RealityRegion
         Name = name;
         this.shapes = shapes;
         TotalArea = AreaOf(shapes);
+        Bounds = EnclosingOf(shapes);
     }
 
     public string Name { get; }
     public float TotalArea { get; }
+    public Rect Bounds { get; }
     public RealityLayer Layer { get; private set; }
     public RealityLayer Target { get; private set; }
     public bool IsPending => Target != Layer;
@@ -22,9 +24,11 @@ public class RealityRegion
 
     public bool Touches(Rect area)
     {
-        foreach (Rect shape in shapes)
+        if (shapes.Count == 0 || !Bounds.Overlaps(area)) return false;
+
+        for (int i = 0; i < shapes.Count; i++)
         {
-            if (shape.Overlaps(area)) return true;
+            if (shapes[i].Overlaps(area)) return true;
         }
 
         return false;
@@ -32,9 +36,12 @@ public class RealityRegion
 
     public float AreaInside(Rect area)
     {
+        if (shapes.Count == 0 || !Bounds.Overlaps(area)) return 0f;
+
         float inside = 0f;
-        foreach (Rect shape in shapes)
+        for (int i = 0; i < shapes.Count; i++)
         {
+            Rect shape = shapes[i];
             float width = Mathf.Min(shape.xMax, area.xMax) - Mathf.Max(shape.xMin, area.xMin);
             float height = Mathf.Min(shape.yMax, area.yMax) - Mathf.Max(shape.yMin, area.yMin);
             if (width > 0f && height > 0f) inside += width * height;
@@ -77,11 +84,31 @@ public class RealityRegion
     private static float AreaOf(List<Rect> rects)
     {
         float area = 0f;
-        foreach (Rect rect in rects)
+        for (int i = 0; i < rects.Count; i++)
         {
-            area += rect.width * rect.height;
+            area += rects[i].width * rects[i].height;
         }
 
         return area;
+    }
+
+    private static Rect EnclosingOf(List<Rect> rects)
+    {
+        if (rects == null || rects.Count == 0) return Rect.zero;
+
+        float xMin = rects[0].xMin;
+        float yMin = rects[0].yMin;
+        float xMax = rects[0].xMax;
+        float yMax = rects[0].yMax;
+        for (int i = 1; i < rects.Count; i++)
+        {
+            Rect r = rects[i];
+            if (r.xMin < xMin) xMin = r.xMin;
+            if (r.yMin < yMin) yMin = r.yMin;
+            if (r.xMax > xMax) xMax = r.xMax;
+            if (r.yMax > yMax) yMax = r.yMax;
+        }
+
+        return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
     }
 }

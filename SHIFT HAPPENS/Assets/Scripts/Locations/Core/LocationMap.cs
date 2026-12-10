@@ -16,9 +16,9 @@ namespace ShiftHappens.Locations
         private readonly int[][] connectionsBySpace;
         private readonly SpaceId[] roots;
         private readonly Dictionary<SpaceKey, SpaceId> byKey;
-        private readonly Dictionary<SpaceId, WorldRect> outlines;
+        private readonly Dictionary<SpaceId, IReadOnlyList<WorldRect>> outlines;
 
-        public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<LocationSpace> spaces, IEnumerable<Connection> connections, int floorCount, IReadOnlyDictionary<SpaceId, WorldRect> outlines = null)
+        public LocationMap(CellLayout layout, SpaceGrid grid, IEnumerable<LocationSpace> spaces, IEnumerable<Connection> connections, int floorCount, IReadOnlyDictionary<SpaceId, IReadOnlyList<WorldRect>> outlines = null)
         {
             if (floorCount < 0) throw new ArgumentOutOfRangeException(nameof(floorCount));
 
@@ -35,7 +35,7 @@ namespace ShiftHappens.Locations
             connectionsBySpace = GroupConnections();
             roots = FindRoots();
             byKey = MapKeys();
-            this.outlines = outlines != null ? new Dictionary<SpaceId, WorldRect>(outlines) : new Dictionary<SpaceId, WorldRect>();
+            this.outlines = CopyOutlines(outlines);
         }
 
         public CellLayout Layout { get; }
@@ -67,12 +67,24 @@ namespace ShiftHappens.Locations
 
         public SpaceId FindByKey(SpaceKey key) => byKey.TryGetValue(key, out SpaceId id) ? id : SpaceId.None;
 
-        public bool TryGetOutline(SpaceId id, out WorldRect outline) => outlines.TryGetValue(id, out outline);
+        public bool TryGetOutlines(SpaceId id, out IReadOnlyList<WorldRect> spaceOutlines) => outlines.TryGetValue(id, out spaceOutlines);
 
-        public IReadOnlyDictionary<SpaceId, WorldRect> Outlines => outlines;
+        public IReadOnlyDictionary<SpaceId, IReadOnlyList<WorldRect>> Outlines => outlines;
 
-        public LocationMap WithOutlines(IReadOnlyDictionary<SpaceId, WorldRect> measured) =>
+        public LocationMap WithOutlines(IReadOnlyDictionary<SpaceId, IReadOnlyList<WorldRect>> measured) =>
             new LocationMap(Layout, grid, spaces, connections, FloorCount, measured);
+
+        private static Dictionary<SpaceId, IReadOnlyList<WorldRect>> CopyOutlines(IReadOnlyDictionary<SpaceId, IReadOnlyList<WorldRect>> source)
+        {
+            var copy = new Dictionary<SpaceId, IReadOnlyList<WorldRect>>();
+            if (source == null) return copy;
+
+            foreach (KeyValuePair<SpaceId, IReadOnlyList<WorldRect>> pair in source)
+            {
+                copy[pair.Key] = pair.Value != null ? new List<WorldRect>(pair.Value).ToArray() : Array.Empty<WorldRect>();
+            }
+            return copy;
+        }
 
         private void ValidateSpaces()
         {

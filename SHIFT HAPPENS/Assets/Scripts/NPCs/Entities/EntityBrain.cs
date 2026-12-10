@@ -10,6 +10,12 @@ public abstract class EntityBrain : MonoBehaviour
     // Para el sistema de jumpscare
     public static event Action<EntityBrain> OnPlayerCaught;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        OnPlayerCaught = null;
+    }
+
     // La FSM ha terminado (bool = si llegó a atrapar a Ramón). Lo escucha el controller.
     public event Action<EntityBrain, bool> Finished;
 

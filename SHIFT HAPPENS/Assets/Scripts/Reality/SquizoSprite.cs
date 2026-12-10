@@ -4,6 +4,8 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class SquizoSprite : MonoBehaviour, IRealityView
 {
+    private static readonly List<Collider2D> colliderBuffer = new List<Collider2D>();
+
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private SquizoPalette palette;
 
@@ -12,8 +14,25 @@ public class SquizoSprite : MonoBehaviour, IRealityView
     private Sprite normalSprite;
     private Sprite lastShown;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        colliderBuffer.Clear();
+    }
+
     public RealityLayer Layer => squizoSources.Count > 0 ? RealityLayer.Squizo : RealityLayer.Normal;
     public Vector2 Position => transform.position;
+
+    public bool HasSolidCollider()
+    {
+        colliderBuffer.Clear();
+        GetComponentsInChildren(false, colliderBuffer);
+        for (int i = 0; i < colliderBuffer.Count; i++)
+        {
+            if (colliderBuffer[i].enabled && !colliderBuffer[i].isTrigger) return true;
+        }
+        return false;
+    }
 
     public Rect WorldBounds()
     {

@@ -7,7 +7,7 @@ using ShiftHappens.Locations.Unity;
 using UnityEditor;
 using UnityEngine;
 
-public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILocationHintSource, IRoomTypeSource, ILocationDirtySource
+public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILocationHintSource, IRoomTypeSource, ILocationDirtySource, ILocationWallCoverSource
 {
     public List<Connector> CollectConnectors(ILocationSetupTarget setup, CellLayout layout, ICellSource cells) =>
         SceneConnectorSource.FromScene(layout, cells, setup.MaxDoorGrow);
@@ -32,6 +32,11 @@ public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILoc
         setup is LocationSetup gameSetup && gameSetup.IncludePropColliders
             ? PropHintSource.CollidersInScene(gameSetup.gameObject.scene, gameSetup.PropFolder)
             : new List<Collider2D>();
+
+    public IReadOnlyList<SpriteRenderer> CollectWallCovers(ILocationSetupTarget setup) =>
+        setup is LocationSetup gameSetup
+            ? PropHintSource.SpriteRenderersInScene(gameSetup.gameObject.scene, gameSetup.PropFolder)
+            : new SpriteRenderer[0];
 
     public List<RoomTypeEntry> CollectRoomTypes() =>
         AssetDatabase.FindAssets("t:RoomType")

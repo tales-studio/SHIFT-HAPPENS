@@ -22,6 +22,7 @@ public class BPMDisplay : MonoBehaviour
     private float displayedBpm;
     private float beatPhase;
     private int shownBpm = -1;
+    private float lastHeartScale = -1f;
 
     public event Action Beat;
 
@@ -81,6 +82,10 @@ public class BPMDisplay : MonoBehaviour
         float pulse = 1f - Mathf.Clamp01(beatPhase * 3f);
         float scale = 1f + pulse * pulseSize;
 
-        heartIcon.localScale = new Vector3(scale, scale, 1f);
+        if (!Mathf.Approximately(scale, lastHeartScale))
+        {
+            lastHeartScale = scale;
+            heartIcon.localScale = new Vector3(scale, scale, 1f);
+        }
     }
 }

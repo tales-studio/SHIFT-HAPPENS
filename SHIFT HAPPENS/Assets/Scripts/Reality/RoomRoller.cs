@@ -19,6 +19,8 @@ public class RoomRoller : MonoBehaviour
     private RealityDirector director;
     private PlayerTeleporter teleporter;
     private IReadOnlyList<RealityRegion> floor = new List<RealityRegion>();
+    private System.Predicate<RealityRegion> isHiddenPredicate;
+    private System.Predicate<RealityRegion> alwaysAllowPredicate;
 
     private int WantedSquizoRooms => Mathf.Min(baseSquizoRooms + AnxietyBonus, maxSquizoRooms, floor.Count);
 
@@ -31,6 +33,8 @@ public class RoomRoller : MonoBehaviour
     private void Awake()
     {
         director = GetComponent<RealityDirector>();
+        isHiddenPredicate = region => director.RealityCamera.IsHidden(region);
+        alwaysAllowPredicate = _ => true;
     }
 
     private void Start()
@@ -63,7 +67,7 @@ public class RoomRoller : MonoBehaviour
         if (director.IsLocked || director.RealityCamera == null) return;
 
         RotateSeenRooms(director.RealityCamera);
-        MatchCount(region => director.RealityCamera.IsHidden(region));
+        MatchCount(isHiddenPredicate);
     }
 
     private void RotateSeenRooms(RealityCamera realityCamera)
@@ -162,7 +166,7 @@ public class RoomRoller : MonoBehaviour
         FollowPlayerFloor();
         if (!teleporter.IsTeleporting || director.IsLocked) return;
 
-        MatchCount(_ => true);
+        MatchCount(alwaysAllowPredicate);
         director.ApplyAllNow();
     }
 

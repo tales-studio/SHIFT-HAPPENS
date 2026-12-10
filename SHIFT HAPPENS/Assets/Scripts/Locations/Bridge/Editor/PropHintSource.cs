@@ -25,6 +25,12 @@ public static class PropHintSource
             .Where(collider => collider.enabled && !collider.isTrigger)
             .ToList();
 
+    public static List<SpriteRenderer> SpriteRenderersInScene(Scene scene, string folder = DefaultFolder) =>
+        PropsIn(AllObjects(scene), folder)
+            .SelectMany(pair => pair.prop.GetComponentsInChildren<SpriteRenderer>(false))
+            .Where(renderer => renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.sprite != null)
+            .ToList();
+
     public static bool IsPropObject(GameObject candidate, string folder = DefaultFolder)
     {
         if (candidate == null || !IsProp(candidate)) return false;

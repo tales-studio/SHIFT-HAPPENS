@@ -18,6 +18,12 @@ namespace ShiftHappens.UI
     {
         private static readonly List<HudGroup> registered = new List<HudGroup>();
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            registered.Clear();
+        }
+
         [SerializeField] private HudElement element;
         [SerializeField, Min(0f)] private float fadeDuration = 0.4f;
         [SerializeField] private bool startHidden;

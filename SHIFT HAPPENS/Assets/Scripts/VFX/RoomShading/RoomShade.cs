@@ -6,6 +6,12 @@ public class RoomShade : MonoBehaviour, IRoomShade
 {
     private static Sprite squareSprite;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        squareSprite = null;
+    }
+
     private SpriteRenderer spriteRenderer;
     private RoomShadeSettings settings;
     private float currentAlpha;

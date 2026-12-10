@@ -34,7 +34,7 @@ namespace ShiftHappens.Locations.Generation
 
     public sealed class LocationGenerator
     {
-        public const int Version = 9;
+        public const int Version = 23;
 
         private readonly IGenerationPass[] passes;
 

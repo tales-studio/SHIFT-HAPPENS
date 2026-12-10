@@ -53,13 +53,17 @@ public class InteractSign : MonoBehaviour
     {
         if (sign == null) return;
 
-        sign.transform.position = anchor + Vector3.up * heightOffset;
-        sign.gameObject.SetActive(true);
+        Vector3 targetPos = anchor + Vector3.up * heightOffset;
+        if ((sign.transform.position - targetPos).sqrMagnitude > 0.000001f)
+            sign.transform.position = targetPos;
+        if (!sign.gameObject.activeSelf)
+            sign.gameObject.SetActive(true);
     }
 
     public void Hide()
     {
-        if (sign != null) sign.gameObject.SetActive(false);
+        if (sign != null && sign.gameObject.activeSelf)
+            sign.gameObject.SetActive(false);
     }
 
     private void CreateSign()

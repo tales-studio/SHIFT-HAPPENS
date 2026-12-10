@@ -21,6 +21,7 @@ public class NPCFloorNavigator : MonoBehaviour
     [Header("Stairs")]
     [SerializeField, Min(0.1f)] private float stairArrivalRadius = 0.65f;
     [SerializeField] private bool respectLockedDoors;
+    [SerializeField] private bool debugLogs = false;
 
     private NPCNavigation navigation;
 
@@ -186,10 +187,13 @@ public class NPCFloorNavigator : MonoBehaviour
         currentDestination = destination;
         currentDestinationSlot = reservedSlot;
 
-        Debug.Log(
-            name + ": Reservado " + reservedSlot.name +
-            " en " + destination.DisplayName
-        );
+        if (debugLogs)
+        {
+            Debug.Log(
+                name + ": Reservado " + reservedSlot.name +
+                " en " + destination.DisplayName
+            );
+        }
 
         OnMovementStarted?.Invoke(destination);
 
@@ -282,10 +286,13 @@ public class NPCFloorNavigator : MonoBehaviour
         // Llegada al destino definitivo.
         if (currentDestination != null)
         {
-            Debug.Log(
-                name + ": Ha llegado a " +
-                currentDestination.DisplayName
-            );
+            if (debugLogs)
+            {
+                Debug.Log(
+                    name + ": Ha llegado a " +
+                    currentDestination.DisplayName
+                );
+            }
 
             OnDestinationReached?.Invoke(currentDestination);
         }
@@ -315,10 +322,13 @@ public class NPCFloorNavigator : MonoBehaviour
 
         FloorId previousFloor = step.FromFloor;
 
-        Debug.Log(
-            name + ": Ha cambiado de " +
-            previousFloor + " a " + CurrentFloor
-        );
+        if (debugLogs)
+        {
+            Debug.Log(
+                name + ": Ha cambiado de " +
+                previousFloor + " a " + CurrentFloor
+            );
+        }
 
         OnFloorChanged?.Invoke(previousFloor, CurrentFloor);
 

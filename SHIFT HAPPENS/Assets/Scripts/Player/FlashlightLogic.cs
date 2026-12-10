@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public interface IFlashlightTarget
@@ -18,8 +19,13 @@ public class FlashlightLogic : MonoBehaviour
     [Tooltip("Desactívalo para simular la linterna apagada.")]
     [SerializeField] private bool isOn = true;
 
+    private readonly Dictionary<Collider2D, IFlashlightTarget> targetCache = new Dictionary<Collider2D, IFlashlightTarget>();
+    private readonly Dictionary<IFlashlightTarget, int> targetRefCounts = new Dictionary<IFlashlightTarget, int>();
+    private readonly List<IFlashlightTarget> activeTargets = new List<IFlashlightTarget>();
+
     private IPlayerInput input;
     private FlashlightHand hand;
+    private Camera cachedMainCamera;
 
     private Vector2 AimOrigin => hand != null ? hand.AimOrigin : (Vector2)transform.position;
 
@@ -34,6 +40,12 @@ public class FlashlightLogic : MonoBehaviour
         input = GetComponentInParent<IPlayerInput>();
         hand = GetComponent<FlashlightHand>();
         if (input == null) Debug.LogWarning(name + ": la linterna no encuentra el input del jugador.", this);
+    }
+
+    private void OnDisable()
+    {
+        targetRefCounts.Clear();
+        activeTargets.Clear();
     }
 
     private void Update()
@@ -55,11 +67,28 @@ public class FlashlightLogic : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
     }
 
+    private void FixedUpdate()
+    {
+        if (!isOn || activeTargets.Count == 0) return;
+
+        for (int i = activeTargets.Count - 1; i >= 0; i--)
+        {
+            IFlashlightTarget target = activeTargets[i];
+            if (target as Object == null)
+            {
+                targetRefCounts.Remove(target);
+                activeTargets.RemoveAt(i);
+                continue;
+            }
+            target.OnLit();
+        }
+    }
+
     private bool TryGetPointerDirection(out Vector2 direction)
     {
         direction = Vector2.zero;
 
-        Camera camera = cam != null ? cam : Camera.main;
+        Camera camera = ResolveCamera();
         if (camera == null) return false;
 
         // Rayo desde la cámara a través del ratón
@@ -74,11 +103,52 @@ public class FlashlightLogic : MonoBehaviour
         return direction.sqrMagnitude >= 0.0001f;
     }
 
-    private void OnTriggerStay2D(Collider2D other)
+    private Camera ResolveCamera()
     {
-        if (!isOn) return;
+        if (cam != null) return cam;
+        if (cachedMainCamera == null) cachedMainCamera = Camera.main;
+        return cachedMainCamera;
+    }
 
-        IFlashlightTarget target = other.GetComponentInParent<IFlashlightTarget>();
-        if (target != null) target.OnLit();
+    private IFlashlightTarget TargetOf(Collider2D other)
+    {
+        if (targetCache.TryGetValue(other, out IFlashlightTarget cached)) return cached;
+
+        IFlashlightTarget found = other.GetComponentInParent<IFlashlightTarget>();
+        targetCache[other] = found;
+        return found;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        IFlashlightTarget target = TargetOf(other);
+        if (target == null) return;
+
+        if (!targetRefCounts.TryGetValue(target, out int count))
+        {
+            targetRefCounts[target] = 1;
+            activeTargets.Add(target);
+        }
+        else
+        {
+            targetRefCounts[target] = count + 1;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        IFlashlightTarget target = TargetOf(other);
+        if (target == null) return;
+        if (!targetRefCounts.TryGetValue(target, out int count)) return;
+
+        if (count <= 1)
+        {
+            targetRefCounts.Remove(target);
+            activeTargets.Remove(target);
+        }
+        else
+        {
+            targetRefCounts[target] = count - 1;
+        }
     }
 }

@@ -54,6 +54,7 @@ namespace ShiftHappens.Locations.Unity
             foreach (Collider2D trigger in blockingTriggers ?? Enumerable.Empty<Collider2D>()) MarkShape(trigger, layout, bounds, blocked);
 
             HashSet<TileBase> ignored = WallGeometry.ToTileSet(ignoredFloorTiles);
+            WallGeometry ignoredOverlays = BuildIgnoredOverlays(floor, ignoredFloorTiles, ignored);
             bool[] walkable = new bool[bounds.Area];
             bool[] empty = new bool[bounds.Area];
             for (int index = 0; index < bounds.Area; index++)
@@ -61,9 +62,20 @@ namespace ShiftHappens.Locations.Unity
                 Vector2 center = layout.CenterOf(bounds.CellAt(index));
                 TileBase tile = floor.GetTile(floor.WorldToCell(center));
                 empty[index] = tile == null;
-                walkable[index] = !blocked[index] && tile != null && (ignored == null || !ignored.Contains(tile));
+                walkable[index] = !blocked[index] && tile != null &&
+                    (ignored == null || (!ignored.Contains(tile) && !ignoredOverlays.IsIgnored(center.x, center.y)));
             }
             return new TilemapColliderCellSource(layout, bounds, walkable, empty);
+        }
+
+        private static WallGeometry BuildIgnoredOverlays(Tilemap floor, IEnumerable<TileBase> ignoredFloorTiles, HashSet<TileBase> ignored)
+        {
+            if (ignored == null || floor.layoutGrid == null) return null;
+
+            IEnumerable<Tilemap> overlays = floor.layoutGrid
+                .GetComponentsInChildren<Tilemap>(false)
+                .Where(candidate => candidate != floor && WallGeometry.RendersOnOrAbove(candidate, floor));
+            return new WallGeometry(Enumerable.Empty<Tilemap>(), extraTilemaps: overlays, ignoredTiles: ignoredFloorTiles);
         }
 
         private static void MarkWallTiles(

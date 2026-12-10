@@ -9,17 +9,28 @@ public class HighlightSensor : MonoBehaviour
 
     private readonly Dictionary<IHighlightable, HashSet<Collider2D>> inRange =
         new Dictionary<IHighlightable, HashSet<Collider2D>>();
+    private readonly Dictionary<Collider2D, IHighlightable> cache =
+        new Dictionary<Collider2D, IHighlightable>();
 
     private bool IsOnHighlightableLayer(Collider2D other)
     {
         return (highlightableLayers.value & (1 << other.gameObject.layer)) != 0;
     }
 
+    private IHighlightable HighlightableOf(Collider2D other)
+    {
+        if (cache.TryGetValue(other, out IHighlightable cached)) return cached;
+
+        IHighlightable found = other.GetComponentInParent<IHighlightable>(true);
+        cache[other] = found;
+        return found;
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!IsOnHighlightableLayer(other)) return;
 
-        IHighlightable highlightable = other.GetComponentInParent<IHighlightable>(true);
+        IHighlightable highlightable = HighlightableOf(other);
         if (highlightable == null) return;
 
         if (!inRange.TryGetValue(highlightable, out HashSet<Collider2D> colliders))
@@ -38,7 +49,7 @@ public class HighlightSensor : MonoBehaviour
     {
         if (!IsOnHighlightableLayer(other)) return;
 
-        IHighlightable highlightable = other.GetComponentInParent<IHighlightable>(true);
+        IHighlightable highlightable = HighlightableOf(other);
         if (highlightable == null) return;
         if (!inRange.TryGetValue(highlightable, out HashSet<Collider2D> colliders)) return;
         if (!colliders.Remove(other)) return;
@@ -47,6 +58,11 @@ public class HighlightSensor : MonoBehaviour
 
         inRange.Remove(highlightable);
         highlightable.SetHighlighted(false);
+    }
+
+    private void LateUpdate()
+    {
+        HighlightVFX.TickAllActive();
     }
 
     private void OnDisable()

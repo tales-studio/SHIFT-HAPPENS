@@ -58,7 +58,10 @@ public class BatteryHudView : MonoBehaviour
 
     private void Fade()
     {
-        group.alpha = Mathf.MoveTowards(group.alpha, TargetAlpha, Time.unscaledDeltaTime / fadeDuration);
+        float target = TargetAlpha;
+        if (Mathf.Approximately(group.alpha, target)) return;
+
+        group.alpha = Mathf.MoveTowards(group.alpha, target, Time.unscaledDeltaTime / fadeDuration);
     }
 
     private void Refresh()

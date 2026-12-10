@@ -65,6 +65,8 @@ public class StudentBrain : MonoBehaviour
     private readonly Dictionary<ActivityData, float> lastFinishTime = new Dictionary<ActivityData, float>();
     private readonly Dictionary<ActivityData, float> blockedUntil = new Dictionary<ActivityData, float>();
     private readonly Dictionary<ActivityData, float> noise = new Dictionary<ActivityData, float>();
+    private readonly List<FloorId> floorSearchBuffer = new List<FloorId>();
+    private readonly List<FloorId> floorRestBuffer = new List<FloorId>();
 
     private NPCFloorNavigator navigator;
     private TaskLogic[] ownTasks;   // Tareas propias (hijos): apuntes, consolar...
@@ -409,20 +411,26 @@ public class StudentBrain : MonoBehaviour
 
     private List<FloorId> GetFloorsToSearch()
     {
-        List<FloorId> floors = new List<FloorId> { navigator.CurrentFloor };
-        List<FloorId> rest = new List<FloorId>();
+        floorSearchBuffer.Clear();
+        floorRestBuffer.Clear();
+
+        FloorId currentFloor = navigator.CurrentFloor;
+        floorSearchBuffer.Add(currentFloor);
         int floorCount = LocationServices.IsAvailable ? LocationServices.Map.FloorCount : 0;
 
         for (int f = 0; f < floorCount; f++)
-            if (new FloorId(f) != navigator.CurrentFloor) rest.Add(new FloorId(f));
-
-        while (rest.Count > 0)
         {
-            int i = UnityEngine.Random.Range(0, rest.Count);
-            floors.Add(rest[i]);
-            rest.RemoveAt(i);
+            FloorId id = new FloorId(f);
+            if (id != currentFloor) floorRestBuffer.Add(id);
         }
-        return floors;
+
+        while (floorRestBuffer.Count > 0)
+        {
+            int i = UnityEngine.Random.Range(0, floorRestBuffer.Count);
+            floorSearchBuffer.Add(floorRestBuffer[i]);
+            floorRestBuffer.RemoveAt(i);
+        }
+        return floorSearchBuffer;
     }
 
     private TaskLogic FindOwnTask(TaskData data)

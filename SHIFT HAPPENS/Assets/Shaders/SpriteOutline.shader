@@ -61,15 +61,15 @@ Shader "Custom/SpriteOutline"
                 float4 _SpriteBounds;
             CBUFFER_END
 
-            #define DIRECTION_COUNT 16
-            #define RING_COUNT 6
+            #define DIRECTION_COUNT 12
+            #define RING_COUNT 2
 
             static const float2 Directions[DIRECTION_COUNT] =
             {
-                float2( 1.0000,  0.0000), float2( 0.9239,  0.3827), float2( 0.7071,  0.7071), float2( 0.3827,  0.9239),
-                float2( 0.0000,  1.0000), float2(-0.3827,  0.9239), float2(-0.7071,  0.7071), float2(-0.9239,  0.3827),
-                float2(-1.0000,  0.0000), float2(-0.9239, -0.3827), float2(-0.7071, -0.7071), float2(-0.3827, -0.9239),
-                float2( 0.0000, -1.0000), float2( 0.3827, -0.9239), float2( 0.7071, -0.7071), float2( 0.9239, -0.3827)
+                float2( 1.0000,  0.0000), float2( 0.8660,  0.5000), float2( 0.5000,  0.8660),
+                float2( 0.0000,  1.0000), float2(-0.5000,  0.8660), float2(-0.8660,  0.5000),
+                float2(-1.0000,  0.0000), float2(-0.8660, -0.5000), float2(-0.5000, -0.8660),
+                float2( 0.0000, -1.0000), float2( 0.5000, -0.8660), float2( 0.8660, -0.5000)
             };
 
             float WorldUnitsPerPixel(float3 positionWS)
@@ -121,29 +121,27 @@ Shader "Custom/SpriteOutline"
             {
                 float2 inside = step(_SpriteUVRect.xy, input.uv) * step(input.uv, _SpriteUVRect.zw);
                 half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color * inside.x * inside.y;
-
-                half neighbourAlpha = 0;
-
                 float2 screenPixel = float2(length(ddx(input.uv)), length(ddy(input.uv)));
 
-                if (_OutlineEnabled > 0.5 && sprite.a < 0.99)
+                if (_OutlineEnabled <= 0.5 || sprite.a >= 0.99)
+                    return _OutlineOnly > 0.5 ? half4(0, 0, 0, 0) : sprite;
+
+                half neighbourAlpha = 0;
+                float2 offset = screenPixel * _OutlineThickness;
+
+                [unroll]
+                for (int ring = 1; ring <= RING_COUNT; ring++)
                 {
-                    float2 offset = screenPixel * _OutlineThickness;
+                    float2 ringOffset = offset * (ring / (float)RING_COUNT);
 
                     [unroll]
-                    for (int ring = 1; ring <= RING_COUNT; ring++)
+                    for (int i = 0; i < DIRECTION_COUNT; i++)
                     {
-                        float2 ringOffset = offset * (ring / (float)RING_COUNT);
-
-                        [unroll]
-                        for (int i = 0; i < DIRECTION_COUNT; i++)
-                        {
-                            neighbourAlpha = max(neighbourAlpha, SampleAlpha(input.uv + Directions[i] * ringOffset));
-                        }
+                        neighbourAlpha = max(neighbourAlpha, SampleAlpha(input.uv + Directions[i] * ringOffset));
                     }
                 }
 
-                half outlineAlpha = neighbourAlpha * (1 - sprite.a) * _OutlineColor.a * _OutlineEnabled;
+                half outlineAlpha = neighbourAlpha * (1 - sprite.a) * _OutlineColor.a;
 
                 if (_OutlineOnly > 0.5) return half4(_OutlineColor.rgb, outlineAlpha);
 

@@ -7,6 +7,11 @@ public class OutlineOccluder : MonoBehaviour
 
     private SpriteRenderer _spriteRenderer;
     private SpriteMask _mask;
+    private Sprite _lastSprite;
+    private bool _lastEnabled;
+    private bool _lastFlipX;
+    private bool _lastFlipY;
+    private bool _initialized;
 
     private void Awake()
     {
@@ -20,6 +25,7 @@ public class OutlineOccluder : MonoBehaviour
 
     private void OnEnable()
     {
+        _initialized = false;
         if (_mask != null) _mask.enabled = true;
     }
 
@@ -30,11 +36,33 @@ public class OutlineOccluder : MonoBehaviour
 
     private void LateUpdate()
     {
-        _mask.sprite = _spriteRenderer.sprite;
-        _mask.enabled = _spriteRenderer.enabled;
-        _mask.transform.localScale = new Vector3(
-            _spriteRenderer.flipX ? -1f : 1f,
-            _spriteRenderer.flipY ? -1f : 1f,
-            1f);
+        Sprite sprite = _spriteRenderer.sprite;
+        bool isEnabled = _spriteRenderer.enabled;
+        bool flipX = _spriteRenderer.flipX;
+        bool flipY = _spriteRenderer.flipY;
+
+        if (!_initialized || sprite != _lastSprite)
+        {
+            _lastSprite = sprite;
+            _mask.sprite = sprite;
+        }
+
+        if (!_initialized || isEnabled != _lastEnabled)
+        {
+            _lastEnabled = isEnabled;
+            _mask.enabled = isEnabled;
+        }
+
+        if (!_initialized || flipX != _lastFlipX || flipY != _lastFlipY)
+        {
+            _lastFlipX = flipX;
+            _lastFlipY = flipY;
+            _mask.transform.localScale = new Vector3(
+                flipX ? -1f : 1f,
+                flipY ? -1f : 1f,
+                1f);
+        }
+
+        _initialized = true;
     }
 }

@@ -6,10 +6,46 @@ public class RealityCamera : MonoBehaviour
     [SerializeField] private Camera targetCamera;
     [SerializeField, Min(0f)] private float margin = 3f;
 
-    public Rect ViewRect => VisibleArea(ActiveCamera);
-    public Rect LockRect => Expand(ViewRect, margin);
+    private Camera cachedMainCamera;
+    private int cachedFrame = -1;
+    private Rect cachedViewRect;
+    private Rect cachedLockRect;
 
-    private Camera ActiveCamera => targetCamera != null ? targetCamera : Camera.main;
+    public Rect ViewRect => Application.isPlaying ? GetCachedViewRect() : VisibleArea(ActiveCamera);
+    public Rect LockRect => Application.isPlaying ? GetCachedLockRect() : Expand(VisibleArea(ActiveCamera), margin);
+
+    private Camera ActiveCamera
+    {
+        get
+        {
+            if (targetCamera != null) return targetCamera;
+            if (!Application.isPlaying) return Camera.main;
+            if (cachedMainCamera == null || !cachedMainCamera.isActiveAndEnabled) cachedMainCamera = Camera.main;
+            return cachedMainCamera;
+        }
+    }
+
+    private Rect GetCachedViewRect()
+    {
+        RefreshCache();
+        return cachedViewRect;
+    }
+
+    private Rect GetCachedLockRect()
+    {
+        RefreshCache();
+        return cachedLockRect;
+    }
+
+    private void RefreshCache()
+    {
+        int frame = Time.frameCount;
+        if (cachedFrame == frame) return;
+
+        cachedFrame = frame;
+        cachedViewRect = VisibleArea(ActiveCamera);
+        cachedLockRect = Expand(cachedViewRect, margin);
+    }
 
     public bool IsHidden(RealityRegion region)
     {

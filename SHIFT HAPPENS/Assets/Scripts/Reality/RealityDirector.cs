@@ -146,7 +146,11 @@ public class RealityDirector : MonoBehaviour, ILockable
     {
         foreach (RealityRegion region in AllRegions())
         {
-            if (region.IsPending && realityCamera.IsHidden(region)) Apply(region);
+            if (region.IsPending && realityCamera.IsHidden(region))
+            {
+                Apply(region);
+                return;
+            }
         }
     }
 

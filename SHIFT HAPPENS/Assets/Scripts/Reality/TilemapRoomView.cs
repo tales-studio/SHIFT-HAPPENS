@@ -48,9 +48,9 @@ public class TilemapRoomView : IRealityView
         else overlay.SetTiles(cells, noTiles);
 
         Color originalColor = squizo ? Color.clear : Color.white;
-        foreach (Vector3Int cell in cells)
+        for (int i = 0; i < cells.Length; i++)
         {
-            original.SetColor(cell, originalColor);
+            original.SetColor(cells[i], originalColor);
         }
     }
 

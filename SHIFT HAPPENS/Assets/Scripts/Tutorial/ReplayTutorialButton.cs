@@ -16,10 +16,17 @@ public class ReplayTutorialButton : MonoBehaviour
         button.onClick.AddListener(Replay);
     }
 
+    private bool HasPlayedOnce => progress != null && progress.HasSeen;
+
     private void OnEnable()
     {
+        button.interactable = HasPlayedOnce && DirectorAllowsReplay();
+    }
+
+    private bool DirectorAllowsReplay()
+    {
         TutorialDirector director = FindFirstObjectByType<TutorialDirector>();
-        button.interactable = director == null || director.CanReplay;
+        return director == null || director.CanReplay;
     }
 
     private void Replay()

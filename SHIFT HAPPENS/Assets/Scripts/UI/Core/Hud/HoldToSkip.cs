@@ -33,6 +33,17 @@ namespace ShiftHappens.UI
 
             group = GetComponent<CanvasGroup>();
             CacheRootCanvas();
+            ConfigureFill();
+        }
+
+        private void ConfigureFill()
+        {
+            if (fill == null) return;
+
+            RectTransform rect = fill.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            UIFillHelper.ConfigureHorizontalFill(fill);
         }
 
         private void CacheRootCanvas()
@@ -104,8 +115,8 @@ namespace ShiftHappens.UI
         {
             if (fill == null) return;
 
-            RectTransform rect = fill.rectTransform;
-            rect.anchorMax = new Vector2(progress, rect.anchorMax.y);
+            if (!Mathf.Approximately(fill.fillAmount, progress))
+                fill.fillAmount = progress;
         }
     }
 }

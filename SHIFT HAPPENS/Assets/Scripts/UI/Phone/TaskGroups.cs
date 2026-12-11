@@ -33,46 +33,100 @@ public class TaskGroups
         emptiedRoom = null;
         emptiedFloor = null;
 
-        TaskFloorGroup floor = floors.Find(group => group.Rooms.Exists(room => room.Entries.Contains(entry)));
-        if (floor == null) return;
-
-        TaskRoomGroup owner = floor.Rooms.Find(room => room.Entries.Contains(entry));
-        owner.Entries.Remove(entry);
-        if (owner.Entries.Count == 0)
+        for (int f = 0; f < floors.Count; f++)
         {
-            emptiedRoom = owner;
-            floor.Rooms.Remove(owner);
-        }
+            TaskFloorGroup floor = floors[f];
+            for (int r = 0; r < floor.Rooms.Count; r++)
+            {
+                TaskRoomGroup owner = floor.Rooms[r];
+                if (!owner.Entries.Remove(entry)) continue;
 
-        if (floor.Rooms.Count == 0)
-        {
-            emptiedFloor = floor;
-            floors.Remove(floor);
+                if (owner.Entries.Count == 0)
+                {
+                    emptiedRoom = owner;
+                    floor.Rooms.RemoveAt(r);
+                }
+
+                if (floor.Rooms.Count == 0)
+                {
+                    emptiedFloor = floor;
+                    floors.RemoveAt(f);
+                }
+
+                return;
+            }
         }
     }
 
-    public IEnumerable<TaskEntryView> AllEntries()
+    public EntryEnumerable AllEntries() => new EntryEnumerable(floors);
+
+    public readonly struct EntryEnumerable
     {
-        foreach (TaskFloorGroup floor in floors)
+        private readonly List<TaskFloorGroup> floors;
+
+        public EntryEnumerable(List<TaskFloorGroup> floors) => this.floors = floors;
+
+        public EntryEnumerator GetEnumerator() => new EntryEnumerator(floors);
+    }
+
+    public struct EntryEnumerator
+    {
+        private readonly List<TaskFloorGroup> floors;
+        private int floorIndex;
+        private int roomIndex;
+        private int entryIndex;
+
+        public TaskEntryView Current { get; private set; }
+
+        public EntryEnumerator(List<TaskFloorGroup> floors)
         {
-            foreach (TaskRoomGroup room in floor.Rooms)
+            this.floors = floors;
+            floorIndex = 0;
+            roomIndex = 0;
+            entryIndex = 0;
+            Current = null;
+        }
+
+        public bool MoveNext()
+        {
+            while (floorIndex < floors.Count)
             {
-                foreach (TaskEntryView entry in room.Entries)
-                    yield return entry;
+                List<TaskRoomGroup> rooms = floors[floorIndex].Rooms;
+                while (roomIndex < rooms.Count)
+                {
+                    List<TaskEntryView> entries = rooms[roomIndex].Entries;
+                    if (entryIndex < entries.Count)
+                    {
+                        Current = entries[entryIndex++];
+                        return true;
+                    }
+
+                    entryIndex = 0;
+                    roomIndex++;
+                }
+
+                roomIndex = 0;
+                floorIndex++;
             }
+
+            Current = null;
+            return false;
         }
     }
 
     private TaskFloorGroup GetOrCreateFloor(FloorId floor)
     {
-        TaskFloorGroup group = floors.Find(f => f.Floor == floor);
-        if (group != null) return group;
+        int insertIndex = -1;
+        for (int i = 0; i < floors.Count; i++)
+        {
+            TaskFloorGroup existing = floors[i];
+            if (existing.Floor == floor) return existing;
+            if (insertIndex < 0 && ComesAfter(existing.Floor, floor)) insertIndex = i;
+        }
 
-        group = new TaskFloorGroup { Floor = floor };
-
-        int index = floors.FindIndex(f => ComesAfter(f.Floor, floor));
-        if (index < 0) floors.Add(group);
-        else floors.Insert(index, group);
+        TaskFloorGroup group = new TaskFloorGroup { Floor = floor };
+        if (insertIndex < 0) floors.Add(group);
+        else floors.Insert(insertIndex, group);
 
         return group;
     }
@@ -85,10 +139,12 @@ public class TaskGroups
 
     private static TaskRoomGroup GetOrCreateRoom(TaskFloorGroup floor, SpaceId room)
     {
-        TaskRoomGroup group = floor.Rooms.Find(r => r.Room == room);
-        if (group != null) return group;
+        for (int i = 0; i < floor.Rooms.Count; i++)
+        {
+            if (floor.Rooms[i].Room == room) return floor.Rooms[i];
+        }
 
-        group = new TaskRoomGroup { Room = room };
+        TaskRoomGroup group = new TaskRoomGroup { Room = room };
 
         if (!room.IsValid) floor.Rooms.Insert(0, group);
         else floor.Rooms.Add(group);

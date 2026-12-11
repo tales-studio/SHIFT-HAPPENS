@@ -103,6 +103,106 @@ MonoBehaviour:
     m_Localized: "Mantén para saltar"
     m_Metadata:
       m_Items: []
+  - m_Id: 5022
+    m_Localized: "Tab"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5023
+    m_Localized: "Intro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5024
+    m_Localized: "Intro (num.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5025
+    m_Localized: "Esc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5026
+    m_Localized: "Espacio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5027
+    m_Localized: "Retroceso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5028
+    m_Localized: "Supr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5029
+    m_Localized: "Bloq Mayús"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5030
+    m_Localized: "Mayús"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5031
+    m_Localized: "Mayús izq."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5032
+    m_Localized: "Mayús der."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5033
+    m_Localized: "Ctrl"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5034
+    m_Localized: "Ctrl izq."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5035
+    m_Localized: "Ctrl der."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036
+    m_Localized: "Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5037
+    m_Localized: "Alt izq."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5038
+    m_Localized: "Alt der."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5039
+    m_Localized: "Flecha arriba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5040
+    m_Localized: "Flecha abajo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5041
+    m_Localized: "Flecha izquierda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5042
+    m_Localized: "Flecha derecha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5043
+    m_Localized: "Clic izquierdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5044
+    m_Localized: "Clic derecho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5045
+    m_Localized: "Clic central"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5046
+    m_Localized: "Rueda del ratón"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -43,6 +43,9 @@ public class CreditsRoll : MonoBehaviour
     [SerializeField] private InputActionReference scrollAction;
     [SerializeField, Min(0f)] private float manualScrollSpeed = 600f;
 
+    [Header("Auto Scroll Toggle")]
+    [SerializeField] private Toggle autoScrollToggle;
+
     [Header("End")]
     [SerializeField] private UnityEvent onFinished;
 
@@ -62,8 +65,10 @@ public class CreditsRoll : MonoBehaviour
     private float delayTimer;
     private float holdTimer;
     private bool finished;
+    private bool autoScroll = true;
 
     public bool IsFinished => finished;
+    public bool IsAutoScrolling => autoScroll;
 
     private void Awake()
     {
@@ -82,24 +87,32 @@ public class CreditsRoll : MonoBehaviour
     private void OnEnable()
     {
         Translations.Changed += HandleTranslationsChanged;
+        if (autoScrollToggle != null) autoScrollToggle.onValueChanged.AddListener(HandleAutoScrollToggled);
         Build();
-        Restart();
+        SetAutoScroll(CreditsSettings.AutoScroll);
     }
 
     private void OnDisable()
     {
         Translations.Changed -= HandleTranslationsChanged;
+        if (autoScrollToggle != null) autoScrollToggle.onValueChanged.RemoveListener(HandleAutoScrollToggled);
+    }
+
+    private void HandleAutoScrollToggled(bool enabled)
+    {
+        CreditsSettings.SetAutoScroll(enabled);
+        SetAutoScroll(enabled);
     }
 
     private void HandleTranslationsChanged()
     {
         Build();
-        Restart();
+        SetAutoScroll(autoScroll);
     }
 
     private void Update()
     {
-        if (finished)
+        if (!autoScroll)
         {
             ManualScroll();
             return;
@@ -132,11 +145,46 @@ public class CreditsRoll : MonoBehaviour
         UpdateStickyHeadings();
     }
 
-    public void Restart()
+    public void Restart() => SetAutoScroll(true);
+
+    public void SetAutoScroll(bool enabled)
+    {
+        autoScroll = enabled;
+        MeasureLayout();
+
+        if (enabled) StartRoll();
+        else StartFreeScroll();
+
+        if (autoScrollToggle != null) autoScrollToggle.SetIsOnWithoutNotify(enabled);
+        UpdateStickyHeadings();
+    }
+
+    private void StartRoll()
     {
         if (scrollRect != null) scrollRect.enabled = false;
         SetScrollbarVisible(false);
 
+        content.anchoredPosition = new Vector2(content.anchoredPosition.x, edgePadding - viewport.rect.height);
+        delayTimer = startDelay;
+        holdTimer = 0f;
+        finished = false;
+    }
+
+    private void StartFreeScroll()
+    {
+        content.anchoredPosition = new Vector2(content.anchoredPosition.x, 0f);
+
+        if (scrollRect != null)
+        {
+            scrollRect.enabled = true;
+            scrollRect.StopMovement();
+        }
+
+        SetScrollbarVisible(true);
+    }
+
+    private void MeasureLayout()
+    {
         Canvas.ForceUpdateCanvases();
         LayoutRebuilder.ForceRebuildLayoutImmediate(content);
 
@@ -153,13 +201,6 @@ public class CreditsRoll : MonoBehaviour
         endY = closingInstance != null
             ? contentHeight - (viewportHeight + closingInstance.rect.height) * 0.5f
             : contentHeight;
-
-        content.anchoredPosition = new Vector2(content.anchoredPosition.x, edgePadding - viewportHeight);
-        delayTimer = startDelay;
-        holdTimer = 0f;
-        finished = false;
-
-        UpdateStickyHeadings();
     }
 
     public void Build()
@@ -328,15 +369,7 @@ public class CreditsRoll : MonoBehaviour
     private void Finish()
     {
         finished = true;
-        content.anchoredPosition = new Vector2(content.anchoredPosition.x, 0f);
-
-        if (scrollRect != null)
-        {
-            scrollRect.enabled = true;
-            scrollRect.StopMovement();
-        }
-
-        SetScrollbarVisible(true);
+        SetAutoScroll(false);
         onFinished.Invoke();
     }
 

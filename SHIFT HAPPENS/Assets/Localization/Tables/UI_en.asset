@@ -219,6 +219,10 @@ MonoBehaviour:
     m_Localized: "Reset controls"
     m_Metadata:
       m_Items: []
+  - m_Id: 6150
+    m_Localized: "AUTO-SCROLL"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

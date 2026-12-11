@@ -215,6 +215,10 @@ MonoBehaviour:
     m_Key: ui.controls.reset
     m_Metadata:
       m_Items: []
+  - m_Id: 6150
+    m_Key: ui.credits.auto_scroll
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

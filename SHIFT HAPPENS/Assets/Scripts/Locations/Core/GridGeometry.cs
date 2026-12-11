@@ -177,11 +177,21 @@ namespace ShiftHappens.Locations
         public static List<WorldRect> Subtract(WorldRect from, IEnumerable<WorldRect> holes)
         {
             var pieces = new List<WorldRect> { from };
+            var next = new List<WorldRect>();
             foreach (WorldRect hole in holes)
             {
-                var next = new List<WorldRect>();
-                foreach (WorldRect piece in pieces) next.AddRange(piece.Minus(hole));
+                if (!from.Overlaps(hole)) continue;
+
+                next.Clear();
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    pieces[i].AppendMinus(hole, next);
+                }
+
+                List<WorldRect> swap = pieces;
                 pieces = next;
+                next = swap;
+                if (pieces.Count == 0) break;
             }
             return pieces;
         }
@@ -203,6 +213,25 @@ namespace ShiftHappens.Locations
             if (cutYMin > YMin) yield return new WorldRect(XMin, YMin, XMax, cutYMin);
             if (cutXMin > XMin) yield return new WorldRect(XMin, cutYMin, cutXMin, cutYMax);
             if (XMax > cutXMax) yield return new WorldRect(cutXMax, cutYMin, XMax, cutYMax);
+        }
+
+        private void AppendMinus(WorldRect hole, List<WorldRect> output)
+        {
+            if (!Overlaps(hole))
+            {
+                output.Add(this);
+                return;
+            }
+
+            float cutXMin = Math.Max(XMin, hole.XMin);
+            float cutXMax = Math.Min(XMax, hole.XMax);
+            float cutYMin = Math.Max(YMin, hole.YMin);
+            float cutYMax = Math.Min(YMax, hole.YMax);
+
+            if (YMax > cutYMax) output.Add(new WorldRect(XMin, cutYMax, XMax, YMax));
+            if (cutYMin > YMin) output.Add(new WorldRect(XMin, YMin, XMax, cutYMin));
+            if (cutXMin > XMin) output.Add(new WorldRect(XMin, cutYMin, cutXMin, cutYMax));
+            if (XMax > cutXMax) output.Add(new WorldRect(cutXMax, cutYMin, XMax, cutYMax));
         }
 
         public bool Equals(WorldRect other) => XMin == other.XMin && YMin == other.YMin && XMax == other.XMax && YMax == other.YMax;

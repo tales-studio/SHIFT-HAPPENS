@@ -58,18 +58,30 @@ public class RoomShadeBuilder
         return shapes;
     }
 
+    private static readonly Cell[] CardinalOffsets =
+    {
+        new Cell(-1, 0),
+        new Cell(1, 0),
+        new Cell(0, -1),
+        new Cell(0, 1)
+    };
+
     private static List<Cell> ExpandUncoveredAdjacent(ILocationQuery map, FloorId floor, IReadOnlyList<Cell> ownerCells, List<WorldRect> roomHoles)
     {
         var result = new List<Cell>(ownerCells);
         var visited = new HashSet<Cell>(ownerCells);
         var frontier = new List<Cell>(ownerCells);
+        var next = new List<Cell>();
         for (int depth = 0; depth < 2 && frontier.Count > 0; depth++)
         {
-            var next = new List<Cell>();
-            foreach (Cell cell in frontier)
+            next.Clear();
+            for (int i = 0; i < frontier.Count; i++)
             {
-                foreach (Cell neighbor in CardinalNeighbors(cell))
+                Cell cell = frontier[i];
+                for (int d = 0; d < 4; d++)
                 {
+                    Cell offset = CardinalOffsets[d];
+                    Cell neighbor = new Cell(cell.X + offset.X, cell.Y + offset.Y);
                     if (!visited.Add(neighbor)) continue;
 
                     SpaceId space = map.SpaceAt(neighbor);
@@ -80,24 +92,22 @@ public class RoomShadeBuilder
                     next.Add(neighbor);
                 }
             }
+            List<Cell> swap = frontier;
             frontier = next;
+            next = swap;
         }
         return result;
-    }
-
-    private static IEnumerable<Cell> CardinalNeighbors(Cell cell)
-    {
-        yield return new Cell(cell.X - 1, cell.Y);
-        yield return new Cell(cell.X + 1, cell.Y);
-        yield return new Cell(cell.X, cell.Y - 1);
-        yield return new Cell(cell.X, cell.Y + 1);
     }
 
     private static bool IsCovered(CellLayout layout, Cell cell, List<WorldRect> holes)
     {
         float cx = layout.CenterX(cell);
         float cy = layout.CenterY(cell);
-        return holes.Any(hole => hole.Contains(cx, cy));
+        for (int i = 0; i < holes.Count; i++)
+        {
+            if (holes[i].Contains(cx, cy)) return true;
+        }
+        return false;
     }
 
     private static WorldRect WorldOf(CellLayout layout, CellRect rect) =>

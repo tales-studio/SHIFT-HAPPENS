@@ -34,7 +34,15 @@ public class TaskFloorHeader
         rightDivider.offsetMax = new Vector2(0f, halfThickness);
     }
 
-    public void Destroy() => Object.Destroy(text.gameObject);
+    public void SetActive(bool active)
+    {
+        if (text != null) text.gameObject.SetActive(active);
+    }
+
+    public void Destroy()
+    {
+        if (text != null) Object.Destroy(text.gameObject);
+    }
 }
 
 public class TaskRoomHeader
@@ -60,5 +68,13 @@ public class TaskRoomHeader
 
     public void PlaceBadge() => badge.anchoredPosition = new Vector2(text.preferredWidth + badgeSpacing, 0f);
 
-    public void Destroy() => Object.Destroy(text.gameObject);
+    public void SetActive(bool active)
+    {
+        if (text != null) text.gameObject.SetActive(active);
+    }
+
+    public void Destroy()
+    {
+        if (text != null) Object.Destroy(text.gameObject);
+    }
 }

@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Pool;
 using ShiftHappens.Localization;
 using ShiftHappens.Locations;
 using ShiftHappens.Locations.Unity;
+using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
 public class TaskListView : MonoBehaviour
@@ -15,6 +18,10 @@ public class TaskListView : MonoBehaviour
     [SerializeField] private TaskListLayout layout = new TaskListLayout();
 
     private readonly TaskGroups groups = new TaskGroups();
+    private UIPool<TaskEntryView> entryPool;
+    private ObjectPool<TaskFloorHeader> floorHeaderPool;
+    private ObjectPool<TaskRoomHeader> roomHeaderPool;
+    private Action<TaskEntryView> onEntryFinished;
     private ITaskEvents tasks;
     private IHudInput hud;
 
@@ -29,6 +36,32 @@ public class TaskListView : MonoBehaviour
 
         headers.HideTemplate();
         entryTemplate.gameObject.SetActive(false);
+
+        onEntryFinished = RemoveEntry;
+        entryPool = new UIPool<TaskEntryView>(
+            entryTemplate,
+            entryTemplate.transform.parent,
+            onRelease: ReleaseEntryView,
+            defaultCapacity: 8,
+            maxSize: 32);
+
+        floorHeaderPool = new ObjectPool<TaskFloorHeader>(
+            headers.CreateFloorHeader,
+            actionOnGet: h => h.SetActive(true),
+            actionOnRelease: h => h.SetActive(false),
+            actionOnDestroy: h => h.Destroy(),
+            collectionCheck: false,
+            defaultCapacity: 4,
+            maxSize: 16);
+
+        roomHeaderPool = new ObjectPool<TaskRoomHeader>(
+            headers.CreateRoomHeader,
+            actionOnGet: h => h.SetActive(true),
+            actionOnRelease: h => h.SetActive(false),
+            actionOnDestroy: h => h.Destroy(),
+            collectionCheck: false,
+            defaultCapacity: 8,
+            maxSize: 32);
     }
 
     private void OnEnable()
@@ -65,6 +98,10 @@ public class TaskListView : MonoBehaviour
         }
         if (phone != null) phone.OnOpenChanged -= HandlePhoneOpenChanged;
         Translations.Changed -= Rebuild;
+
+        entryPool?.Dispose();
+        floorHeaderPool?.Dispose();
+        roomHeaderPool?.Dispose();
     }
 
     private void HandleScroll(float scroll)
@@ -102,7 +139,7 @@ public class TaskListView : MonoBehaviour
         FloorId floor = LocationServices.IsAvailable ? LocationServices.Map.FloorNear(position) : FloorId.None;
 
         TaskRoomGroup room = groups.GetOrCreate(floor, RoomAt(position), out TaskFloorGroup floorGroup);
-        if (floorGroup.Header == null) floorGroup.Header = headers.CreateFloorHeader();
+        if (floorGroup.Header == null) floorGroup.Header = floorHeaderPool.Get();
 
         TaskEntryView entry = CreateEntry(task);
         room.Entries.Add(entry);
@@ -112,9 +149,8 @@ public class TaskListView : MonoBehaviour
 
     private TaskEntryView CreateEntry(TaskLogic task)
     {
-        TaskEntryView entry = Instantiate(entryTemplate, entryTemplate.transform.parent);
-        entry.gameObject.SetActive(true);
-        entry.Bind(task, task.ActivatedAt, RemoveEntry);
+        TaskEntryView entry = entryPool.Get();
+        entry.Bind(task, task.ActivatedAt, onEntryFinished);
         entry.SetTicking(IsPhoneOpen);
         return entry;
     }
@@ -122,11 +158,25 @@ public class TaskListView : MonoBehaviour
     private void RemoveEntry(TaskEntryView entry)
     {
         groups.Remove(entry, out TaskRoomGroup emptiedRoom, out TaskFloorGroup emptiedFloor);
-        if (emptiedRoom != null && emptiedRoom.Header != null) emptiedRoom.Header.Destroy();
-        if (emptiedFloor != null) emptiedFloor.Header.Destroy();
+        if (emptiedRoom != null && emptiedRoom.Header != null)
+        {
+            roomHeaderPool.Release(emptiedRoom.Header);
+            emptiedRoom.Header = null;
+        }
 
-        Destroy(entry.gameObject);
+        if (emptiedFloor != null && emptiedFloor.Header != null)
+        {
+            floorHeaderPool.Release(emptiedFloor.Header);
+            emptiedFloor.Header = null;
+        }
+
+        entryPool.Release(entry);
         Rebuild();
+    }
+
+    private static void ReleaseEntryView(TaskEntryView entry)
+    {
+        entry.Unbind();
     }
 
     private static SpaceId RoomAt(Vector2 position)
@@ -164,7 +214,7 @@ public class TaskListView : MonoBehaviour
 
     private void ApplyRoomTexts(TaskRoomGroup room)
     {
-        if (room.Header == null) room.Header = headers.CreateRoomHeader();
+        if (room.Header == null) room.Header = roomHeaderPool.Get();
         room.Header.SetTitle(SpaceNames.Of(room.Room));
         room.Header.SetCount(room.Entries.Count);
     }

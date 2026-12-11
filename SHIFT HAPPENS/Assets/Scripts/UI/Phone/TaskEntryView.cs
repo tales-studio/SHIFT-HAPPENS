@@ -22,6 +22,7 @@ public class TaskEntryView : MonoBehaviour
     private Action<TaskEntryView> onFinished;
     private float shownRemaining = -1f;
     private bool hasExpiration;
+    private bool boundTranslations;
 
     public RectTransform Rect => (RectTransform)transform;
     public bool IsNew { get; private set; }
@@ -43,6 +44,8 @@ public class TaskEntryView : MonoBehaviour
 
     public void Bind(TaskLogic taskLogic, string createdAt, Action<TaskEntryView> finished)
     {
+        Unbind();
+
         task = taskLogic;
         onFinished = finished;
         hasExpiration = task.Data.expirationSeconds > 0f;
@@ -54,10 +57,31 @@ public class TaskEntryView : MonoBehaviour
         UIFillHelper.ConfigureHorizontalFill(timeBarImage);
         task.ActiveChanged += HandleActiveChanged;
         Translations.Changed += HandleTranslationsChanged;
+        boundTranslations = true;
 
         SetNew(true);
 
         UpdateTimeBar();
+    }
+
+    public void Unbind()
+    {
+        if (task != null)
+        {
+            task.ActiveChanged -= HandleActiveChanged;
+            task = null;
+        }
+
+        if (boundTranslations)
+        {
+            Translations.Changed -= HandleTranslationsChanged;
+            boundTranslations = false;
+        }
+
+        onFinished = null;
+        hasExpiration = false;
+        shownRemaining = -1f;
+        enabled = false;
     }
 
     private void Update()
@@ -67,8 +91,7 @@ public class TaskEntryView : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (task != null) task.ActiveChanged -= HandleActiveChanged;
-        Translations.Changed -= HandleTranslationsChanged;
+        Unbind();
     }
 
     private void ShowName()
@@ -112,8 +135,8 @@ public class TaskEntryView : MonoBehaviour
     {
         if (active) return;
 
-        task.ActiveChanged -= HandleActiveChanged;
-        task = null;
-        onFinished?.Invoke(this);
+        Action<TaskEntryView> finished = onFinished;
+        Unbind();
+        finished?.Invoke(this);
     }
 }

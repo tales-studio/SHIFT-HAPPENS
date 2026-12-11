@@ -855,23 +855,24 @@ MonoBehaviour:
       cellX: 116
       cellY: 113
     - message: 'No room type uses these hints: Bench_Back_0, Bench_Front_0, BrokenLamp,
-        Chair_Back_0, Chair_Front_0, Chair_Side_0, Lamp, Lift, Locker_Closed_0, Locker_Side_Closed,
-        Plant1_0, Plant2_0, Plant3_0, Radio, SmallTrashCan_Blue, SmallTrashCan_Green,
-        SmallTrashCan_Grey, SmallTrashCan_Yellow, Stairs_Down_0, Stairs_Up_0, Stairs_Up2_0,
-        VendingMachine1_Front, VendingMachine2_Front, Vomit, WD_Crack1, WD_Crack2,
-        WD_Crack3, WD_Crack4, WD_MouseHole, WD_Painting1, WD_Painting2, WD_Painting3,
-        WD_Pipe1, WD_Pipe2, WD_Sign1, WD_Sign2, WD_StairsDown, WD_StairsUp'
-      cellX: 141
-      cellY: 161
+        Chair_Back_0, Chair_Front_0, Chair_Side_0, Generator, Lamp, Lift, Locker_Closed_0,
+        Locker_Side_Closed, Plant1_0, Plant2_0, Plant3_0, Radio, SmallTrashCan_Blue,
+        SmallTrashCan_Green, SmallTrashCan_Grey, SmallTrashCan_Yellow, Stairs_Down_0,
+        Stairs_Up_0, Stairs_Up2_0, VendingMachine1_Front, VendingMachine2_Front,
+        Vomit, WD_Crack1, WD_Crack2, WD_Crack3, WD_Crack4, WD_MouseHole, WD_Painting1,
+        WD_Painting2, WD_Painting3, WD_Pipe1, WD_Pipe2, WD_Sign1, WD_Sign2, WD_StairsDown,
+        WD_StairsUp'
+      cellX: 184
+      cellY: 303
     - message: Override for Key 15 ('Staff Bathroom') has no space anymore
       cellX: 0
       cellY: 0
     outlines:
     - space: 1
       xMin: -63.225
-      yMin: -147.225
+      yMin: -146.975
       xMax: -8.775
-      yMax: -124.76202
+      yMax: -124.78702
     - space: 2
       xMin: -63.225
       yMin: -107.975006
@@ -880,7 +881,7 @@ MonoBehaviour:
     - space: 2
       xMin: -40.011047
       yMin: -100
-      xMax: -31.988953
+      xMax: -8.775
       yMax: -92.77451
     - space: 2
       xMin: -63.225
@@ -889,22 +890,22 @@ MonoBehaviour:
       yMax: -68
     - space: 2
       xMin: -31.225
-      yMin: -100
+      yMin: -92.77451
       xMax: -8.775
       yMax: -68
     - space: 2
-      xMin: -31.988953
+      xMin: -31.97513
       yMin: -68
       xMax: -8.775
-      yMax: -67.225
+      yMax: -66.975
     - space: 2
       xMin: -63.225
       yMin: -68
       xMax: -40.011047
-      yMax: -67.225
+      yMax: -66.975
     - space: 2
       xMin: -63.225
-      yMin: -67.225
+      yMin: -66.975
       xMax: -8.775
       yMax: -44.77512
     - space: 3
@@ -914,189 +915,204 @@ MonoBehaviour:
       yMax: -44.77512
     - space: 4
       xMin: -151.225
-      yMin: -27.225
+      yMin: -26.975
       xMax: -80.775
-      yMax: -12
-    - space: 4
-      xMin: -151.225
-      yMin: -12
-      xMax: -128.02359
-      yMax: -4.259343
-    - space: 4
-      xMin: -104.024956
-      yMin: -12
-      xMax: -80.775
-      yMax: -4.259343
+      yMax: -4.78747
     - space: 4
       xMin: -127.225
-      yMin: -12
+      yMin: -4.78747
       xMax: -104.775
       yMax: 4
     - space: 4
       xMin: -128.02359
       yMin: 4
       xMax: -104.024956
-      yMax: 4.775
+      yMax: 5.025
     - space: 4
-      xMin: -151.225
-      yMin: 4.775
-      xMax: -80.775
-      yMax: 12
-    - space: 4
-      xMin: -104.024956
-      yMin: 12
-      xMax: -80.775
-      yMax: 19.699947
-    - space: 4
-      xMin: -151.225
-      yMin: 12
-      xMax: -128.02359
-      yMax: 19.699947
+      xMin: -150
+      yMin: 5.025
+      xMax: -82
+      yMax: 19.212454
     - space: 4
       xMin: -127.225
-      yMin: 12
+      yMin: 19.212454
       xMax: -104.775
       yMax: 28
     - space: 4
       xMin: -128.02359
       yMin: 28
       xMax: -104.024956
-      yMax: 28.775
+      yMax: 29.025
     - space: 4
       xMin: -151.225
-      yMin: 28.775
+      yMin: 29.025
       xMax: -80.775
-      yMax: 51.23738
+      yMax: 51.212383
     - space: 6
       xMin: 40.775
-      yMin: -27.225
+      yMin: -26
       xMax: 63.225
       yMax: 11.225029
     - space: 7
       xMin: 64
-      yMin: -27.225
+      yMin: -26.975
       xMax: 103.225
-      yMax: -4.78125
-    - space: 7
-      xMin: 80
-      yMin: -4.78125
-      xMax: 103.225
-      yMax: 11.225029
+      yMax: -4
     - space: 7
       xMin: 64
       yMin: -4
       xMax: 71.225
-      yMax: 11.225029
+      yMax: 11.21253
     - space: 7
       xMin: 72
       yMin: -4
       xMax: 79.225
-      yMax: 11.225029
+      yMax: 11.21253
+    - space: 7
+      xMin: 80
+      yMin: -4
+      xMax: 103.225
+      yMax: 11.21253
     - space: 8
       xMin: 8.775
-      yMin: -11.224999
+      yMin: -10.974999
       xMax: 40
-      yMax: 11.225029
+      yMax: 11.17503
     - space: 9
       xMin: -63.225
       yMin: 36.024994
       xMax: 23.225
-      yMax: 44
-    - space: 9
-      xMin: -24.011047
-      yMin: 44
-      xMax: -15.988952
       yMax: 51.22488
     - space: 9
       xMin: -63.225
-      yMin: 44
+      yMin: 51.22488
       xMax: -24.775
       yMax: 76
     - space: 9
       xMin: -15.225
-      yMin: 44
+      yMin: 51.22488
       xMax: 23.225
       yMax: 76
     - space: 9
-      xMin: -15.988952
+      xMin: -15.975134
       yMin: 76
       xMax: 23.225
-      yMax: 76.775
+      yMax: 77.025
     - space: 9
       xMin: -63.225
       yMin: 76
-      xMax: -24.011047
-      yMax: 76.775
+      xMax: -23.975012
+      yMax: 77.025
     - space: 9
       xMin: -63.225
-      yMin: 76.775
+      yMin: 77.025
       xMax: 23.225
       yMax: 91.22549
     - space: 10
       xMin: 24.775
       yMin: 36.024994
       xMax: 103.225
-      yMax: 91.23799
+      yMax: 91.21299
     - space: 26
       xMin: -151.225
-      yMin: 116.775
+      yMin: 117.025
       xMax: -88.775
-      yMax: 139.2376
+      yMax: 139.21297
     - space: 28
       xMin: -87.225
-      yMin: 116.775
+      yMin: 117.025
       xMax: -24.775
-      yMax: 139.2376
+      yMax: 139.21297
     - space: 30
       xMin: -23.225
-      yMin: 116.775
+      yMin: 117.025
       xMax: 39.225
-      yMax: 139.2376
+      yMax: 139.21297
     - space: 32
       xMin: 40.775
-      yMin: 116.775
+      yMin: 117.025
       xMax: 103.225
-      yMax: 139.2376
+      yMax: 139.21297
+    - space: 11
+      xMin: -110
+      yMin: 139.21297
+      xMax: -106
+      yMax: 140
     - space: 11
       xMin: -127.225
-      yMin: 140.02501
+      yMin: 140
       xMax: -88.775
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 12
+      xMin: -46
+      yMin: 139.21297
+      xMax: -42
+      yMax: 140
     - space: 12
       xMin: -63.225
-      yMin: 140.02501
+      yMin: 140
       xMax: -24.775
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 13
+      xMin: 18
+      yMin: 139.21297
+      xMax: 22
+      yMax: 140
     - space: 13
       xMin: 0.7750001
-      yMin: 140.02501
+      yMin: 140
       xMax: 39.225
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 14
+      xMin: 82
+      yMin: 139.21297
+      xMax: 86
+      yMax: 140
     - space: 14
       xMin: 64.775
-      yMin: 140.02501
+      yMin: 140
       xMax: 103.225
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 27
+      xMin: -134
+      yMin: 139.21297
+      xMax: -130
+      yMax: 140
     - space: 27
       xMin: -151.225
-      yMin: 140.02501
+      yMin: 140
       xMax: -128.775
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 29
+      xMin: -70
+      yMin: 139.21297
+      xMax: -66
+      yMax: 140
     - space: 29
       xMin: -87.225
-      yMin: 140.02501
+      yMin: 140
       xMax: -64.775
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 31
+      xMin: -6
+      yMin: 139.21297
+      xMax: -2
+      yMax: 140
     - space: 31
       xMin: -23.225
-      yMin: 140.02501
+      yMin: 140
       xMax: -0.7750001
-      yMax: 171.23798
+      yMax: 171.21297
+    - space: 33
+      xMin: 58
+      yMin: 139.21297
+      xMax: 62
+      yMax: 140
     - space: 33
       xMin: 40.775
-      yMin: 140.02501
+      yMin: 140
       xMax: 63.225
-      yMax: 171.23798
+      yMax: 171.21297
     - space: 16
       xMin: -63.225
       yMin: 196.02501
@@ -1106,37 +1122,42 @@ MonoBehaviour:
       xMin: -63.225
       yMin: 212
       xMax: -16
-      yMax: 219.21875
+      yMax: 219.21297
+    - space: 16
+      xMin: -56
+      yMin: 219.21297
+      xMax: -16
+      yMax: 220
     - space: 16
       xMin: -55.225
       yMin: 220
       xMax: -48
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 16
       xMin: -15.225
       yMin: 212
       xMax: 7.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 16
       xMin: -47.225
       yMin: 220
       xMax: -40
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 16
       xMin: -39.225
       yMin: 220
       xMax: -32
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 16
       xMin: -31.225
       yMin: 220
       xMax: -24
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 16
       xMin: -23.225
       yMin: 220
       xMax: -16
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 17
       xMin: 32.775
       yMin: 196.02501
@@ -1146,97 +1167,142 @@ MonoBehaviour:
       xMin: 56
       yMin: 212
       xMax: 103.225
-      yMax: 219.21875
+      yMax: 219.21297
+    - space: 17
+      xMin: 56
+      yMin: 219.21297
+      xMax: 96
+      yMax: 220
     - space: 17
       xMin: 32.775
       yMin: 212
       xMax: 55.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 17
       xMin: 56
       yMin: 220
       xMax: 63.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 17
       xMin: 64
       yMin: 220
       xMax: 71.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 17
       xMin: 72
       yMin: 220
       xMax: 79.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 17
       xMin: 80
       yMin: 220
       xMax: 87.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 17
       xMin: 88
       yMin: 220
       xMax: 95.225
-      yMax: 235.22548
+      yMax: 235.21297
     - space: 34
       xMin: -151.225
-      yMin: 260.775
+      yMin: 261.025
       xMax: -88.775
-      yMax: 283.23553
+      yMax: 283.21054
     - space: 36
       xMin: -87.225
-      yMin: 260.775
+      yMin: 261.025
       xMax: -24.775
-      yMax: 283.23553
+      yMax: 283.21054
     - space: 38
       xMin: -23.225
-      yMin: 260.775
+      yMin: 261.025
       xMax: 39.225
-      yMax: 283.23553
+      yMax: 283.21054
     - space: 40
       xMin: 40.775
-      yMin: 260.775
+      yMin: 261.025
       xMax: 103.225
-      yMax: 283.23553
+      yMax: 283.21054
+    - space: 18
+      xMin: -110
+      yMin: 283.21054
+      xMax: -106
+      yMax: 284
     - space: 18
       xMin: -127.225
-      yMin: 284.025
+      yMin: 284
       xMax: -88.775
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 19
+      xMin: -46
+      yMin: 283.21054
+      xMax: -42
+      yMax: 284
     - space: 19
       xMin: -63.225
-      yMin: 284.025
+      yMin: 284
       xMax: -24.775
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 20
+      xMin: 18
+      yMin: 283.21054
+      xMax: 22
+      yMax: 284
     - space: 20
       xMin: 0.7750001
-      yMin: 284.025
+      yMin: 284
       xMax: 39.225
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 21
+      xMin: 82
+      yMin: 283.21054
+      xMax: 86
+      yMax: 284
     - space: 21
       xMin: 64.775
-      yMin: 284.025
+      yMin: 284
       xMax: 103.225
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 35
+      xMin: -134
+      yMin: 283.21054
+      xMax: -130
+      yMax: 284
     - space: 35
       xMin: -151.225
-      yMin: 284.025
+      yMin: 284
       xMax: -128.775
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 37
+      xMin: -70
+      yMin: 283.21054
+      xMax: -66
+      yMax: 284
     - space: 37
       xMin: -87.225
-      yMin: 284.025
+      yMin: 284
       xMax: -64.775
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 39
+      xMin: -6
+      yMin: 283.21054
+      xMax: -2
+      yMax: 284
     - space: 39
       xMin: -23.225
-      yMin: 284.025
+      yMin: 284
       xMax: -0.7750001
-      yMax: 315.23553
+      yMax: 315.21054
+    - space: 41
+      xMin: 58
+      yMin: 283.21054
+      xMax: 62
+      yMax: 284
     - space: 41
       xMin: 40.775
-      yMin: 284.025
+      yMin: 284
       xMax: 63.225
-      yMax: 315.23553
+      yMax: 315.21054
     - space: 23
       xMin: -63.225
       yMin: 340.025
@@ -1246,37 +1312,42 @@ MonoBehaviour:
       xMin: -63.225
       yMin: 356
       xMax: -16
-      yMax: 363.21875
+      yMax: 363.21054
+    - space: 23
+      xMin: -56
+      yMin: 363.21054
+      xMax: -16
+      yMax: 364
     - space: 23
       xMin: -55.225
       yMin: 364
       xMax: -48
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 23
       xMin: -15.225
       yMin: 356
       xMax: 7.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 23
       xMin: -47.225
       yMin: 364
       xMax: -40
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 23
       xMin: -39.225
       yMin: 364
       xMax: -32
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 23
       xMin: -31.225
       yMin: 364
       xMax: -24
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 23
       xMin: -23.225
       yMin: 364
       xMax: -16
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 24
       xMin: 32.775
       yMin: 340.025
@@ -1286,50 +1357,55 @@ MonoBehaviour:
       xMin: 56
       yMin: 356
       xMax: 103.225
-      yMax: 363.21875
+      yMax: 363.21054
+    - space: 24
+      xMin: 56
+      yMin: 363.21054
+      xMax: 96
+      yMax: 364
     - space: 24
       xMin: 32.775
       yMin: 356
       xMax: 55.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 24
       xMin: 56
       yMin: 364
       xMax: 63.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 24
       xMin: 64
       yMin: 364
       xMax: 71.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 24
       xMin: 72
       yMin: 364
       xMax: 79.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 24
       xMin: 80
       yMin: 364
       xMax: 87.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 24
       xMin: 88
       yMin: 364
       xMax: 95.225
-      yMax: 379.22305
+      yMax: 379.21054
     - space: 0
       xMin: -151.225
-      yMin: -163.225
+      yMin: -162.975
       xMax: -64.01105
-      yMax: -140.76201
+      yMax: -140.78702
     - space: 0
       xMin: -151.225
-      yMin: -140.76201
+      yMin: -140.78702
       xMax: -136
       yMax: -124
     - space: 0
       xMin: -80
-      yMin: -140.76201
+      yMin: -140.78702
       xMax: -64.01105
       yMax: -124
     - space: 0
@@ -1341,130 +1417,120 @@ MonoBehaviour:
       xMin: -64.01105
       yMin: -116
       xMax: -8.775
-      yMax: -108.76201
+      yMax: -108.78701
     - space: 0
       xMin: -151.225
       yMin: -116
       xMax: -64.775
-      yMax: -100.76201
+      yMax: -100.78701
     - space: 0
       xMin: -80
-      yMin: -100.76201
+      yMin: -100.78701
       xMax: -64.775
       yMax: -84
     - space: 0
       xMin: -151.225
-      yMin: -100.76201
+      yMin: -100.78701
       xMax: -136
       yMax: -84
     - space: 0
       xMin: -151.225
       yMin: -84
       xMax: -64.775
-      yMax: -60.762318
+      yMax: -60.787315
     - space: 5
       xMin: -79.225
-      yMin: -27.225
+      yMin: -26.975
       xMax: 7.225
       yMax: 12.024998
     - space: 5
       xMin: -79.225
       yMin: 12.024998
       xMax: 103.225
-      yMax: 35.23738
+      yMax: 35.212383
     - space: 5
       xMin: -79.225
-      yMin: 35.23738
+      yMin: 35.212383
       xMax: -64.775
       yMax: 52
     - space: 5
       xMin: -151.225
       yMin: 52
       xMax: -64.775
-      yMax: 75.23799
+      yMax: 75.21299
     - space: 15
       xMin: -151.225
       yMin: 172.02501
       xMax: 103.225
-      yMax: 180
-    - space: 15
-      xMin: -112.024956
-      yMin: 180
-      xMax: -103.98895
-      yMax: 187.23798
+      yMax: 187.21297
     - space: 15
       xMin: -103.225
-      yMin: 180
+      yMin: 187.21297
       xMax: 103.225
-      yMax: 195.23798
+      yMax: 195.21297
     - space: 15
       xMin: -151.225
-      yMin: 180
+      yMin: 187.21297
       xMax: -112.775
       yMax: 204
     - space: 15
       xMin: -103.225
-      yMin: 195.23798
+      yMin: 195.21297
       xMax: -64.775
       yMax: 204
     - space: 15
-      xMin: -103.98895
+      xMin: -103.974464
       yMin: 204
       xMax: -64.775
-      yMax: 204.77501
+      yMax: 205.02501
     - space: 15
       xMin: -151.225
       yMin: 204
       xMax: -112.024956
-      yMax: 204.77501
+      yMax: 205.02501
     - space: 15
       xMin: -151.225
-      yMin: 204.77501
+      yMin: 205.02501
       xMax: -64.775
-      yMax: 219.23798
+      yMax: 219.21297
     - space: 15
       xMin: 8.775
-      yMin: 195.23798
+      yMin: 195.21297
       xMax: 31.225
-      yMax: 235.23798
+      yMax: 235.21297
     - space: 22
       xMin: -151.225
       yMin: 316.025
       xMax: 103.225
-      yMax: 324
-    - space: 22
-      xMin: -112.024956
-      yMin: 324
-      xMax: -103.98895
-      yMax: 331.23553
+      yMax: 331.21054
     - space: 22
       xMin: -103.225
-      yMin: 324
+      yMin: 331.21054
       xMax: 103.225
-      yMax: 339.23553
+      yMax: 339.21054
     - space: 22
       xMin: -151.225
-      yMin: 324
+      yMin: 331.21054
       xMax: -112.775
       yMax: 348
     - space: 22
       xMin: -103.225
-      yMin: 339.23553
+      yMin: 339.21054
       xMax: -64.775
       yMax: 348
     - space: 22
-      xMin: -103.98895
+      xMin: -103.974464
       yMin: 348
       xMax: -64.775
-      yMax: 348.775
+      yMax: 349.025
     - space: 22
       xMin: -151.225
       yMin: 348
       xMax: -112.024956
-      yMax: 348.775
+      yMax: 349.025
     - space: 22
       xMin: -151.225
-      yMin: 348.775
+      yMin: 349.025
       xMax: -64.775
       yMax: 356
     - space: 22
@@ -1476,21 +1542,21 @@ MonoBehaviour:
       xMin: -136
       yMin: 360
       xMax: -80
-      yMax: 363.23553
+      yMax: 363.21054
     - space: 22
       xMin: -151.225
       yMin: 356
       xMax: -143.98895
-      yMax: 363.23553
+      yMax: 363.21054
     - space: 22
       xMin: -72.01105
       yMin: 356
       xMax: -64.775
-      yMax: 363.23553
+      yMax: 363.21054
     - space: 22
       xMin: 8.775
-      yMin: 339.23553
+      yMin: 339.21054
       xMax: 31.225
-      yMax: 379.23553
-  fingerprint: 8990771854806397108
-  bakedAt: 2026-12-10 20:13:55
+      yMax: 379.21054
+  fingerprint: -8499908202179540646
+  bakedAt: 2026-12-11 14:35:35

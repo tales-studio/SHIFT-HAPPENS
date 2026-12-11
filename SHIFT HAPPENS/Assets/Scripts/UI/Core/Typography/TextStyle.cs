@@ -10,7 +10,10 @@ namespace ShiftHappens.UI
         [SerializeField] private TextRole role = TextRole.Body;
         [SerializeField] private TypographyTheme theme;
 
+        private TMP_Text cachedText;
+
         private TypographyTheme Theme => theme != null ? theme : TypographyTheme.Default;
+        private TMP_Text TargetText => cachedText != null ? cachedText : (cachedText = GetComponent<TMP_Text>());
 
         private void OnEnable()
         {
@@ -43,8 +46,8 @@ namespace ShiftHappens.UI
             TypographyTheme current = Theme;
             if (current == null || !current.TryGetFont(role, out TMP_FontAsset font)) return;
 
-            TMP_Text text = GetComponent<TMP_Text>();
-            if (text.font == font) return;
+            TMP_Text text = TargetText;
+            if (text == null || text.font == font) return;
 
             text.font = font;
             text.fontSharedMaterial = font.material;

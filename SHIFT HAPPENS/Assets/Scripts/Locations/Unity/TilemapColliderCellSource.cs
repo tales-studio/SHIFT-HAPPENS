@@ -57,10 +57,58 @@ namespace ShiftHappens.Locations.Unity
             WallGeometry ignoredOverlays = BuildIgnoredOverlays(floor, ignoredFloorTiles, ignored);
             bool[] walkable = new bool[bounds.Area];
             bool[] empty = new bool[bounds.Area];
+
+            BoundsInt floorBounds = floor.cellBounds;
+            TileBase[] floorBlock = floorBounds.size.x > 0 && floorBounds.size.y > 0 && floorBounds.size.z > 0
+                ? floor.GetTilesBlock(floorBounds)
+                : Array.Empty<TileBase>();
+            int floorMinX = floorBounds.xMin;
+            int floorMinY = floorBounds.yMin;
+            int floorSizeX = floorBounds.size.x;
+            int floorSizeY = floorBounds.size.y;
+            int floorZeroZOffset = (0 - floorBounds.zMin) * floorSizeX * floorSizeY;
+            bool floorHasZ0 = floorBounds.zMin <= 0 && 0 < floorBounds.zMax && floorBlock.Length > 0;
+
+            Grid grid = floor.layoutGrid;
+            bool fastGrid = floorHasZ0 &&
+                grid != null &&
+                grid.cellLayout == GridLayout.CellLayout.Rectangle &&
+                grid.cellSwizzle == GridLayout.CellSwizzle.XYZ &&
+                grid.cellGap == Vector3.zero &&
+                grid.cellSize.x > 0f &&
+                grid.cellSize.y > 0f;
+            Matrix4x4 worldToLocal = fastGrid ? floor.transform.worldToLocalMatrix : Matrix4x4.identity;
+            float invCellX = fastGrid ? 1f / grid.cellSize.x : 0f;
+            float invCellY = fastGrid ? 1f / grid.cellSize.y : 0f;
+
             for (int index = 0; index < bounds.Area; index++)
             {
                 Vector2 center = layout.CenterOf(bounds.CellAt(index));
-                TileBase tile = floor.GetTile(floor.WorldToCell(center));
+                TileBase tile = null;
+                if (floorHasZ0)
+                {
+                    int cx;
+                    int cy;
+                    if (fastGrid)
+                    {
+                        Vector3 local = worldToLocal.MultiplyPoint3x4(new Vector3(center.x, center.y, 0f));
+                        cx = Mathf.FloorToInt(local.x * invCellX);
+                        cy = Mathf.FloorToInt(local.y * invCellY);
+                    }
+                    else
+                    {
+                        Vector3Int cellPos = floor.WorldToCell(center);
+                        cx = cellPos.x;
+                        cy = cellPos.y;
+                    }
+
+                    int lx = cx - floorMinX;
+                    int ly = cy - floorMinY;
+                    if (lx >= 0 && lx < floorSizeX && ly >= 0 && ly < floorSizeY)
+                    {
+                        tile = floorBlock[floorZeroZOffset + ly * floorSizeX + lx];
+                    }
+                }
                 empty[index] = tile == null;
                 walkable[index] = !blocked[index] && tile != null &&
                     (ignored == null || (!ignored.Contains(tile) && !ignoredOverlays.IsIgnored(center.x, center.y)));
@@ -75,7 +123,7 @@ namespace ShiftHappens.Locations.Unity
             IEnumerable<Tilemap> overlays = floor.layoutGrid
                 .GetComponentsInChildren<Tilemap>(false)
                 .Where(candidate => candidate != floor && WallGeometry.RendersOnOrAbove(candidate, floor));
-            return new WallGeometry(Enumerable.Empty<Tilemap>(), extraTilemaps: overlays, ignoredTiles: ignoredFloorTiles);
+            return new WallGeometry(Enumerable.Empty<Tilemap>(), extraTilemaps: overlays, ignoredTiles: ignoredFloorTiles, ignoredOnly: true);
         }
 
         private static void MarkWallTiles(

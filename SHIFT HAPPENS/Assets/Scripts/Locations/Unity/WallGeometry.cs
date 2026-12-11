@@ -38,7 +38,8 @@ namespace ShiftHappens.Locations.Unity
             IEnumerable<Tilemap> extraTilemaps = null,
             IEnumerable<TileBase> wallTiles = null,
             IEnumerable<TileBase> ignoredTiles = null,
-            IEnumerable<SpriteRenderer> wallCoverSprites = null)
+            IEnumerable<SpriteRenderer> wallCoverSprites = null,
+            bool ignoredOnly = false)
         {
             this.readPixels = readPixels;
             this.solidAlpha = solidAlpha;
@@ -60,6 +61,7 @@ namespace ShiftHappens.Locations.Unity
             {
                 if (tilemap == null || added.Contains(tilemap)) continue;
                 if (exclude != null) AddIgnoredOf(tilemap, exclude);
+                if (ignoredOnly) continue;
                 if (tileFilter != null) AddTilemap(tilemap, tileFilter, exclude);
                 else AddArtOf(tilemap, null, exclude);
             }
@@ -531,32 +533,68 @@ namespace ShiftHappens.Locations.Unity
 
         private void AddArtOf(Tilemap tilemap, HashSet<TileBase> filter, HashSet<TileBase> exclude)
         {
+            BoundsInt bounds = tilemap.cellBounds;
+            if (bounds.size.x <= 0 || bounds.size.y <= 0 || bounds.size.z <= 0) return;
+
+            TileBase[] block = tilemap.GetTilesBlock(bounds);
             TileOrder order = OrderOf(tilemap);
-            foreach (Vector3Int position in tilemap.cellBounds.allPositionsWithin)
+            int sizeX = bounds.size.x;
+            int sizeY = bounds.size.y;
+            int sizeZ = bounds.size.z;
+            int idx = 0;
+
+            for (int z = 0; z < sizeZ; z++)
             {
-                TileBase tile = tilemap.GetTile(position);
-                if (!MatchesFilter(tile, filter, exclude)) continue;
+                int cellZ = bounds.zMin + z;
+                for (int y = 0; y < sizeY; y++)
+                {
+                    int cellY = bounds.yMin + y;
+                    for (int x = 0; x < sizeX; x++, idx++)
+                    {
+                        TileBase tile = block[idx];
+                        if (tile == null || !MatchesFilter(tile, filter, exclude)) continue;
 
-                Sprite sprite = tilemap.GetSprite(position);
-                if (sprite == null) continue;
+                        Vector3Int position = new Vector3Int(bounds.xMin + x, cellY, cellZ);
+                        Sprite sprite = tilemap.GetSprite(position);
+                        if (sprite == null) continue;
 
-                ArtTile artTile = ArtTile.Create(tilemap, position, sprite);
-                AddArt(new Ordered<ArtTile>(artTile, order), art, artBuckets);
-                if (TryGetCapBar(sprite, capBars, ComputeCapBar, out CapBand bar)) horizontalCaps.Add(new Ordered<WorldRect>(artTile.TransformLocalYBand(bar.LocalMin, bar.LocalMax), order));
-                if (TryGetCapBar(sprite, verticalBars, ComputeVerticalBar, out CapBand vbar)) verticalCaps.Add(new Ordered<WorldRect>(artTile.TransformLocalXBand(vbar.LocalMin, vbar.LocalMax), order));
+                        ArtTile artTile = ArtTile.Create(tilemap, position, sprite);
+                        AddArt(new Ordered<ArtTile>(artTile, order), art, artBuckets);
+                        if (TryGetCapBar(sprite, capBars, ComputeCapBar, out CapBand bar)) horizontalCaps.Add(new Ordered<WorldRect>(artTile.TransformLocalYBand(bar.LocalMin, bar.LocalMax), order));
+                        if (TryGetCapBar(sprite, verticalBars, ComputeVerticalBar, out CapBand vbar)) verticalCaps.Add(new Ordered<WorldRect>(artTile.TransformLocalXBand(vbar.LocalMin, vbar.LocalMax), order));
+                    }
+                }
             }
         }
 
         private void AddIgnoredOf(Tilemap tilemap, HashSet<TileBase> include)
         {
-            TileOrder order = OrderOf(tilemap);
-            foreach (Vector3Int position in tilemap.cellBounds.allPositionsWithin)
-            {
-                TileBase tile = tilemap.GetTile(position);
-                if (tile == null || !include.Contains(tile)) continue;
+            BoundsInt bounds = tilemap.cellBounds;
+            if (bounds.size.x <= 0 || bounds.size.y <= 0 || bounds.size.z <= 0) return;
 
-                Sprite sprite = tilemap.GetSprite(position);
-                if (sprite != null) AddArt(new Ordered<ArtTile>(ArtTile.Create(tilemap, position, sprite), order), ignoredArt, ignoredBuckets);
+            TileBase[] block = tilemap.GetTilesBlock(bounds);
+            TileOrder order = OrderOf(tilemap);
+            int sizeX = bounds.size.x;
+            int sizeY = bounds.size.y;
+            int sizeZ = bounds.size.z;
+            int idx = 0;
+
+            for (int z = 0; z < sizeZ; z++)
+            {
+                int cellZ = bounds.zMin + z;
+                for (int y = 0; y < sizeY; y++)
+                {
+                    int cellY = bounds.yMin + y;
+                    for (int x = 0; x < sizeX; x++, idx++)
+                    {
+                        TileBase tile = block[idx];
+                        if (tile == null || !include.Contains(tile)) continue;
+
+                        Vector3Int position = new Vector3Int(bounds.xMin + x, cellY, cellZ);
+                        Sprite sprite = tilemap.GetSprite(position);
+                        if (sprite != null) AddArt(new Ordered<ArtTile>(ArtTile.Create(tilemap, position, sprite), order), ignoredArt, ignoredBuckets);
+                    }
+                }
             }
         }
 
@@ -576,15 +614,34 @@ namespace ShiftHappens.Locations.Unity
 
         public static IEnumerable<List<NVector2>> PolygonsOf(Tilemap tilemap, HashSet<TileBase> filter = null, HashSet<TileBase> exclude = null)
         {
-            var points = new List<Vector2>();
-            foreach (Vector3Int position in tilemap.cellBounds.allPositionsWithin)
-            {
-                if (!MatchesFilter(tilemap.GetTile(position), filter, exclude)) continue;
+            BoundsInt bounds = tilemap.cellBounds;
+            if (bounds.size.x <= 0 || bounds.size.y <= 0 || bounds.size.z <= 0) yield break;
 
-                Sprite sprite = tilemap.GetSprite(position);
-                if (sprite != null)
+            TileBase[] block = tilemap.GetTilesBlock(bounds);
+            var points = new List<Vector2>();
+            int sizeX = bounds.size.x;
+            int sizeY = bounds.size.y;
+            int sizeZ = bounds.size.z;
+            int idx = 0;
+
+            for (int z = 0; z < sizeZ; z++)
+            {
+                int cellZ = bounds.zMin + z;
+                for (int y = 0; y < sizeY; y++)
                 {
-                    foreach (List<NVector2> polygon in PolygonsOfTile(tilemap, position, sprite, points, filter != null)) yield return polygon;
+                    int cellY = bounds.yMin + y;
+                    for (int x = 0; x < sizeX; x++, idx++)
+                    {
+                        TileBase tile = block[idx];
+                        if (tile == null || !MatchesFilter(tile, filter, exclude)) continue;
+
+                        Vector3Int position = new Vector3Int(bounds.xMin + x, cellY, cellZ);
+                        Sprite sprite = tilemap.GetSprite(position);
+                        if (sprite != null)
+                        {
+                            foreach (List<NVector2> polygon in PolygonsOfTile(tilemap, position, sprite, points, filter != null)) yield return polygon;
+                        }
+                    }
                 }
             }
         }

@@ -23,6 +23,7 @@ namespace ShiftHappens.Locations.Editor
         private const string DirtyKey = "ShiftHappens.Locations.MaybeDirty";
 
         private static List<ILocationDirtySource> dirtySources;
+        private static bool suppressDuringPlayTransition;
 
         static LocationDirtyWatcher()
         {
@@ -31,13 +32,17 @@ namespace ShiftHappens.Locations.Editor
             ObjectChangeEvents.changesPublished += OnChangesPublished;
             EditorSceneManager.sceneOpened += OnSceneOpened;
             EditorSceneManager.newSceneCreated += OnNewSceneCreated;
+            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         }
 
         public static bool MaybeDirty
         {
-            get => SessionState.GetBool(DirtyKey, true);
+            get => SessionState.GetBool(DirtyKey, false);
             private set => SessionState.SetBool(DirtyKey, value);
         }
+
+        private static bool IsSuppressed =>
+            Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode || suppressDuringPlayTransition;
 
         public static void MarkClean()
         {
@@ -47,10 +52,34 @@ namespace ShiftHappens.Locations.Editor
 
         public static void MarkDirty()
         {
-            if (Application.isPlaying) return;
+            if (IsSuppressed) return;
 
             MaybeDirty = true;
             LocationOverlaySettings.StatusNote = Note;
+        }
+
+        private static void OnPlayModeStateChanged(PlayModeStateChange change)
+        {
+            switch (change)
+            {
+                case PlayModeStateChange.ExitingEditMode:
+                case PlayModeStateChange.EnteredPlayMode:
+                case PlayModeStateChange.ExitingPlayMode:
+                    suppressDuringPlayTransition = true;
+                    break;
+                case PlayModeStateChange.EnteredEditMode:
+                    suppressDuringPlayTransition = true;
+                    EditorApplication.delayCall += ClearPlayTransitionSuppression;
+                    break;
+            }
+        }
+
+        private static void ClearPlayTransitionSuppression()
+        {
+            if (!Application.isPlaying && !EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                suppressDuringPlayTransition = false;
+            }
         }
 
         private static void SyncStatusNote()
@@ -58,18 +87,23 @@ namespace ShiftHappens.Locations.Editor
             LocationOverlaySettings.StatusNote = MaybeDirty ? Note : string.Empty;
         }
 
-        private static void OnSceneOpened(Scene scene, OpenSceneMode mode) => MarkDirty();
+        private static void OnSceneOpened(Scene scene, OpenSceneMode mode)
+        {
+            if (IsSuppressed) return;
+            MarkClean();
+        }
 
         private static void OnNewSceneCreated(Scene scene, NewSceneSetup setup, NewSceneMode mode) => MarkDirty();
 
         private static void OnTilesChanged(Tilemap tilemap, Tilemap.SyncTile[] tiles)
         {
+            if (IsSuppressed || MaybeDirty) return;
             if (IsRelevantTilemap(tilemap)) MarkDirty();
         }
 
         private static void OnChangesPublished(ref ObjectChangeEventStream stream)
         {
-            if (MaybeDirty) return;
+            if (MaybeDirty || IsSuppressed) return;
 
             for (int i = 0; i < stream.length; i++)
             {
@@ -107,8 +141,9 @@ namespace ShiftHappens.Locations.Editor
                     stream.GetUpdatePrefabInstancesEvent(index, out UpdatePrefabInstancesEventArgs prefabUpdate);
                     return AnyRelevantInstance(prefabUpdate);
                 case ObjectChangeKind.DestroyGameObjectHierarchy:
-                case ObjectChangeKind.ChangeScene:
                     return true;
+                case ObjectChangeKind.ChangeScene:
+                    return SceneManager.GetActiveScene().isDirty;
                 default:
                     return false;
             }

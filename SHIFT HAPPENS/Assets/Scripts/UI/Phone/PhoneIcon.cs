@@ -78,8 +78,13 @@ public class PhoneIcon : MonoBehaviour
 
     private void UpdateBadge()
     {
-        badge.SetActive(unread.Count > 0);
-        badgeCount.text = unread.Count > maxBadgeCount ? maxBadgeCount + "+" : unread.Count.ToString();
+        int count = unread.Count;
+        bool visible = count > 0;
+        badge.SetActive(visible);
+        if (!visible) return;
+
+        if (count > maxBadgeCount) badgeCount.SetText("{0}+", maxBadgeCount);
+        else badgeCount.SetText("{0}", count);
     }
 
     private void Buzz()

@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8933932221516035293
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7693738568571228335, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: m_Name
+      value: Graffiti
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198845658542583377, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: task
+      value:
+      objectReference: {fileID: 11400000, guid: 0db2e55da832f4c4baed419df4fdcc56, type: 2}
+    - target: {fileID: 747323207963605645, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: d623a9d5b401bac0c93efb06d6dfbfbd, type: 3}
+    - target: {fileID: 6714748559759471518, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: m_Size.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6714748559759471518, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6714748559759471518, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: m_Direction
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7693738568571228335, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 504040870904685843}
+  m_SourcePrefab: {fileID: 100100000, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+--- !u!1 &1242450830058595442 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7693738568571228335, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+  m_PrefabInstance: {fileID: 8933932221516035293}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &735092425639205516 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8198845658542583377, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+  m_PrefabInstance: {fileID: 8933932221516035293}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242450830058595442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3eb400a2fb81f74fabb9d17d47e23cb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaskLogic
+--- !u!212 &8188866263715565136 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 747323207963605645, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+  m_PrefabInstance: {fileID: 8933932221516035293}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &504040870904685843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242450830058595442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50978252f6438528d8e93d7cdd671112, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaskRandomSprite
+  task: {fileID: 735092425639205516}
+  spriteRenderer: {fileID: 8188866263715565136}
+  sprites:
+  - {fileID: 21300000, guid: d623a9d5b401bac0c93efb06d6dfbfbd, type: 3}
+  - {fileID: 21300000, guid: ef8e47e1633435e42fbb9c3dd352d462, type: 3}
+  - {fileID: 21300000, guid: 8097fba1fba64b468971ed79f0b059c1, type: 3}
+  - {fileID: 21300000, guid: 79939bbafcb8ba3540a935fdf3633855, type: 3}
+  - {fileID: 21300000, guid: 1c4063765a713f3b38df8b1e97bc7d2e, type: 3}
+  - {fileID: 21300000, guid: cdd0d83e7f170e2c4b950206397b6eff, type: 3}
+  - {fileID: 21300000, guid: b43a7f70c5ccf271bf2d9ab94fd1eee2, type: 3}
+  - {fileID: 21300000, guid: 2de32e3c85d4f1cfd368f548b6662190, type: 3}
+  - {fileID: 21300000, guid: 6e0a75a00441ac7d4872bb4f46ea8767, type: 3}
+  - {fileID: 21300000, guid: 7b8f64e294e9a50fb1ca238001a761b6, type: 3}

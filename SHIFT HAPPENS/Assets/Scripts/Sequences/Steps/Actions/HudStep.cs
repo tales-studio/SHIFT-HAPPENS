@@ -4,7 +4,7 @@ using ShiftHappens.UI;
 
 public class HudStep : SequenceStep
 {
-    [SerializeField] private HudElement element;
+    [SerializeField] private HudChannel channel;
     [SerializeField] private bool visible = true;
     [SerializeField] private bool instant;
 
@@ -21,7 +21,6 @@ public class HudStep : SequenceStep
 
     private void Apply(bool now)
     {
-        HudGroup hudGroup = HudGroup.Find(element);
-        if (hudGroup != null) hudGroup.SetVisible(visible, now);
+        if (channel != null) channel.SetVisible(visible, now);
     }
 }

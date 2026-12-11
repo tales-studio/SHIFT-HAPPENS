@@ -62,6 +62,7 @@ public class CreditsRoll : MonoBehaviour
     private LayoutElement closingGap;
     private float edgePadding;
     private float endY;
+    private float lastStickyScroll = float.NaN;
     private float delayTimer;
     private float holdTimer;
     private bool finished;
@@ -156,7 +157,7 @@ public class CreditsRoll : MonoBehaviour
         else StartFreeScroll();
 
         if (autoScrollToggle != null) autoScrollToggle.SetIsOnWithoutNotify(enabled);
-        UpdateStickyHeadings();
+        UpdateStickyHeadings(true);
     }
 
     private void StartRoll()
@@ -351,18 +352,26 @@ public class CreditsRoll : MonoBehaviour
         return string.Join(taskSeparator, filled);
     }
 
-    private void UpdateStickyHeadings()
+    private void UpdateStickyHeadings(bool force = false)
     {
-        float scroll = content.anchoredPosition.y;
+        if (stickyHeadings.Count == 0) return;
 
-        foreach (StickyHeading sticky in stickyHeadings)
+        float scroll = content.anchoredPosition.y;
+        if (!force && Mathf.Approximately(scroll, lastStickyScroll)) return;
+
+        lastStickyScroll = scroll;
+
+        for (int i = 0; i < stickyHeadings.Count; i++)
         {
+            StickyHeading sticky = stickyHeadings[i];
             if (sticky.row == null) continue;
 
             float rowTop = -sticky.row.anchoredPosition.y;
             float maxOffset = Mathf.Max(0f, sticky.row.rect.height - sticky.height);
             float offset = Mathf.Clamp(scroll + edgePadding - rowTop, 0f, maxOffset);
-            sticky.heading.anchoredPosition = new Vector2(0f, -offset);
+            float targetY = -offset;
+            if (!Mathf.Approximately(sticky.heading.anchoredPosition.y, targetY))
+                sticky.heading.anchoredPosition = new Vector2(0f, targetY);
         }
     }
 
@@ -470,6 +479,7 @@ public class CreditsRoll : MonoBehaviour
 
         spawned.Clear();
         stickyHeadings.Clear();
+        lastStickyScroll = float.NaN;
         closingInstance = null;
         closingGap = null;
     }

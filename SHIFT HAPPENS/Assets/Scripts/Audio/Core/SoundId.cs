@@ -49,6 +49,8 @@ public enum SoundId
     TaskPhoneRing = 507,
     TaskPhonePickUp = 508,
     TaskGraffitiClean = 509,
+    TaskRadioMusic = 510,
+    TaskRadioOff = 511,
 
     DoorOpen = 600,
     DoorClose = 601,

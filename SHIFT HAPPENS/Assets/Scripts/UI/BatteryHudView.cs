@@ -103,10 +103,10 @@ public class BatteryHudView : MonoBehaviour
 
     private void Buzz()
     {
-        if (visuals == null) return;
+        if (visuals == null || buzzDuration <= 0f) return;
 
         buzzClock += Time.unscaledDeltaTime;
-        float progress = Mathf.Clamp01(buzzClock % buzzInterval / buzzDuration);
+        float progress = Mathf.Clamp01((buzzClock % buzzInterval) / buzzDuration);
         visuals.localRotation = Quaternion.Euler(0f, 0f, UITween.ShakeAngle(progress, buzzShakes, buzzAngle));
     }
 

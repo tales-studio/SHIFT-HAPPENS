@@ -49,6 +49,9 @@ public class GameplayUI : MonoBehaviour
 
     private void HandlePauseInput()
     {
+        if (TaskMinigameHost.Instance != null && TaskMinigameHost.Instance.TryCancelOpenMinigame())
+            return;
+
         if (gameManager == null) return;
 
         if (gameManager.CurrentPhase == GamePhase.Ended) navigator.Pop();

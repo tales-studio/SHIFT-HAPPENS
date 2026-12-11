@@ -135,10 +135,9 @@ public class TaskListView : MonoBehaviour
 
     private TaskEntryView AddEntry(TaskLogic task)
     {
-        Vector2 position = task.transform.position;
-        FloorId floor = LocationServices.IsAvailable ? LocationServices.Map.FloorNear(position) : FloorId.None;
+        TaskLocationResolver.Resolve(task.transform.position, out FloorId floor, out SpaceId roomId);
 
-        TaskRoomGroup room = groups.GetOrCreate(floor, RoomAt(position), out TaskFloorGroup floorGroup);
+        TaskRoomGroup room = groups.GetOrCreate(floor, roomId, out TaskFloorGroup floorGroup);
         if (floorGroup.Header == null) floorGroup.Header = floorHeaderPool.Get();
 
         TaskEntryView entry = CreateEntry(task);
@@ -177,15 +176,6 @@ public class TaskListView : MonoBehaviour
     private static void ReleaseEntryView(TaskEntryView entry)
     {
         entry.Unbind();
-    }
-
-    private static SpaceId RoomAt(Vector2 position)
-    {
-        if (!LocationServices.IsAvailable) return SpaceId.None;
-
-        ILocationQuery map = LocationServices.Map;
-        SpaceId root = map.RootOf(map.SpaceNear(position));
-        return map.IsHallway(root) ? SpaceId.None : root;
     }
 
     private string FloorTitle(TaskFloorGroup floor)

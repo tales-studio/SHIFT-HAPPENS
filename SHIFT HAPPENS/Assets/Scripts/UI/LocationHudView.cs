@@ -27,18 +27,38 @@ public class LocationHudView : MonoBehaviour
         if (locationText != null) baseAlpha = locationText.alpha;
         Translations.Changed += HandleTranslationsChanged;
         LocationPreview.Changed += HandleLocationChanged;
+        UIServices.Changed += BindTracker;
 
-        if (Player.Instance != null) tracker = Player.Instance.Tracker;
-        if (tracker != null) tracker.Changed += HandleSpaceChanged;
-
+        BindTracker();
         Show(false);
     }
 
     private void OnDestroy()
     {
-        if (tracker != null) tracker.Changed -= HandleSpaceChanged;
+        UIServices.Changed -= BindTracker;
+        UnbindTracker();
         Translations.Changed -= HandleTranslationsChanged;
         LocationPreview.Changed -= HandleLocationChanged;
+    }
+
+    private void BindTracker()
+    {
+        SpaceTracker next = UIServices.LocationTracker != null ? UIServices.LocationTracker.Tracker : null;
+        if (ReferenceEquals(tracker, next)) return;
+
+        UnbindTracker();
+        tracker = next;
+        if (tracker != null) tracker.Changed += HandleSpaceChanged;
+
+        Show(false);
+    }
+
+    private void UnbindTracker()
+    {
+        if (tracker == null) return;
+
+        tracker.Changed -= HandleSpaceChanged;
+        tracker = null;
     }
 
     private void HandleTranslationsChanged() => Show(false);

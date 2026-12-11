@@ -12,61 +12,124 @@ public class GameplayUI : MonoBehaviour
     [SerializeField] private UIScreen failedScreen;
     [SerializeField] private GameObject survivedBackdrop;
 
-    private GameManager gameManager;
+    private IPauseService pause;
+    private IShiftFlowEvents shiftFlow;
     private IHudInput hud;
 
     private void OnEnable()
     {
-        hud = UIServices.Hud;
-        hud.PausePressed += HandlePauseInput;
-        hud.BackPressed += HandleBackInput;
+        UIServices.Changed += BindServices;
+        BindServices();
     }
 
     private void OnDisable()
     {
-        hud.PausePressed -= HandlePauseInput;
-        hud.BackPressed -= HandleBackInput;
-    }
-
-    private void Start()
-    {
-        gameManager = GameManager.Instance;
-        if (gameManager == null) return;
-
-        gameManager.OnPaused += HandlePaused;
-        gameManager.OnResumed += HandleResumed;
-        gameManager.OnShiftEnded += HandleShiftEnded;
+        UIServices.Changed -= BindServices;
+        UnbindHud();
     }
 
     private void OnDestroy()
     {
-        if (gameManager == null) return;
+        UnbindPause();
+        UnbindShiftFlow();
+    }
 
-        gameManager.OnPaused -= HandlePaused;
-        gameManager.OnResumed -= HandleResumed;
-        gameManager.OnShiftEnded -= HandleShiftEnded;
+    private void BindServices()
+    {
+        BindHud(UIServices.Hud);
+        BindPause(UIServices.Pause);
+        BindShiftFlow(UIServices.ShiftFlow);
+    }
+
+    private void BindHud(IHudInput source)
+    {
+        if (ReferenceEquals(hud, source)) return;
+
+        UnbindHud();
+        hud = source;
+        if (hud == null) return;
+
+        hud.PausePressed += HandlePauseInput;
+        hud.BackPressed += HandleBackInput;
+    }
+
+    private void UnbindHud()
+    {
+        if (hud == null) return;
+
+        hud.PausePressed -= HandlePauseInput;
+        hud.BackPressed -= HandleBackInput;
+        hud = null;
+    }
+
+    private void BindPause(IPauseService service)
+    {
+        if (ReferenceEquals(pause, service)) return;
+
+        UnbindPause();
+        pause = service;
+        if (pause == null) return;
+
+        pause.OnPaused += HandlePaused;
+        pause.OnResumed += HandleResumed;
+    }
+
+    private void UnbindPause()
+    {
+        if (pause == null) return;
+
+        pause.OnPaused -= HandlePaused;
+        pause.OnResumed -= HandleResumed;
+        pause = null;
+    }
+
+    private void BindShiftFlow(IShiftFlowEvents source)
+    {
+        if (ReferenceEquals(shiftFlow, source)) return;
+
+        UnbindShiftFlow();
+        shiftFlow = source;
+        if (shiftFlow == null) return;
+
+        shiftFlow.OnShiftEnded += HandleShiftEnded;
+    }
+
+    private void UnbindShiftFlow()
+    {
+        if (shiftFlow == null) return;
+
+        shiftFlow.OnShiftEnded -= HandleShiftEnded;
+        shiftFlow = null;
     }
 
     private void HandlePauseInput()
     {
-        if (gameManager == null) return;
+        if (shiftFlow != null && shiftFlow.IsShiftEnded)
+        {
+            navigator.TryHandleBack();
+            return;
+        }
 
-        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.TryHandleBack();
-        else if (!gameManager.IsPaused) gameManager.Pause();
+        if (pause == null) return;
+
+        if (!pause.IsPaused) pause.Pause();
         else GoBack();
     }
 
     private void HandleBackInput()
     {
-        if (gameManager == null) return;
+        if (shiftFlow != null && shiftFlow.IsShiftEnded)
+        {
+            navigator.TryHandleBack();
+            return;
+        }
 
-        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.TryHandleBack();
-        else if (gameManager.IsPaused) GoBack();
+        if (pause != null && pause.IsPaused) GoBack();
     }
 
     private void GoBack()
     {
-        if (!navigator.TryHandleBack()) gameManager.Resume();
+        if (!navigator.TryHandleBack() && pause != null) pause.Resume();
     }
 
     private void HandlePaused()

@@ -15,7 +15,7 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
     [SerializeField] private SoundId openSound = SoundId.PhoneOpen;
     [SerializeField] private SoundId closeSound = SoundId.PhoneClose;
 
-    private GameManager gameManager;
+    private IShiftFlowEvents shiftFlow;
     private IHudInput hud;
     private TweenHandle slideTween;
     private readonly LockSet locks = new LockSet();
@@ -43,14 +43,15 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 
     private void OnEnable()
     {
-        hud = UIServices.Hud;
-        hud.PhoneToggled += HandleToggle;
+        UIServices.Changed += BindServices;
+        BindServices();
         Lockables.Register(this);
     }
 
     private void OnDisable()
     {
-        hud.PhoneToggled -= HandleToggle;
+        UIServices.Changed -= BindServices;
+        UnbindHud();
         Lockables.Unregister(this);
 
         if (slideTween.IsActive)
@@ -60,15 +61,49 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
         }
     }
 
-    private void Start()
-    {
-        gameManager = GameManager.Instance;
-        if (gameManager != null) gameManager.OnShiftEnded += HandleShiftEnded;
-    }
-
     private void OnDestroy()
     {
-        if (gameManager != null) gameManager.OnShiftEnded -= HandleShiftEnded;
+        UnbindShiftFlow();
+    }
+
+    private void BindServices()
+    {
+        BindHud(UIServices.Hud);
+        BindShiftFlow(UIServices.ShiftFlow);
+    }
+
+    private void BindHud(IHudInput source)
+    {
+        if (ReferenceEquals(hud, source)) return;
+
+        UnbindHud();
+        hud = source;
+        if (hud != null) hud.PhoneToggled += HandleToggle;
+    }
+
+    private void UnbindHud()
+    {
+        if (hud == null) return;
+
+        hud.PhoneToggled -= HandleToggle;
+        hud = null;
+    }
+
+    private void BindShiftFlow(IShiftFlowEvents source)
+    {
+        if (ReferenceEquals(shiftFlow, source)) return;
+
+        UnbindShiftFlow();
+        shiftFlow = source;
+        if (shiftFlow != null) shiftFlow.OnShiftEnded += HandleShiftEnded;
+    }
+
+    private void UnbindShiftFlow()
+    {
+        if (shiftFlow == null) return;
+
+        shiftFlow.OnShiftEnded -= HandleShiftEnded;
+        shiftFlow = null;
     }
 
     public void SetOpen(bool open)

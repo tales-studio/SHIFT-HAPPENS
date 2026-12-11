@@ -170283,6 +170283,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2605196610376013835, guid: 2b55d4bf31c09c2080a299b0e3db9485, type: 3}
   m_PrefabInstance: {fileID: 1994424240}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7055876840795149864 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7055876839484451224, guid: 2b55d4bf31c09c2080a299b0e3db9485, type: 3}
+  m_PrefabInstance: {fileID: 1994424240}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3eb400a2fb81f74fabb9d17d47e23cb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaskLogic
 --- !u!1001 &1994490116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -177894,6 +177905,10 @@ PrefabInstance:
       propertyPath: task
       value: 
       objectReference: {fileID: 2899961375274216908}
+    - target: {fileID: 7301000000000000306, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
+      propertyPath: task
+      value:
+      objectReference: {fileID: 7055876840795149864}
     - target: {fileID: 5915198678364566113, guid: 4370d0fdb1014ad45bd96b687d359127, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0

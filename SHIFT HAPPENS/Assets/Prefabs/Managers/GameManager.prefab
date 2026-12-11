@@ -378,6 +378,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7301000000000000302}
   - component: {fileID: 7301000000000000303}
+  - component: {fileID: 7301000000000000306}
   - component: {fileID: 7301000000000000304}
   - component: {fileID: 7301000000000000305}
   m_Layer: 0
@@ -415,6 +416,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueStep
   dialogue: {fileID: 11400000, guid: 4234042a8dc24e3b8fb063a2ccdeb1ea, type: 2}
+--- !u!114 &7301000000000000306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7301000000000000301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16a6b2fe80294dcaba78bf1068a6edc3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ActivateTaskStep
+  task: {fileID: 0}
 --- !u!114 &7301000000000000304
 MonoBehaviour:
   m_ObjectHideFlags: 0

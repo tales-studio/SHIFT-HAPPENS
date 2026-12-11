@@ -669,7 +669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1a881d89be413b95d7680e93008214, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudStep
-  element: 1
+  channel: {fileID: 11400000, guid: b334d9a621a74bc0a587f21eb44121c2, type: 2}
   visible: 0
   instant: 1
 --- !u!114 &314200808
@@ -1261,7 +1261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1a881d89be413b95d7680e93008214, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudStep
-  element: 1
+  channel: {fileID: 11400000, guid: b334d9a621a74bc0a587f21eb44121c2, type: 2}
   visible: 1
   instant: 0
 --- !u!114 &314201903

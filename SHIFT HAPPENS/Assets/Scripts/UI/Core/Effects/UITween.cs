@@ -1,48 +1,120 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace ShiftHappens.UI
 {
     public static class UITween
     {
-        public static IEnumerator Run(float duration, Action<float> step, Func<bool> isCancelled = null)
+        public static TweenHandle Fade(
+            CanvasGroup group,
+            float target,
+            float duration,
+            UIEase ease = UIEase.SmoothStep,
+            UITimeMode timeMode = UITimeMode.Unscaled,
+            Action onComplete = null)
         {
-            float elapsed = 0f;
+            if (group == null) return TweenHandle.None;
 
-            while (elapsed < duration)
-            {
-                if (IsCancelled(isCancelled)) yield break;
-
-                elapsed += Time.unscaledDeltaTime;
-                step(Mathf.Clamp01(elapsed / duration));
-                yield return null;
-            }
-
-            if (!IsCancelled(isCancelled)) step(1f);
+            return UITweenRunner.StartTween(
+                UITweenKind.CanvasGroupAlpha,
+                group,
+                new Vector2(group.alpha, 0f),
+                new Vector2(target, 0f),
+                duration,
+                ease,
+                timeMode,
+                onComplete);
         }
 
-        public static IEnumerator Fade(CanvasGroup group, float target, float duration, Func<bool> isCancelled = null)
+        public static TweenHandle Fade(
+            Graphic graphic,
+            float target,
+            float duration,
+            UIEase ease = UIEase.SmoothStep,
+            UITimeMode timeMode = UITimeMode.Unscaled,
+            Action onComplete = null)
         {
-            float start = group.alpha;
-            return Run(duration, progress => group.alpha = Mathf.Lerp(start, target, Smooth(progress)), isCancelled);
+            if (graphic == null) return TweenHandle.None;
+
+            return UITweenRunner.StartTween(
+                UITweenKind.GraphicAlpha,
+                graphic,
+                new Vector2(graphic.color.a, 0f),
+                new Vector2(target, 0f),
+                duration,
+                ease,
+                timeMode,
+                onComplete);
         }
 
-        public static IEnumerator Move(RectTransform rect, Vector2 target, float duration)
+        public static TweenHandle Move(
+            RectTransform rect,
+            Vector2 target,
+            float duration,
+            UIEase ease = UIEase.SmoothStep,
+            UITimeMode timeMode = UITimeMode.Unscaled,
+            Action onComplete = null)
         {
-            Vector2 start = rect.anchoredPosition;
-            return Run(duration, progress => rect.anchoredPosition = Vector2.Lerp(start, target, Smooth(progress)));
+            if (rect == null) return TweenHandle.None;
+
+            return UITweenRunner.StartTween(
+                UITweenKind.AnchoredPosition,
+                rect,
+                rect.anchoredPosition,
+                target,
+                duration,
+                ease,
+                timeMode,
+                onComplete);
         }
 
-        public static IEnumerator Scale(Transform transform, float target, float duration)
+        public static TweenHandle Scale(
+            Transform transform,
+            float target,
+            float duration,
+            UIEase ease = UIEase.SmoothStep,
+            UITimeMode timeMode = UITimeMode.Unscaled,
+            Action onComplete = null)
         {
-            float start = transform.localScale.x;
-            return Run(duration, progress => transform.localScale = Vector3.one * Mathf.Lerp(start, target, Smooth(progress)));
+            if (transform == null) return TweenHandle.None;
+
+            return UITweenRunner.StartTween(
+                UITweenKind.UniformScale,
+                transform,
+                new Vector2(transform.localScale.x, 0f),
+                new Vector2(target, 0f),
+                duration,
+                ease,
+                timeMode,
+                onComplete);
         }
 
-        public static IEnumerator Shake(Transform transform, float duration, int shakes, float angle)
+        public static TweenHandle Shake(
+            Transform transform,
+            float duration,
+            int shakes,
+            float angle,
+            UITimeMode timeMode = UITimeMode.Unscaled,
+            Action onComplete = null)
         {
-            return Run(duration, progress => transform.localRotation = Quaternion.Euler(0f, 0f, ShakeAngle(progress, shakes, angle)));
+            if (transform == null) return TweenHandle.None;
+
+            return UITweenRunner.StartTween(
+                UITweenKind.ShakeZ,
+                transform,
+                new Vector2(shakes, 0f),
+                new Vector2(angle, 0f),
+                duration,
+                UIEase.Linear,
+                timeMode,
+                onComplete);
+        }
+
+        public static IEnumerator Wait(TweenHandle handle)
+        {
+            while (handle.IsActive) yield return null;
         }
 
         public static float ShakeAngle(float progress, int shakes, float angle)
@@ -51,7 +123,5 @@ namespace ShiftHappens.UI
         }
 
         public static float Smooth(float progress) => Mathf.SmoothStep(0f, 1f, progress);
-
-        private static bool IsCancelled(Func<bool> isCancelled) => isCancelled != null && isCancelled();
     }
 }

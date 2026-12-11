@@ -9,6 +9,7 @@ namespace ShiftHappens.UI
         [SerializeField, Min(0f)] private float height = 6f;
         [SerializeField, Min(0f)] private float speed = 6f;
         [SerializeField, Min(0f)] private float stagger = 0.6f;
+        [SerializeField] private bool useUnscaledTime = true;
 
         private Vector3[] basePositions;
         private float time;
@@ -39,7 +40,7 @@ namespace ShiftHappens.UI
 
         private void Update()
         {
-            time += Time.deltaTime;
+            time += useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
 
             for (int i = 0; i < dots.Length; i++)
             {

@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using ShiftHappens.Input;
 
 namespace ShiftHappens.UI
 {
@@ -16,6 +15,7 @@ namespace ShiftHappens.UI
         [SerializeField] private InputActionReference pointerPositionAction;
 
         private CanvasGroup group;
+        private Canvas rootCanvas;
         private Action onSkip;
         private float holdDuration;
         private float held;
@@ -31,6 +31,32 @@ namespace ShiftHappens.UI
             if (group != null) return;
 
             group = GetComponent<CanvasGroup>();
+            CacheRootCanvas();
+            ConfigureFill();
+        }
+
+        private void ConfigureFill()
+        {
+            if (fill == null) return;
+
+            RectTransform rect = fill.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            UIFillHelper.ConfigureHorizontalFill(fill);
+        }
+
+        private void CacheRootCanvas()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas != null) rootCanvas = canvas.rootCanvas;
+        }
+
+        private Camera ResolveEventCamera()
+        {
+            if (rootCanvas == null) CacheRootCanvas();
+            if (rootCanvas == null || rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay) return null;
+
+            return rootCanvas.worldCamera;
         }
 
         public void Show(float duration, Action skip)
@@ -74,20 +100,40 @@ namespace ShiftHappens.UI
             skip?.Invoke();
         }
 
-        private bool IsSkipHeld() => skipAction.IsHeld();
+        private bool IsSkipHeld() => IsActionHeld(skipAction);
 
         private bool IsPointerHeld()
         {
-            if (!pointerPressAction.IsHeld() || !pointerPositionAction.IsEnabled()) return false;
+            if (!IsActionHeld(pointerPressAction) || !TryReadPointerPosition(out Vector2 position)) return false;
 
-            Vector2 position = pointerPositionAction.ReadValueOrDefault<Vector2>();
-            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, null);
+            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, ResolveEventCamera());
+        }
+
+        private static bool IsActionHeld(InputActionReference reference)
+        {
+            InputAction action = reference != null ? reference.action : null;
+            return action != null && action.enabled && action.IsPressed();
+        }
+
+        private bool TryReadPointerPosition(out Vector2 position)
+        {
+            InputAction action = pointerPositionAction != null ? pointerPositionAction.action : null;
+            if (action == null || !action.enabled)
+            {
+                position = default;
+                return false;
+            }
+
+            position = action.ReadValue<Vector2>();
+            return true;
         }
 
         private void SetProgress(float progress)
         {
-            RectTransform rect = fill.rectTransform;
-            rect.anchorMax = new Vector2(progress, rect.anchorMax.y);
+            if (fill == null) return;
+
+            if (!Mathf.Approximately(fill.fillAmount, progress))
+                fill.fillAmount = progress;
         }
     }
 }

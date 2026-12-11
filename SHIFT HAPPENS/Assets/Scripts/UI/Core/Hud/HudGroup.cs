@@ -1,66 +1,69 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 namespace ShiftHappens.UI
 {
-    public enum HudElement
-    {
-        None,
-        Phone,
-        Clock,
-        Location
-    }
-
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasGroup))]
     public class HudGroup : MonoBehaviour
     {
-        private static readonly List<HudGroup> registered = new List<HudGroup>();
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            registered.Clear();
-        }
-
-        [SerializeField] private HudElement element;
+        [SerializeField] private HudChannel channel;
         [SerializeField, Min(0f)] private float fadeDuration = 0.4f;
         [SerializeField] private bool startHidden;
 
         private CanvasGroup group;
-        private Coroutine fadeRoutine;
+        private TweenHandle fadeTween;
+        private Action onFadeComplete;
+        private float pendingTarget;
+        private bool initialized;
+        private bool subscribed;
 
-        public HudElement Element => element;
+        public HudChannel Channel => channel;
         public bool IsVisible { get; private set; } = true;
-
-        public static HudGroup Find(HudElement target)
-        {
-            foreach (HudGroup hudGroup in registered)
-            {
-                if (hudGroup.element == target) return hudGroup;
-            }
-            return null;
-        }
 
         private void Awake()
         {
-            group = GetComponent<CanvasGroup>();
-            SetVisible(!startHidden, true);
-            registered.Add(this);
+            Initialize();
         }
 
         private void OnDestroy()
         {
-            registered.Remove(this);
+            Unbind();
         }
 
         private void OnDisable()
         {
-            if (fadeRoutine == null) return;
+            if (!fadeTween.IsActive) return;
 
-            fadeRoutine = null;
+            fadeTween.Cancel();
             ApplyAlpha(IsVisible ? 1f : 0f);
+        }
+
+        public void Initialize()
+        {
+            if (initialized) return;
+
+            initialized = true;
+            group = GetComponent<CanvasGroup>();
+            onFadeComplete = HandleFadeComplete;
+            SetVisible(!startHidden, true);
+            Subscribe();
+        }
+
+        public void Bind(HudChannel newChannel)
+        {
+            Initialize();
+            if (ReferenceEquals(channel, newChannel) && subscribed) return;
+
+            Unsubscribe();
+            channel = newChannel;
+            Subscribe();
+        }
+
+        public void Unbind()
+        {
+            fadeTween.Cancel();
+            Unsubscribe();
         }
 
         public void Show(bool instant = false) => SetVisible(true, instant);
@@ -69,13 +72,9 @@ namespace ShiftHappens.UI
 
         public void SetVisible(bool visible, bool instant = false)
         {
+            if (group == null) group = GetComponent<CanvasGroup>();
             IsVisible = visible;
-
-            if (fadeRoutine != null)
-            {
-                StopCoroutine(fadeRoutine);
-                fadeRoutine = null;
-            }
+            fadeTween.Cancel();
 
             float target = visible ? 1f : 0f;
 
@@ -85,18 +84,31 @@ namespace ShiftHappens.UI
                 return;
             }
 
-            fadeRoutine = StartCoroutine(Fade(target));
-        }
-
-        private IEnumerator Fade(float target)
-        {
             group.interactable = false;
             group.blocksRaycasts = false;
+            pendingTarget = target;
+            fadeTween = UITween.Fade(group, target, fadeDuration, onComplete: onFadeComplete);
+        }
 
-            yield return UITween.Fade(group, target, fadeDuration);
+        private void Subscribe()
+        {
+            if (subscribed || channel == null) return;
 
-            ApplyAlpha(target);
-            fadeRoutine = null;
+            channel.VisibilityRequested += SetVisible;
+            subscribed = true;
+        }
+
+        private void Unsubscribe()
+        {
+            if (!subscribed || channel == null) return;
+
+            channel.VisibilityRequested -= SetVisible;
+            subscribed = false;
+        }
+
+        private void HandleFadeComplete()
+        {
+            ApplyAlpha(pendingTarget);
         }
 
         private void ApplyAlpha(float alpha)

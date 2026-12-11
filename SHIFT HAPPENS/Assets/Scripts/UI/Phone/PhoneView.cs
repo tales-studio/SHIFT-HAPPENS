@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using ShiftHappens.Sequences;
 using ShiftHappens.UI;
@@ -16,9 +15,9 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
     [SerializeField] private SoundId openSound = SoundId.PhoneOpen;
     [SerializeField] private SoundId closeSound = SoundId.PhoneClose;
 
-    private GameManager gameManager;
+    private IShiftFlowEvents shiftFlow;
     private IHudInput hud;
-    private Coroutine slideRoutine;
+    private TweenHandle slideTween;
     private readonly LockSet locks = new LockSet();
 
     public bool IsOpen { get; private set; }
@@ -44,26 +43,67 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 
     private void OnEnable()
     {
-        hud = UIServices.Hud;
-        hud.PhoneToggled += HandleToggle;
+        UIServices.Changed += BindServices;
+        BindServices();
         Lockables.Register(this);
     }
 
     private void OnDisable()
     {
-        hud.PhoneToggled -= HandleToggle;
+        UIServices.Changed -= BindServices;
+        UnbindHud();
         Lockables.Unregister(this);
-    }
 
-    private void Start()
-    {
-        gameManager = GameManager.Instance;
-        if (gameManager != null) gameManager.OnShiftEnded += HandleShiftEnded;
+        if (slideTween.IsActive)
+        {
+            slideTween.Cancel();
+            body.anchoredPosition = IsOpen ? shownPosition : hiddenPosition;
+        }
     }
 
     private void OnDestroy()
     {
-        if (gameManager != null) gameManager.OnShiftEnded -= HandleShiftEnded;
+        UnbindShiftFlow();
+    }
+
+    private void BindServices()
+    {
+        BindHud(UIServices.Hud);
+        BindShiftFlow(UIServices.ShiftFlow);
+    }
+
+    private void BindHud(IHudInput source)
+    {
+        if (ReferenceEquals(hud, source)) return;
+
+        UnbindHud();
+        hud = source;
+        if (hud != null) hud.PhoneToggled += HandleToggle;
+    }
+
+    private void UnbindHud()
+    {
+        if (hud == null) return;
+
+        hud.PhoneToggled -= HandleToggle;
+        hud = null;
+    }
+
+    private void BindShiftFlow(IShiftFlowEvents source)
+    {
+        if (ReferenceEquals(shiftFlow, source)) return;
+
+        UnbindShiftFlow();
+        shiftFlow = source;
+        if (shiftFlow != null) shiftFlow.OnShiftEnded += HandleShiftEnded;
+    }
+
+    private void UnbindShiftFlow()
+    {
+        if (shiftFlow == null) return;
+
+        shiftFlow.OnShiftEnded -= HandleShiftEnded;
+        shiftFlow = null;
     }
 
     public void SetOpen(bool open)
@@ -73,16 +113,15 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
         IsOpen = open;
         AudioServices.Sfx.Play(open ? openSound : closeSound);
 
-        if (slideRoutine != null) StopCoroutine(slideRoutine);
-        slideRoutine = StartCoroutine(Slide(open ? shownPosition : hiddenPosition));
+        slideTween.Cancel();
+        slideTween = UITween.Move(body, open ? shownPosition : hiddenPosition, slideDuration);
 
         OnOpenChanged?.Invoke(open);
     }
 
     public void SetOpenInstantly(bool open)
     {
-        if (slideRoutine != null) StopCoroutine(slideRoutine);
-        slideRoutine = null;
+        slideTween.Cancel();
         body.anchoredPosition = open ? shownPosition : hiddenPosition;
 
         if (IsOpen == open) return;
@@ -103,12 +142,6 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
     private void HandleShiftEnded(ShiftResult result)
     {
         SetOpen(false);
-    }
-
-    private IEnumerator Slide(Vector2 target)
-    {
-        yield return UITween.Move(body, target, slideDuration);
-        slideRoutine = null;
     }
 
     private sealed class Snapshot : ISnapshot

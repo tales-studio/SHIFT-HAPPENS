@@ -1,17 +1,11 @@
 using UnityEngine;
-using UnityEngine.UI;
+using ShiftHappens.UI;
 
-[RequireComponent(typeof(Button))]
-public class LoadSceneButton : MonoBehaviour
+public class LoadSceneButton : UIButtonAction
 {
     [SerializeField] private SceneId scene = SceneId.Gameplay;
 
-    private void Awake()
-    {
-        GetComponent<Button>().onClick.AddListener(Load);
-    }
-
-    private void Load()
+    protected override void Execute()
     {
         SceneServices.Loader.Load(scene);
     }

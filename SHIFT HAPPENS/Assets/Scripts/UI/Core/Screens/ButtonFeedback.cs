@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,6 +12,7 @@ namespace ShiftHappens.UI
         [SerializeField] private bool showOutline = true;
         [SerializeField] private Color outlineColor = new Color(0.85f, 0.85f, 1f, 1f);
         [SerializeField, Min(0f)] private float outlineSize = 2f;
+        [SerializeField] private Graphic highlightGraphic;
 
         [Header("Pop")]
         [SerializeField, Min(1f)] private float popScale = 1.05f;
@@ -22,8 +23,10 @@ namespace ShiftHappens.UI
         [Header("Target")]
         [SerializeField] private Transform scaleTarget;
 
-        private Outline outline;
-        private Coroutine scaleRoutine;
+        private Graphic highlight;
+        private Vector3 baseScale = Vector3.one;
+        private TweenHandle scaleTween;
+        private Action onPopComplete;
 
         private Transform Target => scaleTarget != null ? scaleTarget : transform;
 
@@ -32,53 +35,85 @@ namespace ShiftHappens.UI
             if (scaleTarget == null && GetComponent<Selectable>() is Slider slider && slider.handleRect != null)
                 scaleTarget = slider.handleRect;
 
-            if (!showOutline) return;
+            baseScale = Target.localScale;
+            onPopComplete = HandlePopComplete;
 
-            GameObject outlineHost = Target.gameObject;
-            outline = outlineHost.GetComponent<Outline>();
-            if (outline == null) outline = outlineHost.AddComponent<Outline>();
+            if (highlightGraphic != null)
+            {
+                highlight = highlightGraphic;
+                highlight.enabled = false;
+                return;
+            }
 
-            outline.effectColor = outlineColor;
-            outline.effectDistance = new Vector2(outlineSize, -outlineSize);
-            outline.enabled = false;
+            if (!showOutline || outlineSize <= 0f) return;
+
+            highlight = CreateBorder(Target);
         }
 
         private void OnDisable()
         {
-            scaleRoutine = null;
-            Target.localScale = Vector3.one;
+            scaleTween.Cancel();
+            Target.localScale = baseScale;
             SetOutline(false);
         }
 
         public void OnSelect(BaseEventData eventData)
         {
             SetOutline(true);
-            Animate(Pop());
+            if (!isActiveAndEnabled) return;
+
+            scaleTween.Cancel();
+            scaleTween = UITween.Scale(Target, baseScale.x * popScale, popDuration, onComplete: onPopComplete);
         }
 
         public void OnDeselect(BaseEventData eventData)
         {
             SetOutline(false);
-            Animate(UITween.Scale(Target, 1f, settleDuration));
+            if (!isActiveAndEnabled) return;
+
+            scaleTween.Cancel();
+            scaleTween = UITween.Scale(Target, baseScale.x, settleDuration);
+        }
+
+        private void HandlePopComplete()
+        {
+            if (!isActiveAndEnabled) return;
+
+            scaleTween = UITween.Scale(Target, baseScale.x * selectedScale, settleDuration);
         }
 
         private void SetOutline(bool visible)
         {
-            if (outline != null) outline.enabled = visible;
+            if (highlight != null) highlight.enabled = visible;
         }
 
-        private void Animate(IEnumerator animation)
+        private UIBorderGraphic CreateBorder(Transform parent)
         {
-            if (!isActiveAndEnabled) return;
+            GameObject borderObject = new GameObject(
+                "SelectionOutline",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(UIBorderGraphic),
+                typeof(LayoutElement));
+            borderObject.layer = parent.gameObject.layer;
 
-            if (scaleRoutine != null) StopCoroutine(scaleRoutine);
-            scaleRoutine = StartCoroutine(animation);
-        }
+            RectTransform rect = (RectTransform)borderObject.transform;
+            rect.SetParent(parent, false);
+            rect.SetAsFirstSibling();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
 
-        private IEnumerator Pop()
-        {
-            yield return UITween.Scale(Target, popScale, popDuration);
-            yield return UITween.Scale(Target, selectedScale, settleDuration);
+            LayoutElement layoutElement = borderObject.GetComponent<LayoutElement>();
+            layoutElement.ignoreLayout = true;
+
+            UIBorderGraphic border = borderObject.GetComponent<UIBorderGraphic>();
+            border.color = outlineColor;
+            border.Thickness = outlineSize;
+            border.raycastTarget = false;
+            border.enabled = false;
+            return border;
         }
     }
 }

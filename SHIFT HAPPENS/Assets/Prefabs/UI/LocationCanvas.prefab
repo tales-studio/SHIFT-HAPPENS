@@ -282,8 +282,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33a88cdc7ff6bc343a6631574cb11dbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HudGroup
-  element: 3
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.HudGroup
+  channel: {fileID: 11400000, guid: 8bacdac449c840dd9f8a36bdb5926a3b, type: 2}
   fadeDuration: 0.4
   startHidden: 0
 --- !u!1 &3249495444018797601

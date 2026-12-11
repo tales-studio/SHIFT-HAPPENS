@@ -2,7 +2,7 @@ using UnityEngine;
 using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
-public class GameplayUI : MonoBehaviour
+public class GameplayUI : MonoBehaviour, IGameplayMenuView
 {
     [SerializeField] private MenuNavigator navigator;
 
@@ -12,80 +12,76 @@ public class GameplayUI : MonoBehaviour
     [SerializeField] private UIScreen failedScreen;
     [SerializeField] private GameObject survivedBackdrop;
 
-    private GameManager gameManager;
+    private GameplayMenuPresenter presenter;
     private IHudInput hud;
+
+    private void Awake()
+    {
+        presenter = new GameplayMenuPresenter(this);
+    }
 
     private void OnEnable()
     {
-        hud = UIServices.Hud;
-        hud.PausePressed += HandlePauseInput;
-        hud.BackPressed += HandleBackInput;
+        UIServices.Changed += BindServices;
+        BindServices();
     }
 
     private void OnDisable()
     {
-        hud.PausePressed -= HandlePauseInput;
-        hud.BackPressed -= HandleBackInput;
-    }
-
-    private void Start()
-    {
-        gameManager = GameManager.Instance;
-        if (gameManager == null) return;
-
-        gameManager.OnPaused += HandlePaused;
-        gameManager.OnResumed += HandleResumed;
-        gameManager.OnShiftEnded += HandleShiftEnded;
+        UIServices.Changed -= BindServices;
+        UnbindHud();
     }
 
     private void OnDestroy()
     {
-        if (gameManager == null) return;
-
-        gameManager.OnPaused -= HandlePaused;
-        gameManager.OnResumed -= HandleResumed;
-        gameManager.OnShiftEnded -= HandleShiftEnded;
+        presenter?.Dispose();
     }
 
-    private void HandlePauseInput()
-    {
-        if (gameManager == null) return;
-
-        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.Pop();
-        else if (!gameManager.IsPaused) gameManager.Pause();
-        else GoBack();
-    }
-
-    private void HandleBackInput()
-    {
-        if (gameManager == null) return;
-
-        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.Pop();
-        else if (gameManager.IsPaused) GoBack();
-    }
-
-    private void GoBack()
-    {
-        if (!navigator.Pop()) gameManager.Resume();
-    }
-
-    private void HandlePaused()
+    public void ShowPause()
     {
         navigator.CloseAll();
         navigator.Push(pauseScreen);
     }
 
-    private void HandleResumed()
+    public void CloseMenus()
     {
         navigator.CloseAll();
     }
 
-    private void HandleShiftEnded(ShiftResult result)
+    public void ShowShiftEnded(bool survived)
     {
         navigator.CloseAll();
 
-        bool survived = result == ShiftResult.Survived;
         if (survivedBackdrop != null) survivedBackdrop.SetActive(survived);
         navigator.Push(survived ? survivedScreen : failedScreen);
+    }
+
+    public bool TryHandleBack() => navigator.TryHandleBack();
+
+    private void BindServices()
+    {
+        BindHud(UIServices.Hud);
+        presenter.SetServices(UIServices.Pause, UIServices.ShiftFlow);
+    }
+
+    private void BindHud(IHudInput source)
+    {
+        if (ReferenceEquals(hud, source)) return;
+
+        UnbindHud();
+        hud = source;
+        if (hud == null) return;
+
+        hud.PausePressed += presenter.HandlePauseInput;
+        hud.BackPressed += presenter.HandleBackInput;
+    }
+
+    private void UnbindHud()
+    {
+        if (hud == null) return;
+
+        hud.PausePressed -= presenter.HandlePauseInput;
+        hud.BackPressed -= presenter.HandleBackInput;
+        hud = null;
     }
 }

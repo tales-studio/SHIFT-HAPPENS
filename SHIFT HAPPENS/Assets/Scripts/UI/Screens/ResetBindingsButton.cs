@@ -1,17 +1,11 @@
 using UnityEngine;
-using UnityEngine.UI;
 using ShiftHappens.Input;
+using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(Button))]
-public class ResetBindingsButton : MonoBehaviour
+public class ResetBindingsButton : UIButtonAction
 {
-    private void Awake()
-    {
-        GetComponent<Button>().onClick.AddListener(ResetBindings);
-    }
-
-    private void ResetBindings()
+    protected override void Execute()
     {
         InputServices.Bindings.ResetAll();
     }

@@ -51,7 +51,7 @@ public class GameplayUI : MonoBehaviour
     {
         if (gameManager == null) return;
 
-        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.Pop();
+        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.TryHandleBack();
         else if (!gameManager.IsPaused) gameManager.Pause();
         else GoBack();
     }
@@ -60,13 +60,13 @@ public class GameplayUI : MonoBehaviour
     {
         if (gameManager == null) return;
 
-        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.Pop();
+        if (gameManager.CurrentPhase == GamePhase.Ended) navigator.TryHandleBack();
         else if (gameManager.IsPaused) GoBack();
     }
 
     private void GoBack()
     {
-        if (!navigator.Pop()) gameManager.Resume();
+        if (!navigator.TryHandleBack()) gameManager.Resume();
     }
 
     private void HandlePaused()

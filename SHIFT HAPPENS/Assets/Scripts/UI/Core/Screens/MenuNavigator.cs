@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,6 +15,7 @@ namespace ShiftHappens.UI
 
         private readonly Stack<UIScreen> stack = new Stack<UIScreen>();
         private readonly HashSet<object> backBlockers = new HashSet<object>();
+        private readonly List<IBackHandler> backHandlers = new List<IBackHandler>();
         private InputSystemUIInputModule module;
         private bool usingPointer;
         private bool initialized;
@@ -21,6 +23,10 @@ namespace ShiftHappens.UI
         public UIScreen Current => stack.Count > 0 ? stack.Peek() : null;
         public int Depth => stack.Count;
         public bool IsBackBlocked => backBlockers.Count > 0;
+
+        public event Action<UIScreen> ScreenOpened;
+        public event Action<UIScreen> ScreenClosed;
+        public event Action StackEmptied;
 
         private void Awake()
         {
@@ -41,7 +47,7 @@ namespace ShiftHappens.UI
             initialized = true;
 
             foreach (UIScreen screen in GetComponentsInChildren<UIScreen>(true))
-                screen.Hide();
+                screen.Hide(true);
         }
 
         private static bool HasPointer(InputSystemUIInputModule inputModule)
@@ -64,9 +70,15 @@ namespace ShiftHappens.UI
             EnsureInitialized();
             if (screen == null || screen == Current) return;
 
-            if (Current != null) Current.Hide();
+            if (Current != null)
+            {
+                if (screen.PresentationMode == ScreenPresentationMode.Modal) Current.SetFocused(false);
+                else Current.Hide();
+            }
+
             stack.Push(screen);
             screen.Show(!usingPointer);
+            ScreenOpened?.Invoke(screen);
         }
 
         public void BlockBack(object source)
@@ -79,23 +91,64 @@ namespace ShiftHappens.UI
             if (source != null) backBlockers.Remove(source);
         }
 
+        public void PushBackHandler(IBackHandler handler)
+        {
+            if (handler == null) return;
+
+            backHandlers.Remove(handler);
+            backHandlers.Add(handler);
+        }
+
+        public void RemoveBackHandler(IBackHandler handler)
+        {
+            if (handler != null) backHandlers.Remove(handler);
+        }
+
+        public bool TryHandleBack()
+        {
+            if (IsBackBlocked) return true;
+
+            for (int i = backHandlers.Count - 1; i >= 0; i--)
+            {
+                IBackHandler handler = backHandlers[i];
+                if (handler == null)
+                {
+                    backHandlers.RemoveAt(i);
+                    continue;
+                }
+
+                if (handler.HandleBack()) return true;
+            }
+
+            return Pop();
+        }
+
         public bool Pop()
         {
             if (stack.Count <= 1) return false;
 
-            stack.Pop().Hide();
-            Current.Show(!usingPointer);
+            UIScreen closed = stack.Pop();
+            closed.Hide();
+
+            if (closed.PresentationMode == ScreenPresentationMode.Modal) Current.SetFocused(true, !usingPointer);
+            else Current.Show(!usingPointer);
+
+            ScreenClosed?.Invoke(closed);
             return true;
         }
 
         public void CloseAll()
         {
-            if (Current != null) Current.Hide();
+            if (stack.Count == 0) return;
 
             foreach (UIScreen screen in stack)
+            {
+                if (screen.IsVisible) screen.Hide(true);
                 screen.ForgetSelection();
+            }
 
             stack.Clear();
+            StackEmptied?.Invoke();
         }
 
         private void SubscribeToInput()
@@ -125,18 +178,16 @@ namespace ShiftHappens.UI
 
         private void HandleCancel(InputAction.CallbackContext context)
         {
-            if (IsBackBlocked) return;
-
             usingPointer = false;
-            Pop();
+            TryHandleBack();
         }
 
-        private static void Subscribe(InputActionReference reference, System.Action<InputAction.CallbackContext> handler)
+        private static void Subscribe(InputActionReference reference, Action<InputAction.CallbackContext> handler)
         {
             if (reference != null && reference.action != null) reference.action.performed += handler;
         }
 
-        private static void Unsubscribe(InputActionReference reference, System.Action<InputAction.CallbackContext> handler)
+        private static void Unsubscribe(InputActionReference reference, Action<InputAction.CallbackContext> handler)
         {
             if (reference != null && reference.action != null) reference.action.performed -= handler;
         }

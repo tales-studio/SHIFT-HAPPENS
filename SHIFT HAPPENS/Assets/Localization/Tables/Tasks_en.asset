@@ -86,6 +86,10 @@ MonoBehaviour:
     m_Localized: Sign in
     m_Metadata:
       m_Items: []
+  - m_Id: 1018
+    m_Localized: Start the generator
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

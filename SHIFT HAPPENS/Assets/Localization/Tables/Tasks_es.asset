@@ -86,6 +86,10 @@ MonoBehaviour:
     m_Localized: Fichar
     m_Metadata:
       m_Items: []
+  - m_Id: 1018
+    m_Localized: Arrancar el generador
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

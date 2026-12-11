@@ -16,6 +16,7 @@ namespace ShiftHappens.UI
         [SerializeField] private InputActionReference pointerPositionAction;
 
         private CanvasGroup group;
+        private Canvas rootCanvas;
         private Action onSkip;
         private float holdDuration;
         private float held;
@@ -31,6 +32,21 @@ namespace ShiftHappens.UI
             if (group != null) return;
 
             group = GetComponent<CanvasGroup>();
+            CacheRootCanvas();
+        }
+
+        private void CacheRootCanvas()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas != null) rootCanvas = canvas.rootCanvas;
+        }
+
+        private Camera ResolveEventCamera()
+        {
+            if (rootCanvas == null) CacheRootCanvas();
+            if (rootCanvas == null || rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay) return null;
+
+            return rootCanvas.worldCamera;
         }
 
         public void Show(float duration, Action skip)
@@ -81,11 +97,13 @@ namespace ShiftHappens.UI
             if (!pointerPressAction.IsHeld() || !pointerPositionAction.IsEnabled()) return false;
 
             Vector2 position = pointerPositionAction.ReadValueOrDefault<Vector2>();
-            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, null);
+            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, ResolveEventCamera());
         }
 
         private void SetProgress(float progress)
         {
+            if (fill == null) return;
+
             RectTransform rect = fill.rectTransform;
             rect.anchorMax = new Vector2(progress, rect.anchorMax.y);
         }

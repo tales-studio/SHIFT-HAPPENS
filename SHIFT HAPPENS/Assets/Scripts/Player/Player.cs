@@ -5,7 +5,7 @@ using UnityEngine;
 
 // Punto de acceso único al jugador
 [RequireComponent(typeof(PlayerMovement), typeof(PlayerTeleporter))]
-public class Player : MonoBehaviour, ISnapshotSource
+public class Player : MonoBehaviour, ISnapshotSource, ILocationTrackerSource
 {
     public static Player Instance { get; private set; }
 
@@ -53,11 +53,13 @@ public class Player : MonoBehaviour, ISnapshotSource
         Flashlight = GetComponentInChildren<FlashlightLogic>(true);
         Interaction = GetComponentInChildren<PlayerInteract>(true);
         Tracker = GetComponent<SpaceTracker>();
+        UIServices.Register((ILocationTrackerSource)this);
         UIServices.Register(Flashlight != null ? Flashlight.GetComponent<FlashlightBattery>() : null);
     }
 
     private void OnDestroy()
     {
+        UIServices.Unregister(this);
         if (Flashlight != null) UIServices.Unregister(Flashlight.GetComponent<FlashlightBattery>());
         if (Instance == this) Instance = null;
     }

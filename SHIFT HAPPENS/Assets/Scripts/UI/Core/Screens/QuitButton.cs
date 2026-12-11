@@ -1,12 +1,10 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ShiftHappens.UI
 {
-    [RequireComponent(typeof(Button))]
-    public class QuitButton : MonoBehaviour
+    public class QuitButton : UIButtonAction
     {
-        private void Awake()
+        protected override void Awake()
         {
             if (Application.platform == RuntimePlatform.WebGLPlayer)
             {
@@ -14,10 +12,10 @@ namespace ShiftHappens.UI
                 return;
             }
 
-            GetComponent<Button>().onClick.AddListener(Quit);
+            base.Awake();
         }
 
-        private void Quit()
+        protected override void Execute()
         {
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

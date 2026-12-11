@@ -1,15 +1,8 @@
-using UnityEngine;
-using UnityEngine.UI;
+using ShiftHappens.UI;
 
-[RequireComponent(typeof(Button))]
-public class ReloadSceneButton : MonoBehaviour
+public class ReloadSceneButton : UIButtonAction
 {
-    private void Awake()
-    {
-        GetComponent<Button>().onClick.AddListener(Reload);
-    }
-
-    private void Reload()
+    protected override void Execute()
     {
         SceneServices.Loader.Reload();
     }

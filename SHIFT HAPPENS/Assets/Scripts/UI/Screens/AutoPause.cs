@@ -1,28 +1,8 @@
-using UnityEngine;
+using ShiftHappens.UI;
 
-[DisallowMultipleComponent]
-public class AutoPause : MonoBehaviour
+public class AutoPause : FocusAutoPause
 {
-    private bool wasFullScreen;
-
-    private void Start()
-    {
-        wasFullScreen = Screen.fullScreen;
-    }
-
-    private void Update()
-    {
-        bool fullScreen = Screen.fullScreen;
-        if (wasFullScreen && !fullScreen) PauseGame();
-        wasFullScreen = fullScreen;
-    }
-
-    private void OnApplicationFocus(bool hasFocus)
-    {
-        if (!hasFocus) PauseGame();
-    }
-
-    private static void PauseGame()
+    protected override void OnPauseRequested()
     {
         if (UIServices.Pause != null) UIServices.Pause.Pause();
     }

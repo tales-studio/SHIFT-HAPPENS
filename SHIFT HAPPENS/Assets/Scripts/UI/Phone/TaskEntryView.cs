@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using ShiftHappens.Localization;
+using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
 public class TaskEntryView : MonoBehaviour
@@ -19,9 +20,16 @@ public class TaskEntryView : MonoBehaviour
 
     private TaskLogic task;
     private Action<TaskEntryView> onFinished;
+    private float shownRemaining = -1f;
+    private bool hasExpiration;
 
     public RectTransform Rect => (RectTransform)transform;
     public bool IsNew { get; private set; }
+
+    private void Awake()
+    {
+        UIFillHelper.ConfigureHorizontalFill(timeBarImage);
+    }
 
     public void SetNew(bool isNew)
     {
@@ -31,16 +39,19 @@ public class TaskEntryView : MonoBehaviour
         PlaceDot();
     }
 
-    public void SetTicking(bool ticking) => enabled = ticking;
+    public void SetTicking(bool ticking) => enabled = ticking && hasExpiration;
 
     public void Bind(TaskLogic taskLogic, string createdAt, Action<TaskEntryView> finished)
     {
         task = taskLogic;
         onFinished = finished;
+        hasExpiration = task.Data.expirationSeconds > 0f;
+        shownRemaining = -1f;
 
         ShowName();
         if (timeLabel != null) timeLabel.text = createdAt;
-        timeBar.parent.gameObject.SetActive(task.Data.expirationSeconds > 0f);
+        if (timeBar != null && timeBar.parent != null) timeBar.parent.gameObject.SetActive(hasExpiration);
+        UIFillHelper.ConfigureHorizontalFill(timeBarImage);
         task.ActiveChanged += HandleActiveChanged;
         Translations.Changed += HandleTranslationsChanged;
 
@@ -87,10 +98,13 @@ public class TaskEntryView : MonoBehaviour
 
     private void UpdateTimeBar()
     {
-        if (task == null) return;
+        if (task == null || timeBarImage == null) return;
 
         float remaining = task.NormalizedTime;
-        timeBar.anchorMax = new Vector2(remaining, 1f);
+        if (Mathf.Approximately(remaining, shownRemaining)) return;
+
+        shownRemaining = remaining;
+        timeBarImage.fillAmount = remaining;
         timeBarImage.color = Color.Lerp(urgentColor, normalColor, remaining);
     }
 

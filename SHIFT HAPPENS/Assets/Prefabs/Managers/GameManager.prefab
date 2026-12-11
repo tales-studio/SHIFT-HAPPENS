@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 7301000000000000003}
   - component: {fileID: 7301000000000000004}
   - component: {fileID: 7301000000000000005}
+  - component: {fileID: 7301000000000000006}
   m_Layer: 0
   m_Name: Blackout
   m_TagString: Untagged
@@ -169,6 +170,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackoutLights
   lights: []
   globalLight: {fileID: 0}
+--- !u!114 &7301000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7301000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a271e668f7b3d6cc0aa95aa1295db6ea, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RestoreLightsOnTask
+  task: {fileID: 11400000, guid: ff81134bdcb729851a9d93b0cb5544b3, type: 2}
 --- !u!1 &7301000000000000101
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,9 @@ public class BlackoutLights : MonoBehaviour
     private Light2D[] lamps;
     private float[] lightIntensities;
     private float[] lampIntensities;
+    private Color[] lightColors;
+    private Color[] lampColors;
+    private float savedGlobalIntensity;
 
     private bool IsSaved => lamps != null;
 
@@ -28,6 +31,15 @@ public class BlackoutLights : MonoBehaviour
         if (globalLight != null) globalLight.intensity = globalIntensity;
     }
 
+    public void Restore()
+    {
+        if (!IsSaved) return;
+
+        RestoreAll(lights, lightIntensities, lightColors);
+        RestoreAll(lamps, lampIntensities, lampColors);
+        if (globalLight != null) globalLight.intensity = savedGlobalIntensity;
+    }
+
     private void Save()
     {
         if (IsSaved) return;
@@ -35,6 +47,9 @@ public class BlackoutLights : MonoBehaviour
         lamps = FindLampLights();
         lightIntensities = IntensitiesOf(lights);
         lampIntensities = IntensitiesOf(lamps);
+        lightColors = ColorsOf(lights);
+        lampColors = ColorsOf(lamps);
+        if (globalLight != null) savedGlobalIntensity = globalLight.intensity;
     }
 
     private static Light2D[] FindLampLights()
@@ -58,6 +73,29 @@ public class BlackoutLights : MonoBehaviour
         }
 
         return intensities;
+    }
+
+    private static Color[] ColorsOf(Light2D[] targets)
+    {
+        Color[] colors = new Color[targets.Length];
+        for (int i = 0; i < targets.Length; i++)
+        {
+            if (targets[i] != null) colors[i] = targets[i].color;
+        }
+
+        return colors;
+    }
+
+    private static void RestoreAll(Light2D[] targets, float[] intensities, Color[] colors)
+    {
+        for (int i = 0; i < targets.Length; i++)
+        {
+            if (targets[i] != null)
+            {
+                targets[i].intensity = intensities[i];
+                targets[i].color = colors[i];
+            }
+        }
     }
 
     private static void Scale(Light2D[] targets, float[] intensities, float multiplier, Color? color)

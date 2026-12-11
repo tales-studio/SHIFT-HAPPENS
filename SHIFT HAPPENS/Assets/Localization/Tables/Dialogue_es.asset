@@ -74,6 +74,10 @@ MonoBehaviour:
     m_Localized: "*Cada trabajo que terminas* avanza la *mañana*. Si te quedas de brazos cruzados, estarás aquí para siempre."
     m_Metadata:
       m_Items: []
+  - m_Id: 3030
+    m_Localized: "Tu turno termina a las {ShiftEnd}. Llega a esa hora y podrás irte a casa."
+    m_Metadata:
+      m_Items: []
   - m_Id: 3014
     m_Localized: "Y no hagas esperar a los chavales. Los *trabajos perdidos* se acumulan, y tus nervios también."
     m_Metadata:

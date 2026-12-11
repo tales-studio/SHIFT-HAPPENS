@@ -74,6 +74,10 @@ MonoBehaviour:
     m_Localized: "*Every job you finish* brings the *morning* closer. Sit on your hands and you'll be here forever."
     m_Metadata:
       m_Items: []
+  - m_Id: 3030
+    m_Localized: "Your shift ends at {ShiftEnd}. Get the clock there and you can go home."
+    m_Metadata:
+      m_Items: []
   - m_Id: 3014
     m_Localized: "And don't leave the kids waiting. *Missed jobs* pile up, and so will your nerves."
     m_Metadata:

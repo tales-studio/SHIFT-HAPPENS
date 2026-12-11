@@ -13,21 +13,35 @@ namespace ShiftHappens.UI
         [SerializeField] private bool backOnCancel = true;
 
         private readonly Stack<UIScreen> stack = new Stack<UIScreen>();
+        private readonly HashSet<object> backBlockers = new HashSet<object>();
         private InputSystemUIInputModule module;
         private bool usingPointer;
+        private bool initialized;
 
         public UIScreen Current => stack.Count > 0 ? stack.Peek() : null;
         public int Depth => stack.Count;
+        public bool IsBackBlocked => backBlockers.Count > 0;
+
+        private void Awake()
+        {
+            EnsureInitialized();
+        }
 
         private void Start()
         {
             SubscribeToInput();
             usingPointer = module == null || HasPointer(module);
 
+            if (stack.Count == 0 && firstScreen != null) Push(firstScreen);
+        }
+
+        private void EnsureInitialized()
+        {
+            if (initialized) return;
+            initialized = true;
+
             foreach (UIScreen screen in GetComponentsInChildren<UIScreen>(true))
                 screen.Hide();
-
-            if (firstScreen != null) Push(firstScreen);
         }
 
         private static bool HasPointer(InputSystemUIInputModule inputModule)
@@ -47,11 +61,22 @@ namespace ShiftHappens.UI
 
         public void Push(UIScreen screen)
         {
+            EnsureInitialized();
             if (screen == null || screen == Current) return;
 
             if (Current != null) Current.Hide();
             stack.Push(screen);
             screen.Show(!usingPointer);
+        }
+
+        public void BlockBack(object source)
+        {
+            if (source != null) backBlockers.Add(source);
+        }
+
+        public void UnblockBack(object source)
+        {
+            if (source != null) backBlockers.Remove(source);
         }
 
         public bool Pop()
@@ -94,12 +119,14 @@ namespace ShiftHappens.UI
         {
             usingPointer = false;
 
-            if (EventSystem.current.currentSelectedGameObject == null && Current != null)
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null && Current != null)
                 Current.SelectDefault();
         }
 
         private void HandleCancel(InputAction.CallbackContext context)
         {
+            if (IsBackBlocked) return;
+
             usingPointer = false;
             Pop();
         }

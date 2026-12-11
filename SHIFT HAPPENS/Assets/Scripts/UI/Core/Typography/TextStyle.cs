@@ -7,6 +7,7 @@ namespace ShiftHappens.UI
     [RequireComponent(typeof(TMP_Text))]
     public class TextStyle : MonoBehaviour
     {
+        [SerializeField] private TextStylePreset preset;
         [SerializeField] private TextRole role = TextRole.Body;
         [SerializeField] private TypographyTheme theme;
 
@@ -18,10 +19,17 @@ namespace ShiftHappens.UI
         private void OnEnable()
         {
             TypographyTheme.Changed += Apply;
+            TextStylePreset.Changed += Apply;
+            UIThemeServices.Changed += Apply;
             Apply();
         }
 
-        private void OnDisable() => TypographyTheme.Changed -= Apply;
+        private void OnDisable()
+        {
+            TypographyTheme.Changed -= Apply;
+            TextStylePreset.Changed -= Apply;
+            UIThemeServices.Changed -= Apply;
+        }
 
 #if UNITY_EDITOR
         private void Reset() => Apply();
@@ -35,19 +43,35 @@ namespace ShiftHappens.UI
         }
 #endif
 
+        public void SetPreset(TextStylePreset newPreset)
+        {
+            preset = newPreset;
+            Apply();
+        }
+
         public void SetRole(TextRole newRole)
         {
+            preset = null;
             role = newRole;
             Apply();
         }
 
         public void Apply()
         {
+            TMP_Text text = TargetText;
+            if (text == null) return;
+
+            if (preset != null)
+            {
+                UITheme activeTheme = UIThemeServices.Current;
+                TextStylePreset resolved = activeTheme != null ? activeTheme.ResolveTextPreset(preset) : preset;
+                resolved.ApplyTo(text, activeTheme);
+                return;
+            }
+
             TypographyTheme current = Theme;
             if (current == null || !current.TryGetFont(role, out TMP_FontAsset font)) return;
-
-            TMP_Text text = TargetText;
-            if (text == null || text.font == font) return;
+            if (text.font == font) return;
 
             text.font = font;
             text.fontSharedMaterial = font.material;

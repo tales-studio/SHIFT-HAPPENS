@@ -16,7 +16,7 @@ namespace ShiftHappens.Input
         event Action IInputPrompts.Changed { add { } remove { } }
         event Action<InputContextProfile> IInputContexts.Changed { add { } remove { } }
 
-        public string GetLabel(InputAction action) => action != null ? action.GetBindingDisplayString() : string.Empty;
+        public string GetLabel(InputAction action) => InputKeyNames.For(action, default(InputBinding));
         public string GetLabel(InputActionReference reference) => reference != null ? GetLabel(reference.action) : string.Empty;
 
         public bool TryGetLabel(string actionName, out string label)

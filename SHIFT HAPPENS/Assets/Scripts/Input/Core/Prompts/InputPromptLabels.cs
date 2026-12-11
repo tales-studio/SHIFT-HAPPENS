@@ -67,7 +67,7 @@ namespace ShiftHappens.Input
 
         private string FromBindings(InputAction action, InputDeviceKind device)
         {
-            return action.GetBindingDisplayString(InputBinding.MaskByGroup(GroupFor(device)));
+            return InputKeyNames.For(action, InputBinding.MaskByGroup(GroupFor(device)));
         }
     }
 }

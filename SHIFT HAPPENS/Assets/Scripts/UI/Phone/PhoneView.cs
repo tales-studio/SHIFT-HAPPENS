@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using ShiftHappens.Sequences;
 using ShiftHappens.UI;
@@ -18,7 +17,7 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
 
     private GameManager gameManager;
     private IHudInput hud;
-    private Coroutine slideRoutine;
+    private TweenHandle slideTween;
     private readonly LockSet locks = new LockSet();
 
     public bool IsOpen { get; private set; }
@@ -53,6 +52,12 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
     {
         hud.PhoneToggled -= HandleToggle;
         Lockables.Unregister(this);
+
+        if (slideTween.IsActive)
+        {
+            slideTween.Cancel();
+            body.anchoredPosition = IsOpen ? shownPosition : hiddenPosition;
+        }
     }
 
     private void Start()
@@ -73,16 +78,15 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
         IsOpen = open;
         AudioServices.Sfx.Play(open ? openSound : closeSound);
 
-        if (slideRoutine != null) StopCoroutine(slideRoutine);
-        slideRoutine = StartCoroutine(Slide(open ? shownPosition : hiddenPosition));
+        slideTween.Cancel();
+        slideTween = UITween.Move(body, open ? shownPosition : hiddenPosition, slideDuration);
 
         OnOpenChanged?.Invoke(open);
     }
 
     public void SetOpenInstantly(bool open)
     {
-        if (slideRoutine != null) StopCoroutine(slideRoutine);
-        slideRoutine = null;
+        slideTween.Cancel();
         body.anchoredPosition = open ? shownPosition : hiddenPosition;
 
         if (IsOpen == open) return;
@@ -103,12 +107,6 @@ public class PhoneView : MonoBehaviour, ILockable, ISnapshotSource
     private void HandleShiftEnded(ShiftResult result)
     {
         SetOpen(false);
-    }
-
-    private IEnumerator Slide(Vector2 target)
-    {
-        yield return UITween.Move(body, target, slideDuration);
-        slideRoutine = null;
     }
 
     private sealed class Snapshot : ISnapshot

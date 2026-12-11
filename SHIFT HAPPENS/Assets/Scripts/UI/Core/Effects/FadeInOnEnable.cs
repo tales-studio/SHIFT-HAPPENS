@@ -7,9 +7,11 @@ namespace ShiftHappens.UI
     public class FadeInOnEnable : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float duration = 0.25f;
+        [SerializeField] private UIEase ease = UIEase.Linear;
 
         private Graphic graphic;
         private float targetAlpha;
+        private TweenHandle fadeTween;
 
         private void Awake()
         {
@@ -19,12 +21,14 @@ namespace ShiftHappens.UI
 
         private void OnEnable()
         {
+            fadeTween.Cancel();
             SetAlpha(0f);
-            StartCoroutine(UITween.Run(duration, progress => SetAlpha(targetAlpha * progress)));
+            fadeTween = UITween.Fade(graphic, targetAlpha, duration, ease);
         }
 
         private void OnDisable()
         {
+            fadeTween.Cancel();
             SetAlpha(targetAlpha);
         }
 

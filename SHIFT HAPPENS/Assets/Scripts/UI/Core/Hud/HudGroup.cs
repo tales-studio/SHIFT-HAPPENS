@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using UnityEngine;
 
 namespace ShiftHappens.UI
@@ -12,7 +12,9 @@ namespace ShiftHappens.UI
         [SerializeField] private bool startHidden;
 
         private CanvasGroup group;
-        private Coroutine fadeRoutine;
+        private TweenHandle fadeTween;
+        private Action onFadeComplete;
+        private float pendingTarget;
 
         public HudChannel Channel => channel;
         public bool IsVisible { get; private set; } = true;
@@ -20,6 +22,7 @@ namespace ShiftHappens.UI
         private void Awake()
         {
             group = GetComponent<CanvasGroup>();
+            onFadeComplete = HandleFadeComplete;
             SetVisible(!startHidden, true);
 
             if (channel != null) channel.VisibilityRequested += SetVisible;
@@ -27,14 +30,15 @@ namespace ShiftHappens.UI
 
         private void OnDestroy()
         {
+            fadeTween.Cancel();
             if (channel != null) channel.VisibilityRequested -= SetVisible;
         }
 
         private void OnDisable()
         {
-            if (fadeRoutine == null) return;
+            if (!fadeTween.IsActive) return;
 
-            fadeRoutine = null;
+            fadeTween.Cancel();
             ApplyAlpha(IsVisible ? 1f : 0f);
         }
 
@@ -45,12 +49,7 @@ namespace ShiftHappens.UI
         public void SetVisible(bool visible, bool instant = false)
         {
             IsVisible = visible;
-
-            if (fadeRoutine != null)
-            {
-                StopCoroutine(fadeRoutine);
-                fadeRoutine = null;
-            }
+            fadeTween.Cancel();
 
             float target = visible ? 1f : 0f;
 
@@ -60,18 +59,15 @@ namespace ShiftHappens.UI
                 return;
             }
 
-            fadeRoutine = StartCoroutine(Fade(target));
-        }
-
-        private IEnumerator Fade(float target)
-        {
             group.interactable = false;
             group.blocksRaycasts = false;
+            pendingTarget = target;
+            fadeTween = UITween.Fade(group, target, fadeDuration, onComplete: onFadeComplete);
+        }
 
-            yield return UITween.Fade(group, target, fadeDuration);
-
-            ApplyAlpha(target);
-            fadeRoutine = null;
+        private void HandleFadeComplete()
+        {
+            ApplyAlpha(pendingTarget);
         }
 
         private void ApplyAlpha(float alpha)

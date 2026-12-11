@@ -16,6 +16,7 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
 
     private CanvasGroup group;
     private Coroutine playRoutine;
+    private TweenHandle fadeTween;
     private bool readyToReveal;
 
     private void Awake()
@@ -32,6 +33,7 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
     private void OnDisable()
     {
         SceneServices.Unregister(this);
+        fadeTween.Cancel();
         playRoutine = null;
         SetAlpha(0f);
     }
@@ -64,11 +66,15 @@ public class FloorBannerView : MonoBehaviour, ITransitionCard
             titleText.text = SpaceNames.Floor(floor);
         }
 
-        yield return UITween.Fade(group, 1f, fadeInDuration);
+        fadeTween.Cancel();
+        fadeTween = UITween.Fade(group, 1f, fadeInDuration);
+        while (fadeTween.IsActive) yield return null;
+
         yield return new WaitForSecondsRealtime(holdDuration);
 
         readyToReveal = true;
-        yield return UITween.Fade(group, 0f, fadeOutDuration);
+        fadeTween = UITween.Fade(group, 0f, fadeOutDuration);
+        while (fadeTween.IsActive) yield return null;
         playRoutine = null;
     }
 

@@ -12,6 +12,7 @@ public class ScreenFader : MonoBehaviour, IScreenFader
     [SerializeField, Min(0f)] private float defaultDuration = 0.4f;
 
     private int fadeVersion;
+    private TweenHandle fadeTween;
 
     public bool IsFaded => fadePanel.alpha >= 1f;
 
@@ -31,6 +32,7 @@ public class ScreenFader : MonoBehaviour, IScreenFader
     private void OnDestroy()
     {
         if (instance != this) return;
+        fadeTween.Cancel();
         SceneServices.Unregister(this);
         instance = null;
     }
@@ -42,12 +44,14 @@ public class ScreenFader : MonoBehaviour, IScreenFader
     public void ClearNow()
     {
         fadeVersion++;
+        fadeTween.Cancel();
         SetAlpha(0f);
     }
 
     private IEnumerator FadeTo(float target, float duration)
     {
         int version = ++fadeVersion;
+        fadeTween.Cancel();
 
         if (Mathf.Approximately(fadePanel.alpha, target))
         {
@@ -58,7 +62,9 @@ public class ScreenFader : MonoBehaviour, IScreenFader
         float time = duration < 0f ? defaultDuration : duration;
         fadePanel.blocksRaycasts = true;
 
-        yield return UITween.Fade(fadePanel, target, time, () => version != fadeVersion);
+        TweenHandle handle = UITween.Fade(fadePanel, target, time);
+        fadeTween = handle;
+        while (handle.IsActive && version == fadeVersion) yield return null;
 
         if (version == fadeVersion) SetAlpha(target);
     }

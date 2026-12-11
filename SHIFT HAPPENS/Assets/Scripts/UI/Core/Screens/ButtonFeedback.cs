@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -25,7 +25,8 @@ namespace ShiftHappens.UI
 
         private Graphic highlight;
         private Vector3 baseScale = Vector3.one;
-        private Coroutine scaleRoutine;
+        private TweenHandle scaleTween;
+        private Action onPopComplete;
 
         private Transform Target => scaleTarget != null ? scaleTarget : transform;
 
@@ -35,6 +36,7 @@ namespace ShiftHappens.UI
                 scaleTarget = slider.handleRect;
 
             baseScale = Target.localScale;
+            onPopComplete = HandlePopComplete;
 
             if (highlightGraphic != null)
             {
@@ -50,7 +52,7 @@ namespace ShiftHappens.UI
 
         private void OnDisable()
         {
-            scaleRoutine = null;
+            scaleTween.Cancel();
             Target.localScale = baseScale;
             SetOutline(false);
         }
@@ -58,13 +60,26 @@ namespace ShiftHappens.UI
         public void OnSelect(BaseEventData eventData)
         {
             SetOutline(true);
-            Animate(Pop());
+            if (!isActiveAndEnabled) return;
+
+            scaleTween.Cancel();
+            scaleTween = UITween.Scale(Target, baseScale.x * popScale, popDuration, onComplete: onPopComplete);
         }
 
         public void OnDeselect(BaseEventData eventData)
         {
             SetOutline(false);
-            Animate(UITween.Scale(Target, baseScale.x, settleDuration));
+            if (!isActiveAndEnabled) return;
+
+            scaleTween.Cancel();
+            scaleTween = UITween.Scale(Target, baseScale.x, settleDuration);
+        }
+
+        private void HandlePopComplete()
+        {
+            if (!isActiveAndEnabled) return;
+
+            scaleTween = UITween.Scale(Target, baseScale.x * selectedScale, settleDuration);
         }
 
         private void SetOutline(bool visible)
@@ -99,20 +114,6 @@ namespace ShiftHappens.UI
             border.raycastTarget = false;
             border.enabled = false;
             return border;
-        }
-
-        private void Animate(IEnumerator animation)
-        {
-            if (!isActiveAndEnabled) return;
-
-            if (scaleRoutine != null) StopCoroutine(scaleRoutine);
-            scaleRoutine = StartCoroutine(animation);
-        }
-
-        private IEnumerator Pop()
-        {
-            yield return UITween.Scale(Target, baseScale.x * popScale, popDuration);
-            yield return UITween.Scale(Target, baseScale.x * selectedScale, settleDuration);
         }
     }
 }

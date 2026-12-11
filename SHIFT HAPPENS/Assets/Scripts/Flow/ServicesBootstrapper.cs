@@ -1,5 +1,6 @@
 using UnityEngine;
 using ShiftHappens.Cutscenes;
+using ShiftHappens.UI;
 
 public static class ServicesBootstrapper
 {
@@ -9,6 +10,7 @@ public static class ServicesBootstrapper
     private static void CreateServices()
     {
         CutsceneServices.Register(new ScreenFaderTransition());
+        UISoundServices.Register(new AudioUISoundBridge());
 
         GameObject prefab = Resources.Load<GameObject>(PrefabPath);
         if (prefab == null)

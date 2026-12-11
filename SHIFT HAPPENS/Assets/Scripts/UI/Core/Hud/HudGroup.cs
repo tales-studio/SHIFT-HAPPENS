@@ -15,23 +15,20 @@ namespace ShiftHappens.UI
         private TweenHandle fadeTween;
         private Action onFadeComplete;
         private float pendingTarget;
+        private bool initialized;
+        private bool subscribed;
 
         public HudChannel Channel => channel;
         public bool IsVisible { get; private set; } = true;
 
         private void Awake()
         {
-            group = GetComponent<CanvasGroup>();
-            onFadeComplete = HandleFadeComplete;
-            SetVisible(!startHidden, true);
-
-            if (channel != null) channel.VisibilityRequested += SetVisible;
+            Initialize();
         }
 
         private void OnDestroy()
         {
-            fadeTween.Cancel();
-            if (channel != null) channel.VisibilityRequested -= SetVisible;
+            Unbind();
         }
 
         private void OnDisable()
@@ -42,12 +39,40 @@ namespace ShiftHappens.UI
             ApplyAlpha(IsVisible ? 1f : 0f);
         }
 
+        public void Initialize()
+        {
+            if (initialized) return;
+
+            initialized = true;
+            group = GetComponent<CanvasGroup>();
+            onFadeComplete = HandleFadeComplete;
+            SetVisible(!startHidden, true);
+            Subscribe();
+        }
+
+        public void Bind(HudChannel newChannel)
+        {
+            Initialize();
+            if (ReferenceEquals(channel, newChannel) && subscribed) return;
+
+            Unsubscribe();
+            channel = newChannel;
+            Subscribe();
+        }
+
+        public void Unbind()
+        {
+            fadeTween.Cancel();
+            Unsubscribe();
+        }
+
         public void Show(bool instant = false) => SetVisible(true, instant);
 
         public void Hide(bool instant = false) => SetVisible(false, instant);
 
         public void SetVisible(bool visible, bool instant = false)
         {
+            if (group == null) group = GetComponent<CanvasGroup>();
             IsVisible = visible;
             fadeTween.Cancel();
 
@@ -63,6 +88,22 @@ namespace ShiftHappens.UI
             group.blocksRaycasts = false;
             pendingTarget = target;
             fadeTween = UITween.Fade(group, target, fadeDuration, onComplete: onFadeComplete);
+        }
+
+        private void Subscribe()
+        {
+            if (subscribed || channel == null) return;
+
+            channel.VisibilityRequested += SetVisible;
+            subscribed = true;
+        }
+
+        private void Unsubscribe()
+        {
+            if (!subscribed || channel == null) return;
+
+            channel.VisibilityRequested -= SetVisible;
+            subscribed = false;
         }
 
         private void HandleFadeComplete()

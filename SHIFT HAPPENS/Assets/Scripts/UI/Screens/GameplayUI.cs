@@ -2,7 +2,7 @@ using UnityEngine;
 using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
-public class GameplayUI : MonoBehaviour
+public class GameplayUI : MonoBehaviour, IGameplayMenuView
 {
     [SerializeField] private MenuNavigator navigator;
 
@@ -12,9 +12,13 @@ public class GameplayUI : MonoBehaviour
     [SerializeField] private UIScreen failedScreen;
     [SerializeField] private GameObject survivedBackdrop;
 
-    private IPauseService pause;
-    private IShiftFlowEvents shiftFlow;
+    private GameplayMenuPresenter presenter;
     private IHudInput hud;
+
+    private void Awake()
+    {
+        presenter = new GameplayMenuPresenter(this);
+    }
 
     private void OnEnable()
     {
@@ -30,15 +34,34 @@ public class GameplayUI : MonoBehaviour
 
     private void OnDestroy()
     {
-        UnbindPause();
-        UnbindShiftFlow();
+        presenter?.Dispose();
     }
+
+    public void ShowPause()
+    {
+        navigator.CloseAll();
+        navigator.Push(pauseScreen);
+    }
+
+    public void CloseMenus()
+    {
+        navigator.CloseAll();
+    }
+
+    public void ShowShiftEnded(bool survived)
+    {
+        navigator.CloseAll();
+
+        if (survivedBackdrop != null) survivedBackdrop.SetActive(survived);
+        navigator.Push(survived ? survivedScreen : failedScreen);
+    }
+
+    public bool TryHandleBack() => navigator.TryHandleBack();
 
     private void BindServices()
     {
         BindHud(UIServices.Hud);
-        BindPause(UIServices.Pause);
-        BindShiftFlow(UIServices.ShiftFlow);
+        presenter.SetServices(UIServices.Pause, UIServices.ShiftFlow);
     }
 
     private void BindHud(IHudInput source)
@@ -49,106 +72,16 @@ public class GameplayUI : MonoBehaviour
         hud = source;
         if (hud == null) return;
 
-        hud.PausePressed += HandlePauseInput;
-        hud.BackPressed += HandleBackInput;
+        hud.PausePressed += presenter.HandlePauseInput;
+        hud.BackPressed += presenter.HandleBackInput;
     }
 
     private void UnbindHud()
     {
         if (hud == null) return;
 
-        hud.PausePressed -= HandlePauseInput;
-        hud.BackPressed -= HandleBackInput;
+        hud.PausePressed -= presenter.HandlePauseInput;
+        hud.BackPressed -= presenter.HandleBackInput;
         hud = null;
-    }
-
-    private void BindPause(IPauseService service)
-    {
-        if (ReferenceEquals(pause, service)) return;
-
-        UnbindPause();
-        pause = service;
-        if (pause == null) return;
-
-        pause.OnPaused += HandlePaused;
-        pause.OnResumed += HandleResumed;
-    }
-
-    private void UnbindPause()
-    {
-        if (pause == null) return;
-
-        pause.OnPaused -= HandlePaused;
-        pause.OnResumed -= HandleResumed;
-        pause = null;
-    }
-
-    private void BindShiftFlow(IShiftFlowEvents source)
-    {
-        if (ReferenceEquals(shiftFlow, source)) return;
-
-        UnbindShiftFlow();
-        shiftFlow = source;
-        if (shiftFlow == null) return;
-
-        shiftFlow.OnShiftEnded += HandleShiftEnded;
-    }
-
-    private void UnbindShiftFlow()
-    {
-        if (shiftFlow == null) return;
-
-        shiftFlow.OnShiftEnded -= HandleShiftEnded;
-        shiftFlow = null;
-    }
-
-    private void HandlePauseInput()
-    {
-        if (shiftFlow != null && shiftFlow.IsShiftEnded)
-        {
-            navigator.TryHandleBack();
-            return;
-        }
-
-        if (pause == null) return;
-
-        if (!pause.IsPaused) pause.Pause();
-        else GoBack();
-    }
-
-    private void HandleBackInput()
-    {
-        if (shiftFlow != null && shiftFlow.IsShiftEnded)
-        {
-            navigator.TryHandleBack();
-            return;
-        }
-
-        if (pause != null && pause.IsPaused) GoBack();
-    }
-
-    private void GoBack()
-    {
-        if (!navigator.TryHandleBack() && pause != null) pause.Resume();
-    }
-
-    private void HandlePaused()
-    {
-        navigator.CloseAll();
-        navigator.Push(pauseScreen);
-    }
-
-    private void HandleResumed()
-    {
-        navigator.CloseAll();
-    }
-
-    private void HandleShiftEnded(ShiftResult result)
-    {
-        navigator.CloseAll();
-
-        bool survived = result == ShiftResult.Survived;
-        if (survivedBackdrop != null) survivedBackdrop.SetActive(survived);
-        navigator.Push(survived ? survivedScreen : failedScreen);
     }
 }

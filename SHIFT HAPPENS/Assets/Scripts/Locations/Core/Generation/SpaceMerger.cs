@@ -77,7 +77,7 @@ namespace ShiftHappens.Locations.Generation
             for (int i = 0; i < context.Connections.Count; i++)
             {
                 Connection c = context.Connections[i];
-                context.Connections[i] = new Connection(c.Kind, new SpaceId(newIds[c.A.Value]), new SpaceId(newIds[c.B.Value]), c.CellA, c.CellB, c.Source, c.SourceId);
+                context.Connections[i] = new Connection(c.Kind, new SpaceId(newIds[c.A.Value]), new SpaceId(newIds[c.B.Value]), c.CellA, c.CellB, c.Source);
             }
         }
 

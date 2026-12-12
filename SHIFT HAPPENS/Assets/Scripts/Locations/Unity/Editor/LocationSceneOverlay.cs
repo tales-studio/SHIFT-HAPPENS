@@ -108,7 +108,6 @@ namespace ShiftHappens.Locations.Editor
 
         private static Color ColorOf(ConnectionKind kind) => kind switch
         {
-            ConnectionKind.Stair => Color.yellow,
             ConnectionKind.Opening => Color.green,
             _ => Color.cyan
         };

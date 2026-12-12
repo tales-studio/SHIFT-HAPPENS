@@ -17,14 +17,13 @@ namespace ShiftHappens.Locations.Generation.Passes
         public void Run(GenerationContext context)
         {
             int[] doors = CountConnections(context, ConnectionKind.Door);
-            int[] stairs = CountConnections(context, ConnectionKind.Stair);
             foreach (IGrouping<FloorId, SpaceId> floor in ClassifiedSpaces(context).GroupBy(id => context.Draft(id).Floor))
             {
-                ClassifyFloor(context, floor.ToList(), doors, stairs);
+                ClassifyFloor(context, floor.ToList(), doors);
             }
         }
 
-        private void ClassifyFloor(GenerationContext context, List<SpaceId> spaces, int[] doors, int[] stairs)
+        private void ClassifyFloor(GenerationContext context, List<SpaceId> spaces, int[] doors)
         {
             List<SpaceId> byArea = spaces.OrderByDescending(id => context.Draft(id).Cells.Count).ThenBy(id => id.Value).ToList();
             List<SpaceId> byDoors = spaces.OrderByDescending(id => doors[id.Value]).ThenBy(byArea.IndexOf).ToList();
@@ -32,7 +31,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             foreach (SpaceId id in spaces)
             {
                 SpaceDraft draft = context.Draft(id);
-                var facts = new SpaceFacts(draft.Cells.Count, doors[id.Value], stairs[id.Value], byDoors.IndexOf(id));
+                var facts = new SpaceFacts(draft.Cells.Count, doors[id.Value], byDoors.IndexOf(id));
                 draft.Kind = classifier.Classify(facts);
             }
         }

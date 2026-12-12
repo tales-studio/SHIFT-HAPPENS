@@ -56,7 +56,6 @@ public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILoc
 
     private static bool IsLocationComponent(Component component) =>
         component is Door ||
-        component is Stair ||
         component is StairEntry ||
         component is TaskLogic ||
         (component is Collider2D && IsLocationHierarchyObject(component.gameObject));
@@ -72,7 +71,7 @@ public sealed class ShiftHappensLocationSources : ILocationConnectorSource, ILoc
     private static bool IsLocationGameObject(GameObject go)
     {
         if (go == null) return false;
-        if (go.GetComponent<Door>() != null || go.GetComponent<Stair>() != null) return true;
+        if (go.GetComponent<Door>() != null) return true;
         if (go.GetComponent<StairEntry>() != null || go.GetComponent<TaskLogic>() != null) return true;
         return PropHintSource.IsPropObject(go);
     }

@@ -20,21 +20,19 @@ namespace ShiftHappens.Locations.Generation
             IsHallway(facts) ? SpaceKind.Open : SpaceKind.Closed;
 
         private bool IsHallway(SpaceFacts facts) =>
-            facts.Stairs > 0 || (facts.HasMostDoorsOnFloor && facts.Doors >= MinHubDoors);
+            facts.HasMostDoorsOnFloor && facts.Doors >= MinHubDoors;
     }
 
     public readonly struct SpaceFacts
     {
         public readonly int Area;
         public readonly int Doors;
-        public readonly int Stairs;
         public readonly int DoorRank;
 
-        public SpaceFacts(int area, int doors, int stairs, int doorRank)
+        public SpaceFacts(int area, int doors, int doorRank)
         {
             Area = area;
             Doors = doors;
-            Stairs = stairs;
             DoorRank = doorRank;
         }
 

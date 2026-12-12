@@ -67,28 +67,14 @@ namespace ShiftHappens.Locations.Generation
 
     public readonly struct Connector
     {
-        public readonly ConnectionKind Kind;
         public readonly CellRect Area;
-        public readonly Cell CellA;
-        public readonly Cell CellB;
-        public readonly string SourceId;
 
-        private Connector(ConnectionKind kind, CellRect area, Cell cellA, Cell cellB, string sourceId)
+        private Connector(CellRect area)
         {
-            Kind = kind;
             Area = area;
-            CellA = cellA;
-            CellB = cellB;
-            SourceId = sourceId ?? string.Empty;
         }
 
-        public bool BlocksSpaces => Kind == ConnectionKind.Door;
-
-        public static Connector Door(CellRect area, string sourceId = "") =>
-            new Connector(ConnectionKind.Door, area, default, default, sourceId);
-
-        public static Connector Stair(Cell cellA, Cell cellB, string sourceId = "") =>
-            new Connector(ConnectionKind.Stair, CellRect.Empty, cellA, cellB, sourceId);
+        public static Connector Door(CellRect area) => new Connector(area);
     }
 
     public readonly struct AuthoredSpace

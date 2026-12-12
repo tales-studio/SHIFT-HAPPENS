@@ -82,7 +82,7 @@ namespace ShiftHappens.Locations.Identity
             Add(settings.MinFloorArea).Add(settings.MinSpaceArea).Add(settings.MinIdentityOverlap).Add(settings.MinRoomArea).Add(settings.DropOutsideFloors).Add(settings.SubAreaOpeningWidth);
 
         private static void AddConnector(InputFingerprint f, Connector connector) =>
-            f.Add((int)connector.Kind).Add(connector.Area).Add(connector.CellA).Add(connector.CellB).Add(connector.SourceId);
+            f.Add(connector.Area);
 
         private static void AddOverride(InputFingerprint f, SpaceOverride entry) =>
             f.Add(entry.Key.Value).Add(entry.Name).Add(entry.TypeId).Add(entry.HasKind ? (int)entry.Kind.Value : -1);

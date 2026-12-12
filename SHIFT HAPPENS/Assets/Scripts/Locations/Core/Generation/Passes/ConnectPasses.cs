@@ -10,9 +10,7 @@ namespace ShiftHappens.Locations.Generation.Passes
         {
             for (int i = 0; i < context.Connectors.Count; i++)
             {
-                Connector connector = context.Connectors[i];
-                if (connector.Kind == ConnectionKind.Stair) ConnectStair(context, connector, i);
-                else ConnectDoor(context, connector, i);
+                ConnectDoor(context, context.Connectors[i], i);
             }
         }
 
@@ -32,8 +30,7 @@ namespace ShiftHappens.Locations.Generation.Passes
             SpaceId[] spaces = sides.Keys.OrderBy(id => id.Value).ToArray();
             SpaceId a = spaces[0];
             SpaceId b = spaces[1];
-            string sourceId = context.Connectors[source].SourceId;
-            context.Connections.Add(new Connection(ConnectionKind.Door, a, b, sides[a], sides[b], source, sourceId));
+            context.Connections.Add(new Connection(ConnectionKind.Door, a, b, sides[a], sides[b], source));
         }
 
         private static Dictionary<SpaceId, Cell> FindSides(GenerationContext context, CellRect area)
@@ -58,17 +55,6 @@ namespace ShiftHappens.Locations.Generation.Passes
             {
                 sides[space] = cell;
             }
-        }
-
-        private static void ConnectStair(GenerationContext context, Connector stair, int source)
-        {
-            SpaceId a = SpaceLinks.SpaceAtOrNear(context, stair.CellA);
-            SpaceId b = SpaceLinks.SpaceAtOrNear(context, stair.CellB);
-
-            if (!a.IsValid) context.Report("Stair end has no space", stair.CellA);
-            else if (!b.IsValid) context.Report("Stair end has no space", stair.CellB);
-            else if (a == b) context.Report("Stair ends are in the same space", stair.CellA);
-            else context.Connections.Add(Connection.Stair(a, b, stair.CellA, stair.CellB, source, stair.SourceId));
         }
     }
 

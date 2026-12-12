@@ -78,7 +78,7 @@ namespace ShiftHappens.Locations.Generation
             Array.Fill(map, -1);
             for (int i = 0; i < Connectors.Count; i++)
             {
-                if (Connectors[i].BlocksSpaces) Mark(map, Connectors[i].Area, i);
+                Mark(map, Connectors[i].Area, i);
             }
             return map;
         }

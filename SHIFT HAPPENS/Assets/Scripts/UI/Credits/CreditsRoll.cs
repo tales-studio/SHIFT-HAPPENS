@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -29,6 +30,18 @@ public class CreditsRoll : MonoBehaviour
     [SerializeField, Min(0f)] private float entrySpacing = 40f;
     [SerializeField, Min(0f)] private float memberSpacing = 16f;
     [SerializeField, Min(0f)] private float logoSpacing = 40f;
+
+    [Header("Role Style")]
+    [SerializeField] private Sprite roleUnderline;
+    [SerializeField] private Color roleUnderlineColor = Color.white;
+
+    [Header("Name Style")]
+    [SerializeField] private Color[] nameInks = new Color[0];
+    [SerializeField] private Sprite nameMarker;
+    [SerializeField] private Color[] nameHighlights = new Color[0];
+    [SerializeField, Min(0f)] private float nameTilt = 1.5f;
+    [SerializeField, Min(0.01f)] private float markerRevealDuration = 0.35f;
+    [SerializeField, Range(0f, 1f)] private float markerRevealLine = 0.3f;
 
     [Header("Playback")]
     [SerializeField, Min(0f)] private float startDelay = 0.5f;
@@ -87,7 +100,13 @@ public class CreditsRoll : MonoBehaviour
             sectionSpacing,
             entrySpacing,
             memberSpacing,
-            logoSpacing));
+            logoSpacing,
+            roleUnderline,
+            roleUnderlineColor,
+            nameInks,
+            nameMarker,
+            nameHighlights,
+            nameTilt));
     }
 
     private void OnEnable()
@@ -149,6 +168,39 @@ public class CreditsRoll : MonoBehaviour
     private void LateUpdate()
     {
         stickyHeadings.Update(content.anchoredPosition.y, edgePadding);
+        RevealMarkers();
+    }
+
+    private float MarkerRevealY(Rect area)
+    {
+        if (autoScroll) return area.yMin + area.height * markerRevealLine;
+
+        float range = content.rect.height - area.height;
+        float progress = range > 0f ? Mathf.Clamp01(content.anchoredPosition.y / range) : 1f;
+        return Mathf.Lerp(area.yMax, area.yMin, progress);
+    }
+
+    private void RevealMarkers()
+    {
+        IReadOnlyList<Image> markers = builder.Markers;
+        if (markers.Count == 0) return;
+
+        Rect area = viewport.rect;
+        float revealY = MarkerRevealY(area);
+        float step = Time.unscaledDeltaTime / markerRevealDuration;
+
+        for (int i = 0; i < markers.Count; i++)
+        {
+            Image marker = markers[i];
+            if (marker == null) continue;
+
+            float y = viewport.InverseTransformPoint(marker.rectTransform.position).y;
+            float target = y >= revealY ? 1f : 0f;
+            if (Mathf.Approximately(marker.fillAmount, target)) continue;
+
+            bool visible = y >= area.yMin && y <= area.yMax;
+            marker.fillAmount = visible ? Mathf.MoveTowards(marker.fillAmount, target, step) : target;
+        }
     }
 
     public void Restart() => SetAutoScroll(true);

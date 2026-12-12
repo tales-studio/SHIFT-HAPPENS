@@ -34,6 +34,12 @@ public readonly struct CreditsLayoutConfig
     public readonly float EntrySpacing;
     public readonly float MemberSpacing;
     public readonly float LogoSpacing;
+    public readonly Sprite RoleUnderline;
+    public readonly Color RoleUnderlineColor;
+    public readonly Color[] NameInks;
+    public readonly Sprite NameMarker;
+    public readonly Color[] NameHighlights;
+    public readonly float NameTilt;
 
     public CreditsLayoutConfig(
         RectTransform content,
@@ -48,7 +54,13 @@ public readonly struct CreditsLayoutConfig
         float sectionSpacing,
         float entrySpacing,
         float memberSpacing,
-        float logoSpacing)
+        float logoSpacing,
+        Sprite roleUnderline,
+        Color roleUnderlineColor,
+        Color[] nameInks,
+        Sprite nameMarker,
+        Color[] nameHighlights,
+        float nameTilt)
     {
         Content = content;
         HeadingTemplate = headingTemplate;
@@ -63,6 +75,12 @@ public readonly struct CreditsLayoutConfig
         EntrySpacing = entrySpacing;
         MemberSpacing = memberSpacing;
         LogoSpacing = logoSpacing;
+        RoleUnderline = roleUnderline;
+        RoleUnderlineColor = roleUnderlineColor;
+        NameInks = nameInks;
+        NameMarker = nameMarker;
+        NameHighlights = nameHighlights;
+        NameTilt = nameTilt;
     }
 }
 
@@ -70,7 +88,13 @@ public sealed class CreditsLayoutBuilder
 {
     private readonly List<GameObject> spawned = new List<GameObject>();
     private readonly List<string> taskBuffer = new List<string>();
+    private static readonly float[] TiltPattern = { -1f, 0.6f, -0.35f, 0.9f, -0.7f, 0.25f };
+
+    private readonly List<Image> markers = new List<Image>();
     private readonly CreditsLayoutConfig config;
+    private int nameIndex;
+
+    public IReadOnlyList<Image> Markers => markers;
 
     public CreditsLayoutBuilder(CreditsLayoutConfig config)
     {
@@ -81,6 +105,7 @@ public sealed class CreditsLayoutBuilder
     {
         Clear();
         stickyHeadings.Clear();
+        nameIndex = 0;
         if (data == null) return default;
 
         for (int i = 0; i < data.sections.Count; i++)
@@ -117,6 +142,7 @@ public sealed class CreditsLayoutBuilder
         }
 
         spawned.Clear();
+        markers.Clear();
     }
 
     private RectTransform CreateClosingBlock()
@@ -159,10 +185,10 @@ public sealed class CreditsLayoutBuilder
 
         RectTransform headingColumn = CreateChild("HeadingColumn", row);
         LayoutElement headingElement = headingColumn.gameObject.AddComponent<LayoutElement>();
-        headingElement.flexibleWidth = 1f;
+        FixWidth(headingElement, columnWidth);
 
         RectTransform entriesColumn = CreateChild("EntriesColumn", row);
-        entriesColumn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+        FixWidth(entriesColumn.gameObject.AddComponent<LayoutElement>(), columnWidth);
         VerticalLayoutGroup entriesLayout = entriesColumn.gameObject.AddComponent<VerticalLayoutGroup>();
         entriesLayout.childAlignment = TextAnchor.UpperLeft;
         entriesLayout.childControlWidth = true;
@@ -194,14 +220,14 @@ public sealed class CreditsLayoutBuilder
             if (j > 0) Spacer(entriesColumn, config.EntrySpacing);
 
             string role = Translations.Get(entry.role);
-            if (!string.IsNullOrWhiteSpace(role)) AlignLeft(Spawn(config.RoleTemplate, role, entriesColumn));
+            if (!string.IsNullOrWhiteSpace(role)) SpawnRole(role, entriesColumn);
 
             for (int k = 0; k < entry.members.Count; k++)
             {
                 CreditsData.Member member = entry.members[k];
                 if (k > 0) Spacer(entriesColumn, config.MemberSpacing);
 
-                if (!string.IsNullOrWhiteSpace(member.name)) AlignLeft(Spawn(config.NamesTemplate, member.name, entriesColumn));
+                if (!string.IsNullOrWhiteSpace(member.name)) SpawnName(member.name, entriesColumn);
 
                 string tasks = JoinTasks(member.tasks);
                 if (tasks.Length > 0) AlignLeft(Spawn(config.TasksTemplate != null ? config.TasksTemplate : config.RoleTemplate, tasks, entriesColumn));
@@ -218,7 +244,7 @@ public sealed class CreditsLayoutBuilder
     private void BuildAsset(CreditsData data, CreditsData.ThirdPartyAsset asset, Transform column)
     {
         if (!string.IsNullOrWhiteSpace(asset.assetName)) AlignLeft(Spawn(config.RoleTemplate, asset.assetName, column));
-        if (!string.IsNullOrWhiteSpace(asset.author)) AlignLeft(Spawn(config.NamesTemplate, Formatted(data.authorFormat, asset.author), column));
+        if (!string.IsNullOrWhiteSpace(asset.author)) SpawnName(Formatted(data.authorFormat, asset.author), column);
         if (!string.IsNullOrWhiteSpace(asset.license)) AlignLeft(Spawn(config.TasksTemplate != null ? config.TasksTemplate : config.RoleTemplate, Formatted(data.licenseFormat, asset.license), column));
     }
 
@@ -273,9 +299,79 @@ public sealed class CreditsLayoutBuilder
         return instance;
     }
 
-    private static void AlignLeft(TMP_Text text)
+    private static void FixWidth(LayoutElement element, float width)
+    {
+        element.minWidth = width;
+        element.preferredWidth = width;
+        element.flexibleWidth = 0f;
+    }
+
+    private static TMP_Text AlignLeft(TMP_Text text)
     {
         if (text != null) text.horizontalAlignment = HorizontalAlignmentOptions.Left;
+        return text;
+    }
+
+    private void SpawnRole(string value, Transform column)
+    {
+        TMP_Text text = AlignLeft(Spawn(config.RoleTemplate, value, column));
+        if (text == null || config.RoleUnderline == null) return;
+
+        RectTransform line = CreateChild("Underline", text.transform);
+        line.anchorMin = Vector2.zero;
+        line.anchorMax = Vector2.zero;
+        line.pivot = new Vector2(0f, 0.5f);
+        line.anchoredPosition = new Vector2(-4f, 3f);
+        line.sizeDelta = new Vector2(text.GetPreferredValues(value).x + 14f, 12f);
+        line.localRotation = Quaternion.Euler(0f, 0f, 0.6f);
+
+        Image image = line.gameObject.AddComponent<Image>();
+        image.sprite = config.RoleUnderline;
+        image.color = config.RoleUnderlineColor;
+        image.raycastTarget = false;
+    }
+
+    private void SpawnName(string value, Transform column)
+    {
+        if (config.NamesTemplate == null) return;
+
+        RectTransform holder = CreateChild("Name", column);
+        VerticalLayoutGroup layout = holder.gameObject.AddComponent<VerticalLayoutGroup>();
+        layout.childAlignment = TextAnchor.UpperLeft;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+
+        TMP_Text text = AlignLeft(Spawn(config.NamesTemplate, value, holder));
+        int index = nameIndex++;
+        float tilt = config.NameTilt * TiltPattern[index % TiltPattern.Length];
+        holder.localRotation = Quaternion.Euler(0f, 0f, tilt);
+
+        if (config.NameInks != null && config.NameInks.Length > 0)
+            text.color = config.NameInks[index % config.NameInks.Length];
+
+        if (config.NameMarker == null || config.NameHighlights == null || config.NameHighlights.Length == 0) return;
+
+        RectTransform marker = CreateChild("Marker", holder);
+        marker.SetAsFirstSibling();
+        marker.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        marker.anchorMin = new Vector2(0f, -0.08f);
+        marker.anchorMax = new Vector2(0f, 0.92f);
+        marker.pivot = new Vector2(0f, 0.5f);
+        marker.anchoredPosition = new Vector2(-12f, 0f);
+        marker.sizeDelta = new Vector2(text.GetPreferredValues(value).x + 26f, 0f);
+        marker.localRotation = Quaternion.Euler(0f, 0f, -tilt * 0.8f);
+
+        Image stroke = marker.gameObject.AddComponent<Image>();
+        stroke.sprite = config.NameMarker;
+        stroke.raycastTarget = false;
+        stroke.color = config.NameHighlights[index % config.NameHighlights.Length];
+        stroke.type = Image.Type.Filled;
+        stroke.fillMethod = Image.FillMethod.Horizontal;
+        stroke.fillOrigin = (int)Image.OriginHorizontal.Left;
+        stroke.fillAmount = 0f;
+        markers.Add(stroke);
     }
 
     private static GameObject Spacer(Transform parent, float height)

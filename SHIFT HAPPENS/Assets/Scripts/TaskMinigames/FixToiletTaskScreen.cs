@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -69,6 +70,7 @@ public sealed class FixToiletTaskScreen : TaskMinigameBase
         if (Time.unscaledTime < nextAllowedClickTime)
             return;
 
+        ClearButtonSelection();
         nextAllowedClickTime = Time.unscaledTime + clickCooldown;
 
         pressCount++;
@@ -97,10 +99,17 @@ public sealed class FixToiletTaskScreen : TaskMinigameBase
         ColorBlock colors = plungerButton.colors;
         colors.normalColor = Color.white;
         colors.highlightedColor = hoverTint;
-        colors.selectedColor = hoverTint;
+        colors.selectedColor = colors.normalColor;
         colors.pressedColor = hoverTint * 0.8f;
         colors.fadeDuration = 0.08f;
         plungerButton.colors = colors;
+    }
+
+    private void ClearButtonSelection()
+    {
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem != null && eventSystem.currentSelectedGameObject == plungerButton.gameObject)
+            eventSystem.SetSelectedGameObject(null);
     }
 
     private IEnumerator ShowPlungerRelease()

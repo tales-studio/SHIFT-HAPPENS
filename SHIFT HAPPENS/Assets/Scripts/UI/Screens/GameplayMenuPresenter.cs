@@ -27,6 +27,10 @@ public sealed class GameplayMenuPresenter : IDisposable
 
     public void HandlePauseInput()
     {
+        if (TaskMinigameHost.Instance != null &&
+            TaskMinigameHost.Instance.TryCancelOpenMinigame())
+            return;
+
         if (shiftFlow != null && shiftFlow.IsShiftEnded)
         {
             view.TryHandleBack();

@@ -6,6 +6,7 @@ public class TaskLogic : MonoBehaviour
 {
     [SerializeField] private TaskData task;
     [SerializeField] private bool canSpawnRandomly = true;
+    [SerializeField] private TaskMinigameBase minigamePrefab;
 
     private InteractableObject interactable;
 
@@ -40,7 +41,7 @@ public class TaskLogic : MonoBehaviour
 
     private void Start()
     {
-        interactable.onInteract.AddListener(Complete);
+        interactable.onInteract.AddListener(HandleInteraction);
         TaskManager.Instance.Register(this);
     }
 
@@ -48,12 +49,30 @@ public class TaskLogic : MonoBehaviour
     {
         if (interactable != null)
         {
-            interactable.onInteract.RemoveListener(Complete);
+            interactable.onInteract.RemoveListener(HandleInteraction);
         }
         if (TaskManager.Instance != null)
         {
             TaskManager.Instance.Unregister(this);
         }
+    }
+
+    private void HandleInteraction()
+    {
+        if (minigamePrefab == null)
+        {
+            Complete();
+            return;
+        }
+
+        TaskMinigameHost host = TaskMinigameHost.Instance;
+        if (host == null)
+        {
+            Debug.LogError($"{name}: a minigame prefab is assigned, but no TaskMinigameHost exists in the scene.", this);
+            return;
+        }
+
+        host.Open(this, minigamePrefab);
     }
 
     private void Update()

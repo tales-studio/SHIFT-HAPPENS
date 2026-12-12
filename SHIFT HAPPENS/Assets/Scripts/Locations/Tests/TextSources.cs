@@ -22,7 +22,6 @@ namespace ShiftHappens.Locations.Tests
             this.text = text;
             Layout = layout ?? new CellLayout(0f, 0f, 1f);
             foreach (List<Cell> group in Groups(Door)) connectors.Add(Connector.Door(CellRect.Enclosing(group)));
-            AddStairs();
             foreach (List<Cell> group in Groups(OpenSpace)) AddOpenSpace(CellRect.Enclosing(group), $"Open {authoredSpaces.Count}");
         }
 
@@ -60,12 +59,6 @@ namespace ShiftHappens.Locations.Tests
             return this;
         }
 
-        public TextSources AddStair(Cell a, Cell b, string sourceId = "")
-        {
-            connectors.Add(Connector.Stair(a, b, sourceId));
-            return this;
-        }
-
         public bool IsWalkable(Cell cell)
         {
             char symbol = text.At(cell);
@@ -80,15 +73,6 @@ namespace ShiftHappens.Locations.Tests
             foreach (Cell cell in text.CellsOf(symbol).ToList())
             {
                 if (!visited[Bounds.IndexOf(cell)]) yield return FloodFill.From(cell, Bounds, visited, next => text.At(next) == symbol);
-            }
-        }
-
-        private void AddStairs()
-        {
-            for (char digit = '1'; digit <= '9'; digit++)
-            {
-                Cell[] ends = text.CellsOf(digit).OrderBy(cell => cell.Y).ThenBy(cell => cell.X).ToArray();
-                if (ends.Length == 2) connectors.Add(Connector.Stair(ends[0], ends[1]));
             }
         }
     }

@@ -110,15 +110,15 @@ namespace ShiftHappens.Locations.Tests
         }
 
         [Test]
-        public void Generate_FloorsAreOrderedFromTheBottomAndLinkedByStairs()
+        public void Generate_FloorsAreOrderedFromTheBottom()
         {
             TextMap text = TextMap.Parse(@"
                 #######
-                #u...1#
+                #u....#
                 #######
 
                 #######
-                #d...1#
+                #d....#
                 #######");
             LocationMap map = Generate(text).Map;
             SpaceId down = At(map, text, 'd');
@@ -127,63 +127,6 @@ namespace ShiftHappens.Locations.Tests
             Assert.AreEqual(2, map.FloorCount);
             Assert.AreEqual(new FloorId(0), map.Get(down).Floor);
             Assert.AreEqual(new FloorId(1), map.Get(up).Floor);
-            Assert.AreEqual(1, map.Connections.Count);
-            Assert.AreEqual(ConnectionKind.Stair, map.Connections[0].Kind);
-            Assert.AreEqual(up, map.Connections[0].Other(down));
-        }
-
-        [Test]
-        public void Generate_StairWithBothEndsInOneSpaceIsReported()
-        {
-            GenerationResult result = TextSources.Generate(@"
-                #######
-                #a1..1#
-                #######");
-
-            Assert.IsEmpty(result.Map.Connections);
-            Assert.AreEqual(1, result.Issues.Count);
-        }
-
-        [Test]
-        public void Generate_StairEndingOnNonWalkableCellNearHallwayConnectsBothFloors()
-        {
-            TextMap text = TextMap.Parse(@"
-                #########
-                #### ####
-                #u......#
-                #########
-
-                #########
-                #### ####
-                #### ####
-                #d......#
-                #########");
-            Cell bottomLanding = new Cell(4, 2);
-            Cell topLanding = new Cell(4, 7);
-            GenerationResult result = new TextSources(text).AddStair(bottomLanding, topLanding).Generate();
-            LocationMap map = result.Map;
-            SpaceId down = At(map, text, 'd');
-            SpaceId up = At(map, text, 'u');
-
-            Assert.IsFalse(result.HasIssues);
-            Assert.AreEqual(1, map.Connections.Count);
-            Assert.AreEqual(ConnectionKind.Stair, map.Connections[0].Kind);
-            Assert.AreEqual(up, map.Connections[0].Other(down));
-            Assert.AreEqual(bottomLanding, map.Connections[0].CellOn(down));
-            Assert.AreEqual(topLanding, map.Connections[0].CellOn(up));
-        }
-
-        [Test]
-        public void Generate_StairEndingFarFromAnySpaceIsReported()
-        {
-            TextMap text = TextMap.Parse(@"
-                #######
-                #a....#
-                #######");
-            GenerationResult result = new TextSources(text).AddStair(text.Find('a'), new Cell(20, 20)).Generate();
-
-            Assert.IsEmpty(result.Map.Connections);
-            Assert.AreEqual(1, result.Issues.Count);
         }
 
         [Test]

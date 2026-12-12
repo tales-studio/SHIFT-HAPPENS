@@ -135,23 +135,6 @@ namespace ShiftHappens.Locations.Tests
         }
 
         [Test]
-        public void Classify_SpaceWithStairsIsTheHallway()
-        {
-            TextMap text = TextMap.Parse(@"
-                #######
-                #u...1#
-                #######
-
-                #######
-                #d...1#
-                #######");
-            LocationMap map = new TextSources(text).Generate().Map;
-
-            Assert.AreEqual(SpaceKind.Open, map.Get(At(map, text, 'u')).Kind);
-            Assert.AreEqual(SpaceKind.Open, map.Get(At(map, text, 'd')).Kind);
-        }
-
-        [Test]
         public void Classify_UsesTheClassifierItIsGivenButKeepsAuthoredSpacesOpen()
         {
             TextMap text = TextMap.Parse(HallwayWithLobby);
@@ -177,11 +160,11 @@ namespace ShiftHappens.Locations.Tests
                 #B.........#
                 ###+########
                 #h.........#
-                #.........1#
+                #..........#
                 ############
 
                 ############
-                #u........1#
+                #u.........#
                 ############");
             LocationMap map = new TextSources(text)
                 .AddHints('B', "Bed")

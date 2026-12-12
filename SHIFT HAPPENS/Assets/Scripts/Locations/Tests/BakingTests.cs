@@ -8,17 +8,17 @@ namespace ShiftHappens.Locations.Tests
 {
     public class BakingTests
     {
-        private const string HallwayWithLobbyAndStairs = @"
+        private const string TwoFloorsWithLobby = @"
             #########
             #a..#b..#
             #...#...#
             ##+###+##
-            #h..~~~1#
+            #h..~~~.#
             #...~~~.#
             #########
 
             #########
-            #u.....1#
+            #u......#
             #########";
 
         [Test]
@@ -36,7 +36,7 @@ namespace ShiftHappens.Locations.Tests
         [Test]
         public void BakedMap_RebuildsTheSameMap()
         {
-            var sources = new TextSources(TextMap.Parse(HallwayWithLobbyAndStairs), new CellLayout(-50f, 20f, 2f));
+            var sources = new TextSources(TextMap.Parse(TwoFloorsWithLobby), new CellLayout(-50f, 20f, 2f));
             GenerationResult result = sources.Generate();
             LocationMap original = result.Map;
 
@@ -66,13 +66,15 @@ namespace ShiftHappens.Locations.Tests
         {
             GenerationResult result = TextSources.Generate(@"
                 #######
-                #a1..1#
+                #a.+b.#
+                ###.###
+                #h....#
                 #######");
 
             BakedMap baked = BakedMap.From(result);
 
             Assert.AreEqual(1, baked.issues.Length);
-            StringAssert.Contains("Stair", baked.issues[0].message);
+            StringAssert.Contains("Door", baked.issues[0].message);
             Assert.AreEqual(result.Issues[0].Cell, baked.issues[0].Cell);
         }
 
@@ -92,31 +94,13 @@ namespace ShiftHappens.Locations.Tests
         [Test]
         public void Rebake_FromABakedSnapshotKeepsKeys()
         {
-            var sources = new TextSources(TextMap.Parse(HallwayWithLobbyAndStairs));
+            var sources = new TextSources(TextMap.Parse(TwoFloorsWithLobby));
             GenerationResult first = sources.Generate();
             LocationMap stored = BakedMap.From(first).ToMap();
 
             LocationMap second = sources.Generate(previous: IdentitySnapshot.From(stored)).Map;
 
             CollectionAssert.AreEqual(first.Map.Spaces.Select(space => space.Key), second.Spaces.Select(space => space.Key));
-        }
-
-        [Test]
-        public void BakedMap_PreservesConnectionSourceIds()
-        {
-            var sources = new TextSources(TextMap.Parse(@"
-                #######
-                #a....#
-                ###+###
-                #h....#
-                #######"));
-            Connector original = sources.Connectors[0];
-            var connectors = new[] { Connector.Door(original.Area, "door-guid-1") };
-            GenerationResult result = LocationGenerator.CreateDefault().Generate(new GenerationInput(sources, connectors));
-
-            LocationMap rebuilt = BakedMap.From(result).ToMap();
-
-            Assert.AreEqual("door-guid-1", rebuilt.Connections[0].SourceId);
         }
     }
 }

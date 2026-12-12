@@ -369,7 +369,6 @@ MonoBehaviour:
       cellBX: 85
       cellBY: 161
       source: 0
-      sourceId: 
     - kind: 0
       a: 27
       b: 15
@@ -378,7 +377,6 @@ MonoBehaviour:
       cellBX: 85
       cellBY: 221
       source: 1
-      sourceId: 
     - kind: 0
       a: 35
       b: 22
@@ -387,7 +385,6 @@ MonoBehaviour:
       cellBX: 85
       cellBY: 293
       source: 2
-      sourceId: 
     - kind: 0
       a: 0
       b: 3
@@ -396,7 +393,6 @@ MonoBehaviour:
       cellBX: 85
       cellBY: 105
       source: 3
-      sourceId: 
     - kind: 0
       a: 4
       b: 5
@@ -405,7 +401,6 @@ MonoBehaviour:
       cellBX: 109
       cellBY: 161
       source: 6
-      sourceId: 
     - kind: 0
       a: 29
       b: 15
@@ -414,7 +409,6 @@ MonoBehaviour:
       cellBX: 117
       cellBY: 221
       source: 7
-      sourceId: 
     - kind: 0
       a: 37
       b: 22
@@ -423,7 +417,6 @@ MonoBehaviour:
       cellBX: 117
       cellBY: 293
       source: 8
-      sourceId: 
     - kind: 0
       a: 25
       b: 9
@@ -432,7 +425,6 @@ MonoBehaviour:
       cellBX: 133
       cellBY: 153
       source: 12
-      sourceId: 
     - kind: 0
       a: 0
       b: 1
@@ -441,7 +433,6 @@ MonoBehaviour:
       cellBX: 137
       cellBY: 68
       source: 14
-      sourceId: 
     - kind: 0
       a: 0
       b: 2
@@ -450,7 +441,6 @@ MonoBehaviour:
       cellBX: 137
       cellBY: 81
       source: 15
-      sourceId: 
     - kind: 0
       a: 25
       b: 9
@@ -459,7 +449,6 @@ MonoBehaviour:
       cellBX: 137
       cellBY: 153
       source: 18
-      sourceId: 
     - kind: 0
       a: 31
       b: 15
@@ -468,7 +457,6 @@ MonoBehaviour:
       cellBX: 149
       cellBY: 221
       source: 25
-      sourceId: 
     - kind: 0
       a: 39
       b: 22
@@ -477,7 +465,6 @@ MonoBehaviour:
       cellBX: 149
       cellBY: 293
       source: 26
-      sourceId: 
     - kind: 0
       a: 25
       b: 9
@@ -486,7 +473,6 @@ MonoBehaviour:
       cellBX: 153
       cellBY: 153
       source: 27
-      sourceId: 
     - kind: 0
       a: 25
       b: 9
@@ -495,7 +481,6 @@ MonoBehaviour:
       cellBX: 157
       cellBY: 153
       source: 28
-      sourceId: 
     - kind: 0
       a: 15
       b: 16
@@ -504,7 +489,6 @@ MonoBehaviour:
       cellBX: 159
       cellBY: 243
       source: 29
-      sourceId: 
     - kind: 0
       a: 22
       b: 23
@@ -513,7 +497,6 @@ MonoBehaviour:
       cellBX: 159
       cellBY: 315
       source: 30
-      sourceId: 
     - kind: 0
       a: 22
       b: 24
@@ -522,7 +505,6 @@ MonoBehaviour:
       cellBX: 172
       cellBY: 315
       source: 32
-      sourceId: 
     - kind: 0
       a: 15
       b: 17
@@ -531,7 +513,6 @@ MonoBehaviour:
       cellBX: 172
       cellBY: 243
       source: 33
-      sourceId: 
     - kind: 0
       a: 5
       b: 8
@@ -540,7 +521,6 @@ MonoBehaviour:
       cellBX: 173
       cellBY: 136
       source: 34
-      sourceId: 
     - kind: 0
       a: 33
       b: 15
@@ -549,7 +529,6 @@ MonoBehaviour:
       cellBX: 181
       cellBY: 221
       source: 36
-      sourceId: 
     - kind: 0
       a: 41
       b: 22
@@ -558,7 +537,6 @@ MonoBehaviour:
       cellBX: 181
       cellBY: 293
       source: 37
-      sourceId: 
     - kind: 0
       a: 5
       b: 6
@@ -567,7 +545,6 @@ MonoBehaviour:
       cellBX: 181
       cellBY: 136
       source: 38
-      sourceId: 
     - kind: 0
       a: 5
       b: 10
@@ -576,7 +553,6 @@ MonoBehaviour:
       cellBX: 193
       cellBY: 153
       source: 49
-      sourceId: 
     - kind: 0
       a: 5
       b: 7
@@ -585,7 +561,6 @@ MonoBehaviour:
       cellBX: 197
       cellBY: 136
       source: 51
-      sourceId: 
     - kind: 0
       a: 5
       b: 10
@@ -594,34 +569,6 @@ MonoBehaviour:
       cellBX: 197
       cellBY: 153
       source: 52
-      sourceId: 
-    - kind: 1
-      a: 5
-      b: 15
-      cellAX: 86
-      cellAY: 169
-      cellBX: 89
-      cellBY: 241
-      source: 57
-      sourceId: 
-    - kind: 1
-      a: 0
-      b: 5
-      cellAX: 114
-      cellAY: 101
-      cellBX: 117
-      cellBY: 169
-      source: 58
-      sourceId: 
-    - kind: 1
-      a: 15
-      b: 22
-      cellAX: 114
-      cellAY: 241
-      cellBX: 117
-      cellBY: 313
-      source: 59
-      sourceId: 
     - kind: 2
       a: 5
       b: 25
@@ -630,7 +577,6 @@ MonoBehaviour:
       cellBX: 122
       cellBY: 149
       source: -1
-      sourceId: 
     - kind: 2
       a: 11
       b: 26
@@ -639,7 +585,6 @@ MonoBehaviour:
       cellBX: 101
       cellBY: 202
       source: -1
-      sourceId: 
     - kind: 2
       a: 11
       b: 27
@@ -648,7 +593,6 @@ MonoBehaviour:
       cellBX: 91
       cellBY: 205
       source: -1
-      sourceId: 
     - kind: 2
       a: 26
       b: 27
@@ -657,7 +601,6 @@ MonoBehaviour:
       cellBX: 89
       cellBY: 203
       source: -1
-      sourceId: 
     - kind: 2
       a: 12
       b: 28
@@ -666,7 +609,6 @@ MonoBehaviour:
       cellBX: 133
       cellBY: 202
       source: -1
-      sourceId: 
     - kind: 2
       a: 12
       b: 29
@@ -675,7 +617,6 @@ MonoBehaviour:
       cellBX: 123
       cellBY: 205
       source: -1
-      sourceId: 
     - kind: 2
       a: 28
       b: 29
@@ -684,7 +625,6 @@ MonoBehaviour:
       cellBX: 121
       cellBY: 203
       source: -1
-      sourceId: 
     - kind: 2
       a: 13
       b: 30
@@ -693,7 +633,6 @@ MonoBehaviour:
       cellBX: 165
       cellBY: 202
       source: -1
-      sourceId: 
     - kind: 2
       a: 13
       b: 31
@@ -702,7 +641,6 @@ MonoBehaviour:
       cellBX: 155
       cellBY: 205
       source: -1
-      sourceId: 
     - kind: 2
       a: 30
       b: 31
@@ -711,7 +649,6 @@ MonoBehaviour:
       cellBX: 153
       cellBY: 203
       source: -1
-      sourceId: 
     - kind: 2
       a: 14
       b: 32
@@ -720,7 +657,6 @@ MonoBehaviour:
       cellBX: 197
       cellBY: 202
       source: -1
-      sourceId: 
     - kind: 2
       a: 14
       b: 33
@@ -729,7 +665,6 @@ MonoBehaviour:
       cellBX: 187
       cellBY: 205
       source: -1
-      sourceId: 
     - kind: 2
       a: 32
       b: 33
@@ -738,7 +673,6 @@ MonoBehaviour:
       cellBX: 185
       cellBY: 203
       source: -1
-      sourceId: 
     - kind: 2
       a: 18
       b: 34
@@ -747,7 +681,6 @@ MonoBehaviour:
       cellBX: 101
       cellBY: 274
       source: -1
-      sourceId: 
     - kind: 2
       a: 18
       b: 35
@@ -756,7 +689,6 @@ MonoBehaviour:
       cellBX: 91
       cellBY: 277
       source: -1
-      sourceId: 
     - kind: 2
       a: 34
       b: 35
@@ -765,7 +697,6 @@ MonoBehaviour:
       cellBX: 89
       cellBY: 275
       source: -1
-      sourceId: 
     - kind: 2
       a: 19
       b: 36
@@ -774,7 +705,6 @@ MonoBehaviour:
       cellBX: 133
       cellBY: 274
       source: -1
-      sourceId: 
     - kind: 2
       a: 19
       b: 37
@@ -783,7 +713,6 @@ MonoBehaviour:
       cellBX: 123
       cellBY: 277
       source: -1
-      sourceId: 
     - kind: 2
       a: 36
       b: 37
@@ -792,7 +721,6 @@ MonoBehaviour:
       cellBX: 121
       cellBY: 275
       source: -1
-      sourceId: 
     - kind: 2
       a: 20
       b: 38
@@ -801,7 +729,6 @@ MonoBehaviour:
       cellBX: 165
       cellBY: 274
       source: -1
-      sourceId: 
     - kind: 2
       a: 20
       b: 39
@@ -810,7 +737,6 @@ MonoBehaviour:
       cellBX: 155
       cellBY: 277
       source: -1
-      sourceId: 
     - kind: 2
       a: 38
       b: 39
@@ -819,7 +745,6 @@ MonoBehaviour:
       cellBX: 153
       cellBY: 275
       source: -1
-      sourceId: 
     - kind: 2
       a: 21
       b: 40
@@ -828,7 +753,6 @@ MonoBehaviour:
       cellBX: 197
       cellBY: 274
       source: -1
-      sourceId: 
     - kind: 2
       a: 21
       b: 41
@@ -837,7 +761,6 @@ MonoBehaviour:
       cellBX: 187
       cellBY: 277
       source: -1
-      sourceId: 
     - kind: 2
       a: 40
       b: 41
@@ -846,7 +769,6 @@ MonoBehaviour:
       cellBX: 185
       cellBY: 275
       source: -1
-      sourceId: 
     issues:
     - message: Hint 'Stairs_Down_0' is outside every space
       cellX: 116
@@ -880,8 +802,8 @@ MonoBehaviour:
         Vomit, WD_Crack1, WD_Crack2, WD_Crack3, WD_Crack4, WD_MouseHole, WD_Painting1,
         WD_Painting2, WD_Painting3, WD_Pipe1, WD_Pipe2, WD_Sign1, WD_Sign2, WD_StairsDown,
         WD_StairsUp'
-      cellX: 89
-      cellY: 109
+      cellX: 148
+      cellY: 231
     - message: Override for Key 15 ('Staff Bathroom') has no space anymore
       cellX: 0
       cellY: 0
@@ -1576,6 +1498,5 @@ MonoBehaviour:
       yMin: 339.21054
       xMax: 31.225
       yMax: 379.21054
-  fingerprint: -3305121068508171233
-  generatorVersion: 24
-  bakedAt: 2026-12-12 19:19:41
+  fingerprint: 8179864103994438788
+  bakedAt: 2026-12-12 19:50:25

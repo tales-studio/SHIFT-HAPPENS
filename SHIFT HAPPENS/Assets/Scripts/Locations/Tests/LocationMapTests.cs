@@ -106,13 +106,13 @@ namespace ShiftHappens.Locations.Tests
         }
 
         [Test]
-        public void Stair_KeepsOneCellOnEachSide()
+        public void Opening_KeepsOneCellOnEachSide()
         {
-            var stair = Connection.Stair(new SpaceId(0), new SpaceId(3), new Cell(1, 1), new Cell(1, 40), 2);
+            var opening = Connection.Opening(new SpaceId(0), new SpaceId(3), new Cell(1, 1), new Cell(1, 2));
 
-            Assert.AreEqual(new Cell(1, 1), stair.CellOn(new SpaceId(0)));
-            Assert.AreEqual(new Cell(1, 40), stair.CellOn(new SpaceId(3)));
-            Assert.AreEqual(ConnectionKind.Stair, stair.Kind);
+            Assert.AreEqual(new Cell(1, 1), opening.CellOn(new SpaceId(0)));
+            Assert.AreEqual(new Cell(1, 2), opening.CellOn(new SpaceId(3)));
+            Assert.AreEqual(ConnectionKind.Opening, opening.Kind);
         }
 
         [Test]

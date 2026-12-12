@@ -32,6 +32,8 @@ public class GameInputContexts : MonoBehaviour
         {
             cutscenePlayer.Started += HandleCutsceneStarted;
             cutscenePlayer.Finished += HandleCutsceneFinished;
+            cutscenePlayer.Paused += Refresh;
+            cutscenePlayer.Resumed += Refresh;
         }
 
         BindGameManager(GameManager.Instance);
@@ -43,6 +45,8 @@ public class GameInputContexts : MonoBehaviour
         {
             cutscenePlayer.Started -= HandleCutsceneStarted;
             cutscenePlayer.Finished -= HandleCutsceneFinished;
+            cutscenePlayer.Paused -= Refresh;
+            cutscenePlayer.Resumed -= Refresh;
         }
 
         UnbindGameManager();
@@ -56,7 +60,8 @@ public class GameInputContexts : MonoBehaviour
 
     private InputContextProfile Resolve()
     {
-        if (cutscenePlaying) return cutsceneProfile;
+        if (cutscenePlaying)
+            return cutscenePlayer != null && cutscenePlayer.IsPaused ? pausedProfile : cutsceneProfile;
         if (gameManager == null) return null;
         if (gameManager.CurrentPhase == GamePhase.Ended) return endedProfile;
         if (gameManager.IsPaused) return pausedProfile;

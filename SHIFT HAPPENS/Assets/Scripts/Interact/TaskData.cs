@@ -5,6 +5,7 @@ using UnityEngine.Localization;
 public class TaskData : ScriptableObject
 {
         public LocalizedString displayName;
+        public Sprite icon;
         public bool expires;
         public float expirationSeconds;
         public float anxietyOnFail;

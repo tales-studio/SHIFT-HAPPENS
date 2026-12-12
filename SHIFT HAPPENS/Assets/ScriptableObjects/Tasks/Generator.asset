@@ -17,10 +17,11 @@ MonoBehaviour:
       m_TableCollectionName: GUID:b7dc1808d87a5e641bd9742af420cc50
     m_TableEntryReference:
       m_KeyId: 1018
-      m_Key:
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  icon: {fileID: 21300000, guid: 8d3cadf7e8bc1ed429b763f57c3cbd88, type: 3}
   expires: 0
   expirationSeconds: 0
   anxietyOnFail: 0
@@ -28,3 +29,6 @@ MonoBehaviour:
   spawnChance: 1
   minutesGainedOnComplete: 15
   completeSound: 408
+  references:
+    version: 2
+    RefIds: []

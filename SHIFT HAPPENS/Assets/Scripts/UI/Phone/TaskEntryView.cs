@@ -15,14 +15,22 @@ public class TaskEntryView : MonoBehaviour
     [SerializeField] private GameObject newMarker;
     [SerializeField] private RectTransform newDot;
     [SerializeField, Min(0f)] private float dotGap = 7f;
-    [SerializeField] private Color normalColor = Color.white;
+    [SerializeField] private Image accent;
+    [SerializeField] private Image icon;
+    [SerializeField] private Image iconBackground;
+    [SerializeField] private Color iconBackgroundColor = new Color(0.93f, 0.9f, 0.85f);
+    [SerializeField, Range(0f, 1f)] private float iconTint = 0.4f;
+    [SerializeField] private Color normalColor = new Color(0.36f, 0.82f, 0.48f);
+    [SerializeField] private Color warningColor = new Color(1f, 0.78f, 0.25f);
     [SerializeField] private Color urgentColor = new Color(0.9f, 0.2f, 0.2f);
+    [SerializeField] private Color idleColor = new Color(0.4f, 0.72f, 1f);
 
     private TaskLogic task;
     private Action<TaskEntryView> onFinished;
     private float shownRemaining = -1f;
     private bool hasExpiration;
     private bool boundTranslations;
+    private float? labelBottom;
 
     public RectTransform Rect => (RectTransform)transform;
     public bool IsNew { get; private set; }
@@ -52,9 +60,12 @@ public class TaskEntryView : MonoBehaviour
         shownRemaining = -1f;
 
         ShowName();
+        ShowIcon();
         if (timeLabel != null) timeLabel.text = createdAt;
         if (timeBar != null && timeBar.parent != null) timeBar.parent.gameObject.SetActive(hasExpiration);
+        FitLabel();
         UIFillHelper.ConfigureHorizontalFill(timeBarImage);
+        ApplyAccent(idleColor);
         task.ActiveChanged += HandleActiveChanged;
         Translations.Changed += HandleTranslationsChanged;
         boundTranslations = true;
@@ -99,6 +110,31 @@ public class TaskEntryView : MonoBehaviour
         label.text = Translations.Get(task.Data.displayName);
     }
 
+    private void FitLabel()
+    {
+        RectTransform rect = label.rectTransform;
+        if (labelBottom == null) labelBottom = rect.offsetMin.y;
+
+        float bottom = hasExpiration ? labelBottom.Value : -rect.offsetMax.y;
+        rect.offsetMin = new Vector2(rect.offsetMin.x, bottom);
+    }
+
+    private void ShowIcon()
+    {
+        if (icon == null) return;
+
+        Sprite sprite = task.Data.icon;
+        if (sprite == null)
+        {
+            SpriteRenderer source = task.GetComponentInChildren<SpriteRenderer>(true);
+            if (source != null) sprite = source.sprite;
+        }
+
+        icon.sprite = sprite;
+        icon.preserveAspect = true;
+        icon.gameObject.SetActive(sprite != null);
+    }
+
     private void HandleTranslationsChanged()
     {
         if (task == null) return;
@@ -111,12 +147,8 @@ public class TaskEntryView : MonoBehaviour
     {
         if (newDot == null) return;
 
-        float reserved = IsNew ? newDot.rect.width + dotGap : 0f;
+        float reserved = IsNew ? dotGap : 0f;
         label.margin = new Vector4(0f, 0f, reserved, 0f);
-
-        float available = label.rectTransform.rect.width - reserved;
-        float textWidth = Mathf.Min(label.GetPreferredValues(label.text).x, available);
-        newDot.anchoredPosition = new Vector2(textWidth + dotGap, 0f);
     }
 
     private void UpdateTimeBar()
@@ -128,7 +160,22 @@ public class TaskEntryView : MonoBehaviour
 
         shownRemaining = remaining;
         timeBarImage.fillAmount = remaining;
-        timeBarImage.color = Color.Lerp(urgentColor, normalColor, remaining);
+
+        Color color = UrgencyColor(remaining);
+        timeBarImage.color = color;
+        if (hasExpiration) ApplyAccent(color);
+    }
+
+    private void ApplyAccent(Color color)
+    {
+        if (accent != null) accent.color = color;
+        if (iconBackground != null) iconBackground.color = Color.Lerp(iconBackgroundColor, color, iconTint);
+    }
+
+    private Color UrgencyColor(float remaining)
+    {
+        if (remaining > 0.5f) return Color.Lerp(warningColor, normalColor, (remaining - 0.5f) * 2f);
+        return Color.Lerp(urgentColor, warningColor, remaining * 2f);
     }
 
     private void HandleActiveChanged(bool active)

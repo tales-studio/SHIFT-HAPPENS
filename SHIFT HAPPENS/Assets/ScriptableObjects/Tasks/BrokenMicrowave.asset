@@ -21,6 +21,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  icon: {fileID: 21300000, guid: 56153df357dfa684ca9c89b4592e789d, type: 3}
   expires: 0
   expirationSeconds: 0
   anxietyOnFail: 20

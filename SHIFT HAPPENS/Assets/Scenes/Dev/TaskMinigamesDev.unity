@@ -337,6 +337,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -1.08
       objectReference: {fileID: 0}
+    - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
+      propertyPath: minigamePrefab
+      value: 
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -127.95
@@ -2695,7 +2699,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -95.94
@@ -8069,7 +8073,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.93
@@ -10151,6 +10155,10 @@ PrefabInstance:
       value: BrokenToilet_Task
       objectReference: {fileID: 0}
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
+      propertyPath: minigamePrefab
+      value: 
+      objectReference: {fileID: 1395237949024681501}
+    - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: canSpawnRandomly
       value: 1
       objectReference: {fileID: 0}
@@ -12105,7 +12113,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.06
@@ -14709,6 +14717,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BrokenToilet_Task
       objectReference: {fileID: 0}
+    - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
+      propertyPath: minigamePrefab
+      value: 
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -127.95
@@ -30424,7 +30436,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -111.9
@@ -101365,7 +101377,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -95.94
@@ -131840,7 +131852,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.06
@@ -136381,6 +136393,10 @@ PrefabInstance:
       value: BrokenToilet_Task (1)
       objectReference: {fileID: 0}
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
+      propertyPath: minigamePrefab
+      value: 
+      objectReference: {fileID: 1395237949024681501}
+    - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: canSpawnRandomly
       value: 1
       objectReference: {fileID: 0}
@@ -139071,7 +139087,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -111.9
@@ -144032,7 +144048,7 @@ PrefabInstance:
     - target: {fileID: 4320861728918916183, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: minigamePrefab
       value: 
-      objectReference: {fileID: 283220766}
+      objectReference: {fileID: 1395237949024681501}
     - target: {fileID: 9095809724882435524, guid: 9c1e3f5a7b6d4a124c6e8a0b2d4f5a79, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.93
@@ -147738,6 +147754,7 @@ RectTransform:
   m_Children:
   - {fileID: 1318355923}
   - {fileID: 283220765}
+  - {fileID: 1395237949024681495}
   m_Father: {fileID: 682004979}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.033, y: 0.03237037}
@@ -183838,6 +183855,212 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1baa034d2964b6945a4b51497dcb3c89, type: 3}
+--- !u!1001 &1395237949024681494
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1382487995}
+    m_Modifications:
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.97713697
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.97874314
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.025359958
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.026743196
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 14.071999
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -4.4070015
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -2.0009766
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -4.065979
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4754651851529499125, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      propertyPath: m_Name
+      value: FixToiletTask
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4754651851529499125, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1395237949024681501}
+    - targetCorrespondingSourceObject: {fileID: 195357790057753700, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1395237949024681500}
+  m_SourcePrefab: {fileID: 100100000, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+--- !u!224 &1395237949024681495 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3744507567267708644, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+  m_PrefabInstance: {fileID: 1395237949024681494}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1395237949024681496 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 195357790057753700, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+  m_PrefabInstance: {fileID: 1395237949024681494}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1395237949024681497 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6488058611820365966, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+  m_PrefabInstance: {fileID: 1395237949024681494}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395237949024681496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1395237949024681498 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6683516882199085905, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+  m_PrefabInstance: {fileID: 1395237949024681494}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &1395237949024681499 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4754651851529499125, guid: e6ae205a158a5d04b872e84e092a45a3, type: 3}
+  m_PrefabInstance: {fileID: 1395237949024681494}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1395237949024681500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395237949024681496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1395237949024681497}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1395237949024681501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395237949024681499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea48072339034da28b50622871c0edd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FixToiletTaskScreen
+  plungerButton: {fileID: 1395237949024681500}
+  plungerImage: {fileID: 1395237949024681497}
+  plungerUpSprite: {fileID: 1751419646118345448, guid: a42b936b96867c34ba1fb5d565e143a4, type: 3}
+  plungerDownSprite: {fileID: 3940341166875669463, guid: c13785e143a2b4e44b43b7b11e91d939, type: 3}
+  pressesRequired: 2
+  pressFeedbackDuration: 0.12
+  clickCooldown: 0.5
+  hoverTint: {r: 1, g: 0.82, b: 0.5, a: 1}
+  waterImage: {fileID: 1395237949024681498}
+  completionFeedbackDuration: 0.18
 --- !u!1001 &4082561123488564807
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -184030,6 +184253,14 @@ PrefabInstance:
     - target: {fileID: 4754651851529499125, guid: 6563d9367c73d544988f9c00050061e4, type: 3}
       propertyPath: m_Name
       value: CleanToiletTask
+      objectReference: {fileID: 0}
+    - target: {fileID: 4754651851529499125, guid: 6563d9367c73d544988f9c00050061e4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287294265940266520, guid: 6563d9367c73d544988f9c00050061e4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -2.809082
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

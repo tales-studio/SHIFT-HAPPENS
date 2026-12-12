@@ -223,6 +223,26 @@ MonoBehaviour:
     m_Key: ui.phone.new_task
     m_Metadata:
       m_Items: []
+  - m_Id: 4745562744963072
+    m_Key: ui.controls.section_move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157376
+    m_Key: ui.controls.section_actions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157377
+    m_Key: ui.controls.section_controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157378
+    m_Key: ui.controls.or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157379
+    m_Key: ui.controls.pause
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

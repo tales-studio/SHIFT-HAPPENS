@@ -227,6 +227,26 @@ MonoBehaviour:
     m_Localized: "\xA1Tienes una tarea nueva!"
     m_Metadata:
       m_Items: []
+  - m_Id: 4745562744963072
+    m_Localized: MOVERSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157376
+    m_Localized: ACCIONES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157377
+    m_Localized: MANDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157378
+    m_Localized: o
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157379
+    m_Localized: PAUSA
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

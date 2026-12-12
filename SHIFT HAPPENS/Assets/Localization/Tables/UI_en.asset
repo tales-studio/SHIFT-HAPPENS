@@ -227,6 +227,26 @@ MonoBehaviour:
     m_Localized: You've got a new task!
     m_Metadata:
       m_Items: []
+  - m_Id: 4745562744963072
+    m_Localized: MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157376
+    m_Localized: ACTIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157377
+    m_Localized: CONTROLLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157378
+    m_Localized: or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4745562749157379
+    m_Localized: PAUSE
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

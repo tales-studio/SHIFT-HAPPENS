@@ -1,3 +1,4 @@
+using ShiftHappens.Locations.Generation;
 using ShiftHappens.Locations.Unity;
 using UnityEditor;
 
@@ -28,12 +29,18 @@ namespace ShiftHappens.Locations.Editor
 
         private static void OnPlayModeChanged(PlayModeStateChange change)
         {
-            if (change != PlayModeStateChange.ExitingEditMode || !Enabled || !LocationDirtyWatcher.MaybeDirty) return;
+            if (change != PlayModeStateChange.ExitingEditMode || !Enabled) return;
 
             ILocationSetupTarget setup = LocationBaker.FindSetup();
             if (setup == null) return;
 
-            LocationBaker.BakeIfOutOfDate(setup, "Bake Locations: the scene changed, baking before Play.");
+            bool versionMismatch = setup.Bake != null && setup.Bake.GeneratorVersion != LocationGenerator.Version;
+            if (!LocationDirtyWatcher.MaybeDirty && !versionMismatch) return;
+
+            string reason = versionMismatch
+                ? "Bake Locations: generator version changed, baking before Play."
+                : "Bake Locations: the scene changed, baking before Play.";
+            LocationBaker.BakeIfOutOfDate(setup, reason);
             LocationDirtyWatcher.MarkClean();
         }
     }

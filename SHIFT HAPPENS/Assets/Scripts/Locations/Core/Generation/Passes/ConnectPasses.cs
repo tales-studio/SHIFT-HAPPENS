@@ -62,8 +62,8 @@ namespace ShiftHappens.Locations.Generation.Passes
 
         private static void ConnectStair(GenerationContext context, Connector stair, int source)
         {
-            SpaceId a = context.Grid.SpaceAt(stair.CellA);
-            SpaceId b = context.Grid.SpaceAt(stair.CellB);
+            SpaceId a = SpaceLinks.SpaceAtOrNear(context, stair.CellA);
+            SpaceId b = SpaceLinks.SpaceAtOrNear(context, stair.CellB);
 
             if (!a.IsValid) context.Report("Stair end has no space", stair.CellA);
             else if (!b.IsValid) context.Report("Stair end has no space", stair.CellB);

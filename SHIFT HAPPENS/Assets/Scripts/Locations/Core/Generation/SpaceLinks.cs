@@ -13,12 +13,22 @@ namespace ShiftHappens.Locations.Generation
             return neighbours.Count == 1 ? neighbours[0] : SpaceId.None;
         }
 
+        public static SpaceId SpaceAtOrNear(GenerationContext context, Cell cell, int reach = LocationQueryExtensions.DefaultReach)
+        {
+            SpaceId direct = context.Grid.SpaceAt(cell);
+            if (direct.IsValid) return direct;
+
+            return CellRings.TryFindNearest(cell, reach, candidate => context.Grid.SpaceAt(candidate).IsValid, out Cell found, belowFirst: true)
+                ? context.Grid.SpaceAt(found)
+                : SpaceId.None;
+        }
+
         public static void RelinkMovedEnds(GenerationContext context, SpaceId from, SpaceId to)
         {
             for (int i = 0; i < context.Connections.Count; i++)
             {
                 Connection connection = context.Connections[i];
-                if (connection.Touches(from) && context.Grid.SpaceAt(connection.CellOn(from)) == to)
+                if (connection.Touches(from) && SpaceAtOrNear(context, connection.CellOn(from)) == to)
                 {
                     context.Connections[i] = connection.Relink(from, to);
                 }

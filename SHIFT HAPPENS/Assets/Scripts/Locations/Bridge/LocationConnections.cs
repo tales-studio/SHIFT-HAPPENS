@@ -33,9 +33,19 @@ public static class LocationConnections
 
         ILocationQuery map = LocationServices.Map;
         Connection connection = map.Connections[index];
-        bool landingAIsCellA = map.Layout.CellAt(stair.LandingA.position) == connection.CellA;
+        Cell cellA = map.Layout.CellAt(stair.LandingA.position);
+        Cell cellB = map.Layout.CellAt(stair.LandingB.position);
+        bool landingAIsCellA = cellA == connection.CellA ||
+            (cellB != connection.CellA && DistanceSq(cellA, connection.CellA) <= DistanceSq(cellA, connection.CellB));
         bool wantsCellA = side == connection.A;
         return wantsCellA == landingAIsCellA ? stair.LandingA : stair.LandingB;
+    }
+
+    private static int DistanceSq(Cell a, Cell b)
+    {
+        int dx = a.X - b.X;
+        int dy = a.Y - b.Y;
+        return dx * dx + dy * dy;
     }
 
     private static Component ObjectOf(int connection)

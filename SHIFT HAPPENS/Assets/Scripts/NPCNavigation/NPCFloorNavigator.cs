@@ -68,6 +68,7 @@ public class NPCFloorNavigator : MonoBehaviour
         if (navigation != null)
         {
             navigation.OnDestinationReached += HandleDestinationReached;
+            navigation.OnPathFailed += FailCurrentTrip;
         }
     }
 
@@ -76,6 +77,7 @@ public class NPCFloorNavigator : MonoBehaviour
         if (navigation != null)
         {
             navigation.OnDestinationReached -= HandleDestinationReached;
+            navigation.OnPathFailed -= FailCurrentTrip;
         }
 
         // Detenemos cualquier desplazamiento y liberamos
@@ -321,16 +323,17 @@ public class NPCFloorNavigator : MonoBehaviour
         }
 
         FloorId previousFloor = step.FromFloor;
+        FloorId newFloor = CurrentFloor.IsValid ? CurrentFloor : step.ToFloor;
 
         if (debugLogs)
         {
             Debug.Log(
                 name + ": Ha cambiado de " +
-                previousFloor + " a " + CurrentFloor
+                previousFloor + " a " + newFloor
             );
         }
 
-        OnFloorChanged?.Invoke(previousFloor, CurrentFloor);
+        OnFloorChanged?.Invoke(previousFloor, newFloor);
 
         activeStepIndex++;
 

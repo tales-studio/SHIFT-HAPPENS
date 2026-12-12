@@ -11,12 +11,14 @@ namespace ShiftHappens.Locations.Unity
     {
         [SerializeField] private BakedMap map = new BakedMap();
         [SerializeField] private long fingerprint;
+        [SerializeField] private int generatorVersion;
         [SerializeField] private string bakedAt;
 
         [NonSerialized] private LocationMap cached;
 
         public bool HasMap => map != null && !map.IsEmpty;
         public ulong Fingerprint => unchecked((ulong)fingerprint);
+        public int GeneratorVersion => generatorVersion;
         public string BakedAt => bakedAt;
         public BakedMap Data => map;
 
@@ -28,6 +30,7 @@ namespace ShiftHappens.Locations.Unity
         {
             map = BakedMap.From(result);
             fingerprint = unchecked((long)inputFingerprint);
+            generatorVersion = LocationGenerator.Version;
             bakedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             cached = null;
         }

@@ -82,8 +82,20 @@ public class NPCDestination : MonoBehaviour
         return room != null ? room.Label.TypeId : string.Empty;
     }
 
-    // Posición central del destino.
-    public Vector3 Position => transform.position;
+    // Posición de referencia del destino (primer slot válido, o el propio transform).
+    public Vector3 Position => GetAnchorSlot().position;
+
+    private Transform GetAnchorSlot()
+    {
+        if (slots != null)
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i] != null) return slots[i];
+            }
+        }
+        return transform;
+    }
 
     public int CurrentOccupants
     {

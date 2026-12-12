@@ -595,6 +595,33 @@ MonoBehaviour:
       cellBY: 153
       source: 52
       sourceId: 
+    - kind: 1
+      a: 5
+      b: 15
+      cellAX: 86
+      cellAY: 169
+      cellBX: 89
+      cellBY: 241
+      source: 57
+      sourceId: 
+    - kind: 1
+      a: 0
+      b: 5
+      cellAX: 114
+      cellAY: 101
+      cellBX: 117
+      cellBY: 169
+      source: 58
+      sourceId: 
+    - kind: 1
+      a: 15
+      b: 22
+      cellAX: 114
+      cellAY: 241
+      cellBX: 117
+      cellBY: 313
+      source: 59
+      sourceId: 
     - kind: 2
       a: 5
       b: 25
@@ -821,15 +848,6 @@ MonoBehaviour:
       source: -1
       sourceId: 
     issues:
-    - message: Stair end has no space
-      cellX: 86
-      cellY: 169
-    - message: Stair end has no space
-      cellX: 114
-      cellY: 101
-    - message: Stair end has no space
-      cellX: 114
-      cellY: 241
     - message: Hint 'Stairs_Down_0' is outside every space
       cellX: 116
       cellY: 174
@@ -862,8 +880,8 @@ MonoBehaviour:
         Vomit, WD_Crack1, WD_Crack2, WD_Crack3, WD_Crack4, WD_MouseHole, WD_Painting1,
         WD_Painting2, WD_Painting3, WD_Pipe1, WD_Pipe2, WD_Sign1, WD_Sign2, WD_StairsDown,
         WD_StairsUp'
-      cellX: 184
-      cellY: 303
+      cellX: 89
+      cellY: 109
     - message: Override for Key 15 ('Staff Bathroom') has no space anymore
       cellX: 0
       cellY: 0
@@ -1558,5 +1576,6 @@ MonoBehaviour:
       yMin: 339.21054
       xMax: 31.225
       yMax: 379.21054
-  fingerprint: -8499908202179540646
-  bakedAt: 2026-12-11 14:35:35
+  fingerprint: -3305121068508171233
+  generatorVersion: 24
+  bakedAt: 2026-12-12 19:19:41

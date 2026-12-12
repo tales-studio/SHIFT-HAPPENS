@@ -23,6 +23,7 @@ public class NPCNavigation : MonoBehaviour
         = NavMeshPathStatus.PathInvalid;
 
     public event Action OnDestinationReached;
+    public event Action OnPathFailed;
 
     private void Awake()
     {
@@ -62,6 +63,7 @@ public class NPCNavigation : MonoBehaviour
             hasDestination = false;
             RestoreStoppingDistance();
             Debug.LogWarning("La ruta de " + name + " ha dejado de ser válida.");
+            OnPathFailed?.Invoke();
             return;
         }
 

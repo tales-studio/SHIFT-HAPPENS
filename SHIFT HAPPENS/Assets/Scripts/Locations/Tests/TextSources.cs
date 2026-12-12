@@ -60,6 +60,12 @@ namespace ShiftHappens.Locations.Tests
             return this;
         }
 
+        public TextSources AddStair(Cell a, Cell b, string sourceId = "")
+        {
+            connectors.Add(Connector.Stair(a, b, sourceId));
+            return this;
+        }
+
         public bool IsWalkable(Cell cell)
         {
             char symbol = text.At(cell);

@@ -15,9 +15,13 @@ public class InteractSign : MonoBehaviour
     [SerializeField] private int sortingOrder = 2000;
     [SerializeField] private Color backgroundColor = new Color(0f, 0f, 0f, 0.75f);
     [SerializeField] private Vector2 backgroundPadding = new Vector2(0.3f, 0.18f);
+    [SerializeField] private Sprite frame;
+    [SerializeField, Min(0.01f)] private float frameScale = 0.6f;
+    [SerializeField] private float tilt;
 
     private TextMeshPro sign;
     private Transform background;
+    private SpriteRenderer backgroundRenderer;
     private Texture2D backgroundTexture;
     private Sprite backgroundSprite;
     private IPlayerInput input;
@@ -81,24 +85,35 @@ public class InteractSign : MonoBehaviour
         sign.rectTransform.pivot = new Vector2(0.5f, 0f);
         if (material != null) sign.fontSharedMaterial = material;
         sign.sortingOrder = sortingOrder;
+        sign.transform.rotation = Quaternion.Euler(0f, 0f, tilt);
         CreateBackground();
         signObject.SetActive(false);
     }
 
     private void CreateBackground()
     {
-        backgroundTexture = new Texture2D(1, 1);
-        backgroundTexture.SetPixel(0, 0, Color.white);
-        backgroundTexture.Apply();
-        backgroundSprite = Sprite.Create(backgroundTexture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
-
         GameObject backgroundObject = new GameObject("Background");
         backgroundObject.transform.SetParent(sign.transform, false);
 
-        SpriteRenderer backgroundRenderer = backgroundObject.AddComponent<SpriteRenderer>();
-        backgroundRenderer.sprite = backgroundSprite;
-        backgroundRenderer.color = new Color(backgroundColor.r, backgroundColor.g, backgroundColor.b, Mathf.Min(backgroundColor.a, 0.9f));
+        backgroundRenderer = backgroundObject.AddComponent<SpriteRenderer>();
         backgroundRenderer.sortingOrder = sortingOrder - 1;
+
+        if (frame != null)
+        {
+            backgroundRenderer.sprite = frame;
+            backgroundRenderer.drawMode = SpriteDrawMode.Sliced;
+            backgroundRenderer.color = backgroundColor;
+            backgroundObject.transform.localScale = Vector3.one * frameScale;
+        }
+        else
+        {
+            backgroundTexture = new Texture2D(1, 1);
+            backgroundTexture.SetPixel(0, 0, Color.white);
+            backgroundTexture.Apply();
+            backgroundSprite = Sprite.Create(backgroundTexture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+            backgroundRenderer.sprite = backgroundSprite;
+            backgroundRenderer.color = new Color(backgroundColor.r, backgroundColor.g, backgroundColor.b, Mathf.Min(backgroundColor.a, 0.9f));
+        }
 
         background = backgroundObject.transform;
         FitBackground();
@@ -120,9 +135,16 @@ public class InteractSign : MonoBehaviour
         sign.ForceMeshUpdate(true);
         Bounds textBounds = sign.textBounds;
         background.localPosition = new Vector3(textBounds.center.x, textBounds.center.y, 0f);
-        background.localScale = new Vector3(
+        Vector2 size = new Vector2(
             textBounds.size.x + backgroundPadding.x * 2f,
-            textBounds.size.y + backgroundPadding.y * 2f,
-            1f);
+            textBounds.size.y + backgroundPadding.y * 2f);
+
+        if (frame != null)
+        {
+            backgroundRenderer.size = size / frameScale;
+            return;
+        }
+
+        background.localScale = new Vector3(size.x, size.y, 1f);
     }
 }

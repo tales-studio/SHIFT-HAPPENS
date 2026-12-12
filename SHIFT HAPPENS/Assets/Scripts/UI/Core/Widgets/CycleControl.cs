@@ -13,20 +13,28 @@ namespace ShiftHappens.UI
         [SerializeField] private Button nextButton;
 
         private Button button;
+        private bool interactable = true;
 
         protected Button MainButton => button != null ? button : (button = GetComponent<Button>());
+
+        protected virtual int OptionIndex => -1;
+        protected virtual int OptionCount => 0;
+
+        private bool KnowsPosition => OptionCount > 0 && OptionIndex >= 0;
+        private bool CanGoPrevious => !KnowsPosition || OptionIndex > 0;
+        private bool CanGoNext => !KnowsPosition || OptionIndex < OptionCount - 1;
 
         protected virtual void Awake()
         {
             button = GetComponent<Button>();
-            button.onClick.AddListener(Next);
+            button.onClick.AddListener(CycleNext);
             if (previousButton != null) previousButton.onClick.AddListener(Previous);
             if (nextButton != null) nextButton.onClick.AddListener(Next);
         }
 
         protected virtual void OnDestroy()
         {
-            if (button != null) button.onClick.RemoveListener(Next);
+            if (button != null) button.onClick.RemoveListener(CycleNext);
             if (previousButton != null) previousButton.onClick.RemoveListener(Previous);
             if (nextButton != null) nextButton.onClick.RemoveListener(Next);
         }
@@ -40,28 +48,43 @@ namespace ShiftHappens.UI
 
         public void OnMove(AxisEventData eventData)
         {
-            if (eventData.moveDir == MoveDirection.Left) Step(-1);
-            else if (eventData.moveDir == MoveDirection.Right) Step(1);
+            if (eventData.moveDir == MoveDirection.Left) Previous();
+            else if (eventData.moveDir == MoveDirection.Right) Next();
         }
 
         public void Refresh()
         {
             if (valueLabel != null) valueLabel.text = CurrentText();
+            RefreshArrows();
         }
 
         protected void SetInteractable(bool interactable)
         {
+            this.interactable = interactable;
             MainButton.interactable = interactable;
-            if (previousButton != null) previousButton.interactable = interactable;
-            if (nextButton != null) nextButton.interactable = interactable;
+            RefreshArrows();
         }
 
         protected abstract void Step(int direction);
 
         protected abstract string CurrentText();
 
-        private void Next() => Step(1);
+        private void RefreshArrows()
+        {
+            if (previousButton != null) previousButton.interactable = interactable && CanGoPrevious;
+            if (nextButton != null) nextButton.interactable = interactable && CanGoNext;
+        }
 
-        private void Previous() => Step(-1);
+        private void CycleNext() => Step(1);
+
+        private void Next()
+        {
+            if (CanGoNext) Step(1);
+        }
+
+        private void Previous()
+        {
+            if (CanGoPrevious) Step(-1);
+        }
     }
 }

@@ -37,6 +37,10 @@ public class SubtitleSetting : CycleSetting
         SubtitleSettings.Changed -= HandleSettingsChanged;
     }
 
+    protected override int OptionIndex => (int)SubtitleSettings.Size;
+
+    protected override int OptionCount => SizeCount;
+
     protected override void Step(int direction)
     {
         if (!SubtitleSettings.Enabled) return;

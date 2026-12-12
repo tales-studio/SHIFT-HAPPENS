@@ -468,7 +468,8 @@ GameObject:
   - component: {fileID: 2264357697915496021}
   - component: {fileID: 8240582556311567965}
   - component: {fileID: 5784469459472812544}
-  - component: {fileID: 3796683903819425739}
+  - component: {fileID: 5972507154661951504}
+  - component: {fileID: 6245032399363906808}
   m_Layer: 5
   m_Name: PreviousButton
   m_TagString: Untagged
@@ -556,10 +557,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_PressedColor: {r: 0.45, g: 0.45, b: 0.55, a: 1}
-    m_SelectedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.45}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -612,7 +613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UISoundButton
   selectSound: 900
   confirmSound: 901
---- !u!114 &3796683903819425739
+--- !u!114 &5972507154661951504
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -621,20 +622,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 870778707819769851}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9fe9cb1e2d7eae4482b99748651abaa, type: 3}
+  m_Script: {fileID: 11500000, guid: efd63dafa23c415d8f025d897d330ad2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ArrowHoverFeedback
-  arrow: {fileID: 7262158774784338352}
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.SelectOnHover
+--- !u!114 &6245032399363906808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870778707819769851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3caf3a888914543bef7c9e929f942c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ButtonFeedback
+  showOutline: 0
+  outlineColor: {r: 0.85, g: 0.85, b: 1, a: 1}
+  outlineSize: 2
   highlightGraphic: {fileID: 0}
   popScale: 1.7
   selectedScale: 1.45
   popDuration: 0.08
   settleDuration: 0.12
-  nudgeDirection: -1
-  nudgeDistance: 12
-  nudgeDuration: 0.18
-  disabledAlpha: 0.45
-  fadeSpeed: 18
+  scaleTarget: {fileID: 0}
 --- !u!1 &930987884463025832
 GameObject:
   m_ObjectHideFlags: 0
@@ -4228,7 +4239,8 @@ GameObject:
   - component: {fileID: 5030500847694216720}
   - component: {fileID: 1411913731516755186}
   - component: {fileID: 6815860077679203484}
-  - component: {fileID: 3396875643846659909}
+  - component: {fileID: 7501964306701638545}
+  - component: {fileID: 3623515216878540425}
   m_Layer: 5
   m_Name: NextButton
   m_TagString: Untagged
@@ -4316,10 +4328,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_PressedColor: {r: 0.45, g: 0.45, b: 0.55, a: 1}
-    m_SelectedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.45}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -4372,7 +4384,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UISoundButton
   selectSound: 900
   confirmSound: 901
---- !u!114 &3396875643846659909
+--- !u!114 &7501964306701638545
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4381,20 +4393,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 3690007366250941730}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9fe9cb1e2d7eae4482b99748651abaa, type: 3}
+  m_Script: {fileID: 11500000, guid: efd63dafa23c415d8f025d897d330ad2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ArrowHoverFeedback
-  arrow: {fileID: 8134010965554217689}
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.SelectOnHover
+--- !u!114 &3623515216878540425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3690007366250941730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3caf3a888914543bef7c9e929f942c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ButtonFeedback
+  showOutline: 0
+  outlineColor: {r: 0.85, g: 0.85, b: 1, a: 1}
+  outlineSize: 2
   highlightGraphic: {fileID: 0}
   popScale: 1.7
   selectedScale: 1.45
   popDuration: 0.08
   settleDuration: 0.12
-  nudgeDirection: 1
-  nudgeDistance: 12
-  nudgeDuration: 0.18
-  disabledAlpha: 0.45
-  fadeSpeed: 18
+  scaleTarget: {fileID: 0}
 --- !u!1 &3732642955008942698
 GameObject:
   m_ObjectHideFlags: 0
@@ -10389,7 +10411,8 @@ GameObject:
   - component: {fileID: 2904165848441273502}
   - component: {fileID: 6904756514280617551}
   - component: {fileID: 4292384299242752615}
-  - component: {fileID: 2171409989305542800}
+  - component: {fileID: 9053663177263906107}
+  - component: {fileID: 4777569362946667198}
   m_Layer: 5
   m_Name: PreviousButton
   m_TagString: Untagged
@@ -10477,10 +10500,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_PressedColor: {r: 0.45, g: 0.45, b: 0.55, a: 1}
-    m_SelectedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.45}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -10533,7 +10556,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UISoundButton
   selectSound: 900
   confirmSound: 901
---- !u!114 &2171409989305542800
+--- !u!114 &9053663177263906107
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10542,20 +10565,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 8116370555019076525}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9fe9cb1e2d7eae4482b99748651abaa, type: 3}
+  m_Script: {fileID: 11500000, guid: efd63dafa23c415d8f025d897d330ad2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ArrowHoverFeedback
-  arrow: {fileID: 5686970881166812872}
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.SelectOnHover
+--- !u!114 &4777569362946667198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8116370555019076525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3caf3a888914543bef7c9e929f942c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ButtonFeedback
+  showOutline: 0
+  outlineColor: {r: 0.85, g: 0.85, b: 1, a: 1}
+  outlineSize: 2
   highlightGraphic: {fileID: 0}
   popScale: 1.7
   selectedScale: 1.45
   popDuration: 0.08
   settleDuration: 0.12
-  nudgeDirection: -1
-  nudgeDistance: 12
-  nudgeDuration: 0.18
-  disabledAlpha: 0.45
-  fadeSpeed: 18
+  scaleTarget: {fileID: 0}
 --- !u!1 &8299782014118446382
 GameObject:
   m_ObjectHideFlags: 0
@@ -10773,7 +10806,8 @@ GameObject:
   - component: {fileID: 8545704018179570701}
   - component: {fileID: 2251870353438289796}
   - component: {fileID: 7333374590906757431}
-  - component: {fileID: 2784161743275880527}
+  - component: {fileID: 3880990838793936830}
+  - component: {fileID: 3030391064324208419}
   m_Layer: 5
   m_Name: NextButton
   m_TagString: Untagged
@@ -10861,10 +10895,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_PressedColor: {r: 0.45, g: 0.45, b: 0.55, a: 1}
-    m_SelectedColor: {r: 0.6, g: 0.6, b: 0.75, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.45}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -10917,7 +10951,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UISoundButton
   selectSound: 900
   confirmSound: 901
---- !u!114 &2784161743275880527
+--- !u!114 &3880990838793936830
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10926,20 +10960,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 8564645011341847937}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9fe9cb1e2d7eae4482b99748651abaa, type: 3}
+  m_Script: {fileID: 11500000, guid: efd63dafa23c415d8f025d897d330ad2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ArrowHoverFeedback
-  arrow: {fileID: 9175686512514896795}
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.SelectOnHover
+--- !u!114 &3030391064324208419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8564645011341847937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3caf3a888914543bef7c9e929f942c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.ButtonFeedback
+  showOutline: 0
+  outlineColor: {r: 0.85, g: 0.85, b: 1, a: 1}
+  outlineSize: 2
   highlightGraphic: {fileID: 0}
   popScale: 1.7
   selectedScale: 1.45
   popDuration: 0.08
   settleDuration: 0.12
-  nudgeDirection: 1
-  nudgeDistance: 12
-  nudgeDuration: 0.18
-  disabledAlpha: 0.45
-  fadeSpeed: 18
+  scaleTarget: {fileID: 0}
 --- !u!1 &8580584794458516010
 GameObject:
   m_ObjectHideFlags: 0

@@ -170,6 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41d52464256b7044e9e6c6ef4f27533b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextStyle
+  preset: {fileID: 0}
   role: 0
   theme: {fileID: 0}
 --- !u!1 &3249495444018797568
@@ -344,14 +345,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.75}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 09237f983ce6af7439e16d6fb61b5605, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0

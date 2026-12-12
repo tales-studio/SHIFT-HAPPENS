@@ -193,7 +193,6 @@ namespace ShiftHappens.Locations.Editor
             if (go == null) return false;
             if (go.GetComponent<ILocationSetupTarget>() != null) return true;
             if (go.GetComponent<OpenSpaceArea>() != null) return true;
-            if (go.GetComponent<LocationConnectorId>() != null) return true;
             if (go.GetComponent<Tilemap>() != null || go.GetComponent<Grid>() != null) return true;
             return IsCustomLocationObject(go);
         }
@@ -201,7 +200,6 @@ namespace ShiftHappens.Locations.Editor
         private static bool IsRelevantComponent(Component component) =>
             component is ILocationSetupTarget ||
             component is OpenSpaceArea ||
-            component is LocationConnectorId ||
             component is Tilemap ||
             component is TilemapCollider2D ||
             component is Grid ||

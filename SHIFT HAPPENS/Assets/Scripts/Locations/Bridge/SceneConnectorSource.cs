@@ -27,12 +27,9 @@ public static class SceneConnectorSource
     {
         Bounds bounds = UnityBoundsUtility.BoundsOf(door.Blocker, door.transform.position);
         CellRect area = layout.Covering(bounds);
-        return Connector.Door(DoorSealing.Seal(area, cells.IsWalkable, maxDoorGrow), IdOf(door));
+        return Connector.Door(DoorSealing.Seal(area, cells.IsWalkable, maxDoorGrow));
     }
 
     private static Connector StairConnector(Stair stair, CellLayout layout) =>
-        Connector.Stair(layout.CellAt(stair.LandingA.position), layout.CellAt(stair.LandingB.position), IdOf(stair));
-
-    private static string IdOf(Component item) =>
-        item.TryGetComponent(out LocationConnectorId connectorId) ? connectorId.Id : string.Empty;
+        Connector.Stair(layout.CellAt(stair.LandingA.position), layout.CellAt(stair.LandingB.position));
 }

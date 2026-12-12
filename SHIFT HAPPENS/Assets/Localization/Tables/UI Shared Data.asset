@@ -219,6 +219,10 @@ MonoBehaviour:
     m_Key: ui.credits.auto_scroll
     m_Metadata:
       m_Items: []
+  - m_Id: 4723271168442368
+    m_Key: ui.phone.new_task
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

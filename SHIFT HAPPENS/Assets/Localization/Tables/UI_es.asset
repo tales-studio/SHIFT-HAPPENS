@@ -20,207 +20,211 @@ MonoBehaviour:
     - rid: 8641702468308174108
   m_TableData:
   - m_Id: 6001
-    m_Localized: "{0} PPM"
+    m_Localized: '{0} PPM'
     m_Metadata:
       m_Items: []
   - m_Id: 6002
-    m_Localized: "Otro sitio"
+    m_Localized: Otro sitio
     m_Metadata:
       m_Items: []
   - m_Id: 6101
-    m_Localized: "Jugar"
+    m_Localized: Jugar
     m_Metadata:
       m_Items: []
   - m_Id: 6102
-    m_Localized: "Opciones"
+    m_Localized: Opciones
     m_Metadata:
       m_Items: []
   - m_Id: 6103
-    m_Localized: "Créditos"
+    m_Localized: "Cr\xE9ditos"
     m_Metadata:
       m_Items: []
   - m_Id: 6104
-    m_Localized: "Salir"
+    m_Localized: Salir
     m_Metadata:
       m_Items: []
   - m_Id: 6105
-    m_Localized: "Volver"
+    m_Localized: Volver
     m_Metadata:
       m_Items: []
   - m_Id: 6106
-    m_Localized: "Menú principal"
+    m_Localized: "Men\xFA principal"
     m_Metadata:
       m_Items: []
   - m_Id: 6107
-    m_Localized: "OPCIONES"
+    m_Localized: OPCIONES
     m_Metadata:
       m_Items: []
   - m_Id: 6108
-    m_Localized: "Repetir tutorial"
+    m_Localized: Repetir tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 6109
-    m_Localized: "GENERAL"
+    m_Localized: GENERAL
     m_Metadata:
       m_Items: []
   - m_Id: 6110
-    m_Localized: "MÚSICA"
+    m_Localized: "M\xDASICA"
     m_Metadata:
       m_Items: []
   - m_Id: 6111
-    m_Localized: "EFECTOS"
+    m_Localized: EFECTOS
     m_Metadata:
       m_Items: []
   - m_Id: 6112
-    m_Localized: "INTERFAZ"
+    m_Localized: INTERFAZ
     m_Metadata:
       m_Items: []
   - m_Id: 6113
-    m_Localized: "CRÉDITOS"
+    m_Localized: "CR\xC9DITOS"
     m_Metadata:
       m_Items: []
   - m_Id: 6114
-    m_Localized: "PAUSA"
+    m_Localized: PAUSA
     m_Metadata:
       m_Items: []
   - m_Id: 6115
-    m_Localized: "Continuar"
+    m_Localized: Continuar
     m_Metadata:
       m_Items: []
   - m_Id: 6116
-    m_Localized: "Reiniciar"
+    m_Localized: Reiniciar
     m_Metadata:
       m_Items: []
   - m_Id: 6117
-    m_Localized: "FIN DE LA PARTIDA"
+    m_Localized: FIN DE LA PARTIDA
     m_Metadata:
       m_Items: []
   - m_Id: 6118
-    m_Localized: "Reintentar"
+    m_Localized: Reintentar
     m_Metadata:
       m_Items: []
   - m_Id: 6119
-    m_Localized: "¡TURNO TERMINADO!"
+    m_Localized: "\xA1TURNO TERMINADO!"
     m_Metadata:
       m_Items: []
   - m_Id: 6120
-    m_Localized: "¡JUGAR OTRA VEZ!"
+    m_Localized: "\xA1JUGAR OTRA VEZ!"
     m_Metadata:
       m_Items: []
   - m_Id: 6121
-    m_Localized: "¡COMPRA EL JUEGO!"
+    m_Localized: "\xA1COMPRA EL JUEGO!"
     m_Metadata:
       m_Items: []
   - m_Id: 6122
-    m_Localized: "Juego base"
+    m_Localized: Juego base
     m_Metadata:
       m_Items: []
   - m_Id: 6123
-    m_Localized: "Edición Deluxe"
+    m_Localized: "Edici\xF3n Deluxe"
     m_Metadata:
       m_Items: []
   - m_Id: 6124
-    m_Localized: "¡COMPRA \nYA!"
+    m_Localized: "\xA1COMPRA \nYA!"
     m_Metadata:
       m_Items: []
   - m_Id: 6125
-    m_Localized: "Tareas"
+    m_Localized: Tareas
     m_Metadata:
       m_Items: []
   - m_Id: 6126
-    m_Localized: "No hay tareas ahora mismo"
+    m_Localized: No hay tareas ahora mismo
     m_Metadata:
       m_Items: []
   - m_Id: 6127
-    m_Localized: "IDIOMA"
+    m_Localized: IDIOMA
     m_Metadata:
       m_Items: []
   - m_Id: 6128
-    m_Localized: "Español"
+    m_Localized: "Espa\xF1ol"
     m_Metadata:
       m_Items: []
   - m_Id: 6129
-    m_Localized: "SUBTÍTULOS"
+    m_Localized: "SUBT\xCDTULOS"
     m_Metadata:
       m_Items: []
   - m_Id: 6131
-    m_Localized: "Pequeños"
+    m_Localized: "Peque\xF1os"
     m_Metadata:
       m_Items: []
   - m_Id: 6132
-    m_Localized: "Medianos"
+    m_Localized: Medianos
     m_Metadata:
       m_Items: []
   - m_Id: 6133
-    m_Localized: "Grandes"
+    m_Localized: Grandes
     m_Metadata:
       m_Items: []
   - m_Id: 6134
-    m_Localized: "IDIOMA Y SUBTÍTULOS"
+    m_Localized: "IDIOMA Y SUBT\xCDTULOS"
     m_Metadata:
       m_Items: []
   - m_Id: 6135
-    m_Localized: "SONIDO"
+    m_Localized: SONIDO
     m_Metadata:
       m_Items: []
   - m_Id: 6136
-    m_Localized: "Controles"
+    m_Localized: Controles
     m_Metadata:
       m_Items: []
   - m_Id: 6137
-    m_Localized: "CONTROLES"
+    m_Localized: CONTROLES
     m_Metadata:
       m_Items: []
   - m_Id: 6138
-    m_Localized: "ARRIBA"
+    m_Localized: ARRIBA
     m_Metadata:
       m_Items: []
   - m_Id: 6139
-    m_Localized: "ABAJO"
+    m_Localized: ABAJO
     m_Metadata:
       m_Items: []
   - m_Id: 6140
-    m_Localized: "IZQUIERDA"
+    m_Localized: IZQUIERDA
     m_Metadata:
       m_Items: []
   - m_Id: 6141
-    m_Localized: "DERECHA"
+    m_Localized: DERECHA
     m_Metadata:
       m_Items: []
   - m_Id: 6142
-    m_Localized: "INTERACTUAR"
+    m_Localized: INTERACTUAR
     m_Metadata:
       m_Items: []
   - m_Id: 6143
-    m_Localized: "SIGILO"
+    m_Localized: SIGILO
     m_Metadata:
       m_Items: []
   - m_Id: 6144
-    m_Localized: "RECARGAR"
+    m_Localized: RECARGAR
     m_Metadata:
       m_Items: []
   - m_Id: 6145
-    m_Localized: "MÓVIL"
+    m_Localized: "M\xD3VIL"
     m_Metadata:
       m_Items: []
   - m_Id: 6146
-    m_Localized: "SIGUIENTE"
+    m_Localized: SIGUIENTE
     m_Metadata:
       m_Items: []
   - m_Id: 6147
-    m_Localized: "SALTAR"
+    m_Localized: SALTAR
     m_Metadata:
       m_Items: []
   - m_Id: 6148
-    m_Localized: "Pulsa una tecla"
+    m_Localized: Pulsa una tecla
     m_Metadata:
       m_Items: []
   - m_Id: 6149
-    m_Localized: "Restablecer controles"
+    m_Localized: Restablecer controles
     m_Metadata:
       m_Items: []
   - m_Id: 6150
-    m_Localized: "AUTODESPLAZAR"
+    m_Localized: AUTODESPLAZAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4723271168442368
+    m_Localized: "\xA1Tienes una tarea nueva!"
     m_Metadata:
       m_Items: []
   references:
@@ -229,6 +233,6 @@ MonoBehaviour:
     - rid: 8641702468308174108
       type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_Entries: []
+        m_Entries: 
         m_SharedEntries:
         - id: 6001

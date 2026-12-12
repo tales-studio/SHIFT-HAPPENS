@@ -123,13 +123,7 @@ public class TaskEntryView : MonoBehaviour
     {
         if (icon == null) return;
 
-        Sprite sprite = task.Data.icon;
-        if (sprite == null)
-        {
-            SpriteRenderer source = task.GetComponentInChildren<SpriteRenderer>(true);
-            if (source != null) sprite = source.sprite;
-        }
-
+        Sprite sprite = TaskIcons.Resolve(task);
         icon.sprite = sprite;
         icon.preserveAspect = true;
         icon.gameObject.SetActive(sprite != null);

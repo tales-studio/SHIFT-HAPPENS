@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public class Stair : MonoBehaviour
 {
+    private static readonly List<Stair> active = new List<Stair>();
+
     [SerializeField] private Transform landingA;
     [SerializeField] private Transform landingB;
 
@@ -11,9 +14,24 @@ public class Stair : MonoBehaviour
     [SerializeField] private StairEntry entryB;
     [SerializeField] private Collider2D playerStairCollider;
 
+    public static IReadOnlyList<Stair> All => active;
+
     public Transform LandingA => landingA;
     public Transform LandingB => landingB;
     public bool IsValid => landingA != null && landingB != null;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => active.Clear();
+
+    private void OnEnable()
+    {
+        if (!active.Contains(this)) active.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        active.Remove(this);
+    }
 
     public Transform OtherLanding(Transform landing) => landing == landingA ? landingB : landingA;
 

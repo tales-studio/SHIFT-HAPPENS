@@ -20,7 +20,6 @@ public class NPCFloorNavigator : MonoBehaviour
 
     [Header("Stairs")]
     [SerializeField, Min(0.1f)] private float stairArrivalRadius = 0.65f;
-    [SerializeField] private bool respectLockedDoors;
     [SerializeField] private bool debugLogs = false;
 
     private NPCNavigation navigation;
@@ -210,40 +209,77 @@ public class NPCFloorNavigator : MonoBehaviour
         if (!LocationServices.IsAvailable) return false;
 
         ILocationQuery map = LocationServices.Map;
-        SpaceId start = map.SpaceNear(transform.position);
-        SpaceId target = map.SpaceNear(targetPosition);
-        if (!start.IsValid || !target.IsValid)
-            return map.FloorNear(transform.position) == map.FloorNear(targetPosition);
+        FloorId startFloor = map.FloorNear(transform.position);
+        FloorId targetFloor = map.FloorNear(targetPosition);
+        if (!startFloor.IsValid || !targetFloor.IsValid) return false;
+        if (startFloor == targetFloor) return true;
 
-        var router = new SpaceRouter(map);
-        if (!router.TryFindRoute(start, target, CanUse, out List<int> connections))
+        var visited = new HashSet<FloorId> { startFloor };
+        var cameFrom = new Dictionary<FloorId, FloorRouteStep>();
+        var open = new Queue<FloorId>();
+        open.Enqueue(startFloor);
+
+        while (open.Count > 0 && !visited.Contains(targetFloor))
         {
-            Debug.LogWarning(name + ": No hay ruta de " + map.Get(start).Name + " a " + map.Get(target).Name + ".");
+            FloorId current = open.Dequeue();
+            IReadOnlyList<Stair> stairs = Stair.All;
+            for (int i = 0; i < stairs.Count; i++)
+            {
+                Stair stair = stairs[i];
+                if (stair == null || !stair.IsValid) continue;
+
+                if (!TryStepFrom(map, stair, current, out FloorRouteStep step) || visited.Contains(step.ToFloor))
+                    continue;
+
+                visited.Add(step.ToFloor);
+                cameFrom[step.ToFloor] = step;
+                open.Enqueue(step.ToFloor);
+            }
+        }
+
+        if (!visited.Contains(targetFloor))
+        {
+            Debug.LogWarning(name + ": No hay escaleras de " + startFloor + " a " + targetFloor + ".");
             return false;
         }
 
-        for (int i = 0; i < connections.Count; i++)
-        {
-            Connection connection = map.Connections[connections[i]];
-            if (connection.Kind == ConnectionKind.Stair) route.Add(StairStep(map, router.SideBefore(start, connections, i), connections[i], connection));
-        }
-        return route.TrueForAll(step => step.EntryPoint != null && step.ExitPoint != null);
+        for (FloorId cursor = targetFloor; cursor != startFloor; cursor = cameFrom[cursor].FromFloor)
+            route.Add(cameFrom[cursor]);
+
+        route.Reverse();
+        return true;
     }
 
-    private bool CanUse(int index, Connection connection) => !respectLockedDoors || LocationConnections.CanPass(index, connection);
-
-    private FloorRouteStep StairStep(ILocationQuery map, SpaceId side, int index, Connection connection)
+    private bool TryStepFrom(ILocationQuery map, Stair stair, FloorId fromFloor, out FloorRouteStep step)
     {
-        SpaceId other = connection.Other(side);
-        return new FloorRouteStep
+        FloorId floorA = map.FloorNear(stair.LandingA.position);
+        FloorId floorB = map.FloorNear(stair.LandingB.position);
+
+        if (floorA == fromFloor && floorB.IsValid && floorB != fromFloor)
         {
-            FromFloor = map.Get(side).Floor,
-            ToFloor = map.Get(other).Floor,
-            EntryPoint = LocationConnections.LandingOn(index, side),
-            ExitPoint = LocationConnections.LandingOn(index, other),
+            step = CreateStep(fromFloor, floorB, stair.LandingA, stair.LandingB);
+            return true;
+        }
+
+        if (floorB == fromFloor && floorA.IsValid && floorA != fromFloor)
+        {
+            step = CreateStep(fromFloor, floorA, stair.LandingB, stair.LandingA);
+            return true;
+        }
+
+        step = null;
+        return false;
+    }
+
+    private FloorRouteStep CreateStep(FloorId fromFloor, FloorId toFloor, Transform entry, Transform exit) =>
+        new FloorRouteStep
+        {
+            FromFloor = fromFloor,
+            ToFloor = toFloor,
+            EntryPoint = entry,
+            ExitPoint = exit,
             ArrivalRadius = stairArrivalRadius
         };
-    }
 
     // Comprueba que todos los tramos de la ruta sean transitables.
     private bool CanTraverseRoute(

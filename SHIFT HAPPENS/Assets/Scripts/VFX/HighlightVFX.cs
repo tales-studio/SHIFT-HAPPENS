@@ -3,14 +3,18 @@ using UnityEngine;
 
 public class HighlightVFX : MonoBehaviour, IHighlightable
 {
-    [SerializeField] private Color _outlineColor = new Color(1f, 0.45f, 0f, 1f);
+    [SerializeField] private Color _outlineColor = Color.white;
     [SerializeField] private Color _taskOutlineColor = new Color(0f, 0.6f, 1f, 1f);
-    [SerializeField, Range(0f, 64f)] private float _outlineThickness = 5.5f;
+    [SerializeField] private bool _darkVariant;
+    [SerializeField] private Color _darkOutlineColor = new Color(0.12f, 0.1f, 0.1f, 1f);
+    [SerializeField] private Color _darkTaskOutlineColor = new Color(0f, 0.22f, 0.5f, 1f);
+    [SerializeField] private Color _darkSweepColor = Color.black;
+    [SerializeField, Range(0f, 64f)] private float _outlineThickness = 9f;
     [SerializeField] private int _outlineSortingOrderOffset = 0;
-    [SerializeField] private bool _previewInEditor;
     [SerializeField] private Material _outlineMaterialTemplate;
 
     private static readonly int _ColorID = Shader.PropertyToID("_OutlineColor");
+    private static readonly int _SweepColorID = Shader.PropertyToID("_SweepColor");
     private static readonly int _ThicknessID = Shader.PropertyToID("_OutlineThickness");
     private static readonly int _EnabledID = Shader.PropertyToID("_OutlineEnabled");
     private static readonly int _OnlyID = Shader.PropertyToID("_OutlineOnly");
@@ -22,13 +26,15 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
         public readonly Material Source;
         public readonly Sprite Sprite;
         public readonly Color32 Color;
+        public readonly Color32 SweepColor;
         public readonly int ThicknessKey;
 
-        public OutlineMaterialKey(Material source, Sprite sprite, Color color, float thickness)
+        public OutlineMaterialKey(Material source, Sprite sprite, Color color, Color sweepColor, float thickness)
         {
             Source = source;
             Sprite = sprite;
             Color = color;
+            SweepColor = sweepColor;
             ThicknessKey = Mathf.RoundToInt(thickness * 100f);
         }
 
@@ -40,6 +46,10 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
                 && Color.g == other.Color.g
                 && Color.b == other.Color.b
                 && Color.a == other.Color.a
+                && SweepColor.r == other.SweepColor.r
+                && SweepColor.g == other.SweepColor.g
+                && SweepColor.b == other.SweepColor.b
+                && SweepColor.a == other.SweepColor.a
                 && ThicknessKey == other.ThicknessKey;
         }
 
@@ -52,6 +62,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
                 int hash = Source != null ? Source.GetHashCode() : 0;
                 hash = (hash * 397) ^ (Sprite != null ? Sprite.GetHashCode() : 0);
                 hash = (hash * 397) ^ (Color.r | (Color.g << 8) | (Color.b << 16) | (Color.a << 24));
+                hash = (hash * 397) ^ (SweepColor.r | (SweepColor.g << 8) | (SweepColor.b << 16) | (SweepColor.a << 24));
                 hash = (hash * 397) ^ ThicknessKey;
                 return hash;
             }
@@ -65,7 +76,6 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private SpriteRenderer _spriteRenderer;
     private SpriteRenderer _outlineRenderer;
     private Sprite _outlineSprite;
-    private MaterialPropertyBlock _propertyBlock;
     private bool _isHighlighted;
     private bool _isInRange;
     private bool _isRegistered;
@@ -73,7 +83,10 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
     private bool _isTask;
 
     private bool CanShow => _interactable == null || _interactable.CanInteract;
-    private Color OutlineColor => _isTask ? _taskOutlineColor : _outlineColor;
+    private bool UseDark => _darkVariant;
+    private Color OutlineColor => _isTask
+        ? (UseDark ? _darkTaskOutlineColor : _taskOutlineColor)
+        : (UseDark ? _darkOutlineColor : _outlineColor);
     private bool OwnsSprite => _spriteRenderer.gameObject == gameObject;
     private Material OutlineMaterialSource => _outlineMaterialTemplate != null ? _outlineMaterialTemplate : _spriteRenderer.sharedMaterial;
 
@@ -170,7 +183,7 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
         if (_spriteRenderer == null) return;
 
         if (Application.isPlaying) ApplyInPlayMode();
-        else if (OwnsSprite) ApplyEditorPreview();
+        else if (OwnsSprite) _spriteRenderer.SetPropertyBlock(null);
     }
 
     private void ApplyInPlayMode()
@@ -187,31 +200,19 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
         UpdateOutlineProperties();
     }
 
-    private void ApplyEditorPreview()
-    {
-        if (_propertyBlock == null) _propertyBlock = new MaterialPropertyBlock();
-
-        _spriteRenderer.GetPropertyBlock(_propertyBlock);
-        _propertyBlock.SetColor(_ColorID, OutlineColor);
-        _propertyBlock.SetFloat(_ThicknessID, _outlineThickness);
-        _propertyBlock.SetFloat(_EnabledID, _previewInEditor ? 1f : 0f);
-        _propertyBlock.SetFloat(_OnlyID, 0f);
-        _propertyBlock.SetVector(_UVRectID, UVRectOf(_spriteRenderer.sprite));
-        _propertyBlock.SetVector(_BoundsID, BoundsOf(_spriteRenderer.sprite));
-        _spriteRenderer.SetPropertyBlock(_propertyBlock);
-    }
-
     private void UpdateOutlineProperties()
     {
         Material source = OutlineMaterialSource;
         Sprite sprite = _outlineRenderer.sprite;
         if (source == null) return;
 
-        OutlineMaterialKey key = new OutlineMaterialKey(source, sprite, OutlineColor, _outlineThickness);
+        Color sweepColor = SweepColorFor(source);
+        OutlineMaterialKey key = new OutlineMaterialKey(source, sprite, OutlineColor, sweepColor, _outlineThickness);
         if (!_outlineMaterialCache.TryGetValue(key, out Material cached) || cached == null)
         {
             cached = new Material(source) { name = $"{source.name}_Outline_{(sprite != null ? sprite.name : "None")}" };
             cached.SetColor(_ColorID, OutlineColor);
+            cached.SetColor(_SweepColorID, sweepColor);
             cached.SetFloat(_ThicknessID, _outlineThickness);
             cached.SetFloat(_EnabledID, 1f);
             cached.SetFloat(_OnlyID, 1f);
@@ -221,6 +222,12 @@ public class HighlightVFX : MonoBehaviour, IHighlightable
         }
 
         if (_outlineRenderer.sharedMaterial != cached) _outlineRenderer.sharedMaterial = cached;
+    }
+
+    private Color SweepColorFor(Material source)
+    {
+        if (UseDark) return _darkSweepColor;
+        return source != null && source.HasProperty(_SweepColorID) ? source.GetColor(_SweepColorID) : Color.white;
     }
 
     private static Vector4 UVRectOf(Sprite sprite)

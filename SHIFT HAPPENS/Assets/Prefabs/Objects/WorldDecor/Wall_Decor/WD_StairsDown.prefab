@@ -147,10 +147,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: -0.375}
+    oldSize: {x: 8, y: 8}
+    newSize: {x: 8, y: 8}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -209,9 +209,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 075a194dda342c54fae5b5470370bd96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighlightVFX
-  _outlineColor: {r: 1, g: 0.45, b: 0, a: 1}
+  _outlineColor: {r: 1, g: 1, b: 1, a: 1}
   _taskOutlineColor: {r: 0, g: 0.6, b: 1, a: 1}
-  _outlineThickness: 10
+  _darkVariant: 1
+  _darkOutlineColor: {r: 0.12, g: 0.1, b: 0.1, a: 1}
+  _darkTaskOutlineColor: {r: 0, g: 0.22, b: 0.5, a: 1}
+  _darkSweepColor: {r: 0, g: 0, b: 0, a: 1}
+  _outlineThickness: 16
   _outlineSortingOrderOffset: 0
-  _previewInEditor: 0
   _outlineMaterialTemplate: {fileID: 2100000, guid: 9fc27d776826ef64f9c57bf4c14fd50d, type: 2}

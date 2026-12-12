@@ -107,10 +107,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 075a194dda342c54fae5b5470370bd96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighlightVFX
-  _outlineColor: {r: 1, g: 0.45, b: 0, a: 1}
-  _outlineThickness: 5.5
+  _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  _outlineThickness: 9
   _outlineSortingOrderOffset: 0
-  _previewInEditor: 1
 --- !u!70 &2267101500186196878
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

@@ -7,6 +7,12 @@ Shader "Custom/SpriteOutline"
         _OutlineThickness ("Outline Thickness (Screen Pixels)", Range(0, 64)) = 8
         [Toggle] _OutlineEnabled ("Outline Enabled", Float) = 0
         [Toggle] _OutlineOnly ("Outline Only", Float) = 0
+        _SweepColor ("Sweep Color", Color) = (1, 1, 1, 1)
+        _SweepSpeed ("Sweep Speed (Turns Per Second)", Float) = 0.12
+        _SweepLength ("Sweep Length (Fraction Of Turn)", Range(0.01, 1)) = 0.3
+        _SweepBaseAlpha ("Outline Opacity Outside Sweep", Range(0, 1)) = 0.35
+        _EdgeColor ("Edge Color", Color) = (0.12, 0.1, 0.1, 0.85)
+        _EdgeThickness ("Edge Thickness (Screen Pixels)", Range(0, 16)) = 2.5
         [HideInInspector] _SpriteUVRect ("Sprite UV Rect", Vector) = (0, 0, 1, 1)
         [HideInInspector] _SpriteBounds ("Sprite Bounds", Vector) = (0, 0, 0, 0)
     }
@@ -58,6 +64,12 @@ Shader "Custom/SpriteOutline"
                 float _OutlineThickness;
                 float _OutlineEnabled;
                 float _OutlineOnly;
+                half4 _SweepColor;
+                float _SweepSpeed;
+                float _SweepLength;
+                float _SweepBaseAlpha;
+                half4 _EdgeColor;
+                float _EdgeThickness;
                 float4 _SpriteUVRect;
                 float4 _SpriteBounds;
             CBUFFER_END
@@ -95,6 +107,19 @@ Shader "Custom/SpriteOutline"
                 return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0).a * inside.x * inside.y;
             }
 
+            half SweepIntensity(float2 uv)
+            {
+                float2 center = (_SpriteUVRect.xy + _SpriteUVRect.zw) * 0.5;
+                float2 size = max(_SpriteUVRect.zw - _SpriteUVRect.xy, 0.0001);
+                float2 d = (uv - center) / size;
+                float angle01 = atan2(d.y, d.x) / TWO_PI;
+                float head01 = -_Time.y * _SweepSpeed;
+                float behind = frac(angle01 - head01);
+                half tail = saturate(1.0 - behind / max(_SweepLength, 0.0001));
+                half lead = saturate((behind - 0.98) / 0.02);
+                return max(tail * tail, lead);
+            }
+
             Varyings vert(Attributes input)
             {
                 Varyings output;
@@ -104,7 +129,7 @@ Shader "Custom/SpriteOutline"
                 if (_OutlineEnabled > 0.5 && HasSpriteBounds())
                 {
                     float3 positionWS = TransformObjectToWorld(positionOS);
-                    float2 paddingOS = (_OutlineThickness + 2.0) * WorldUnitsPerPixel(positionWS) / max(ObjectScale(), 0.0001);
+                    float2 paddingOS = (_OutlineThickness + _EdgeThickness + 2.0) * WorldUnitsPerPixel(positionWS) / max(ObjectScale(), 0.0001);
                     float2 direction = sign(positionOS.xy - _SpriteBounds.xy);
                     float2 uvPerUnit = (_SpriteUVRect.zw - _SpriteUVRect.xy) / (2.0 * _SpriteBounds.zw);
 
@@ -142,12 +167,28 @@ Shader "Custom/SpriteOutline"
                     }
                 }
 
-                half outlineAlpha = neighbourAlpha * (1 - sprite.a) * _OutlineColor.a;
+                half outerAlpha = neighbourAlpha;
+                float2 edgeOffset = screenPixel * (_OutlineThickness + _EdgeThickness);
 
-                if (_OutlineOnly > 0.5) return half4(_OutlineColor.rgb, outlineAlpha);
+                [unroll]
+                for (int j = 0; j < DIRECTION_COUNT; j++)
+                {
+                    outerAlpha = max(outerAlpha, SampleAlpha(input.uv + Directions[j] * edgeOffset));
+                }
+
+                half sweep = SweepIntensity(input.uv);
+                half visibility = (1 - sprite.a) * lerp(_SweepBaseAlpha, 1.0, sweep);
+                half fillAlpha = neighbourAlpha * _OutlineColor.a * visibility;
+                half edgeAlpha = saturate(outerAlpha - neighbourAlpha) * _EdgeColor.a * visibility;
+                half3 fillColor = lerp(_OutlineColor.rgb, _SweepColor.rgb, sweep * _SweepColor.a);
+
+                half outlineAlpha = fillAlpha + edgeAlpha;
+                half3 outlineColor = (fillColor * fillAlpha + _EdgeColor.rgb * edgeAlpha) / max(outlineAlpha, 0.0001);
+
+                if (_OutlineOnly > 0.5) return half4(outlineColor, outlineAlpha);
 
                 half alpha = sprite.a + outlineAlpha;
-                half3 color = (sprite.rgb * sprite.a + _OutlineColor.rgb * outlineAlpha) / max(alpha, 0.0001);
+                half3 color = (sprite.rgb * sprite.a + outlineColor * outlineAlpha) / max(alpha, 0.0001);
 
                 return half4(color, alpha);
             }

@@ -15,14 +15,19 @@ namespace ShiftHappens.UI
 
         private readonly Stack<UIScreen> stack = new Stack<UIScreen>();
         private readonly HashSet<object> backBlockers = new HashSet<object>();
+        private readonly HashSet<object> suspendSources = new HashSet<object>();
         private readonly List<IBackHandler> backHandlers = new List<IBackHandler>();
         private InputSystemUIInputModule module;
+        private CanvasGroup suspendGroup;
+        private bool savedInteractable;
+        private bool savedBlocksRaycasts;
         private bool usingPointer;
         private bool initialized;
 
         public UIScreen Current => stack.Count > 0 ? stack.Peek() : null;
         public int Depth => stack.Count;
         public bool IsBackBlocked => backBlockers.Count > 0;
+        public bool IsSuspended => suspendSources.Count > 0;
 
         public event Action<UIScreen> ScreenOpened;
         public event Action<UIScreen> ScreenClosed;
@@ -89,6 +94,33 @@ namespace ShiftHappens.UI
         public void UnblockBack(object source)
         {
             if (source != null) backBlockers.Remove(source);
+        }
+
+        public void Suspend(object source)
+        {
+            if (source == null) return;
+
+            bool wasSuspended = IsSuspended;
+            if (!suspendSources.Add(source) || wasSuspended) return;
+
+            if (!TryGetComponent(out suspendGroup))
+                suspendGroup = gameObject.AddComponent<CanvasGroup>();
+
+            savedInteractable = suspendGroup.interactable;
+            savedBlocksRaycasts = suspendGroup.blocksRaycasts;
+            suspendGroup.interactable = false;
+            suspendGroup.blocksRaycasts = false;
+        }
+
+        public void Resume(object source)
+        {
+            if (source == null || !suspendSources.Remove(source) || IsSuspended) return;
+
+            if (suspendGroup != null)
+            {
+                suspendGroup.interactable = savedInteractable;
+                suspendGroup.blocksRaycasts = savedBlocksRaycasts;
+            }
         }
 
         public void PushBackHandler(IBackHandler handler)
@@ -170,6 +202,8 @@ namespace ShiftHappens.UI
 
         private void HandleMove(InputAction.CallbackContext context)
         {
+            if (IsSuspended) return;
+
             usingPointer = false;
 
             if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null && Current != null)
@@ -178,6 +212,8 @@ namespace ShiftHappens.UI
 
         private void HandleCancel(InputAction.CallbackContext context)
         {
+            if (IsSuspended) return;
+
             usingPointer = false;
             TryHandleBack();
         }

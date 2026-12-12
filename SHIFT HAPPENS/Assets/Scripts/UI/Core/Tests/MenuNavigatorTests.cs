@@ -143,6 +143,33 @@ namespace ShiftHappens.UI.Tests
             Assert.IsTrue(emptied);
         }
 
+        [Test]
+        public void SuspendAndResume_TogglesInteractabilityWithReferenceCounting()
+        {
+            MenuNavigator nav = CreateNavigator(out Transform root);
+            object firstSource = new object();
+            object secondSource = new object();
+
+            Assert.IsFalse(nav.IsSuspended);
+
+            nav.Suspend(firstSource);
+            Assert.IsTrue(nav.IsSuspended);
+            CanvasGroup group = root.GetComponent<CanvasGroup>();
+            Assert.IsNotNull(group);
+            Assert.IsFalse(group.interactable);
+            Assert.IsFalse(group.blocksRaycasts);
+
+            nav.Suspend(secondSource);
+            nav.Resume(firstSource);
+            Assert.IsTrue(nav.IsSuspended);
+            Assert.IsFalse(group.interactable);
+
+            nav.Resume(secondSource);
+            Assert.IsFalse(nav.IsSuspended);
+            Assert.IsTrue(group.interactable);
+            Assert.IsTrue(group.blocksRaycasts);
+        }
+
         private MenuNavigator CreateNavigator(out Transform root)
         {
             GameObject go = new GameObject("Navigator");

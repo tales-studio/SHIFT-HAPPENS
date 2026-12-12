@@ -1,22 +1,20 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ShiftHappens.UI
 {
-    [RequireComponent(typeof(Button))]
-    public class OpenScreenButton : MonoBehaviour
+    public class OpenScreenButton : UIButtonAction
     {
         [SerializeField] private UIScreen target;
 
         private MenuNavigator navigator;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             navigator = GetComponentInParent<MenuNavigator>();
-            GetComponent<Button>().onClick.AddListener(Open);
         }
 
-        private void Open()
+        protected override void Execute()
         {
             if (navigator != null) navigator.Push(target);
         }

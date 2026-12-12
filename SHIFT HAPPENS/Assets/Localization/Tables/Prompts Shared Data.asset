@@ -99,6 +99,106 @@ MonoBehaviour:
     m_Key: prompt.hold_to_skip_plain
     m_Metadata:
       m_Items: []
+  - m_Id: 5022
+    m_Key: key.name.tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5023
+    m_Key: key.name.enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5024
+    m_Key: key.name.numpadEnter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5025
+    m_Key: key.name.escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5026
+    m_Key: key.name.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5027
+    m_Key: key.name.backspace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5028
+    m_Key: key.name.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5029
+    m_Key: key.name.capsLock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5030
+    m_Key: key.name.shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5031
+    m_Key: key.name.leftShift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5032
+    m_Key: key.name.rightShift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5033
+    m_Key: key.name.ctrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5034
+    m_Key: key.name.leftCtrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5035
+    m_Key: key.name.rightCtrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036
+    m_Key: key.name.alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5037
+    m_Key: key.name.leftAlt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5038
+    m_Key: key.name.rightAlt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5039
+    m_Key: key.name.upArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5040
+    m_Key: key.name.downArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5041
+    m_Key: key.name.leftArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5042
+    m_Key: key.name.rightArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5043
+    m_Key: key.name.leftButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5044
+    m_Key: key.name.rightButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5045
+    m_Key: key.name.middleButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5046
+    m_Key: key.name.scroll
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

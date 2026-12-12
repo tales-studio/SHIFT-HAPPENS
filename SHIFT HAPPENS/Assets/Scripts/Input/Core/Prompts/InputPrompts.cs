@@ -54,7 +54,7 @@ namespace ShiftHappens.Input
         public string GetLabel(InputAction action)
         {
             if (action == null) return string.Empty;
-            if (labels == null) return action.GetBindingDisplayString();
+            if (labels == null) return InputKeyNames.For(action, default(InputBinding));
 
             return labels.GetLabel(action, Device);
         }

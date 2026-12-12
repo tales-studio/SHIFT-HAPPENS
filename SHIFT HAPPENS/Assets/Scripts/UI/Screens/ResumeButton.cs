@@ -1,15 +1,8 @@
-using UnityEngine;
-using UnityEngine.UI;
+using ShiftHappens.UI;
 
-[RequireComponent(typeof(Button))]
-public class ResumeButton : MonoBehaviour
+public class ResumeButton : UIButtonAction
 {
-    private void Awake()
-    {
-        GetComponent<Button>().onClick.AddListener(Resume);
-    }
-
-    private void Resume()
+    protected override void Execute()
     {
         if (UIServices.Pause != null) UIServices.Pause.Resume();
     }

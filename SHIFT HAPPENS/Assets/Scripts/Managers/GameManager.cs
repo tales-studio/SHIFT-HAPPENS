@@ -11,7 +11,7 @@ public enum GamePhase
     Ended,
     Tutorial
 }
-public class GameManager : MonoBehaviour, IPauseService
+public class GameManager : MonoBehaviour, IPauseService, IShiftFlowEvents
 {
     public static GameManager Instance { get; private set; }
 
@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour, IPauseService
     public bool IsReplayingTutorial { get; private set; }
     public bool IsInTutorial => CurrentPhase == GamePhase.Tutorial || IsReplayingTutorial;
     public bool IsPaused { get; private set; }
+    public bool IsShiftEnded => CurrentPhase == GamePhase.Ended;
     public ShiftResult Result { get; private set; }
     public ShiftClock Clock => clock;
 
@@ -78,7 +79,8 @@ public class GameManager : MonoBehaviour, IPauseService
         }
         Instance = this;
         ResolveClock();
-        UIServices.Register(this);
+        UIServices.Register((IPauseService)this);
+        UIServices.Register((IShiftFlowEvents)this);
         UIServices.Register(clock);
     }
 

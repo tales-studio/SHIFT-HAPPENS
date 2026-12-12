@@ -17,6 +17,7 @@ public class VolumeSetting : MonoBehaviour
     private SliderDragRelay dragRelay;
     private float lastPushed;
     private float lastAudible = -1f;
+    private int shownPercent = -1;
 
     private bool IsDragging => dragRelay != null && dragRelay.IsHeld;
 
@@ -130,7 +131,13 @@ public class VolumeSetting : MonoBehaviour
 
     private void UpdateLabel(float volume)
     {
-        if (valueLabel != null) valueLabel.text = string.Format(valueFormat, Mathf.RoundToInt(volume * 100f));
+        if (valueLabel == null) return;
+
+        int percent = Mathf.RoundToInt(volume * 100f);
+        if (percent == shownPercent) return;
+
+        shownPercent = percent;
+        valueLabel.SetText(valueFormat, percent);
     }
 
     private IAudioVolumeService Volume => service ?? AudioServices.Volume;

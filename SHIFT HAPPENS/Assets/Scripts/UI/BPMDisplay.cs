@@ -6,7 +6,7 @@ using ShiftHappens.Localization;
 
 public class BPMDisplay : MonoBehaviour
 {
-    private const string FallbackSuffix = " BPM";
+    private const string FallbackFormat = "{0} BPM";
 
     [SerializeField] private TMP_Text bpmText;
     [SerializeField] private LocalizedString bpmFormat;
@@ -23,22 +23,25 @@ public class BPMDisplay : MonoBehaviour
     private float beatPhase;
     private int shownBpm = -1;
     private float lastHeartScale = -1f;
+    private string activeFormat = FallbackFormat;
 
     public event Action Beat;
 
     private void OnEnable()
     {
-        Translations.Changed += ForgetShownBpm;
-        ForgetShownBpm();
+        Translations.Changed += RefreshFormat;
+        RefreshFormat();
     }
 
     private void OnDisable()
     {
-        Translations.Changed -= ForgetShownBpm;
+        Translations.Changed -= RefreshFormat;
     }
 
-    private void ForgetShownBpm()
+    private void RefreshFormat()
     {
+        string localized = Translations.Get(bpmFormat);
+        activeFormat = string.IsNullOrEmpty(localized) ? FallbackFormat : localized;
         shownBpm = -1;
     }
 
@@ -62,10 +65,10 @@ public class BPMDisplay : MonoBehaviour
 
     private void ShowBpm(int bpm)
     {
-        if (bpm == shownBpm) return;
+        if (bpm == shownBpm || bpmText == null) return;
 
         shownBpm = bpm;
-        bpmText.text = Translations.FormatOr(bpmFormat, bpm + FallbackSuffix, bpm);
+        bpmText.SetText(activeFormat, bpm);
     }
 
     private void HeartbeatAnim()

@@ -219,6 +219,10 @@ MonoBehaviour:
     m_Localized: "Restablecer controles"
     m_Metadata:
       m_Items: []
+  - m_Id: 6150
+    m_Localized: "AUTODESPLAZAR"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

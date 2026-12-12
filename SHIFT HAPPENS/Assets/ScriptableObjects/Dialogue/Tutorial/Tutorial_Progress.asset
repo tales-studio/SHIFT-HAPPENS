@@ -39,7 +39,17 @@ MonoBehaviour:
         m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
       m_TableEntryReference:
         m_KeyId: 3013
-        m_Key: 
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - speaker: {fileID: 0}
+    text:
+      m_TableReference:
+        m_TableCollectionName: GUID:320201a4b49ea2f41af3ae73da8ef1a5
+      m_TableEntryReference:
+        m_KeyId: 3030
+        m_Key:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []

@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -20,7 +19,7 @@ public class PhoneIcon : MonoBehaviour
 
     private readonly HashSet<TaskLogic> unread = new HashSet<TaskLogic>();
     private ITaskEvents tasks;
-    private Coroutine buzzRoutine;
+    private TweenHandle buzzTween;
 
     private void Start()
     {
@@ -37,6 +36,11 @@ public class PhoneIcon : MonoBehaviour
 
         HandleOpenChanged(phone.IsOpen);
         UpdateBadge();
+    }
+
+    private void OnDisable()
+    {
+        StopBuzz();
     }
 
     private void OnDestroy()
@@ -78,26 +82,24 @@ public class PhoneIcon : MonoBehaviour
 
     private void UpdateBadge()
     {
-        badge.SetActive(unread.Count > 0);
-        badgeCount.text = unread.Count > maxBadgeCount ? maxBadgeCount + "+" : unread.Count.ToString();
+        int count = unread.Count;
+        bool visible = count > 0;
+        badge.SetActive(visible);
+        if (!visible) return;
+
+        if (count > maxBadgeCount) badgeCount.SetText("{0}+", maxBadgeCount);
+        else badgeCount.SetText("{0}", count);
     }
 
     private void Buzz()
     {
         StopBuzz();
-        buzzRoutine = StartCoroutine(Shake());
+        buzzTween = UITween.Shake(visuals, buzzDuration, buzzShakes, buzzAngle);
     }
 
     private void StopBuzz()
     {
-        if (buzzRoutine != null) StopCoroutine(buzzRoutine);
-        buzzRoutine = null;
-        visuals.localRotation = Quaternion.identity;
-    }
-
-    private IEnumerator Shake()
-    {
-        yield return UITween.Shake(visuals, buzzDuration, buzzShakes, buzzAngle);
-        buzzRoutine = null;
+        buzzTween.Cancel();
+        if (visuals != null) visuals.localRotation = Quaternion.identity;
     }
 }

@@ -1,20 +1,16 @@
-using UnityEngine;
-using UnityEngine.UI;
-
 namespace ShiftHappens.UI
 {
-    [RequireComponent(typeof(Button))]
-    public class BackButton : MonoBehaviour
+    public class BackButton : UIButtonAction
     {
         private MenuNavigator navigator;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             navigator = GetComponentInParent<MenuNavigator>();
-            GetComponent<Button>().onClick.AddListener(Back);
         }
 
-        private void Back()
+        protected override void Execute()
         {
             if (navigator != null) navigator.Pop();
         }

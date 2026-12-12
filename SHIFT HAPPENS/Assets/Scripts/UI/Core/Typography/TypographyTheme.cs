@@ -42,9 +42,20 @@ namespace ShiftHappens.UI
         {
             get
             {
+                UITheme activeTheme = UIThemeServices.Current;
+                if (activeTheme != null && activeTheme.Typography != null) return activeTheme.Typography;
+
                 if (cachedDefault == null) cachedDefault = Resources.Load<TypographyTheme>(ResourcesPath);
                 return cachedDefault;
             }
+        }
+
+        public static void SetDefault(TypographyTheme theme)
+        {
+            if (ReferenceEquals(cachedDefault, theme)) return;
+
+            cachedDefault = theme;
+            Changed?.Invoke();
         }
 
         public bool TryGetFont(TextRole role, out TMP_FontAsset font)

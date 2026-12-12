@@ -27,7 +27,7 @@ public class DialogueBox : MonoBehaviour
 
     private void OnEnable()
     {
-        tokens = new PromptTokenResolver(InputServices.Prompts);
+        tokens = new CompositeTokenResolver(new PromptTokenResolver(InputServices.Prompts), new ShiftTokenResolver());
         runner.SetFormatters(BuildFormatters());
 
         input.AdvanceRequested += runner.Advance;

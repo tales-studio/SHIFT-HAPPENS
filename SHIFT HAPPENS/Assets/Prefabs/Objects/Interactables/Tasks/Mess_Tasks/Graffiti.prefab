@@ -26,6 +26,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6714748559759471518, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
       propertyPath: m_Size.y
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6714748559759471518, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}
+      propertyPath: m_Offset.y
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6714748559759471518, guid: 5c1e8a3f9b7d4e2a8f6c0d1b3a5e7f90, type: 3}

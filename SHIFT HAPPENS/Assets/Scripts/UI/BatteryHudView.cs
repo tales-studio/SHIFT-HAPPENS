@@ -23,18 +23,10 @@ public class BatteryHudView : MonoBehaviour
     [SerializeField, Min(1)] private int buzzShakes = 4;
     [SerializeField, Min(0.1f)] private float buzzInterval = 1.5f;
 
+    private readonly BatteryHudPresenter presenter = new BatteryHudPresenter();
     private CanvasGroup group;
     private IBatteryState battery;
-    private int shownBars = -1;
-    private bool shownLow;
-    private bool shownEmpty;
     private float buzzClock;
-
-    private bool IsLow => battery.IsLow && !battery.IsSwapping;
-    private bool IsEmpty => battery.IsEmpty && !battery.IsSwapping;
-    private float Level => battery.IsSwapping ? battery.SwapNormalization : battery.ChargeNormalization;
-    private float TargetAlpha => battery != null && battery.IsShown ? 1f : 0f;
-    private bool IsLevelChanging => battery.IsLit || battery.IsSwapping;
 
     private void Awake()
     {
@@ -42,38 +34,55 @@ public class BatteryHudView : MonoBehaviour
         group.alpha = 0f;
     }
 
+    private void OnEnable()
+    {
+        UIServices.Changed += BindBattery;
+        BindBattery();
+    }
+
+    private void OnDisable()
+    {
+        UIServices.Changed -= BindBattery;
+    }
+
     private void Start()
     {
-        battery = UIServices.Battery;
+        BindBattery();
         if (battery == null) Debug.LogWarning(name + ": no battery registered in UIServices.", this);
+    }
+
+    private void BindBattery()
+    {
+        IBatteryState next = UIServices.Battery;
+        if (ReferenceEquals(battery, next)) return;
+
+        battery = next;
+        presenter.Reset();
     }
 
     private void Update()
     {
-        Fade();
+        BatteryHudState state = presenter.Evaluate(battery, bars.Length);
+        Fade(state.ShouldShow ? 1f : 0f);
         if (battery == null || group.alpha <= 0f) return;
 
-        Refresh();
+        Render(in state);
     }
 
-    private void Fade()
+    private void Fade(float target)
     {
-        float target = TargetAlpha;
         if (Mathf.Approximately(group.alpha, target)) return;
 
         group.alpha = Mathf.MoveTowards(group.alpha, target, Time.unscaledDeltaTime / fadeDuration);
     }
 
-    private void Refresh()
+    private void Render(in BatteryHudState state)
     {
-        int litBars = Mathf.CeilToInt(Level * bars.Length);
-        bool low = IsLow;
-        bool empty = IsEmpty;
+        if (presenter.ConsumeDiscreteChange(in state)) ShowDiscreteState(in state);
 
-        if (litBars != shownBars || low != shownLow || empty != shownEmpty) ShowState(litBars, low, empty);
-        if (!low)
+        if (!state.IsLow)
         {
-            TintTopBar(litBars, IsLevelChanging ? DrainPulse() : normalColor);
+            TintTopBar(state.LitBars, state.IsLevelChanging ? DrainPulse() : normalColor);
             return;
         }
 
@@ -81,32 +90,28 @@ public class BatteryHudView : MonoBehaviour
         Buzz();
     }
 
-    private void ShowState(int litBars, bool low, bool empty)
+    private void ShowDiscreteState(in BatteryHudState state)
     {
-        shownBars = litBars;
-        shownLow = low;
-        shownEmpty = empty;
-
         for (int i = 0; i < bars.Length; i++)
         {
-            if (bars[i] != null) bars[i].enabled = i < litBars;
+            if (bars[i] != null) bars[i].enabled = i < state.LitBars;
         }
 
-        if (!low)
+        if (!state.IsLow)
         {
             TintBars(normalColor);
             StopBuzz();
         }
 
-        if (swapPrompt != null) swapPrompt.SetActive(empty);
+        if (swapPrompt != null) swapPrompt.SetActive(state.IsEmpty);
     }
 
     private void Buzz()
     {
-        if (visuals == null) return;
+        if (visuals == null || buzzDuration <= 0f) return;
 
         buzzClock += Time.unscaledDeltaTime;
-        float progress = Mathf.Clamp01(buzzClock % buzzInterval / buzzDuration);
+        float progress = Mathf.Clamp01((buzzClock % buzzInterval) / buzzDuration);
         visuals.localRotation = Quaternion.Euler(0f, 0f, UITween.ShakeAngle(progress, buzzShakes, buzzAngle));
     }
 
@@ -118,9 +123,9 @@ public class BatteryHudView : MonoBehaviour
 
     private void TintBars(Color color)
     {
-        foreach (Image bar in bars)
+        for (int i = 0; i < bars.Length; i++)
         {
-            if (bar != null) bar.color = color;
+            if (bars[i] != null) bars[i].color = color;
         }
     }
 

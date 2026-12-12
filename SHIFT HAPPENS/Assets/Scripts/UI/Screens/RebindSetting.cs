@@ -71,7 +71,7 @@ public class RebindSetting : MonoBehaviour
         if (!action.TryGetAction(out InputAction target)) return MissingBinding;
 
         int index = BindingIndex(target);
-        return index >= 0 ? target.GetBindingDisplayString(index) : MissingBinding;
+        return index >= 0 ? InputKeyNames.For(target, index) : MissingBinding;
     }
 
     private int BindingIndex(InputAction target)

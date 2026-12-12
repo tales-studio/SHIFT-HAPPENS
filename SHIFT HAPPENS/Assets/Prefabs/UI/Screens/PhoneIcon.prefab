@@ -627,6 +627,7 @@ GameObject:
   - component: {fileID: 6562872106194885091}
   - component: {fileID: 6562872106194885050}
   - component: {fileID: 6562872106194885051}
+  - component: {fileID: 6562872106194889901}
   m_Layer: 5
   m_Name: PhoneIcon
   m_TagString: Untagged
@@ -697,8 +698,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33a88cdc7ff6bc343a6631574cb11dbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HudGroup
-  element: 1
+  m_EditorClassIdentifier: ShiftHappens.UI.Core::ShiftHappens.UI.HudGroup
+  channel: {fileID: 11400000, guid: b334d9a621a74bc0a587f21eb44121c2, type: 2}
   fadeDuration: 0.4
   startHidden: 0
 --- !u!1 &6562872106194885092
@@ -1379,3 +1380,26 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &6562872106194889901
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6562872106194885089}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0

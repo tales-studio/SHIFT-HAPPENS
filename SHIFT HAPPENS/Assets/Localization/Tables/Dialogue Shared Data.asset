@@ -75,6 +75,10 @@ MonoBehaviour:
     m_Key: dlg.tutorial.progress.03
     m_Metadata:
       m_Items: []
+  - m_Id: 3030
+    m_Key: dlg.tutorial.progress.04
+    m_Metadata:
+      m_Items: []
   - m_Id: 3015
     m_Key: dlg.tutorial.move.01
     m_Metadata:

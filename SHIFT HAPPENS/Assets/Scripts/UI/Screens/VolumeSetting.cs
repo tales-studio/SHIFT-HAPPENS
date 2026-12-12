@@ -12,12 +12,17 @@ public class VolumeSetting : MonoBehaviour
     [SerializeField] private string valueFormat = "{0}%";
     [SerializeField, Range(0f, 1f)] private float dragStep = 0.1f;
     [SerializeField, Range(0.05f, 1f)] private float unmuteVolume = 0.5f;
+    [SerializeField, Min(0f)] private float glideDuration = 0.3f;
 
     private IAudioVolumeService service;
     private SliderDragRelay dragRelay;
     private float lastPushed;
     private float lastAudible = -1f;
     private int shownPercent = -1;
+    private bool gliding;
+    private float glideFrom;
+    private float glideTo;
+    private float glideProgress;
 
     private bool IsDragging => dragRelay != null && dragRelay.IsHeld;
 
@@ -68,7 +73,7 @@ public class VolumeSetting : MonoBehaviour
         Unbind();
         service = AudioServices.Volume;
         service.VolumeChanged += Refresh;
-        Refresh();
+        Refresh(animate: false);
     }
 
     private void Unbind()
@@ -113,7 +118,9 @@ public class VolumeSetting : MonoBehaviour
         else SetEnabled(isOn);
     }
 
-    private void Refresh()
+    private void Refresh() => Refresh(animate: true);
+
+    private void Refresh(bool animate)
     {
         float volume = GetVolume();
         bool isOn = GetEnabled();
@@ -123,10 +130,51 @@ public class VolumeSetting : MonoBehaviour
 
         if (toggle != null) toggle.SetIsOnWithoutNotify(isOn);
 
-        if (IsDragging) return;
+        if (IsDragging)
+        {
+            gliding = false;
+            return;
+        }
 
-        if (slider != null) slider.SetValueWithoutNotify(shown);
-        UpdateLabel(shown);
+        if (slider == null)
+        {
+            UpdateLabel(shown);
+            return;
+        }
+
+        bool needsGlide = animate && glideDuration > 0f && isActiveAndEnabled
+            && !Mathf.Approximately(slider.value, shown);
+        if (!needsGlide)
+        {
+            gliding = false;
+            slider.SetValueWithoutNotify(shown);
+            UpdateLabel(shown);
+            return;
+        }
+
+        gliding = true;
+        glideFrom = slider.value;
+        glideTo = shown;
+        glideProgress = 0f;
+    }
+
+    private void Update()
+    {
+        if (!gliding) return;
+        if (IsDragging)
+        {
+            gliding = false;
+            return;
+        }
+
+        glideProgress = Mathf.Min(1f, glideProgress + Time.unscaledDeltaTime / glideDuration);
+        float eased = 1f - (1f - glideProgress) * (1f - glideProgress) * (1f - glideProgress);
+        float value = Mathf.Lerp(glideFrom, glideTo, eased);
+
+        slider.SetValueWithoutNotify(value);
+        UpdateLabel(value);
+
+        if (glideProgress >= 1f) gliding = false;
     }
 
     private void UpdateLabel(float volume)

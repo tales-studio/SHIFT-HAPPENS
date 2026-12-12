@@ -8,16 +8,6 @@ using UnityEngine;
 [RequireComponent(typeof(NPCNavigation))]
 public class NPCFloorNavigator : MonoBehaviour
 {
-    private class FloorRouteStep
-    {
-        public FloorId FromFloor;
-        public FloorId ToFloor;
-
-        public Transform EntryPoint;
-        public Transform ExitPoint;
-        public float ArrivalRadius;
-    }
-
     [Header("Stairs")]
     [SerializeField, Min(0.1f)] private float stairArrivalRadius = 0.65f;
     [SerializeField] private bool debugLogs = false;
@@ -28,8 +18,8 @@ public class NPCFloorNavigator : MonoBehaviour
 
     private Transform currentDestinationSlot;
 
-    private List<FloorRouteStep> activeRoute =
-        new List<FloorRouteStep>();
+    private List<Stair.RouteStep> activeRoute =
+        new List<Stair.RouteStep>();
 
     private int activeStepIndex;
 
@@ -91,7 +81,7 @@ public class NPCFloorNavigator : MonoBehaviour
         if (destination == null || followingFloorRoute)
             return false;
 
-        if (!TryBuildRoute(destination.Position, out List<FloorRouteStep> route))
+        if (!TryBuildRoute(destination.Position, out List<Stair.RouteStep> route))
             return false;
 
         if (route.Count == 0)
@@ -129,7 +119,7 @@ public class NPCFloorNavigator : MonoBehaviour
         // La posición objetivo es el slot, no el centro del destino.
         Vector3 targetPosition = reservedSlot.position;
 
-        if (!TryBuildRoute(targetPosition, out List<FloorRouteStep> route))
+        if (!TryBuildRoute(targetPosition, out List<Stair.RouteStep> route))
         {
             destination.Release(gameObject);
             OnMovementFailed?.Invoke(destination);
@@ -170,8 +160,8 @@ public class NPCFloorNavigator : MonoBehaviour
             followingFloorRoute = true;
 
             movementStarted = navigation.MoveTo(
-                activeRoute[0].EntryPoint.position,
-                activeRoute[0].ArrivalRadius
+                activeRoute[0].EntryLanding.position,
+                stairArrivalRadius
             );
 
             if (!movementStarted)
@@ -203,106 +193,46 @@ public class NPCFloorNavigator : MonoBehaviour
 
 
 
-    private bool TryBuildRoute(Vector3 targetPosition, out List<FloorRouteStep> route)
+    private bool TryBuildRoute(Vector3 targetPosition, out List<Stair.RouteStep> route)
     {
-        route = new List<FloorRouteStep>();
+        route = new List<Stair.RouteStep>();
         if (!LocationServices.IsAvailable) return false;
 
         ILocationQuery map = LocationServices.Map;
         FloorId startFloor = map.FloorNear(transform.position);
         FloorId targetFloor = map.FloorNear(targetPosition);
-        if (!startFloor.IsValid || !targetFloor.IsValid) return false;
-        if (startFloor == targetFloor) return true;
 
-        var visited = new HashSet<FloorId> { startFloor };
-        var cameFrom = new Dictionary<FloorId, FloorRouteStep>();
-        var open = new Queue<FloorId>();
-        open.Enqueue(startFloor);
-
-        while (open.Count > 0 && !visited.Contains(targetFloor))
-        {
-            FloorId current = open.Dequeue();
-            IReadOnlyList<Stair> stairs = Stair.All;
-            for (int i = 0; i < stairs.Count; i++)
-            {
-                Stair stair = stairs[i];
-                if (stair == null || !stair.IsValid) continue;
-
-                if (!TryStepFrom(map, stair, current, out FloorRouteStep step) || visited.Contains(step.ToFloor))
-                    continue;
-
-                visited.Add(step.ToFloor);
-                cameFrom[step.ToFloor] = step;
-                open.Enqueue(step.ToFloor);
-            }
-        }
-
-        if (!visited.Contains(targetFloor))
+        if (!Stair.TryFindRoute(startFloor, targetFloor, out route))
         {
             Debug.LogWarning(name + ": No hay escaleras de " + startFloor + " a " + targetFloor + ".");
             return false;
         }
 
-        for (FloorId cursor = targetFloor; cursor != startFloor; cursor = cameFrom[cursor].FromFloor)
-            route.Add(cameFrom[cursor]);
-
-        route.Reverse();
         return true;
     }
 
-    private bool TryStepFrom(ILocationQuery map, Stair stair, FloorId fromFloor, out FloorRouteStep step)
-    {
-        FloorId floorA = map.FloorNear(stair.LandingA.position);
-        FloorId floorB = map.FloorNear(stair.LandingB.position);
-
-        if (floorA == fromFloor && floorB.IsValid && floorB != fromFloor)
-        {
-            step = CreateStep(fromFloor, floorB, stair.LandingA, stair.LandingB);
-            return true;
-        }
-
-        if (floorB == fromFloor && floorA.IsValid && floorA != fromFloor)
-        {
-            step = CreateStep(fromFloor, floorA, stair.LandingB, stair.LandingA);
-            return true;
-        }
-
-        step = null;
-        return false;
-    }
-
-    private FloorRouteStep CreateStep(FloorId fromFloor, FloorId toFloor, Transform entry, Transform exit) =>
-        new FloorRouteStep
-        {
-            FromFloor = fromFloor,
-            ToFloor = toFloor,
-            EntryPoint = entry,
-            ExitPoint = exit,
-            ArrivalRadius = stairArrivalRadius
-        };
-
     // Comprueba que todos los tramos de la ruta sean transitables.
     private bool CanTraverseRoute(
-        List<FloorRouteStep> route,
+        List<Stair.RouteStep> route,
         Vector3 finalDestination)
     {
         Vector3 segmentStart = transform.position;
 
-        foreach (FloorRouteStep step in route)
+        foreach (Stair.RouteStep step in route)
         {
-            if (step.EntryPoint == null || step.ExitPoint == null)
+            if (step.EntryLanding == null || step.ExitLanding == null)
                 return false;
 
             // Comprueba el trayecto hasta la siguiente escalera.
             if (!navigation.CanReachFrom(
                 segmentStart,
-                step.EntryPoint.position))
+                step.EntryLanding.position))
             {
                 return false;
             }
 
             // El siguiente tramo comienza tras el teletransporte.
-            segmentStart = step.ExitPoint.position;
+            segmentStart = step.ExitLanding.position;
         }
 
         // Comprueba el último trayecto hasta el destino definitivo.
@@ -345,10 +275,10 @@ public class NPCFloorNavigator : MonoBehaviour
             return;
         }
 
-        FloorRouteStep step = activeRoute[activeStepIndex];
+        Stair.RouteStep step = activeRoute[activeStepIndex];
 
         // Teletransportamos al NPC al otro extremo de las escaleras.
-        if (!navigation.WarpTo(step.ExitPoint.position))
+        if (!navigation.WarpTo(step.ExitLanding.position))
         {
             Debug.LogError(
                 name + ": Ha fallado el teletransporte."
@@ -376,11 +306,11 @@ public class NPCFloorNavigator : MonoBehaviour
         // ¿Quedan más escaleras por recorrer?
         if (activeStepIndex < activeRoute.Count)
         {
-            FloorRouteStep nextStep = activeRoute[activeStepIndex];
+            Stair.RouteStep nextStep = activeRoute[activeStepIndex];
 
             if (!navigation.MoveTo(
-                nextStep.EntryPoint.position,
-                nextStep.ArrivalRadius))
+                nextStep.EntryLanding.position,
+                stairArrivalRadius))
             {
                 Debug.LogError(
                     name + ": No puede llegar a la siguiente escalera."

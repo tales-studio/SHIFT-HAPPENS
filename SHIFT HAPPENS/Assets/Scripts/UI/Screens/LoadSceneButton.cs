@@ -7,6 +7,8 @@ public class LoadSceneButton : UIButtonAction
 
     protected override void Execute()
     {
+        if (SceneServices.Loader.IsLoading) return;
+
         SceneServices.Loader.Load(scene);
     }
 }

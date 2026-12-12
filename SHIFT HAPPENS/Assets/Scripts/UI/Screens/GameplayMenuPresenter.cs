@@ -1,4 +1,5 @@
 using System;
+using ShiftHappens.Cutscenes;
 
 public interface IGameplayMenuView
 {
@@ -13,20 +14,24 @@ public sealed class GameplayMenuPresenter : IDisposable
     private readonly IGameplayMenuView view;
     private IPauseService pause;
     private IShiftFlowEvents shiftFlow;
+    private ICutscenePlayer cutscenes;
 
     public GameplayMenuPresenter(IGameplayMenuView view)
     {
         this.view = view ?? throw new ArgumentNullException(nameof(view));
     }
 
-    public void SetServices(IPauseService pauseService, IShiftFlowEvents shiftFlowEvents)
+    public void SetServices(IPauseService pauseService, IShiftFlowEvents shiftFlowEvents, ICutscenePlayer cutscenePlayer = null)
     {
         BindPause(pauseService);
         BindShiftFlow(shiftFlowEvents);
+        cutscenes = cutscenePlayer;
     }
 
     public void HandlePauseInput()
     {
+        if (cutscenes != null && cutscenes.IsPlaying) return;
+
         if (TaskMinigameHost.Instance != null &&
             TaskMinigameHost.Instance.TryCancelOpenMinigame())
             return;
@@ -45,6 +50,8 @@ public sealed class GameplayMenuPresenter : IDisposable
 
     public void HandleBackInput()
     {
+        if (cutscenes != null && cutscenes.IsPlaying) return;
+
         if (shiftFlow != null && shiftFlow.IsShiftEnded)
         {
             view.TryHandleBack();

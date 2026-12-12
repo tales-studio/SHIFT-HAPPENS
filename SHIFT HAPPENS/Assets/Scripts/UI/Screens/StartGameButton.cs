@@ -27,6 +27,13 @@ public class StartGameButton : MonoBehaviour
     private IEnumerator StartRoutine()
     {
         yield return CutsceneRunner.PlayOnce(intro);
+
+        if (SceneServices.Loader.IsLoading)
+        {
+            starting = false;
+            yield break;
+        }
+
         SceneServices.Loader.Load(scene);
     }
 }

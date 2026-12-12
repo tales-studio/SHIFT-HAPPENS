@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using ShiftHappens.Cutscenes;
 
 [DisallowMultipleComponent]
 public class SceneLoader : MonoBehaviour, ISceneLoader
@@ -57,6 +58,7 @@ public class SceneLoader : MonoBehaviour, ISceneLoader
 
         yield return fader.FadeOut();
 
+        CutsceneServices.Player.Cancel();
         Time.timeScale = 1f;
         AudioServices.Music.StopMusic();
 

@@ -1,3 +1,4 @@
+using ShiftHappens.Cutscenes;
 using ShiftHappens.Sequences;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,7 +21,7 @@ public class ReplayTutorialButton : MonoBehaviour
 
     private void OnEnable()
     {
-        button.interactable = HasPlayedOnce && DirectorAllowsReplay();
+        button.interactable = !CutsceneServices.Player.IsPlaying && HasPlayedOnce && DirectorAllowsReplay();
     }
 
     private bool DirectorAllowsReplay()

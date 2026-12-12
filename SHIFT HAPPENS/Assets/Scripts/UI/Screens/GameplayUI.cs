@@ -1,4 +1,5 @@
 using UnityEngine;
+using ShiftHappens.Cutscenes;
 using ShiftHappens.UI;
 
 [DisallowMultipleComponent]
@@ -61,7 +62,7 @@ public class GameplayUI : MonoBehaviour, IGameplayMenuView
     private void BindServices()
     {
         BindHud(UIServices.Hud);
-        presenter.SetServices(UIServices.Pause, UIServices.ShiftFlow);
+        presenter.SetServices(UIServices.Pause, UIServices.ShiftFlow, CutsceneServices.Player);
     }
 
     private void BindHud(IHudInput source)

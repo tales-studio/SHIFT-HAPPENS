@@ -34,6 +34,25 @@ namespace ShiftHappens.Cutscenes
             director.Play();
         }
 
+        protected override void PausePlayback()
+        {
+            if (director != null) director.Pause();
+        }
+
+        protected override void ResumePlayback()
+        {
+            if (director != null) director.Resume();
+        }
+
+        protected override void RestartPlayback()
+        {
+            if (director == null) return;
+
+            director.time = 0d;
+            director.Evaluate();
+            director.Play();
+        }
+
         protected override void StopPlayback()
         {
             if (director == null) return;
@@ -45,7 +64,7 @@ namespace ShiftHappens.Cutscenes
 
         private bool HasReachedEnd()
         {
-            if (director == null) return false;
+            if (director == null || IsPaused) return false;
 
             return director.time >= director.duration || director.state != PlayState.Playing;
         }

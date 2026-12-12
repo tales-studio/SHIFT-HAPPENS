@@ -49,9 +49,29 @@ namespace ShiftHappens.Cutscenes
             video.Play();
         }
 
+        protected override void PausePlayback()
+        {
+            video.Pause();
+            if (audioSource != null && audioSource.isPlaying) audioSource.Pause();
+        }
+
+        protected override void ResumePlayback()
+        {
+            if (audioSource != null) audioSource.UnPause();
+            video.Play();
+        }
+
+        protected override void RestartPlayback()
+        {
+            video.time = 0d;
+            if (audioSource != null) audioSource.UnPause();
+            video.Play();
+        }
+
         protected override void StopPlayback()
         {
             video.Stop();
+            if (audioSource != null) audioSource.Stop();
             video.targetTexture = null;
             surface.Hide();
         }
@@ -68,6 +88,8 @@ namespace ShiftHappens.Cutscenes
 
         private void HandleVideoEnded(VideoPlayer source)
         {
+            if (IsPaused) return;
+
             End(CutsceneResult.Completed);
         }
 

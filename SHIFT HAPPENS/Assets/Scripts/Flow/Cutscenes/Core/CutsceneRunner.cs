@@ -13,7 +13,8 @@ namespace ShiftHappens.Cutscenes
             CutsceneHandle playback = player.Play(cutscene);
             yield return playback;
 
-            if (playback.Result != CutsceneResult.Failed) progress.MarkSeen(cutscene);
+            if (playback.Result == CutsceneResult.Completed || playback.Result == CutsceneResult.Skipped)
+                progress.MarkSeen(cutscene);
         }
     }
 }

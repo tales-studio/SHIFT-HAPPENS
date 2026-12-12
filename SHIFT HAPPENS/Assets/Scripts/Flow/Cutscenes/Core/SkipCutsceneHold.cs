@@ -9,12 +9,15 @@ namespace ShiftHappens.Cutscenes
         [SerializeField] private HoldToSkip hold;
 
         private ICutscenePlayer player;
+        private Cutscene current;
 
         private void Start()
         {
             player = CutsceneServices.Player;
             player.Started += HandleStarted;
             player.Finished += HandleFinished;
+            player.Paused += HandlePaused;
+            player.Resumed += HandleResumed;
         }
 
         private void OnDestroy()
@@ -23,16 +26,35 @@ namespace ShiftHappens.Cutscenes
 
             player.Started -= HandleStarted;
             player.Finished -= HandleFinished;
+            player.Paused -= HandlePaused;
+            player.Resumed -= HandleResumed;
         }
 
         private void HandleStarted(Cutscene cutscene)
         {
-            if (cutscene.Skippable) hold.Show(cutscene.SkipHoldDuration, player.Skip);
+            current = cutscene;
+            ShowIfSkippable();
+        }
+
+        private void HandlePaused()
+        {
+            hold.Hide();
+        }
+
+        private void HandleResumed()
+        {
+            ShowIfSkippable();
         }
 
         private void HandleFinished(Cutscene cutscene, CutsceneResult result)
         {
+            current = null;
             hold.Hide();
+        }
+
+        private void ShowIfSkippable()
+        {
+            if (current != null && current.Skippable) hold.Show(current.SkipHoldDuration, player.Skip);
         }
     }
 }

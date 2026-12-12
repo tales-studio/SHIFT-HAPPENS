@@ -13,9 +13,12 @@ namespace ShiftHappens.Cutscenes
         private bool started;
         private bool finished;
         private bool quitting;
+        private bool timeScaleFrozen;
+        private float savedTimeScale = 1f;
         private CutsceneResult result;
 
         public bool IsPlaying => handle != null;
+        public bool IsPaused { get; private set; }
 
         protected abstract bool IsPrepared { get; }
 
@@ -23,6 +26,8 @@ namespace ShiftHappens.Cutscenes
 
         public event Action<Cutscene> Started;
         public event Action<Cutscene, CutsceneResult> Finished;
+        public event Action Paused;
+        public event Action Resumed;
 
         protected virtual void Awake()
         {
@@ -32,11 +37,12 @@ namespace ShiftHappens.Cutscenes
 
         protected virtual void OnDisable()
         {
-            if (IsPlaying) Abort();
+            if (IsPlaying) Abort(CutsceneResult.Failed);
         }
 
         protected virtual void OnDestroy()
         {
+            RestoreTimeScale();
             Application.quitting -= HandleQuitting;
             CutsceneServices.Unregister(this);
         }
@@ -68,15 +74,54 @@ namespace ShiftHappens.Cutscenes
             handle = new CutsceneHandle(cutscene);
             started = false;
             finished = false;
+            IsPaused = false;
             routine = StartCoroutine(PlayRoutine(typed));
             return handle;
         }
 
+        public void Pause()
+        {
+            if (!started || finished || IsPaused) return;
+
+            IsPaused = true;
+            FreezeTimeScale();
+            PausePlayback();
+            Paused?.Invoke();
+        }
+
+        public void Resume()
+        {
+            if (!IsPaused) return;
+
+            IsPaused = false;
+            RestoreTimeScale();
+            ResumePlayback();
+            Resumed?.Invoke();
+        }
+
+        public void Restart()
+        {
+            if (!started || finished) return;
+
+            bool wasPaused = IsPaused;
+            IsPaused = false;
+            RestoreTimeScale();
+            RestartPlayback();
+            if (wasPaused) Resumed?.Invoke();
+        }
+
         public void Skip()
         {
-            if (!IsPlaying || !handle.Cutscene.Skippable) return;
+            if (!IsPlaying || IsPaused || !handle.Cutscene.Skippable) return;
 
             End(CutsceneResult.Skipped);
+        }
+
+        public void Cancel()
+        {
+            if (!IsPlaying) return;
+
+            Abort(CutsceneResult.Cancelled);
         }
 
         protected void End(CutsceneResult endResult)
@@ -90,6 +135,9 @@ namespace ShiftHappens.Cutscenes
         protected abstract bool HasContent(T cutscene);
         protected abstract void BeginPreparing(T cutscene);
         protected abstract void BeginPlayback(T cutscene);
+        protected abstract void PausePlayback();
+        protected abstract void ResumePlayback();
+        protected abstract void RestartPlayback();
         protected abstract void StopPlayback();
 
         private IEnumerator PlayRoutine(T cutscene)
@@ -133,12 +181,12 @@ namespace ShiftHappens.Cutscenes
             End(CutsceneResult.Failed);
         }
 
-        private void Abort()
+        private void Abort(CutsceneResult endResult)
         {
             if (routine != null) StopCoroutine(routine);
             routine = null;
 
-            End(CutsceneResult.Failed);
+            End(endResult);
             Finish();
         }
 
@@ -147,6 +195,8 @@ namespace ShiftHappens.Cutscenes
             CutsceneHandle finishedHandle = handle;
             bool announce = started && !quitting;
 
+            IsPaused = false;
+            RestoreTimeScale();
             StopPlayback();
 
             handle = null;
@@ -154,6 +204,23 @@ namespace ShiftHappens.Cutscenes
 
             finishedHandle.Complete(result);
             if (announce) Finished?.Invoke(finishedHandle.Cutscene, result);
+        }
+
+        private void FreezeTimeScale()
+        {
+            if (timeScaleFrozen) return;
+
+            savedTimeScale = Time.timeScale;
+            timeScaleFrozen = true;
+            Time.timeScale = 0f;
+        }
+
+        private void RestoreTimeScale()
+        {
+            if (!timeScaleFrozen) return;
+
+            timeScaleFrozen = false;
+            Time.timeScale = savedTimeScale;
         }
 
         private void HandleQuitting()

@@ -4,6 +4,7 @@ namespace ShiftHappens.Cutscenes
     {
         Completed,
         Skipped,
-        Failed
+        Failed,
+        Cancelled
     }
 }

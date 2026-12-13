@@ -6,13 +6,14 @@ public class BlackoutLights : MonoBehaviour
 {
     [SerializeField] private Light2D[] lights = new Light2D[0];
     [SerializeField] private Light2D globalLight;
+    [Tooltip("Intensidad de las lámparas al arreglar la luz, respecto a la original.")]
+    [SerializeField, Range(0f, 1f)] private float restoredLampIntensity = 0.75f;
 
     private Light2D[] lamps;
     private float[] lightIntensities;
     private float[] lampIntensities;
     private Color[] lightColors;
     private Color[] lampColors;
-    private float savedGlobalIntensity;
 
     private bool IsSaved => lamps != null;
 
@@ -37,7 +38,7 @@ public class BlackoutLights : MonoBehaviour
 
         RestoreAll(lights, lightIntensities, lightColors);
         RestoreAll(lamps, lampIntensities, lampColors);
-        if (globalLight != null) globalLight.intensity = savedGlobalIntensity;
+        Scale(lamps, lampIntensities, restoredLampIntensity, null);
     }
 
     private void Save()
@@ -49,7 +50,6 @@ public class BlackoutLights : MonoBehaviour
         lampIntensities = IntensitiesOf(lamps);
         lightColors = ColorsOf(lights);
         lampColors = ColorsOf(lamps);
-        if (globalLight != null) savedGlobalIntensity = globalLight.intensity;
     }
 
     private static Light2D[] FindLampLights()
@@ -86,11 +86,12 @@ public class BlackoutLights : MonoBehaviour
         return colors;
     }
 
-    private static void RestoreAll(Light2D[] targets, float[] intensities, Color[] colors)
+    // La luz global no se restaura: tras el apagón el edificio se queda a oscuras.
+    private void RestoreAll(Light2D[] targets, float[] intensities, Color[] colors)
     {
         for (int i = 0; i < targets.Length; i++)
         {
-            if (targets[i] != null)
+            if (targets[i] != null && targets[i] != globalLight)
             {
                 targets[i].intensity = intensities[i];
                 targets[i].color = colors[i];

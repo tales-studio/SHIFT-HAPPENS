@@ -28,3 +28,6 @@ MonoBehaviour:
   spawnChance: 0.2
   minutesGainedOnComplete: 15
   completeSound: 0
+  references:
+    version: 2
+    RefIds: []

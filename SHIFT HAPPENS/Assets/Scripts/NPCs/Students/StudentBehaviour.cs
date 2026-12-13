@@ -67,6 +67,20 @@ public class StudentBehaviour : MonoBehaviour
             brain.EndActivity(false);
     }
 
+    // Corta la actividad en curso y manda al estudiante a su habitación.
+    // En el siguiente Update el Utility System vuelve a decidir desde cero.
+    public void ResetToBedroom()
+    {
+        if (utilitySystem != null && utilitySystem.Status != Status.None)
+            utilitySystem.Stop();
+
+        if (brain != null)
+        {
+            brain.EndActivity(false);
+            brain.WarpToBedroom();
+        }
+    }
+
     // ==================================================================
     // UTILITY SYSTEM
     // ==================================================================

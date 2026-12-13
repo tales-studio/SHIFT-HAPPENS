@@ -392,6 +392,16 @@ public class StudentBrain : MonoBehaviour
     // ==================================================================
     // Visibilidad (entidades)
     // ==================================================================
+    // Reinicio: aparece en su habitación (instantáneo, con la pantalla en negro)
+    public void WarpToBedroom()
+    {
+        if (ownBedroom == null) return;
+
+        Transform slot = ownBedroom.GetAvailableSlot(gameObject);
+        Vector3 target = slot != null ? slot.position : ownBedroom.Position;
+        GetComponent<NPCNavigation>().WarpTo(target);
+    }
+
     public void SetVisible(bool visible)
     {
         foreach (Renderer r in GetComponentsInChildren<Renderer>(true))

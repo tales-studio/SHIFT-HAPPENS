@@ -27,6 +27,9 @@ public class RestoreLightsOnTask : MonoBehaviour
 
     private void HandleTaskCompleted(TaskLogic completed)
     {
-        if (task != null && completed.Data == task) lights.Restore();
+        if (task == null || completed.Data != task) return;
+
+        lights.Restore();
+        if (GameManager.Instance != null) GameManager.Instance.StartOutbreak();
     }
 }

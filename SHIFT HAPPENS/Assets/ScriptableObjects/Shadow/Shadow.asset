@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f0da48a0d33364794e4d91160fa725, type: 3}
+  m_Name: Shadow
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowConfig
+  thresholdL2: 100
+  thresholdL3: 150
+  margin: 10
+  level1:
+    moveSpeed: 5
+    chaseSpeed: 0
+    detectionRadius: 4
+    loseRadius: 6
+    searchRadius: 6
+    searchInterval: 6
+    spawnDistance: 14
+  level2:
+    moveSpeed: 8
+    chaseSpeed: 10
+    detectionRadius: 15
+    loseRadius: 15
+    searchRadius: 12
+    searchInterval: 8
+    spawnDistance: 12
+  level3:
+    moveSpeed: 10
+    chaseSpeed: 15
+    detectionRadius: 15
+    loseRadius: 15
+    searchRadius: 3
+    searchInterval: 1.5
+    spawnDistance: 9
+  observeDistance: 3
+  investigateWait: 2
+  prowlRadius: 20
+  prowlDuration: 10
+  prowlPointInterval: 2.5
+  catchRadius: 0.6
+  scareDuration: 1.5
+  activationDelay: 5
+  reappearDelay: 3
+  repathInterval: 0.2
+  requireLineOfSight: 1

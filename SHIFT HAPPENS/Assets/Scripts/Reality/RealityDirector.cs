@@ -182,9 +182,13 @@ public class RealityDirector : MonoBehaviour, ILockable
         if (view is TilemapRoomView tilemapView) return tilemapView.Region;
 
         SquizoSprite sprite = FindSprite(view);
-        return sprite != null
-            ? Layout().At(sprite.Position, sprite.WorldBounds(), sprite.HasSolidCollider())
-            : RegionAt(view.Position);
+        if (sprite == null) return RegionAt(view.Position);
+
+        bool solid = sprite.HasSolidCollider();
+        Vector2 shift = solid ? new Vector2(sprite.VisibleOffsetX(), 0f) : Vector2.zero;
+        Rect bounds = sprite.WorldBounds();
+        bounds.position += shift;
+        return Layout().At(sprite.Position + shift, bounds, solid);
     }
 
     private static SquizoSprite FindSprite(IRealityView view)

@@ -45,6 +45,29 @@ public class SquizoSprite : MonoBehaviour, IRealityView
         return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
     }
 
+    public float VisibleOffsetX()
+    {
+        Sprite sprite = spriteRenderer != null ? spriteRenderer.sprite : null;
+        if (sprite == null) return 0f;
+
+        Vector2[] vertices = sprite.vertices;
+        if (vertices.Length == 0) return 0f;
+
+        Transform target = spriteRenderer.transform;
+        float flip = spriteRenderer.flipX ? -1f : 1f;
+        float min = float.MaxValue;
+        float max = float.MinValue;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            float x = target.TransformPoint(new Vector2(vertices[i].x * flip, vertices[i].y)).x;
+            if (x < min) min = x;
+            if (x > max) max = x;
+        }
+
+        float fullCenter = target.TransformPoint(new Vector2(sprite.bounds.center.x * flip, sprite.bounds.center.y)).x;
+        return (min + max) * 0.5f - fullCenter;
+    }
+
     private void Awake()
     {
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();

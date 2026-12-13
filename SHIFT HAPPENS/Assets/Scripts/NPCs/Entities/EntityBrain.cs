@@ -10,10 +10,14 @@ public abstract class EntityBrain : MonoBehaviour
     // Para el sistema de jumpscare
     public static event Action<EntityBrain> OnPlayerCaught;
 
+    // Cualquier ataque (jumpscare o grito del emo). Lo escucha AnxietyManager.
+    public static event Action<EntityBrain> OnAttackStarted;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
         OnPlayerCaught = null;
+        OnAttackStarted = null;
     }
 
     // La FSM ha terminado (bool = si llegó a atrapar a Ramón). Lo escucha el controller.
@@ -30,6 +34,16 @@ public abstract class EntityBrain : MonoBehaviour
     [Header("Sonidos")]
     [SerializeField] protected SoundId appearSound = SoundId.EntityGrowl;
 
+    [Header("Animaciones")]
+    [Tooltip("Clip de jumpscare a pantalla completa (lo reproduce JumpscareScreen). Vacío = sin jumpscare.")]
+    [SerializeField] protected AnimationClip jumpscare;
+
+    [Tooltip("Prefab del efecto que se reproduce donde aparece la entidad. Vacío = aparece de golpe.")]
+    [SerializeField] protected EntityAppearEffect appearEffect;
+
+    public AnimationClip Jumpscare => jumpscare;
+    public bool HasAppearEffect => appearEffect != null;
+
     // Estructuras de datos de la especificación
     public EntityConfig Config { get; private set; }
     public StudentBrain AssociatedStudent { get; private set; }
@@ -43,6 +57,7 @@ public abstract class EntityBrain : MonoBehaviour
     private bool finishNotified;
     private bool frozen;
     private bool stoppedBeforeFreeze;
+    private EntityAppearEffect activeEffect;
 
     public void SetFrozen(bool value)
     {
@@ -63,6 +78,7 @@ public abstract class EntityBrain : MonoBehaviour
         }
 
         if (animator != null) animator.speed = frozen ? 0f : 1f;
+        if (activeEffect != null) activeEffect.SetPaused(frozen);
     }
 
     protected virtual void Awake()
@@ -86,6 +102,12 @@ public abstract class EntityBrain : MonoBehaviour
         if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1f, agent.areaMask))
             agent.Warp(hit.position);
 
+        // Sin agente hasta que persigue: la evitación del NavMesh la separaba del estudiante
+        agent.enabled = false;
+
+        // Con efecto de aparición no se ve hasta que el efecto la "revela"
+        if (HasAppearEffect) SetRenderersVisible(false);
+
         Log("Aparece la entidad de " + (student != null ? student.name : "?"));
     }
 
@@ -97,9 +119,44 @@ public abstract class EntityBrain : MonoBehaviour
         StopMovement();
         SetTrigger("Appear");
         AudioServices.Sfx.PlayAt(appearSound, transform.position);
+        PlayEffect(RevealAfterEffect);
     }
 
-    public Status UpdateAppear() => Wait(Config.appearDuration);
+    // Mismo efecto para aparecer y desaparecer; onPeak salta con la vaina al máximo
+    private void PlayEffect(Action onPeak)
+    {
+        if (!HasAppearEffect) return;
+        if (activeEffect != null) activeEffect.Cancel();
+
+        SpriteRenderer body = GetComponentInChildren<SpriteRenderer>();
+        activeEffect = EntityAppearEffect.Spawn(appearEffect, GetFeetPosition(body),
+            transform, body, onPeak);
+    }
+
+    // El efecto nace desde los pies, sea cual sea el pivot del sprite
+    private Vector3 GetFeetPosition(SpriteRenderer body)
+    {
+        // Sin sprite todavía (recién creada) vale el transform: el pivot son los pies
+        Vector3 feet = transform.position;
+        if (body != null && body.sprite != null)
+        {
+            Bounds sprite = body.sprite.bounds;
+            feet = body.transform.TransformPoint(new Vector3(sprite.center.x, sprite.min.y, 0f));
+        }
+        return feet;
+    }
+
+    // En el frame de revelado: se oculta el estudiante y se ve la entidad
+    private void RevealAfterEffect()
+    {
+        if (this == null) return; // la entidad ya no existe (cierre de escena)
+        SetRenderersVisible(true);
+        if (Config != null && Config.hidesStudent && AssociatedStudent != null)
+            AssociatedStudent.SetVisible(false);
+    }
+
+    // Quieta hasta que termina el efecto (se destruye solo al acabar)
+    public Status UpdateAppear() => WaitWithEffect(Config.appearDuration);
 
 
     // Acechar (opcional): Solo lo usa el sonámbulo.
@@ -115,6 +172,7 @@ public abstract class EntityBrain : MonoBehaviour
     {
         IsChasing = true;
         repathTimer = 0f;
+        agent.enabled = true;
         agent.speed = Config.chaseSpeed;
         agent.autoBraking = false;
         if (agent.isOnNavMesh) agent.isStopped = false;
@@ -175,6 +233,7 @@ public abstract class EntityBrain : MonoBehaviour
         StopMovement();
         SetTrigger("Attack");
         Log("Ataca a Ramón");
+        OnAttackStarted?.Invoke(this);
         PerformAttack();
     }
 
@@ -195,11 +254,22 @@ public abstract class EntityBrain : MonoBehaviour
         timer = 0f;
         IsChasing = false;
         StopMovement();
+        agent.enabled = false; // que nada la empuje mientras desaparece
         SetTrigger("Disappear");
+        PlayEffect(HideAfterEffect);
         Log("Desaparece");
     }
 
-    public Status UpdateDisappear() => Wait(Config.disappearDuration);
+    public Status UpdateDisappear() => WaitWithEffect(Config.disappearDuration);
+
+    // Con la vaina al máximo: se oculta la entidad y vuelve el estudiante
+    private void HideAfterEffect()
+    {
+        if (this == null) return;
+        SetRenderersVisible(false);
+        if (Config != null && Config.hidesStudent && AssociatedStudent != null)
+            AssociatedStudent.SetVisible(true);
+    }
 
 
     // Comunicación
@@ -222,6 +292,8 @@ public abstract class EntityBrain : MonoBehaviour
     // avisa igualmente para que el controller restaure al estudiante.
     protected virtual void OnDestroy()
     {
+        if (activeEffect != null) activeEffect.Cancel();
+
         if (TargetPlayer != null)
             TargetPlayer.OnHiddenChanged -= HandlePlayerHiddenChanged;
 
@@ -244,12 +316,27 @@ public abstract class EntityBrain : MonoBehaviour
         return timer >= duration ? Status.Success : Status.Running;
     }
 
+    private Status WaitWithEffect(float duration)
+    {
+        Status status = Wait(duration);
+        return activeEffect != null ? Status.Running : status;
+    }
+
     protected void StopMovement()
     {
         if (agent != null && agent.isOnNavMesh)
         {
             agent.isStopped = true;
             agent.ResetPath();
+            agent.velocity = Vector3.zero; // sin inercia: se queda clavada
+        }
+    }
+
+    protected void SetRenderersVisible(bool visible)
+    {
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+        {
+            if (r.GetComponent<EntityAppearEffect>() == null) r.enabled = visible;
         }
     }
 

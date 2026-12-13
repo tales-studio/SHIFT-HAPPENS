@@ -33,6 +33,7 @@ Transform:
   - {fileID: 5915198678057731601}
   - {fileID: 5915198678057731701}
   - {fileID: 7301000000000000002}
+  - {fileID: 5114755798024835140}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5915198678057731490
@@ -298,7 +299,7 @@ MonoBehaviour:
   lightIntensity: 0.25
   lampIntensity: 0.5
   color: {r: 0.7, g: 0.75, b: 1, a: 1}
-  globalIntensity: 0.2
+  globalIntensity: 0.1
 --- !u!114 &7301000000000000204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,7 +395,6 @@ GameObject:
   - component: {fileID: 7301000000000000303}
   - component: {fileID: 7301000000000000306}
   - component: {fileID: 7301000000000000304}
-  - component: {fileID: 7301000000000000305}
   m_Layer: 0
   m_Name: 03 Wake Up
   m_TagString: Untagged
@@ -457,15 +457,277 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockStep
   target: 0
   locked: 0
---- !u!114 &7301000000000000305
+--- !u!1 &616011446462956327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1797613469628695156}
+  - component: {fileID: 4635393066144836793}
+  - component: {fileID: 2781513595981390821}
+  - component: {fileID: 224372423757365177}
+  - component: {fileID: 4529574886332295337}
+  m_Layer: 0
+  m_Name: 02 Back To Office
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1797613469628695156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616011446462956327}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5114755798024835140}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4635393066144836793
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7301000000000000301}
+  m_GameObject: {fileID: 616011446462956327}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1607f6f398354623a0df78b030cff830, type: 3}
+  m_Script: {fileID: 11500000, guid: 3adc478de2128c84ea1ca3425ca1d752, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StartOutbreakStep
+  m_EditorClassIdentifier: Assembly-CSharp::RestartOutbreakStep
+--- !u!114 &2781513595981390821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616011446462956327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33247ef10d6311243b053888d51e48ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SendStudentsToBedStep
+--- !u!114 &224372423757365177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616011446462956327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e51c13e8635f452f80cb4346d57f44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacePlayerStep
+  destination: {fileID: 5915198678364558929}
+  turnPlayer: 1
+  facing: {x: 0, y: -1}
+--- !u!114 &4529574886332295337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616011446462956327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47157c3875f4158bd7fb4760fc33f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShiftHappens.Sequences::ShiftHappens.Sequences.WaitStep
+  seconds: 1
+--- !u!1 &3001341687372235878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4154269656704762115}
+  - component: {fileID: 822100400020393226}
+  - component: {fileID: 5095204190639658683}
+  m_Layer: 0
+  m_Name: 03 Wake Up
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4154269656704762115
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3001341687372235878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5114755798024835140}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &822100400020393226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3001341687372235878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363df4bea2924bea9182873235e0201e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeScreenStep
+  toBlack: 0
+  duration: 1.5
+--- !u!114 &5095204190639658683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3001341687372235878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockStep
+  target: 0
+  locked: 0
+--- !u!1 &7509382267506496010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5114755798024835140}
+  - component: {fileID: 5418727955843067123}
+  - component: {fileID: 2521163999099595943}
+  m_Layer: 0
+  m_Name: Outbreak Restart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5114755798024835140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7509382267506496010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 762299110486380129}
+  - {fileID: 1797613469628695156}
+  - {fileID: 4154269656704762115}
+  m_Father: {fileID: 6957088171552472288}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5418727955843067123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7509382267506496010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5c79f273f944af0a953f41804bb130a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShiftHappens.Sequences::ShiftHappens.Sequences.Sequence
+--- !u!114 &2521163999099595943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7509382267506496010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d86e62e02ee3d04eb7699d724facb80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutbreakRestart
+--- !u!1 &8662340148440571193
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 762299110486380129}
+  - component: {fileID: 4888862650658027962}
+  - component: {fileID: 1964159347240426890}
+  m_Layer: 0
+  m_Name: 01 Fade Out
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &762299110486380129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8662340148440571193}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5114755798024835140}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4888862650658027962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8662340148440571193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f4b9b17fa34737967c6b6d2ecf3ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockStep
+  target: 0
+  locked: 1
+--- !u!114 &1964159347240426890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8662340148440571193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363df4bea2924bea9182873235e0201e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeScreenStep
+  toBlack: 1
+  duration: 0.4
+--- !u!4 &5915198678364558929 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 314200101, guid: 66d9d1468f484dc28d1119eb392c07c3, type: 3}
+  m_PrefabInstance: {fileID: 5915198678057731700}
+  m_PrefabAsset: {fileID: 0}

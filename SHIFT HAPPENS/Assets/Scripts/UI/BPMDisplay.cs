@@ -13,7 +13,6 @@ public class BPMDisplay : MonoBehaviour
     [SerializeField] private Transform heartIcon;
 
     [SerializeField] private float minBpm = 60f;
-    [SerializeField] private float maxBpm = 180f;
 
     [SerializeField] private float smoothSpeed = 3f;
 
@@ -55,7 +54,7 @@ public class BPMDisplay : MonoBehaviour
         IAnxietySource anxiety = UIServices.Anxiety;
         if (anxiety == null) return;
 
-        float targetBpm = Mathf.Lerp(minBpm, maxBpm, anxiety.NormalizedAnxiety);
+        float targetBpm = anxiety.CurrentBpm;
 
         displayedBpm = Mathf.Lerp(displayedBpm, targetBpm, smoothSpeed * Time.deltaTime);
 

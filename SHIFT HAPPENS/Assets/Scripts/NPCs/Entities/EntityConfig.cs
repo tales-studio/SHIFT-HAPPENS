@@ -41,6 +41,10 @@ public class EntityConfig : ScriptableObject
     [Tooltip("Segundos que deben pasar para que la entidad de este estudiante vuelva a aparecer.")]
     [Min(0f)] public float reactivationCooldown = 30f;
 
+    [Header("Ansiedad")]
+    [Tooltip("Ansiedad que suma a Ramón cuando la entidad ataca (jumpscare o grito). La ansiedad va de 0 a 100.")]
+    [Min(0f)] public float anxietyOnAttack = 15f;
+
     [Header("Persecución y ataque")]
     [Tooltip("Velocidad de persecución. Empollón = la de Ramón (5). Sonámbulo = muy alta.")]
     [Min(0f)] public float chaseSpeed = 5f;

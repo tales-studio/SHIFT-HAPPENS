@@ -94,8 +94,9 @@ public class HallucinationController : MonoBehaviour
         activeEntities.Add(entity, trigger);
         trigger.IsEntityActive = true;
 
-        // El estudiante se oculta pero sigue simulando (no se desactiva)
-        if (trigger.Config.hidesStudent)
+        // El estudiante se oculta pero sigue simulando (no se desactiva).
+        // Si la entidad tiene efecto de aparición, lo oculta ella en el momento justo.
+        if (trigger.Config.hidesStudent && !entity.HasAppearEffect)
             trigger.Student.SetVisible(false);
 
         entity.Finished += HandleEntityFinished;
@@ -127,6 +128,16 @@ public class HallucinationController : MonoBehaviour
         }
 
         if (entity != null) Destroy(entity.gameObject);
+    }
+
+    // Reinicio del Outbreak: quita todas las entidades al instante
+    public void ClearAll()
+    {
+        List<EntityBrain> entities = new List<EntityBrain>(activeEntities.Keys);
+        foreach (EntityBrain entity in entities)
+        {
+            if (entity != null) Destroy(entity.gameObject);
+        }
     }
 
     // Si Ramón cambia de planta, todas las entidades desaparecen

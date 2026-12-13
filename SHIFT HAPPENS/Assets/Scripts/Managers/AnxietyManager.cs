@@ -11,6 +11,14 @@ public class AnxietyManager : MonoBehaviour, IAnxietySource
     [SerializeField] private float activeTaskAnxiety = 1f;
     [SerializeField] private float noTasksDecay = 5f;
 
+    [Header("Pulso")]
+    [SerializeField] private float minBpm = 60f;
+    [SerializeField] private float maxBpm = 180f;
+
+    [Header("Zonas seguras")]
+    [Tooltip("Multiplica la subida por tareas mientras Ramón está en una zona segura. 0 = no sube.")]
+    [SerializeField, Range(0f, 1f)] private float safeZoneRiseMultiplier = 0.4f;
+
     public float NormalizedAnxiety
     {
         get
@@ -18,6 +26,11 @@ public class AnxietyManager : MonoBehaviour, IAnxietySource
             return anxietyAmmount / maxAnxiety;
         }
     }
+
+    // BPM real: lo usan la Sombra y la UI
+    public float CurrentBpm => Mathf.Lerp(minBpm, maxBpm, NormalizedAnxiety);
+
+    public bool IsPlayerInSafeZone => Player.Instance != null && SafeZone.Contains(Player.Instance.Position);
 
     private void Awake()
     {
@@ -41,6 +54,9 @@ public class AnxietyManager : MonoBehaviour, IAnxietySource
         {
             GameManager.Instance.OnPhaseChanged += HandlePhaseChanged;
         }
+
+        // Los sustos de las entidades suben la ansiedad
+        EntityBrain.OnAttackStarted += HandleEntityAttack;
     }
 
     private void OnDestroy()
@@ -55,6 +71,8 @@ public class AnxietyManager : MonoBehaviour, IAnxietySource
         {
             GameManager.Instance.OnPhaseChanged -= HandlePhaseChanged;
         }
+
+        EntityBrain.OnAttackStarted -= HandleEntityAttack;
 
         if (Instance == this)
         {
@@ -71,12 +89,23 @@ public class AnxietyManager : MonoBehaviour, IAnxietySource
 
         if (activeTasks > 0)
         {
-            IncreaseAnxiety(activeTaskAnxiety * activeTasks * Time.deltaTime);
+            float rise = activeTaskAnxiety * activeTasks * Time.deltaTime;
+
+            // En la luz sube más despacio, pero sigue subiendo: el peligro sigue ahí
+            if (IsPlayerInSafeZone) rise *= safeZoneRiseMultiplier;
+
+            IncreaseAnxiety(rise);
         }
         else
         {
             DecreaseAnxiety(noTasksDecay * Time.deltaTime);
         }
+    }
+
+    // Reinicio del Outbreak (la fase no cambia, así que no salta HandlePhaseChanged)
+    public void ResetAnxiety()
+    {
+        anxietyAmmount = 0f;
     }
 
     private bool IsAnxietyActive()
@@ -86,7 +115,13 @@ public class AnxietyManager : MonoBehaviour, IAnxietySource
 
     private void HandlePhaseChanged(GamePhase phase)
     {
-        anxietyAmmount = 0;
+        ResetAnxiety();
+    }
+
+    private void HandleEntityAttack(EntityBrain entity)
+    {
+        if (!IsAnxietyActive() || entity == null || entity.Config == null) return;
+        IncreaseAnxiety(entity.Config.anxietyOnAttack);
     }
 
     private void HandleTaskFailed(TaskLogic logic)

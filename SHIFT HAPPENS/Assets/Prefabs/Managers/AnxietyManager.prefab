@@ -45,5 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnxietyManager
   anxietyAmmount: 0
-  activeTaskAnxiety: 1
+  activeTaskAnxiety: 0.1
   noTasksDecay: 5
+  minBpm: 60
+  maxBpm: 180
+  safeZoneRiseMultiplier: 0.4

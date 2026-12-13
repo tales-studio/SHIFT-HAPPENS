@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6442111400215208177
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2025981542883793589, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_Name
+      value: ClockFormatButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 58
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646665997971318761, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4987563591534735379, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_Name
+      value: ClockFormatRow
+      objectReference: {fileID: 0}
+    - target: {fileID: 7073687230333521232, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_text
+      value: CLOCK
+      objectReference: {fileID: 0}
+    - target: {fileID: 7737426063686079660, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
+      value: 5058127433842688
+      objectReference: {fileID: 0}
+    - target: {fileID: 7737426063686079660, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      propertyPath: m_StringReference.m_TableReference.m_TableCollectionName
+      value: UI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2025981542883793589, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9112106984138563872}
+  m_SourcePrefab: {fileID: 100100000, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+--- !u!114 &629369169928222297 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5898886218689877672, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+  m_PrefabInstance: {fileID: 6442111400215208177}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3963314787413371125 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7955186405695670276, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+  m_PrefabInstance: {fileID: 6442111400215208177}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &5006667245762673220 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2025981542883793589, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+  m_PrefabInstance: {fileID: 6442111400215208177}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9112106984138563872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5006667245762673220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce38fba566a410341822ef9cf7c71c06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClockFormatSetting
+  valueLabel: {fileID: 3963314787413371125}
+  previousButton: {fileID: 629369169928222297}
+  nextButton: {fileID: 8318784866946536006}
+  twentyFourHourText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.options.clock_24h
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  twelveHourText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.options.clock_12h
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &8318784866946536006 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3032251777986343607, guid: 9bbc13a257776af41bb2f866046cfa57, type: 3}
+  m_PrefabInstance: {fileID: 6442111400215208177}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button

@@ -22,8 +22,8 @@ public class ShiftClock : MonoBehaviour, IClockSource, ISnapshotSource
     public float TotalMinutes => TotalHours * 60f;
     public int CurrentHour => (startHour + (int)(elapsedMinutes / 60f)) % 24;
     public int CurrentMinute => (int)(elapsedMinutes % 60f);
-    public string TimeString => $"{CurrentHour:00}:{CurrentMinute:00}";
-    public string EndTimeString => $"{endHour:00}:00";
+    public string TimeString => ClockSettings.Format(CurrentHour, CurrentMinute);
+    public string EndTimeString => ClockSettings.Format(endHour, 0);
     public bool IsFastForwarding => isRunning && elapsedMinutes < targetMinutes;
     public event Action<int> OnHourChanged;
     public event Action<float> OnTimeAdvanced;

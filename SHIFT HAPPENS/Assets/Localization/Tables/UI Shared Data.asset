@@ -243,6 +243,18 @@ MonoBehaviour:
     m_Key: ui.controls.pause
     m_Metadata:
       m_Items: []
+  - m_Id: 5058127433842688
+    m_Key: ui.options.clock_format
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5058127471591424
+    m_Key: ui.options.clock_24h
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5058127471591425
+    m_Key: ui.options.clock_12h
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

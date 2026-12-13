@@ -247,6 +247,18 @@ MonoBehaviour:
     m_Localized: PAUSE
     m_Metadata:
       m_Items: []
+  - m_Id: 5058127433842688
+    m_Localized: CLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5058127471591424
+    m_Localized: 24-hour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5058127471591425
+    m_Localized: 12-hour (AM/PM)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

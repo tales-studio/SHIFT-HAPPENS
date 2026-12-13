@@ -157,6 +157,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89521cef50d340278237fff72e54a7b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoPause
+  onPauseRequested:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &625797949076086761
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -168,11 +171,11 @@ PrefabInstance:
     - target: {fileID: 5800101940848828385, guid: a1efb0f644cfd1b48a2d16ce04693a62, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+      objectReference: {fileID: 11400000, guid: f09a9f5d221e60e47a37ee2ec692da58, type: 2}
     - target: {fileID: 5800101940848828385, guid: a1efb0f644cfd1b48a2d16ce04693a62, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 8894113426808912446, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+      objectReference: {fileID: 2731721527075929580, guid: f09a9f5d221e60e47a37ee2ec692da58, type: 2}
     - target: {fileID: 6820020822681657320, guid: a1efb0f644cfd1b48a2d16ce04693a62, type: 3}
       propertyPath: m_Name
       value: Phone
@@ -289,11 +292,11 @@ PrefabInstance:
     - target: {fileID: 5779123498827897320, guid: 7d74d7257d461ee4eb85b09670b5515d, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+      objectReference: {fileID: 11400000, guid: f09a9f5d221e60e47a37ee2ec692da58, type: 2}
     - target: {fileID: 5779123498827897320, guid: 7d74d7257d461ee4eb85b09670b5515d, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 8894113426808912446, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
+      objectReference: {fileID: 2731721527075929580, guid: f09a9f5d221e60e47a37ee2ec692da58, type: 2}
     - target: {fileID: 6562872106194885089, guid: 7d74d7257d461ee4eb85b09670b5515d, type: 3}
       propertyPath: m_Name
       value: PhoneIcon
@@ -982,10 +985,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6100000000000000002}
     m_Modifications:
-    - target: {fileID: 8552066734637684468, guid: 0810577924209ce4f956b6c44006f2db, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 4474768227633774270}
     - target: {fileID: 4276979228487323668, guid: 0810577924209ce4f956b6c44006f2db, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1070,6 +1069,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PauseScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 8552066734637684468, guid: 0810577924209ce4f956b6c44006f2db, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 4474768227633774270}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

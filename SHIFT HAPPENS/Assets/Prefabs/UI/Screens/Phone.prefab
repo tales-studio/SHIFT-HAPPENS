@@ -1113,8 +1113,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 22:00
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3289301038f08104f9b59b212961d0f8, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 8999c57764813f04cb00eb203b58285c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f09a9f5d221e60e47a37ee2ec692da58, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 1e194836117acc64fa05685f7f6254e4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1208,7 +1208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextStyle
   preset: {fileID: 0}
-  role: 0
+  role: 1
   theme: {fileID: 0}
 --- !u!1 &5800101940848828403
 GameObject:

@@ -24,6 +24,7 @@ public class ShiftClockDisplay : MonoBehaviour
 
         clock.OnTimeAdvanced += HandleTimeAdvanced;
         clock.OnHourChanged += HandleHourChanged;
+        ClockSettings.Changed += Refresh;
 
         Refresh();
     }
@@ -34,6 +35,7 @@ public class ShiftClockDisplay : MonoBehaviour
 
         clock.OnTimeAdvanced -= HandleTimeAdvanced;
         clock.OnHourChanged -= HandleHourChanged;
+        ClockSettings.Changed -= Refresh;
     }
 
     private void HandleTimeAdvanced(float minutes)

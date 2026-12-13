@@ -20,6 +20,7 @@ public class PhoneClock : MonoBehaviour
 
         clock.OnTimeAdvanced += HandleTimeAdvanced;
         clock.OnHourChanged += HandleHourChanged;
+        ClockSettings.Changed += Refresh;
         Refresh();
     }
 
@@ -29,6 +30,7 @@ public class PhoneClock : MonoBehaviour
 
         clock.OnTimeAdvanced -= HandleTimeAdvanced;
         clock.OnHourChanged -= HandleHourChanged;
+        ClockSettings.Changed -= Refresh;
     }
 
     private void HandleTimeAdvanced(float minutes)

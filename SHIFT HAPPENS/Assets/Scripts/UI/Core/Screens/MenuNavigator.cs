@@ -22,6 +22,7 @@ namespace ShiftHappens.UI
         private bool savedInteractable;
         private bool savedBlocksRaycasts;
         private bool usingPointer;
+        private bool selectDefaultPending;
         private bool initialized;
 
         public UIScreen Current => stack.Count > 0 ? stack.Peek() : null;
@@ -205,6 +206,15 @@ namespace ShiftHappens.UI
             if (IsSuspended) return;
 
             usingPointer = false;
+
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null && Current != null)
+                selectDefaultPending = true;
+        }
+
+        private void LateUpdate()
+        {
+            if (!selectDefaultPending) return;
+            selectDefaultPending = false;
 
             if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null && Current != null)
                 Current.SelectDefault();

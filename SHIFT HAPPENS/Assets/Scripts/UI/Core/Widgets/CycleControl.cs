@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace ShiftHappens.UI
 {
     [RequireComponent(typeof(Button))]
-    public abstract class CycleControl : MonoBehaviour, IMoveHandler
+    public abstract class CycleControl : MonoBehaviour
     {
         [SerializeField] private TMP_Text valueLabel;
         [SerializeField] private Button previousButton;
@@ -46,12 +46,6 @@ namespace ShiftHappens.UI
 
         protected virtual void OnDisable() { }
 
-        public void OnMove(AxisEventData eventData)
-        {
-            if (eventData.moveDir == MoveDirection.Left) Previous();
-            else if (eventData.moveDir == MoveDirection.Right) Next();
-        }
-
         public void Refresh()
         {
             if (valueLabel != null) valueLabel.text = CurrentText();
@@ -71,8 +65,52 @@ namespace ShiftHappens.UI
 
         private void RefreshArrows()
         {
-            if (previousButton != null) previousButton.interactable = interactable && CanGoPrevious;
-            if (nextButton != null) nextButton.interactable = interactable && CanGoNext;
+            bool canPrevious = interactable && CanGoPrevious;
+            bool canNext = interactable && CanGoNext;
+
+            if (previousButton != null) previousButton.interactable = canPrevious;
+            if (nextButton != null) nextButton.interactable = canNext;
+
+            LinkArrows(canPrevious, canNext);
+            KeepSelectionOnUsableArrow();
+        }
+
+        private void LinkArrows(bool canPrevious, bool canNext)
+        {
+            Navigation main = MainButton.navigation;
+            if (main.mode != Navigation.Mode.Explicit) return;
+
+            main.selectOnLeft = canPrevious ? previousButton : null;
+            main.selectOnRight = canNext ? nextButton : null;
+            MainButton.navigation = main;
+
+            if (previousButton != null) previousButton.navigation = ArrowNavigation(main, null, MainButton);
+            if (nextButton != null) nextButton.navigation = ArrowNavigation(main, MainButton, null);
+        }
+
+        private static Navigation ArrowNavigation(Navigation main, Selectable left, Selectable right)
+        {
+            return new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnUp = main.selectOnUp,
+                selectOnDown = main.selectOnDown,
+                selectOnLeft = left,
+                selectOnRight = right
+            };
+        }
+
+        private void KeepSelectionOnUsableArrow()
+        {
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null || !MainButton.IsInteractable()) return;
+
+            GameObject selected = eventSystem.currentSelectedGameObject;
+            if (selected == null) return;
+
+            bool onDeadPrevious = previousButton != null && selected == previousButton.gameObject && !previousButton.interactable;
+            bool onDeadNext = nextButton != null && selected == nextButton.gameObject && !nextButton.interactable;
+            if (onDeadPrevious || onDeadNext) eventSystem.SetSelectedGameObject(MainButton.gameObject);
         }
 
         private void CycleNext() => Step(1);

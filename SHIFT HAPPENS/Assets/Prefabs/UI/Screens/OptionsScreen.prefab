@@ -999,6 +999,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7912539362027198030, guid: d4eaf6165b94adf44abbf1683eb41715, type: 3}
+      propertyPath: m_Navigation.m_SelectOnUp
+      value: 
+      objectReference: {fileID: 440040952754891981}
+    - target: {fileID: 7912539362027198030, guid: d4eaf6165b94adf44abbf1683eb41715, type: 3}
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
       objectReference: {fileID: 4309772661356882888}
@@ -1160,6 +1164,10 @@ PrefabInstance:
       propertyPath: m_Navigation.m_Mode
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 7912539362027198030, guid: d4eaf6165b94adf44abbf1683eb41715, type: 3}
+      propertyPath: m_Navigation.m_SelectOnUp
+      value: 
+      objectReference: {fileID: 440040952754891981}
     - target: {fileID: 7912539362027198030, guid: d4eaf6165b94adf44abbf1683eb41715, type: 3}
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
@@ -1428,7 +1436,7 @@ PrefabInstance:
     - target: {fileID: 8018524551240096781, guid: c043bbdb8cc5dfc42843c5c21b2657e5, type: 3}
       propertyPath: m_Navigation.m_SelectOnUp
       value: 
-      objectReference: {fileID: 440040952754891981}
+      objectReference: {fileID: 4812544915227367673}
     - target: {fileID: 8018524551240096781, guid: c043bbdb8cc5dfc42843c5c21b2657e5, type: 3}
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
@@ -2047,7 +2055,7 @@ PrefabInstance:
     - target: {fileID: 7700298884762569104, guid: 4afbb0839847f65409d88ef4c0464678, type: 3}
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
-      objectReference: {fileID: 4309772661356882888}
+      objectReference: {fileID: 4812544915227367673}
     - target: {fileID: 8077284765748359659, guid: 4afbb0839847f65409d88ef4c0464678, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 4
